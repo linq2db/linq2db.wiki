@@ -1,6 +1,6 @@
 * [[Introduction]]
 
-## Supported databases
+### Supported databases
 
 * DB2
 * Firebird
@@ -14,13 +14,13 @@
 * SQLite
 * Sybase ASE
 
-## Supported frameworks
+### Supported frameworks
 
 * .NET 4.x
 * Silverlight 4+
 * Mono
 
-## Links
+### Links
 
 * <a href='http://www.nuget.org/packages?q=linq2db'>LINQ to DB NuGets</a>
 * <a href='https://github.com/linq2db'>LINQ to DB on GitHub</a>
