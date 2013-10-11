@@ -3,23 +3,34 @@
 
 ### Supported databases
 
-* DB2
-* Firebird
-* Informix
-* Microsoft Access
-* Microsoft Sql Server
-* Microsoft SqlCe
-* MySql
-* Oracle
-* PostgreSQL
-* SQLite
-* Sybase ASE
+<table>
+<tr>
+<td>DB2</td>
+<td>Microsoft Access</td>
+<td>MySql</td>
+<td>SQLite</td>
+</tr>
+<tr>
+<td>Firebird</td>
+<td>Microsoft Sql Server</td>
+<td>Oracle</td>
+<td>Sybase ASE</td>
+</tr>
+<td>Informix</td>
+<td>Microsoft SqlCe</td>
+<td>PostgreSQL</td>
+<td></td>
+</table>
 
 ### Supported frameworks
 
-* .NET 4.x
-* Silverlight 4+
-* Mono
+<table>
+<tr>
+<td>.NET 4.x</td>
+<td>Silverlight 4+</td>
+<td>Mono</td>
+</tr>
+</table>
 
 ### Links
 
