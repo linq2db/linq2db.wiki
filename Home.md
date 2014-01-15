@@ -1,6 +1,10 @@
 * [[Introduction]]
 * [License](https://github.com/linq2db/linq2db/blob/master/MIT-LICENSE.txt)
 
+### LINQ Samples
+
+* [[Join Operators]]
+
 ### Supported databases
 
 <table>
