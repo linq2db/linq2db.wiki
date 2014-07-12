@@ -4,6 +4,7 @@
 ### LINQ Samples
 
 * [[Join Operators]]
+* [[Creating Generic CRUD Class]]
 
 ### Supported databases
 
