@@ -4,7 +4,7 @@ public static class DBGenericActions
             public static void UpdateEntity<T>(T entity) where T : class
             {
 
-                using (var db = new nassif_devDB())
+                using (var db = new myDB())
                 {
                    db.Update<T>(entity);
 
@@ -14,7 +14,7 @@ public static class DBGenericActions
             public static object InsertEntity<T>(T entity) where T : class
             {
 
-                using (var db = new nassif_devDB())
+                using (var db = new myDB())
                 {
                    return db.InsertWithIdentity<T>(entity);
 
@@ -24,7 +24,7 @@ public static class DBGenericActions
             public static void DeleteEntity<T>(T entity) where T : class
             {
 
-                using (var db = new nassif_devDB())
+                using (var db = new myDB())
                 {
                     db.Delete<T>(entity);
 
@@ -34,7 +34,7 @@ public static class DBGenericActions
             public static List<T> GetAllFromEntity<T>() where T : class
             {
 
-                using (var db = new nassif_devDB())
+                using (var db = new myDB())
                 {
                     return db.GetTable<T>().ToList();
 
@@ -49,7 +49,7 @@ public static class DBGenericActions
             public static T GetEntityById<T>(object pk) where T : class
             {
                 
-                using (var db = new nassif_devDB())
+                using (var db = new myDB())
                 {
                     var pkName =  typeof(T).GetProperties().Where(prop => prop.GetCustomAttributes(typeof(LinqToDB.Mapping.PrimaryKeyAttribute), false).Count() > 0).First();
                     var expression = ExpressionConversion<T>(entity => entity.FindDinamic<T>(pkName.Name, pk));
@@ -62,7 +62,7 @@ public static class DBGenericActions
             public static T GetEntityById<T>(object pk) where T : class
             {
                 
-                using (var db = new nassif_devDB())
+                using (var db = new myDB())
                 {
                     var pkName =  typeof(T).GetProperties().Where(prop => prop.GetCustomAttributes(typeof(LinqToDB.Mapping.PrimaryKeyAttribute), false).Count() > 0).First();
                     var expression = ExpressionConversion<T>(entity => entity.FindDinamic<T>(pkName.Name, pk));
