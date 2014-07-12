@@ -59,20 +59,7 @@ public static class DBGenericActions
 
 
             } 
-            public static T GetEntityById<T>(object pk) where T : class
-            {
-                
-                using (var db = new myDB())
-                {
-                    var pkName =  typeof(T).GetProperties().Where(prop => prop.GetCustomAttributes(typeof(LinqToDB.Mapping.PrimaryKeyAttribute), false).Count() > 0).First();
-                    var expression = ExpressionConversion<T>(entity => entity.FindDinamic<T>(pkName.Name, pk));
-                    return db.GetTable<T>().Where<T>(expression).FirstOrDefault();
-
-                }
-
-
-            } 
-        
+                    
             private static Func<T, bool> ExpressionConversion<T>(Expression<Func<T, bool>> expression)
             {
                 Expression<Func<T, bool>> g = obj => expression.Compile().Invoke(obj);
