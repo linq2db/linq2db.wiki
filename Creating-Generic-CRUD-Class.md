@@ -1,4 +1,4 @@
-public static class DBGenericActions
+    public static class DBGenericActions
     {
         
             public static void UpdateEntity<T>(T entity) where T : class
@@ -33,13 +33,14 @@ public static class DBGenericActions
 
             public static List<T> GetAllFromEntity<T>() where T : class
             {
-
+                
                 using (var db = new myDB())
                 {
                     return db.GetTable<T>().ToList();
 
                 }
             }
+            
             /// <summary>
             /// 
             /// </summary>
@@ -52,37 +53,26 @@ public static class DBGenericActions
                 using (var db = new myDB())
                 {
                     var pkName =  typeof(T).GetProperties().Where(prop => prop.GetCustomAttributes(typeof(LinqToDB.Mapping.PrimaryKeyAttribute), false).Count() > 0).First();
-                    var expression = ExpressionConversion<T>(entity => entity.FindDinamic<T>(pkName.Name, pk));
+                    var expression = SimpleComparison<T>(pkName.Name, pk);
                     return db.GetTable<T>().Where<T>(expression).FirstOrDefault();
 
                 }
 
 
-            } 
-                    
-            private static Func<T, bool> ExpressionConversion<T>(Expression<Func<T, bool>> expression)
-            {
-                Expression<Func<T, bool>> g = obj => expression.Compile().Invoke(obj);
-                return g.Compile();
             }
+
+            public static Func<T, bool> SimpleComparison<T>(string property, object value)
+                {
+	                var type = typeof (T);
+	                var pe = Expression.Parameter(type, "p");
+	                var propertyReference = Expression.Property(pe, property);
+	                var constantReference = Expression.Constant(value);
+	                return Expression.Lambda<Func<T, bool>>
+		                (Expression.Equal(propertyReference, constantReference),
+		                new[] { pe }).Compile();
+                }
+        
+           
         
     }
-
-public static class GenericExtensionFunctions    {
-        
-        
-        public static bool FindDinamic<T>(this T entity, string pkName, object pkValue) where T : class
-        {
-            var result = false;
-
-            var propT = entity.GetType().GetProperty(pkName);
-
-            if (propT != null)
-            {
-                var value = propT.GetValue(entity, null);
-                result = value.Equals(pkValue);
-            }
-
-            return result;
-        } 
 }
