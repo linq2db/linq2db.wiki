@@ -40,7 +40,7 @@ namespace ConsoleApplication1
             using (var db = SqlServerTools.CreateDataConnection(ConnectionString))
             {
                 var q =
-                    from c in db.GetTable&lt;Categories&gt;()
+                    from c in db.GetTable<Categories>()
                     select c;
 
                 foreach (var category in q)
