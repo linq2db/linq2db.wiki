@@ -97,7 +97,7 @@ namespace ConsoleApplication1
             using (var db = new DataConnection())
             {
                 var q =
-                    from c in db.GetTable&lt;Category&gt;()
+                    from c in db.GetTable<Category>()
                     select c;
 
                 foreach (var category in q)
