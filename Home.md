@@ -1,6 +1,11 @@
 * [[Introduction]]
 * [License](https://github.com/linq2db/linq2db/blob/master/MIT-LICENSE.txt)
 
+### LINQ Video
+
+* <a target='_blank' href='http://youtu.be/Qc-5UpMYQO0'>LINQ to SqlServer</a>
+* <a target='_blank' href='http://youtu.be/m--oX73EGeQ'>LINQ CRUD Operations</a>
+
 ### LINQ Samples
 
 * [[Join Operators]]
