@@ -35,12 +35,10 @@ public static class DBGenericActions
     
     public static List<T> GetEntitiesByParameters<T>(Func<T, bool> where) where T : class
     {             
-       using (var db = new nassif_devDB())
-       {
-
-         return db.GetTable<T>().Where<T>(where).Where<T>(GetLogicExclusion<T>()).ToList);                    
-
-       }
+         using (var db = new nassif_devDB())
+         {
+             return db.GetTable<T>().Where<T>(where).Where<T>(GetLogicExclusion<T>()).ToList);                    
+         }
      }
             
     /// <summary>
@@ -59,28 +57,29 @@ public static class DBGenericActions
             return db.GetTable<T>().Where<T>(expression).FirstOrDefault();
         }
     }
-        /// <summary>
-        /// Excelent to use to get entities by FK
-        /// </summary>
-        /// <typeparam name="T">Entity To Filter From DB Mapped</typeparam>
-        /// <typeparam name="D">Type of property to filter using Equals Comparer</typeparam>
-        /// <param name="propertyName">Name of property</param>
-        /// <param name="valueToFilter">Value to filter query</param>
-        /// <returns>List of T</returns>
- public static List<T> GetAllEntititiesByPropertyValue<T, D>(string propertyName, D valueToFilter) where T : class
-            {
-                if (string.IsNullOrWhiteSpace(propertyName))
-                    return GetAllFromEntity<T>();
 
-                var expression = SimpleComparison<T,D>(propertyName, valueToFilter);
+    /// <summary>
+    /// Excelent to use to get entities by FK
+    /// </summary>
+    /// <typeparam name="T">Entity To Filter From DB Mapped</typeparam>
+    /// <typeparam name="D">Type of property to filter using Equals Comparer</typeparam>
+    /// <param name="propertyName">Name of property</param>
+    /// <param name="valueToFilter">Value to filter query</param>
+    /// <returns>List of T</returns>
+    public static List<T> GetAllEntititiesByPropertyValue<T, D>(string propertyName, D valueToFilter)
+        where T : class
+    {
+        if (string.IsNullOrWhiteSpace(propertyName))
+            return GetAllFromEntity<T>();
 
-                using (var db = new myDB())
-                {
-                    var data = db.GetTable<T>().Where<T>(expression).ToList();
-                    return data;
-                }
-            }
+        var expression = SimpleComparison<T,D>(propertyName, valueToFilter);
 
+        using (var db = new myDB())
+        {
+            var data = db.GetTable<T>().Where<T>(expression).ToList();
+            return data;
+        }
+    }
 
     public static Func<T, bool> SimpleComparison<T>(string property, object value) where T : class
     {
@@ -94,18 +93,15 @@ public static class DBGenericActions
             new[] { pe }).Compile();
     }
 
-     private static Func<T, bool> SimpleComparison<T,D>(string propertyName, D value ) where T : class
-            {
-                var type = typeof(T);
+    private static Func<T, bool> SimpleComparison<T,D>(string propertyName, D value ) where T : class
+    {
+        var type = typeof(T);
+        var pe = Expression.Parameter(type, "p");
+        var constantReference = Expression.Constant(value);
+        var propertyReference = Expression.Property(pe, propertyName);
 
-                var pe = Expression.Parameter(type, "p");
-
-                var constantReference = Expression.Constant(value);
-
-                var propertyReference = Expression.Property(pe, propertyName);
-
-                return Expression.Lambda<Func<T, bool>>
-                        (Expression.Equal(propertyReference, constantReference),
-                        new[] { pe }).Compile();              
-            }
+        return Expression.Lambda<Func<T, bool>>(
+            Expression.Equal(propertyReference, constantReference),
+            new[] { pe }).Compile();              
+    }
 }
