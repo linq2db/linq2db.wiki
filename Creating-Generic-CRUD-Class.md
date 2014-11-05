@@ -34,12 +34,12 @@ public static class DBGenericActions
     }
     
     public static List<T> GetEntitiesByParameters<T>(Func<T, bool> where) where T : class
-    {             
-         using (var db = new nassif_devDB())
-         {
-             return db.GetTable<T>().Where<T>(where).Where<T>(GetLogicExclusion<T>()).ToList);                    
-         }
-     }
+    {
+        using (var db = new nassif_devDB())
+        {
+            return db.GetTable<T>().Where<T>(where).Where<T>(GetLogicExclusion<T>()).ToList);                    
+        }
+    }
             
     /// <summary>
     /// 
