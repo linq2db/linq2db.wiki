@@ -16,20 +16,22 @@
 <table>
 <tr>
 <td>DB2</td>
+<td>Firebird</td>
+<td>Informix</td>
 <td>Microsoft Access</td>
-<td>MySql</td>
-<td>SQLite</td>
 </tr>
 <tr>
-<td>Firebird</td>
+<td>Microsoft Sql Azure</td>
 <td>Microsoft Sql Server</td>
+<td>Microsoft SqlCe</td>
+<td>MySql</td>
+</tr>
+<tr>
 <td>Oracle</td>
+<td>PostgreSQL</td>
+<td>SQLite</td>
 <td>Sybase ASE</td>
 </tr>
-<td>Informix</td>
-<td>Microsoft SqlCe</td>
-<td>PostgreSQL</td>
-<td></td>
 </table>
 
 ### Supported frameworks
