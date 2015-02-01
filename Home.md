@@ -30,7 +30,13 @@
 <td>Oracle</td>
 <td>PostgreSQL</td>
 <td>SQLite</td>
+<td>SAP HANA</td>
+</tr>
+<tr>
 <td>Sybase ASE</td>
+<td></td>
+<td></td>
+<td></td>
 </tr>
 </table>
 
