@@ -15,7 +15,7 @@
 
 <table>
 <tr>
-<td>DB2</td>
+<td>DB2 (LUW, z/OS)</td>
 <td>Firebird</td>
 <td>Informix</td>
 <td>Microsoft Access</td>
