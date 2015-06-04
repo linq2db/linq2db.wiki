@@ -52,6 +52,7 @@
 
 ### Links
 
+* <a href='http://blog.linq2db.com'>Blog</a>
 * <a href='http://www.nuget.org/packages?q=linq2db'>LINQ to DB NuGets</a>
 * <a href='https://github.com/linq2db'>LINQ to DB on GitHub</a>
 * <a href='https://github.com/linq2db/linq2db'>Source Code</a>
