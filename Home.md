@@ -44,7 +44,7 @@
 
 <table>
 <tr>
-<td>.NET 4.x</td>
+<td>.NET 4.5</td>
 <td>Silverlight 4+</td>
 <td>Mono</td>
 </tr>
