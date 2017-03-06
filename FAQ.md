@@ -1,5 +1,5 @@
 # Mapping
-## How can I use calculated properties?
+## How can I use calculated fields?
 
 The only you need is to say that you do not want to insert or update property, and yoy can do it with `ColumnAttribute`
 ```cs
