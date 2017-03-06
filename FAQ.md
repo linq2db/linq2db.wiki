@@ -6,6 +6,6 @@ The only you need is to say that you do not want to insert or update property, a
 public class MyEntity
 {
     [Column(SkipOnInsert = true, SkipOnUpdate = true)
-    public int ComputedField { get;set; }
+    public int CalculatedField { get; set; }
 }
 ```
