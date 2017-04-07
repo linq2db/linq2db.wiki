@@ -44,7 +44,6 @@ Mono | Yes |
 WindowsStore 8 | Yes | 
 .NETStandard 1.6 |  | Yes
 
-</table>
 ### Links
 
 * <a href='http://blog.linq2db.com'>Blog</a>
