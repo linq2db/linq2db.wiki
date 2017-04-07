@@ -17,33 +17,20 @@
 * [[Creating Generic CRUD Class]]
 
 ### Supported databases
-
-<table>
-<tr>
-<td>DB2 (LUW, z/OS)</td>
-<td>Firebird</td>
-<td>Informix</td>
-<td>Microsoft Access</td>
-</tr>
-<tr>
-<td>Microsoft Sql Azure</td>
-<td>Microsoft Sql Server</td>
-<td>Microsoft SqlCe</td>
-<td>MySql</td>
-</tr>
-<tr>
-<td>Oracle</td>
-<td>PostgreSQL</td>
-<td>SQLite</td>
-<td>SAP HANA</td>
-</tr>
-<tr>
-<td>Sybase ASE</td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-</table>
+* DB2 (LUW, z/OS)
+* Firebird
+* Informix
+* Microsoft Access
+* Microsoft Sql Azure
+* Microsoft Sql Server
+* Microsoft SqlCe
+* MySql
+* Oracle
+* PostgreSQL
+* SQLite
+* SAP HANA
+* Sybase ASE
+* [DB2 iSeries](https://github.com/LinqToDB4iSeries/Linq2DB4iSeries)
 
 ### Supported frameworks
 -------------
