@@ -77,7 +77,6 @@ SQL Function Name                                                               
 [PERCENTILE_DISC](https://docs.oracle.com/cd/E11882_01/server.112/e41084/functions128.htm)                     | `Sql.Ext.PercentileDisc()`
 [RANK](https://docs.oracle.com/cd/E11882_01/server.112/e41084/functions141.htm)                                | `Sql.Ext.Rank()`
 [RATIO_TO_REPORT](https://docs.oracle.com/cd/E11882_01/server.112/e41084/functions142.htm)                     | `Sql.Ext.RatioToReport()`
-                                                                                                               |
 [REGR_ (Linear Regression) Functions](https://docs.oracle.com/cd/E11882_01/server.112/e41084/functions151.htm) | 
 REGR_SLOPE                                                                                                     | `Sql.Ext.RegrSlope()`
 REGR_INTERCEPT                                                                                                 | `Sql.Ext.RegrIntercept()`
@@ -88,7 +87,6 @@ REGR_AVGY                                                                       
 REGR_SXX                                                                                                       | `Sql.Ext.RegrSXX()`
 REGR_SYY                                                                                                       | `Sql.Ext.RegrSYY()`
 REGR_SXY                                                                                                       | `Sql.Ext.RegrSXY()`
-                                                                                                               |
 [ROW_NUMBER](https://docs.oracle.com/cd/E11882_01/server.112/e41084/functions156.htm)                          | `Sql.Ext.RowNumber()`
 [STDDEV](https://docs.oracle.com/cd/E11882_01/server.112/e41084/functions178.htm)                              | `Sql.Ext.StdDev()`
 [STDDEV_POP](https://docs.oracle.com/cd/E11882_01/server.112/e41084/functions179.htm)                          | `Sql.Ext.StdDevPop()`
