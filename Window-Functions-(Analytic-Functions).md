@@ -5,7 +5,7 @@ Window functions are implemented as extension methods for static Sql.Ext propert
 
 #### C# Syntax:
 
-`Sql.Ext.[Function]([Parameters]).[PartitionPart].[OrderByPart].[WindowingPart].ToValue()`
+`Sql.Ext.[Function]([Parameters]).Over().[PartitionPart].[OrderByPart].[WindowingPart].ToValue()`
 
 Last function in method chain **must** be function `ToValue()` - it is a mark that method chain is finished and provides correct DataType for resulting columns.
 
