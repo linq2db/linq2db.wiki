@@ -94,6 +94,8 @@ REGR_SXY                                                                        
 [VAR_SAMP](https://docs.oracle.com/cd/E11882_01/server.112/e41084/functions231.htm)                            | `Sql.Ext.VarSamp()`
 [VARIANCE](https://docs.oracle.com/cd/E11882_01/server.112/e41084/functions232.htm)                            | `Sql.Ext.Variance()`
 
+>If you have found that your database supports function that is not listed in table above, you can easily create your extension. Code samples is located in [Sql.Analytic.cs](https://github.com/linq2db/linq2db/blob/master/Source/Sql/Sql.Analytic.cs#L399)
+
 #### Engines that support Window Functions
 [Oracle](https://docs.oracle.com/cd/E11882_01/server.112/e41084/functions004.htm),
 [MSSQL](https://docs.microsoft.com/en-us/sql/t-sql/queries/select-over-clause-transact-sql),
