@@ -46,7 +46,7 @@ FROM
 
 >**Note** There is no limitation in window functions usage. Linq2db will create SQL and run query, if function is not supported or some part of function is limited in particular Database - error will be thrown on database side.
 
-### Functions mapping
+#### Functions mapping
 The following table contains list of supported Window Functions and linq2db representation of these functions. Some functions have overloads for supporting full Window Functions syntax.
 
 SQL Function Name                                                                                              | Linq2db Function Name 
@@ -94,7 +94,7 @@ REGR_SXY                                                                        
 [VAR_SAMP](https://docs.oracle.com/cd/E11882_01/server.112/e41084/functions231.htm)                            | `Sql.Ext.VarSamp()`
 [VARIANCE](https://docs.oracle.com/cd/E11882_01/server.112/e41084/functions232.htm)                            | `Sql.Ext.Variance()`
 
-### Engines that support Window Functions
+#### Engines that support Window Functions
 [Oracle](https://docs.oracle.com/cd/E11882_01/server.112/e41084/functions004.htm),
 [MSSQL](https://docs.microsoft.com/en-us/sql/t-sql/queries/select-over-clause-transact-sql),
 [Postresql](https://www.postgresql.org/docs/current/static/tutorial-window.html),
