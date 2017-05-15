@@ -1,17 +1,15 @@
-# Window Functions (Analytic Functions)
-
 Starting from version 1.8.0, linq2db supports Window Functions also known as Analytic Functions.
 Implementation is based on [Oracle's Documentation](https://docs.oracle.com/cd/E11882_01/server.112/e41084/functions004.htm) and all mentioned functions are supported. 
 
 Window functions are implemented as extension methods for static Sql.Ext property. For defining Partitioning and Ordering fluent syntax is used and it is closest as possible to original SQL syntax.
 
-##### C# Syntax:
+#### C# Syntax:
 
 `Sql.Ext.[Function]([Parameters]).[PartitionPart].[OrderByPart].[WindowingPart].ToValue()`
 
 Last function in method chain **must** be function `ToValue()` - it is a mark that method chain is finished and provides correct DataType for resulting columns.
 
-##### Example:
+#### Example:
 
 ```c#
 var q = 
@@ -32,7 +30,7 @@ var q =
 	};
 var res = q.ToArray();
 ```
-##### Resulting SQL:
+#### Resulting SQL:
 ```sql
 SELECT
 	RANK() OVER(PARTITION BY [p].[Value1], [c7].[ChildID] ORDER BY [p].[Value1], [c7].[ChildID], [c7].[ParentID]) as [c1],
@@ -48,7 +46,7 @@ FROM
 
 >**Note** There is no limitation in window functions usage. Linq2db will create SQL and run query, if function is not supported or some part of function is limited in particular Database - error will be thrown on database side.
 
-#### Functions mapping
+### Functions mapping
 The following table contains list of supported Window Functions and linq2db representation of these functions. Some functions have overloads for supporting full Window Functions syntax.
 
 SQL Function Name                                                                                              | Linq2db Function Name 
