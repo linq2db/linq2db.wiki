@@ -106,8 +106,8 @@ We do run builds & tests with:
 If you want to skip building commit cy CI (for example you have changed *.md files only) begin commit comment with `[ci skip]`.
 
 ## Publishing packages
-* **Release candidate** packages are published by AppVeyor to [MyGet.org](https://github.com/linq2db/linq2db#feeds) for each successful build of **master** brunch. 
-* **Release** packages are published by AppVeyor to [NuGet.org](https://github.com/linq2db/linq2db#feeds) for each successful build of **release** brunch. 
+* **Release candidate** packages are published by AppVeyor to [MyGet.org](https://github.com/linq2db/linq2db#feeds) for each successful build of **master** branch. 
+* **Release** packages are published by AppVeyor to [NuGet.org](https://github.com/linq2db/linq2db#feeds) for each successful build of **release** branch. 
 
 ## Building releases
 1. Update `.\NuGet\Readme.txt` file (append release notes)
