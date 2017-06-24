@@ -42,6 +42,7 @@ Because of compiling for different platforms we do use:
   * NETFX_CORE - Windows Store 8 compatibility level
   * NOASYNC - async is not supported 
   * NETSTANDARD - .Net Core (netstandard1.6) compatibility level
+  * NOFSHARP - used by .Net Core test project to avoid compiling code dependent on `.\Tests\FSharp`
 * Exclude files from builds - some files are excluded from builds in projects, corresponding to target framework
 * Implementing non excising classes and enums. There are some under `.\Source\Compatibility` folder.
 ## Run tests
