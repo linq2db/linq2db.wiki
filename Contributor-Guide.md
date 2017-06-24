@@ -67,3 +67,27 @@ public class Test: TestBase // TestBase - base class, provides base methods & ob
 
 }
 ```
+### Configure data providers for tests 
+`DataContextSourceAttribute` generates tests for each configured data provider, configuration is taken: 
+1. From `.\Tests\Linq\UserDataProviders.txt` (if any) (UserDataProviders.Core.txt for .Net Core)
+1. From `.\Tests\Linq\DefaultDataProviders.txt` (DefaultDataProviders.Core.txt for .Net Core)
+All default connection strings are stored in `.\Tests\Linq\app.config` 
+`DataProviders.txt` structure is:
+`[!]ConfigurationName[* ConnectionString][* DataProviderName]`
+* `[]` - optional parts
+* `*` - is used as field delimiter
+* `--` - is used to comment line
+Parts:
+* `!` - means that this configuration is used as `DataConnection.DefaultConfiguration`
+* `ConfigurationName` - configuration name (passes to test as `context` parameter)
+* ConnectionSting - used to override default connection string from `app.config`
+* DataProviderName - used to define DataProvider for configuration
+Example:
+`!SQLiteMs       * Data Source=Database\TestData.sqlite      * SQLite`
+Configuration `SQLiteMs` used as default, with connection string `Data Source=Database\TestData.sqlite` and `SQLite` data provider.
+
+So tests are done only for providers defined in `DataProviders.txt`, defaults are in `DefaultDataProviders.txt` (they are Access, SQL CE, SQLite - all file server databases). To define your own configurations **DO NOT EDIT** `DefaultDataProviders.txt` - create `.\Tests\Linq\UserDataProviders.txt` and define needed configurations. 
+
+When all tests are run first is `_CreateData` - this one runs SQL scripts & inserts default data to database, so if you are going to run one test be sure to run `_CreateData` before it manually.
+
+Also - if your test changes database data, be sure to revert this changes (!) to avoid side effects for other tests.
