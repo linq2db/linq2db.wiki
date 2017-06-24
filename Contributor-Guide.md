@@ -91,3 +91,30 @@ So tests are done only for providers defined in `DataProviders.txt`, defaults ar
 When all tests are run first is `_CreateData` - this one runs SQL scripts & inserts default data to database, so if you are going to run one test be sure to run `_CreateData` before it manually.
 
 Also - if your test changes database data, be sure to revert this changes (!) to avoid side effects for other tests.
+
+# Continuous Integration
+We do run builds & tests with:
+* [AppVeyor](https://ci.appveyor.com/project/igor-tkachev/linq2db) (Windows), runs tests for:
+  * .Net 4.5: [AppveyorDataProviders.txt](https://github.com/linq2db/linq2db/blob/master/Tests/Linq/AppveyorDataProviders.txt)
+  * .Net Core: [AppveyorDataProviders.Core.txt](https://github.com/linq2db/linq2db/blob/master/Tests/Linq/AppveyorDataProviders.Core.txt)
+* [Travis](https://travis-ci.org/linq2db/linq2db) (Linux), runs tests for:
+  * Mono: [TravisDataProviders.txt](https://github.com/linq2db/linq2db/blob/master/Tests/Linq/TravisDataProviders.txt)
+  * .Net Core: [TravisDataProviders.Core.txt](https://github.com/linq2db/linq2db/blob/master/Tests/Linq/TravisDataProviders.Core.txt)
+
+## Skip CI build
+If you want to skip building commit cy CI (for example you have changed *.md files only) begin commit comment with `[ci skip]`.
+
+## Publishing packages
+* **Release candidate** packages are published by AppVeyor to [MyGet.org](https://github.com/linq2db/linq2db#feeds) for each successful build of **master** brunch. 
+* **Release** packages are published by AppVeyor to [NuGet.org](https://github.com/linq2db/linq2db#feeds) for each successful build of **release** brunch. 
+
+## Building releases
+1. Update `.\NuGet\Readme.txt` file (append release notes)
+1. Create PR from `master` to `release` branch, in comments add [@testers](https://github.com/linq2db/linq2db/wiki/How-can-i-help#testing-how-to) to notify all testers that we are ready to release
+1. Wait few days for feedback from testers & aproves from contributors
+1. Merge PR
+1. [Tag release](https://github.com/linq2db/linq2db/releases)
+1. Update versions in `master` branch (this will lead to publish all next `master` builds as new version RC):
+   * in [.\appveyor.yml](https://github.com/linq2db/linq2db/blob/master/appveyor.yml) set `packageVersion` parameter
+   * in [.\Source\project.json](https://github.com/linq2db/linq2db/blob/master/Source/project.json) set new `version` parameter
+   * in [.\Source\Properties\LinqToDBConstants.cs](https://github.com/linq2db/linq2db/blob/master/Source/Properties/LinqToDBConstants.cs) set `FullVersionString` constant.
