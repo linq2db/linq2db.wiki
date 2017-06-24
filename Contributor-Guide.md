@@ -30,4 +30,17 @@ Projects:
 * `.\Source\LinqToDB.WindowsStore.csproj` - WS 8
 * `.\Source\LinqToDB.xproj` & `.\Source\project.json` - VS2015 .Net Core project
 
-
+# Building
+You can use any solution for building & running tests. But you also should care about other supported platforms. To check if tour changes do not harmed other projects you can:
+* run `.\Source\compile.cmd` - builds .Net 4, .Net 4.5, .Net WS
+* run `dotnet build` - in Root folder to build .Net Core 
+## Different platforms support
+Because of compiling for different platforms we do use:
+* Conditional compilation. Different projects & configurations define compilation symbols:
+  * FW4 - .Net 4.0 compatibility level
+  * SILVERLIGHT - Silverlight compatibility level
+  * NETFX_CORE - Windows Store 8 compatibility level
+  * NOASYNC - async is not supported 
+  * NETSTANDARD - .Net Core (netstandard1.6) compatibility level
+* Exclude files from builds - some files are excluded from builds in projects, corresponding to target framework
+* Implementing non excising classes and enums. There are some under `.\Source\Compatibility` folder.
