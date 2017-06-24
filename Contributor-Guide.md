@@ -44,3 +44,26 @@ Because of compiling for different platforms we do use:
   * NETSTANDARD - .Net Core (netstandard1.6) compatibility level
 * Exclude files from builds - some files are excluded from builds in projects, corresponding to target framework
 * Implementing non excising classes and enums. There are some under `.\Source\Compatibility` folder.
+## Run tests
+NUnit is used as unit testing framework. Most tests are run for all supported databases, and written in same pattern:
+```cs
+[TestFixture]
+public class Test: TestBase // TestBase - base class, provides base methods & object data sources
+{
+    // DataContextSourceAttribute - implements Nunit ITestBuilder and provides context values to test
+    [Test, DataContextSource]
+    public void Test(string context)
+    {
+        // TestBase.GetDataContext - creates new IDataContext, supports creating WCF client & server
+        using(var db = GetDataContext(context))
+        {
+            // Here is the most interesting
+            // this.Person - list of persons, corresponding Person table in databases (derived from TestBase)
+            // db.Person - database table
+            // So test checks that LINQ to Objects query produces the same result as executed database query
+            AreEqual(this.Person.Where(_ => _.Name == "John"), db.Person.Where(_ => _.Name == "John"));
+        }
+    }
+
+}
+```
