@@ -118,3 +118,15 @@ If you want to skip building commit cy CI (for example you have changed *.md fil
    * in [.\appveyor.yml](https://github.com/linq2db/linq2db/blob/master/appveyor.yml) set `packageVersion` parameter
    * in [.\Source\project.json](https://github.com/linq2db/linq2db/blob/master/Source/project.json) set new `version` parameter
    * in [.\Source\Properties\LinqToDBConstants.cs](https://github.com/linq2db/linq2db/blob/master/Source/Properties/LinqToDBConstants.cs) set `FullVersionString` constant.
+
+# Process
+In general you should follow simple rules:
+* Development rules and regulations, code style
+* Do not add new features without tests
+* Avoid direct pushes to `master` and `release` branches
+* To fix some issue or implement new feature create new branch & make pull request after you are ready to merge
+* It is recommended to use central repository (not forks). Why - simple, it would allow other teammates to help you in developing (if needed). Certainly you are free to use fork if it is more convenient to you
+* Please avoid adding new public classes, properties, methods without XML doc
+* Read issues and help users
+* Do not EF :)
+ 
