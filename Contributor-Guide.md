@@ -94,6 +94,8 @@ this does mean:
 * Run tests for `Access` configuration with default settings
 * Run tests for `SQLiteMs` configuration. This configuration is used as default, with connection string `Data Source=Database\TestData.sqlite` and `SQLite` data provider.
 
+More examples are below in CI section.
+
 So tests are done only for providers defined in `DataProviders.txt`, defaults are in `DefaultDataProviders.txt` (they are Access, SQL CE, SQLite - all file server databases). To define your own configurations **DO NOT EDIT** `DefaultDataProviders.txt` - create `.\Tests\Linq\UserDataProviders.txt` and define needed configurations. 
 
 When all tests are run first is `_CreateData` - this one runs SQL scripts & inserts default data to database, so if you are going to run one test be sure to run `_CreateData` before it manually.
@@ -102,12 +104,14 @@ Also - if your test changes database data, be sure to revert this changes (!) to
 
 # Continuous Integration
 We do run builds & tests with:
-* [AppVeyor](https://ci.appveyor.com/project/igor-tkachev/linq2db) (Windows), runs tests for:
+* [AppVeyor](https://ci.appveyor.com/project/igor-tkachev/linq2db) (Windows) [appveyor.yml](https://github.com/linq2db/linq2db/blob/master/appveyor.yml). Makes build & runs tests for:
   * .Net 4.5: [AppveyorDataProviders.txt](https://github.com/linq2db/linq2db/blob/master/Tests/Linq/AppveyorDataProviders.txt)
   * .Net Core: [AppveyorDataProviders.Core.txt](https://github.com/linq2db/linq2db/blob/master/Tests/Linq/AppveyorDataProviders.Core.txt)
-* [Travis](https://travis-ci.org/linq2db/linq2db) (Linux), runs tests for:
+* [Travis](https://travis-ci.org/linq2db/linq2db) (Linux) [.travis.yml](https://github.com/linq2db/linq2db/blob/master/.travis.yml). Makes build & runs tests for:
   * Mono: [TravisDataProviders.txt](https://github.com/linq2db/linq2db/blob/master/Tests/Linq/TravisDataProviders.txt)
   * .Net Core: [TravisDataProviders.Core.txt](https://github.com/linq2db/linq2db/blob/master/Tests/Linq/TravisDataProviders.Core.txt)
+
+`xxxDataproviders` files are renamed by CI to `UserDataProviders` before running tests.
 
 ## Skip CI build
 If you want to skip building commit by CI (for example you have changed *.md files only) begin commit comment with `[ci skip]`.
