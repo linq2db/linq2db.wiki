@@ -31,7 +31,7 @@ Projects:
 * `.\Source\LinqToDB.xproj` & `.\Source\project.json` - VS2015 .Net Core project
 
 # Building
-You can use any solution for building & running tests. But you also should care about other supported platforms. To check if tour changes do not harmed other projects you can:
+You can use any solution for building & running tests. But you also should care about other supported platforms. To check if your changes have not affected other projects you can:
 * run `.\Source\compile.cmd` - builds .Net 4, .Net 4.5, .Net WS
 * run `dotnet build` - in Root folder to build .Net Core 
 ## Different platforms support
@@ -83,9 +83,15 @@ Parts:
 * `ConfigurationName` - configuration name (passes to test as `context` parameter)
 * ConnectionSting - used to override default connection string from `app.config`
 * DataProviderName - used to define DataProvider for configuration
-Example:
-`!SQLiteMs       * Data Source=Database\TestData.sqlite      * SQLite`
-Configuration `SQLiteMs` used as default, with connection string `Data Source=Database\TestData.sqlite` and `SQLite` data provider.
+
+**UserDataProviders.txt example**
+```
+Access
+!SQLiteMs       * Data Source=Database\TestData.sqlite      * SQLite
+```
+this does mean:
+* Run tests for `Access` configuration with default settings
+* Run tests for `SQLiteMs` configuration. This configuration is used as default, with connection string `Data Source=Database\TestData.sqlite` and `SQLite` data provider.
 
 So tests are done only for providers defined in `DataProviders.txt`, defaults are in `DefaultDataProviders.txt` (they are Access, SQL CE, SQLite - all file server databases). To define your own configurations **DO NOT EDIT** `DefaultDataProviders.txt` - create `.\Tests\Linq\UserDataProviders.txt` and define needed configurations. 
 
@@ -103,7 +109,7 @@ We do run builds & tests with:
   * .Net Core: [TravisDataProviders.Core.txt](https://github.com/linq2db/linq2db/blob/master/Tests/Linq/TravisDataProviders.Core.txt)
 
 ## Skip CI build
-If you want to skip building commit cy CI (for example you have changed *.md files only) begin commit comment with `[ci skip]`.
+If you want to skip building commit by CI (for example you have changed *.md files only) begin commit comment with `[ci skip]`.
 
 ## Publishing packages
 * **Release candidate** packages are published by AppVeyor to [MyGet.org](https://github.com/linq2db/linq2db#feeds) for each successful build of **master** branch. 
