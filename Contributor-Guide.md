@@ -86,6 +86,7 @@ Parts:
 
 **UserDataProviders.txt example**
 ```
+-- this is comment line and would be ignored
 Access
 !SQLiteMs       * Data Source=Database\TestData.sqlite      * SQLite
 ```
