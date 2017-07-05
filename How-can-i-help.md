@@ -1,6 +1,6 @@
 # How can I help the project?
 
-Certainly the best would be pull requests with issue fixing. 
+Certainly the best would be pull requests with issue fixing (please read this [guide](https://github.com/linq2db/linq2db/wiki/Contributor-Guide) before creating PR). 
 
 If you are not ready to start as developer you can:
 1. Write XML documentation. Yes, this thing we do really need - XML documentation with samples. You can take any undocumented public class or method and document it and make pull requests.
