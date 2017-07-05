@@ -137,8 +137,12 @@ In general you should follow simple rules:
 * Do not add new features without tests
 * Avoid direct pushes to `master` and `release` branches
 * To fix some issue or implement new feature create new branch and make pull request after you are ready to merge. Merge your PR only after contributor's review.
-* It is recommended to use central repository (not forks). Why - simple, it would allow other teammates to help you in developing (if needed). Certainly you are free to use fork if it is more convenient to you
+* If you are going to implement any big feature you may want other contributors to participate (coding, code review, feature discuss and so on), so to do it:
+    * Create new PR with **[WIP]** prefix (Work In Process)
+    * After you are ready to merge remove the prefix & assign contributors as reviewers
+* If you wo have wright access, it is recommended to use central repository (not forks). Why - simple, it would allow other teammates to help you in developing (if needed). Certainly you are free to use fork if it is more convenient to you
 * Please avoid adding new public classes, properties, methods without XML doc
 * Read issues and help users
 * Do not EF :)
+
  
