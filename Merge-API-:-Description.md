@@ -49,7 +49,7 @@ Also dont forget to check what your database engine could [[support|Merge-API-:-
 
 [UpdateWhenMatched*ThenDelete](#updatewhenmatchedthendelete)
 
-[Merge](#merge-6)
+[Merge and MergeAsync](#merge-6)
 
 ## Target and Source Configuration Methods
 
