@@ -52,3 +52,4 @@ WindowsStore 8 | Yes |
 * <a href='https://github.com/linq2db'>LINQ to DB on GitHub</a>
 * <a href='https://github.com/linq2db/linq2db'>Source Code</a>
 * <a href='https://github.com/linq2db/examples'>Code Examples</a>
+* [[Merge API|Merge-API]]
