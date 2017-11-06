@@ -9,6 +9,14 @@ var query =
 	where !p.Discontinued
 	select c;
 ```
+#### Using "Where" condition
+```c#
+var query =
+	from c in db.Category
+	from p in db.Product.Where(pr => pr.CategoryID == c.CategoryID)
+	where !p.Discontinued
+	select c;
+```
 #### Using "InnerJoin" function
 ```c#
 var query =
