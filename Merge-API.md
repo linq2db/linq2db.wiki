@@ -3,7 +3,7 @@ This API available since linq2db 1.9.0. It superseeds previous version of API wi
 
 # Related Pages
  - [[API Description|Merge-API-:-Description]]
- - [[Merge Support per Database Engine|Merge-API-:-Background-Information-and-Providers-Support]]
+ - [[Merge Support per Database Engine|Merge-API-Background-Information-and-Providers-Support]]
  - [[Migration from old API guide|Merge-API-:-Migration-from-Previous-API]]
 
 # Introduction
