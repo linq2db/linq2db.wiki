@@ -81,7 +81,7 @@ public static class DBGenericActions
         }
     }
 
-    public static Func<T, bool> SimpleComparison<T>(string property, object value) where T : class
+    public static Expression<Func<T, bool>> SimpleComparison<T>(string property, object value) where T : class
     {
         var type = typeof (T);
         var pe = Expression.Parameter(type, "p");
@@ -90,10 +90,10 @@ public static class DBGenericActions
 
         return Expression.Lambda<Func<T, bool>>
             (Expression.Equal(propertyReference, constantReference),
-            new[] { pe }).Compile();
+            new[] { pe });
     }
 
-    private static Func<T, bool> SimpleComparison<T,D>(string propertyName, D value ) where T : class
+    private static Expression<Func<T, bool>> SimpleComparison<T,D>(string propertyName, D value ) where T : class
     {
         var type = typeof(T);
         var pe = Expression.Parameter(type, "p");
@@ -102,6 +102,6 @@ public static class DBGenericActions
 
         return Expression.Lambda<Func<T, bool>>(
             Expression.Equal(propertyReference, constantReference),
-            new[] { pe }).Compile();              
+            new[] { pe });              
     }
 }
