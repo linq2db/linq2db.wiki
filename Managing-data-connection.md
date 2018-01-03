@@ -4,7 +4,7 @@
 - your application will create more and more connections to database, because there are no _free_ connections to reuse from connection pool manager point of view
 - at some point your application will fail to obtain connection from pool, because pool size limit reached
 
-To avoid collection leaks you should care about how you are creating and disposing connections. There are to ways to query database with linq2db:
+To avoid collection leaks you should care about how you are creating and disposing connections. There are two ways to query database with linq2db:
 * using `DataConnection` class. Using `DataConnection` you can make several queries in one physical database connection, so you do not have overhead on opening and closing database connection. You should follow few simple rules:
   * **always** dispose `DataConnection` instance (it is recommended to use `using` c# statement);
   * query should be executed **before** `DataConnection` object is disposed. From version 1.8.0 we have introduced protection from wrong usage, and you will get `ObjectDisposedException` trying to perform query on disposed `DataConnection` instance.
