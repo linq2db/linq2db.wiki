@@ -61,7 +61,7 @@ Limitations:
 - only up to three operations supported in single command
 
 Other notes:
-- identity insert enabled for insert operation
+- explicit identity insert supported for insert operation
 
 Links:
 - [MERGE INTO command](https://docs.microsoft.com/en-us/sql/t-sql/statements/merge-transact-sql)
@@ -125,7 +125,7 @@ Limitations:
 - command with empty enumerable source will not send command to database and return 0 immediately
 
 Other notes:
-- identity insert enabled for insert operation
+- explicit identity insert supported for insert operation
 
 Links:
  - [MERGE INTO ASE 15.7](http://infocenter.sybase.com/help/topic/com.sybase.infocenter.dc36272.1570/html/commands/commands84.htm)
