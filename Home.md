@@ -32,6 +32,8 @@
 * Sybase ASE
 * [DB2 iSeries](https://github.com/LinqToDB4iSeries/Linq2DB4iSeries)
 
+Didn't found your database? Check this (issue)[https://github.com/linq2db/linq2db/issues/1014]
+
 ### Supported frameworks
 -------------
 Framework | [linq2db](https://www.nuget.org/packages/linq2db/) | [linq2db.Core](https://www.nuget.org/packages/linq2db.Core/) 
