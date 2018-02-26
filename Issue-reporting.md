@@ -6,7 +6,7 @@ To help you with your problem we need to know:
 * Code sample, demonstrating the problem & result SQL query (if any)
 * Explain what is wrong
 
-Certainly, the best way of reporting an issue would be the Pull Request with test, demonstrating an issue and fix. Or just the test. Please, when making such PR use data model from [Test\Model](https://github.com/linq2db/linq2db/tree/master/Tests/Model) project.
+Certainly, the best way of reporting an issue would be the Pull Request with test, demonstrating an issue and fix. Or just the test. Please, when making such PR use data model from [Tests.Model](https://github.com/linq2db/linq2db/tree/master/Tests/Model) project.
 
 If your query is not obvious and it is not clear how to write minimal reproducing sample, please read above about how to generate test sample.
 
