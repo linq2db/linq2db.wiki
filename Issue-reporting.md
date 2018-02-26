@@ -17,7 +17,7 @@ This page describes how to generate NUnit test, demonstrating your issue.
 1. Set `LinqToDB.Common.Configuration.Linq.GenerateExpressionTest = true;` before your failing query, and `LinqToDB.Common.Configuration.Linq.GenerateExpressionTest = false;` after.
 1. Execute your failing query.
 1. `ExpressionTest.0.cs` file would be generated in `C:\Users\[username]\AppData\Local\Temp\linq2db`. This would contain
-unit test with your query & POCO model. Attach this file to the issue.
+unit test with your query and POCO model. Attach this file to the issue.
 
 For example:
 ```cs
