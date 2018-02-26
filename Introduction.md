@@ -1,4 +1,4 @@
-LINQ to DB is a database LINQ provider that allows you working with your database using an application object model.
+LINQ to DB is a database LINQ provider that allows you to work with your database using an application object model.
 
 In addition to basic LINQ query operations, LINQ to DB also introduces DML and DDL extensions such as Insert, Delete, Update, CreateTable, DropTable, etc. methods.
 
