@@ -15,7 +15,7 @@ MERGE INTO <target_table> [[AS] <alias>]
 <update_operation> := UPDATE SET <column> = <value> [, <column> = <value>]
 <insert_operation> := INSERT (<column_list>) VALUES(<values_list>)
 ```
- (no idea 
+
 ## Advanced syntax (SQL:2008 extensions)
 
 ### Multiple `MATCH` cases
