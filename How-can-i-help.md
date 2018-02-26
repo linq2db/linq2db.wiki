@@ -6,6 +6,7 @@ If you are not ready to start as developer you can:
 1. Write XML documentation. Yes, this thing we do really need - XML documentation with samples. You can take any undocumented public class or method and document it and make pull requests.
 1. Stories - you can tell your friends about linq2db, also you can post some samples and guides, it would be really great.
 1. Testing! It is really great if you can spent some of your time to run your projects tests with new RC version.
+1. Proof-reading. If you are native english speaker, it would be nice if you can spend some time proof-reading documentation.
 
 ## Testing how to
 1. Open new issue "Invite me to testers team", we'll send you an invitation.
