@@ -23,7 +23,8 @@ For example:
 ```cs
 LinqToDB.Common.Configuration.Linq.GenerateExpressionTest = true;
 
-var q = db.GetTable<MyTable>().Where(_ => _.Id > 111).ToList(); // Do not just db.GetTable<MyTable>().Where(_ => _.Id > 111), query need to be parsed & executed to generate sample
+// Don't forget to trigger query execution by calling e.g. ToList()
+var q = db.GetTable<MyTable>().Where(_ => _.Id > 111).ToList();
 
 LinqToDB.Common.Configuration.Linq.GenerateExpressionTest = false;
 ```
