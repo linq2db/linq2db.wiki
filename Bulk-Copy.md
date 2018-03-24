@@ -1,4 +1,5 @@
-# WARNING: this article creation is still in progress and could contain incorrect information
+# WARNING
+This article creation is still in progress and could contain incorrect information
 
 # Introduction
 
@@ -25,7 +26,26 @@ BulkCopyRowsCopied BulkCopy<T>(this ITable<T> table, IEnumerable<T> source)
 - `Default`. `LINQ To DB` will choose method automatically, based on used provider. Which method to use for specific provider could be overriden using `<PROVIDER_NAME>Tools.DefaultBulkCopyType` property.
 - `RowByRow`. This method just iterate over provided collection and insert each record using separate SQL `INSERT` command. Least effective method, but some providers support only this one.
 - `MultipleRows`. Similar to `RowByRow`. Inserts multiple records at once using SQL `INSERT FROM SELECT` command. This one is faster than `RowByRow`, but available only for providers that support such `INSERT` operation. If method is not supported, LINQ To DB silently fallback to `RowByRow` implementation.
-- `ProviderSpecific`. Most effective method, available only for few providers. Uses provider specific functionality, usually not based on `SQL` and could have provider-specific limitations, like transactions support.
+- `ProviderSpecific`. Most effective method, available only for few providers. Uses provider specific functionality, usually not based on `SQL` and could have provider-specific limitations, like transactions support. If method is not supported, LINQ To DB silently fallback to `MultipleRows` implementation.
+
+Provider | RowByRow | MultipleRows | ProviderSpecific | Default 
+---|---|---|---|---
+Microsoft Access | Yes |  |  | 
+IBM DB2 | Yes |  |  | 
+Firebird | Yes |  |  | 
+IBM Informix | Yes |  |  | 
+MySql / MariaDB | Yes |  |  | 
+Oracle | Yes |  |  | 
+PostgreSQL | Yes |  |  | 
+SAP HANA | Yes |  |  | 
+Microsoft SQL CE | Yes |  |  | 
+SQLite | Yes |  |  | 
+Microsoft SQL Server | Yes |  |  | 
+Sybase ASE | Yes |  |  | 
+
+# Options
+
+TODO: document BulkCopyOptions properties and support per-provider
 
 # See Also
 
