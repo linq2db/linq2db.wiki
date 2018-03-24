@@ -25,23 +25,23 @@ BulkCopyRowsCopied BulkCopy<T>(this ITable<T> table, IEnumerable<T> source)
 `LINQ To DB` allows you to specify one of four insert methods (or three, as Default is not an actual method):
 - `Default`. `LINQ To DB` will choose method automatically, based on used provider. Which method to use for specific provider could be overriden using `<PROVIDER_NAME>Tools.DefaultBulkCopyType` property.
 - `RowByRow`. This method just iterate over provided collection and insert each record using separate SQL `INSERT` command. Least effective method, but some providers support only this one.
-- `MultipleRows`. Similar to `RowByRow`. Inserts multiple records at once using SQL `INSERT FROM SELECT` command. This one is faster than `RowByRow`, but available only for providers that support such `INSERT` operation. If method is not supported, LINQ To DB silently fallback to `RowByRow` implementation.
+- `MultipleRows`. Similar to `RowByRow`. Inserts multiple records at once using SQL `INSERT FROM SELECT` or similar batch insert command. This one is faster than `RowByRow`, but available only for providers that support such `INSERT` operation. If method is not supported, LINQ To DB silently fallback to `RowByRow` implementation.
 - `ProviderSpecific`. Most effective method, available only for few providers. Uses provider specific functionality, usually not based on `SQL` and could have provider-specific limitations, like transactions support. If method is not supported, LINQ To DB silently fallback to `MultipleRows` implementation.
 
-Provider             | RowByRow | MultipleRows | ProviderSpecific | Default | Notes
----------------------|----------|--------------|------------------|---------|------
-Microsoft Access     |   Yes    |  |  |  | 
-IBM DB2              |   Yes    |  |  |  | 
-Firebird             |   Yes    |  |  |  | 
-IBM Informix         |   Yes    |  |  | |  
-MySql / MariaDB      |   Yes    |  |  | |  
-Oracle               |   Yes    |  |  |  | 
-PostgreSQL           |   Yes    |  |  | |  
-SAP HANA             |   Yes    |  |  |  | 
-Microsoft SQL CE     |   Yes    |  |  |  | 
-SQLite               |   Yes    |  |  |  | 
-Microsoft SQL Server |   Yes    |  |  |  | 
-Sybase ASE           |   Yes    |  |  |  | 
+Provider             | RowByRow | MultipleRows | ProviderSpecific | Default      | Notes
+---------------------|----------|--------------|------------------|--------------|------
+Microsoft Access     |   Yes    |      No      |        No        | MultipleRows | AccessTools.DefaultBulkCopyType
+IBM DB2              |   Yes    |     Yes      |       Yes (will fallback to `MultipleRows` if called in transaction)        | MultipleRows | DB2Tools.DefaultBulkCopyType
+Firebird             |   Yes    |     Yes      |        No        | MultipleRows | FirebirdTools.DefaultBulkCopyType
+IBM Informix         |   Yes    |      No      |        No        | MultipleRows | InformixTools.DefaultBulkCopyType
+MySql / MariaDB      |   Yes    |     Yes      |        No        | MultipleRows | MySqlTools.DefaultBulkCopyType
+Oracle               |   Yes    |     Yes      |       Yes (will fallback to `MultipleRows` if called in transaction)        | MultipleRows | OracleTools.DefaultBulkCopyType
+PostgreSQL           |   Yes    |     Yes      |        No        | MultipleRows | PostgreSQLTools.DefaultBulkCopyType
+SAP HANA             |   Yes    |      No      |       Yes        | MultipleRows | SapHanaTools.DefaultBulkCopyType
+Microsoft SQL CE     |   Yes    |     Yes      |        No        | MultipleRows | SqlCeTools.DefaultBulkCopyType
+SQLite               |   Yes    |     Yes      |        No        | MultipleRows | SQLiteTools.DefaultBulkCopyType
+Microsoft SQL Server |   Yes    |     Yes      |       Yes        | ProviderSpecific | SqlServerTools.DefaultBulkCopyType
+Sybase ASE           |   Yes    |     Yes      |        No        | MultipleRows | SybaseTools.DefaultBulkCopyType
 
 # Options
 
