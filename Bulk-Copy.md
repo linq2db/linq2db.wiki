@@ -28,24 +28,35 @@ BulkCopyRowsCopied BulkCopy<T>(this ITable<T> table, IEnumerable<T> source)
 - `MultipleRows`. Similar to `RowByRow`. Inserts multiple records at once using SQL `INSERT FROM SELECT` command. This one is faster than `RowByRow`, but available only for providers that support such `INSERT` operation. If method is not supported, LINQ To DB silently fallback to `RowByRow` implementation.
 - `ProviderSpecific`. Most effective method, available only for few providers. Uses provider specific functionality, usually not based on `SQL` and could have provider-specific limitations, like transactions support. If method is not supported, LINQ To DB silently fallback to `MultipleRows` implementation.
 
-Provider | RowByRow | MultipleRows | ProviderSpecific | Default 
----|---|---|---|---
-Microsoft Access | Yes |  |  | 
-IBM DB2 | Yes |  |  | 
-Firebird | Yes |  |  | 
-IBM Informix | Yes |  |  | 
-MySql / MariaDB | Yes |  |  | 
-Oracle | Yes |  |  | 
-PostgreSQL | Yes |  |  | 
-SAP HANA | Yes |  |  | 
-Microsoft SQL CE | Yes |  |  | 
-SQLite | Yes |  |  | 
-Microsoft SQL Server | Yes |  |  | 
-Sybase ASE | Yes |  |  | 
+Provider             | RowByRow | MultipleRows | ProviderSpecific | Default | Notes
+---------------------|----------|--------------|------------------|---------|------
+Microsoft Access     |   Yes    |  |  |  | 
+IBM DB2              |   Yes    |  |  |  | 
+Firebird             |   Yes    |  |  |  | 
+IBM Informix         |   Yes    |  |  | |  
+MySql / MariaDB      |   Yes    |  |  | |  
+Oracle               |   Yes    |  |  |  | 
+PostgreSQL           |   Yes    |  |  | |  
+SAP HANA             |   Yes    |  |  |  | 
+Microsoft SQL CE     |   Yes    |  |  |  | 
+SQLite               |   Yes    |  |  |  | 
+Microsoft SQL Server |   Yes    |  |  |  | 
+Sybase ASE           |   Yes    |  |  |  | 
 
 # Options
 
-TODO: document BulkCopyOptions properties and support per-provider
+TODO: document other BulkCopyOptions properties and support per-provider
+
+## `KeepIdentity` option (default : `false`)
+
+This option allows to insert provided values into identity column. It is supported by limited set of providers and is not compatible with `RowByRow` mode. Latter means that if provider doesn't support any other instert mode, `KeepIdentity` option is not supported too.
+
+This option is not supported for `RowByRow` because corresponding functionality is not implemented by `LINQ To DB` and could be added on request.
+
+If you will set this option to `true` for unsupported mode or provider, you will get `LinqToDBException`.
+
+Providers that support this option:
+ - TODO: fill after #1036 is closed
 
 # See Also
 
