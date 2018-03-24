@@ -65,7 +65,7 @@ MySql / MariaDB      |   Yes
 Oracle               |   TODO
 PostgreSQL           |   TODO
 SAP HANA             |   Depends on provider version (HANA 2 only?)
-Microsoft SQL CE     |   TODO
+Microsoft SQL CE     |   Yes
 SQLite               |   Yes
 Microsoft SQL Server |   Yes
 Sybase ASE           |   Yes
