@@ -55,7 +55,6 @@ This option is not supported for `RowByRow` because corresponding functionality 
 
 If you will set this option to `true` for unsupported mode or provider, you will get `LinqToDBException`.
 
-Providers that support this option:
 Provider             | Support
 ---------------------|----------
 Microsoft Access     |   Yes
