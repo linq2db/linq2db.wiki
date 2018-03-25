@@ -1,6 +1,3 @@
-# WARNING
-This article creation is still in progress and could contain incorrect information
-
 # Introduction
 
 Some database servers provide functionality to quickly insert large amount of data into table. Downside of this method is that each server has it's own view on how this functionality should work and there is no standard interface to it.
