@@ -17,16 +17,46 @@ var q =
 	join c in db.Child on p.ParentID equals c.ParentID 
 	select new
 	{
-		Rank      = Sql.Ext.Rank().Over().PartitionBy(p.Value1, c.ChildID).OrderBy(p.Value1).ThenBy(c.ChildID).ThenBy(c.ParentID).ToValue(),
-		RowNumber = Sql.Ext.RowNumber().Over().PartitionBy(p.Value1, c.ChildID).OrderByDesc(p.Value1).ThenBy(c.ChildID).ThenByDesc(c.ParentID).ToValue(),
-		DenseRank = Sql.Ext.DenseRank().Over().PartitionBy(p.Value1, c.ChildID).OrderBy(p.Value1).ToValue(),
-		Sum       = Sql.Ext.Sum(p.Value1).Over().PartitionBy(p.Value1, c.ChildID).OrderBy(p.Value1).ToValue(),
-		Avg       = Sql.Ext.Average<double>(p.Value1).Over().PartitionBy(p.Value1, c.ChildID).OrderBy(p.Value1).ToValue(),
+		Rank = Sql.Ext.Rank()
+			.Over()
+			.PartitionBy(p.Value1, c.ChildID)
+			.OrderBy(p.Value1)
+			.ThenBy(c.ChildID)
+			.ThenBy(c.ParentID)
+			.ToValue(),
 
-		Count     = Sql.Ext.Count(p.ParentID, Sql.AggregateModifier.All)
-					.Over()
-					.PartitionBy(p.Value1)
-					.OrderBy(p.Value1).Range.Between.UnboundedPreceding.And.CurrentRow.ToValue(),
+		RowNumber = Sql.Ext.RowNumber()
+			.Over()
+			.PartitionBy(p.Value1, c.ChildID)
+			.OrderByDesc(p.Value1)
+			.ThenBy(c.ChildID)
+			.ThenByDesc(c.ParentID)
+			.ToValue(),
+
+		DenseRank = Sql.Ext.DenseRank()
+			.Over()
+			.PartitionBy(p.Value1, c.ChildID)
+			.OrderBy(p.Value1)
+			.ToValue(),
+
+		Sum = Sql.Ext.Sum(p.Value1)
+			.Over()
+			.PartitionBy(p.Value1, c.ChildID)
+			.OrderBy(p.Value1)
+			.ToValue(),
+
+		Avg = Sql.Ext.Average<double>(p.Value1)
+			.Over()
+			.PartitionBy(p.Value1, c.ChildID)
+			.OrderBy(p.Value1)
+			.ToValue(),
+
+		Count = Sql.Ext.Count(p.ParentID, Sql.AggregateModifier.All)
+			.Over()
+			.PartitionBy(p.Value1)
+			.OrderBy(p.Value1)
+			.Range.Between.UnboundedPreceding.And.CurrentRow
+			.ToValue(),
 	};
 var res = q.ToArray();
 ```
