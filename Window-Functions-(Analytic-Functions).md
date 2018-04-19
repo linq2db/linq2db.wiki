@@ -4,8 +4,14 @@ Implementation is based on [Oracle's Documentation](https://docs.oracle.com/cd/E
 Window functions are implemented as extension methods for static Sql.Ext property. For defining Partitioning and Ordering fluent syntax is used and it is closest as possible to original SQL syntax.
 
 #### C# Syntax:
-
-`Sql.Ext.[Function]([Parameters]).Over().[PartitionPart].[OrderByPart].[WindowingPart].ToValue()`
+```cs
+Sql.Ext.[Function]([Parameters])
+	.Over()
+	.[PartitionPart]
+	.[OrderByPart]
+	.[WindowingPart]
+	.ToValue();
+```
 
 Last function in method chain **must** be function `ToValue()` - it is a mark that method chain is finished and provides correct DataType for resulting columns.
 
