@@ -55,9 +55,6 @@ Below is a list of types, that could result in error without explicit type speci
 - `date` type. You should use `NpgsqlDate` type in mapping or specify `DataType = DataType.Date` or `DbType = "date"` hints.
 - `time with time zone` type needs `DbType = "time with time zone"` hint.
 
-
-
-
 # Options
 
 TODO: document other BulkCopyOptions properties and support per-provider
