@@ -49,6 +49,7 @@ For PostgreSQL `BulkCopy` use `BINARY COPY` operation when `ProviderSpecific` me
 Below is a list of types, that could result in error without explicit type specification:
 - `decimal`/`numeric` vs `money`. Those are two different types, mapped to `System.Decimal`. Default mappings will use `numeric` type, so if your column has `money` type, you should type it in mapping using `DataType = DataType.Money` or `DbType = "money"` hints.
 - `time` vs `interval`. Those are two different types, mapped to `System.TimeSpan`. Default mappings will use `time` type, so if your column has `interval` type, you should type it in mapping using `DbType = "interval"` hint. Or use `NpgsqlTimeSpan` type for intervals.
+- any text types/`json` vs `jsonb`. All those types mapped to `System.String` (except `character` which is mapped to `System.Char`). Default mappings will not work for `jsonb` column and you should type it in mapping using `DataType = DataType.BinaryJson` or `DbType = "jsonb"` hint.
 
 
 
