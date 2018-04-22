@@ -47,8 +47,8 @@ IMPORTANT: this is preliminary documentation on unreleased feature
 For PostgreSQL `BulkCopy` use `BINARY COPY` operation when `ProviderSpecific` method specified. This operation is very sensitive to what types are used. You must allways use proper type that match type in target table, or you will receive error from server (e.g. `"22P03: incorrect binary data format"`).
 
 Below is a list of types, that could result in error without explicit type specification:
-- `decimal`/`numeric` vs `money`. Those are two different types, mapped to `System.Decimal`. Default mappings will use `numeric` type, so if your column has `money` type, you should type it in mapping using `DataType.Money` or `"money"` hints.
-- `time` vs `interval`. Those are two different types, mapped to `System.TimeSpan`. Default mappings will use `time` type, so if your column has `interval` type, you should type it in mapping using `"interval"` hint.
+- `decimal`/`numeric` vs `money`. Those are two different types, mapped to `System.Decimal`. Default mappings will use `numeric` type, so if your column has `money` type, you should type it in mapping using `DataType = DataType.Money` or `DbType = "money"` hints.
+- `time` vs `interval`. Those are two different types, mapped to `System.TimeSpan`. Default mappings will use `time` type, so if your column has `interval` type, you should type it in mapping using `DbType = "interval"` hint.
 
 
 
