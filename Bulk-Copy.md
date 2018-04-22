@@ -80,4 +80,4 @@ Sybase ASE           |   Yes
 
 # See Also
 
-As an alternative to `BulkCopy`, [[Merge|Merge-API]] operation could be used. It allows more flexibility but not available for some providers and will be allways slower than `BulkCopy` with native provider support.
+As an alternative to `BulkCopy`, [[Merge|Merge-API]] operation could be used. It allows more flexibility but not available for some providers and will be always slower than `BulkCopy` with native provider support.
