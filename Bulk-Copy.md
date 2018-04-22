@@ -50,6 +50,7 @@ Below is a list of types, that could result in error without explicit type speci
 - `decimal`/`numeric` vs `money`. Those are two different types, mapped to `System.Decimal`. Default mappings will use `numeric` type, so if your column has `money` type, you should type it in mapping using `DataType = DataType.Money` or `DbType = "money"` hints.
 - `time` vs `interval`. Those are two different types, mapped to `System.TimeSpan`. Default mappings will use `time` type, so if your column has `interval` type, you should type it in mapping using `DbType = "interval"` hint. Or use `NpgsqlTimeSpan` type for intervals.
 - any text types/`json` vs `jsonb`. All those types mapped to `System.String` (except `character` which is mapped to `System.Char`). Default mappings will not work for `jsonb` column and you should type it in mapping using `DataType = DataType.BinaryJson` or `DbType = "jsonb"` hint.
+- `inet` vs `cidr`. If you use `NpgsqlInet` type for mapping column, it could be mapped to both `inet` and 'cidr' types. There is no default mapping for this type, so you should explicitly specify it using `DbType = "inet"` or `DbType = "cidr"` hint. Also for `inet` you can use `IPAddress` which will be mapped to `inet` type.
 
 
 
