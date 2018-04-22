@@ -53,6 +53,7 @@ Below is a list of types, that could result in error without explicit type speci
 - `inet` vs `cidr`. If you use `NpgsqlInet` type for mapping column, it could be mapped to both `inet` and 'cidr' types. There is no default mapping for this type, so you should explicitly specify it using `DbType = "inet"` or `DbType = "cidr"` hint. Also for `inet` you can use `IPAddress` which will be mapped to `inet` type.
 - `macaddr` vs `macaddr8`. Both types could be mapped to the same `PhysicalAddress`/`String` types, so you should explicitly specify column type using `DbType = "macaddr"` or `DbType = "macaddr8"` hints. Even if you use provider version without `macaddr8` support, you should specify hint or it will break after provider update to newer version.
 - `date` type. You should use `NpgsqlDate` type in mapping or specify `DataType = DataType.Date` or `DbType = "date"` hints.
+- `time with time zone` type needs `DbType = "time with time zone"` hint.
 
 
 
