@@ -33,12 +33,23 @@ Firebird             |   Yes    |     Yes      |        No        | MultipleRows
 IBM Informix         |   Yes    |      No      |        No        | MultipleRows | InformixTools.DefaultBulkCopyType
 MySql / MariaDB      |   Yes    |     Yes      |        No        | MultipleRows | MySqlTools.DefaultBulkCopyType
 Oracle               |   Yes    |     Yes      |       Yes (will fallback to `MultipleRows` if called in transaction)        | MultipleRows | OracleTools.DefaultBulkCopyType
-PostgreSQL           |   Yes    |     Yes      |        No        | MultipleRows | PostgreSQLTools.DefaultBulkCopyType
+PostgreSQL           |   Yes    |     Yes      |       Yes (read important notes below)       | MultipleRows | PostgreSQLTools.DefaultBulkCopyType
 SAP HANA             |   Yes    |      No      |       Yes        | MultipleRows | SapHanaTools.DefaultBulkCopyType
 Microsoft SQL CE     |   Yes    |     Yes      |        No        | MultipleRows | SqlCeTools.DefaultBulkCopyType
 SQLite               |   Yes    |     Yes      |        No        | MultipleRows | SQLiteTools.DefaultBulkCopyType
 Microsoft SQL Server |   Yes    |     Yes      |       Yes        | ProviderSpecific | SqlServerTools.DefaultBulkCopyType
 Sybase ASE           |   Yes    |     Yes      |        No        | MultipleRows | SybaseTools.DefaultBulkCopyType
+
+### PostgreSQL provider-specific bulk copy
+
+IMPORTANT: this is preliminary documentation on unreleased feature
+
+For PostgreSQL `BulkCopy` use `BINARY COPY` operation when `ProviderSpecific` method specified. This operation is very sensitive to what types are used. You must allways use proper type that match type in target table, or you will receive error from server (e.g. `"22P03: incorrect binary data format"`).
+
+Below is a list of types, that could result in error without explicit type specification:
+- `decimal`/`numeric` vs `money`. Those are two different types, mapped to `System.Decimal`. Default mappings will use `numeric` type, so if your column has `money` type, you should type it in mapping using `DataType.Money` or `"money"` hints.
+
+
 
 # Options
 
