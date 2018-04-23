@@ -137,6 +137,7 @@ REGR_SXY                                                                        
 - [MSSQL](https://docs.microsoft.com/en-us/sql/t-sql/queries/select-over-clause-transact-sql)
 - [Postresql](https://www.postgresql.org/docs/current/static/tutorial-window.html)
 - [MariaDB](https://mariadb.com/kb/en/mariadb/window-functions)
+- [MySQL 8](https://dev.mysql.com/doc/refman/8.0/en/window-functions-usage.html)
 - [DB2 z/OS](https://www.ibm.com/support/knowledgecenter/en/SSEPEK_12.0.0/sqlref/src/tpc/db2z_olapspecification.html)
 - [DB2 LUW](https://www.ibm.com/support/knowledgecenter/en/SSEPGG_11.1.0/com.ibm.db2.luw.sql.ref.doc/doc/r0023461.html)
 - [DB2 iSeries](https://www.ibm.com/support/knowledgecenter/en/ssw_ibm_i_73/sqlp/rbafyolap.htm)
