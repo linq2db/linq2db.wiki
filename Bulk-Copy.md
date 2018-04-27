@@ -42,8 +42,6 @@ Sybase ASE           |   Yes    |     Yes      |        No        | MultipleRows
 
 ### PostgreSQL provider-specific bulk copy
 
-IMPORTANT: this is preliminary documentation on unreleased feature
-
 For PostgreSQL `BulkCopy` use `BINARY COPY` operation when `ProviderSpecific` method specified. This operation is very sensitive to what types are used. You must allways use proper type that match type in target table, or you will receive error from server (e.g. `"22P03: incorrect binary data format"`).
 
 Below is a list of types, that could result in error without explicit type specification:
