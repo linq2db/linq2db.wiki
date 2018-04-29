@@ -14,7 +14,6 @@
 ### LINQ Samples
 
 * [[Join Operators]]
-* [[Creating Generic CRUD Class]]
 
 ### Supported databases
 * DB2 (LUW, z/OS)
