@@ -7,12 +7,15 @@ LINQ To DB 2.0 contains a lot of major changes, new features and fixes. Below is
     * [Dynamic Columns](#dynamic-columns)
   * [SQL Generation](#sql-generation)
   * [Extensions](#extensions)
+  * [Bulk Copy](#bulk-copy)
 * [Provider-specific changes](#provider-specific-changes)
   * [DB2](#db2)
   * [Firebird](#firebird)
   * [MySQL and MariaDB](#mysql-and-mariadb)
   * [Oracle](#oracle)
   * [PostgreSQL](#postgresql)
+  * [SAP HANA](#sap-hana)
+  * [SQL CE](#sql-ce)
 * [I Use Entity Framework](#i-use-entity-framework-feelsbadman)
 
 # General changes
@@ -125,6 +128,16 @@ Those optional parameters now available also for following IDataContext extensio
 - `Update*`
 - `Delete*`
 
+## Bulk Copy
+
+### Documentation
+
+New [wiki page](https://github.com/linq2db/linq2db/wiki/Bulk-Copy) created for `BulkCopy` API. It still miss documentation on some options, but most important information is already here. It will be improved in next releases.
+
+### KeepIdentity option
+
+`KeepIdentity` option were documented and existing implementations tested/fixed to follow it.
+
 # Provider-specific changes
 
 ## DB2
@@ -174,6 +187,18 @@ Why it could be a breaking change? Because `COPY` command (we use `BINARY` mode)
 You can read about type requirements more in out new article about `BulkCopy` API [here](https://github.com/linq2db/linq2db/wiki/Bulk-Copy).
 
 Implementation supports `COPY` API from both npgsql 3.x and npgsql 4.x (4.0 brings breaking changes to API).
+
+## SAP HANA
+
+### `BulkCopy` `KeepIdentity` option support
+As a part of `KeepIdentity` option review, support for it added to SAP HANA provider. Check [documentation](https://github.com/linq2db/linq2db/wiki/Bulk-Copy) for more details.
+
+Note that this option requires support from provider, so make sure you use recent provider version with `enum HanaBulkCopyOptions` having `KeepIdentity` field and not all versions had it.
+
+## SQL CE
+
+### `BulkCopy` `KeepIdentity` option support
+As a part of `KeepIdentity` option review, support for it added to SQL CE provider. Check [documentation](https://github.com/linq2db/linq2db/wiki/Bulk-Copy) for more details.
 
 # I Use Entity Framework (:feelsbadman:)
 
