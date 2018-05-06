@@ -4,6 +4,7 @@ LINQ To DB 2.0 contains a lot of major changes, new features and fixes. Below is
   * [Breaking Changes](#breaking-changes)
   * [Mapping](#mapping)
     * [Fluent Mapping](#fluent-mapping)
+    * [Dynamic Columns](#dynamic-columns)
 * [Provider-specific changes](#provider-specific-changes)
   * [Firebird](#firebird)
   * [PostgreSQL](#postgresql)
@@ -81,6 +82,12 @@ fluentBuilder
         e => e.AssociationProperty,
         (thisSide, otherSide) => thisSide.Id == otherSide.ID1);
 ```
+
+### Dynamic Columns
+
+This new feature will allow you to use dynamic columns in your queries. Check [this](https://github.com/linq2db/linq2db/pull/964) PR for more details.
+
+Note that column name is not limited to constant string and could be e.g. passed through parameter.
 
 # Provider-specific changes
 
