@@ -74,7 +74,9 @@ But we recommend to add explicit mappings to your enumeration.
 ```cs
 fluentBuilder
     .Entity<Entity>()
-    .Association(e => e.AssociationProperty, (thisSide, otherSide) => thisSide.Id == otherSide.ID1);
+    .Association(
+        e => e.AssociationProperty,
+        (thisSide, otherSide) => thisSide.Id == otherSide.ID1);
 ```
 
 # Provider-specific changes
