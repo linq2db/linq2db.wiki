@@ -1,6 +1,8 @@
 LINQ To DB 2.0 contains a lot of major changes, new features and fixes. Below is the list of most important changes.
 
-# Breaking Changes (are they really breaking? it depends)
+# General changes
+
+## Breaking Changes
 
 ### Changes to target frameworks
 Version 2.0 drops support for legacy frameworks: net4.0, silverlight, windows8 store.
@@ -20,7 +22,9 @@ Who will be affected by this change:
 Starting from version 2.0, LINQ To DB will use ToString() method to create database value for enums, mapped to text column. Prior versions used numeric representation of enumeration value, converted to string.
 
 How to find out if I'm affected by this change?
+
 You are affected if you have text columns mapped to enumeration without explicit mappings specified for fields.
+
 See following example:
 ```cs
 // enums like that are not affected, because they have explicit mappings from enum fields to database values
@@ -48,7 +52,41 @@ We want to say that it is generally bad idea to have no explicit enumeration fie
 
 #### I'm affected. What should I do?
 First of all you can re-enable old behavior using following configuration flag:
+
 ```cs
 Configuration.UseEnumValueNameForStringColumns = false;
 ```
 But we recommend to add explicit mappings to your enumeration.
+
+# Provider-specific changes
+
+## Firebird
+
+### Default identifier quotation mode change
+
+Default identifier quotation mode changed from `FirebirdIdentifierQuoteMode.None` to `FirebirdIdentifierQuoteMode.Auto`.
+
+Normally it shouldn't affect anybody, as `Auto` mode will quote only invalid and reserved identifiers and they will not work anyway in `None` mode.
+
+Still, technically it could be a case for people who used quoted identifier in mappings. This is not something you should do, as mapping should contain raw identifers and quotation should be handled by LINQ To DB, still you did that we want to hear why you need to do it and how we can improve LINQ To DB in this area.
+
+If you are affected by this change, just restore old quotation mode using following code:
+```cs
+FirebirdSqlBuilder.IdentifierQuoteMode = FirebirdIdentifierQuoteMode.None;
+```
+
+
+## PostgreSQL
+
+### Native bulk copy support
+
+Version 2.0 adds support for native bulk copy method. It is available through existing `BulkCopy` LINQ To DB API by specifying `BulkCopyOptions.BulkCopyType = BulkCopyType.ProviderSpecific`.
+It is a high-level wrapper over [`COPY`](https://www.postgresql.org/docs/current/static/sql-copy.html) command.
+
+Note that if you already used this mode for your bulk copy operations it could be a breaking change because now it will switch to COPY instead of silent fallback to `BulkCopyType.MultipleRows` in previous versions.
+
+Why it could be a breaking change? Because `COPY` command (we use `BINARY` mode) demands that proper column types specified and will fail if types doesn't match. You will need to add type information to your mappings or switch to other copy method.
+
+You can read about type requirements more in out new article about `BulkCopy` API [here](https://github.com/linq2db/linq2db/wiki/Bulk-Copy).
+
+Implementation supports `COPY` API from both npgsql 3.x and npgsql 4.x (4.0 brings breaking changes to API).
