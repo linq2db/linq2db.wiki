@@ -5,6 +5,7 @@ LINQ To DB 2.0 contains a lot of major changes, new features and fixes. Below is
   * [Mapping](#mapping)
     * [Fluent Mapping](#fluent-mapping)
     * [Dynamic Columns](#dynamic-columns)
+  * [SQL Generation](#sql-generation)
 * [Provider-specific changes](#provider-specific-changes)
   * [Firebird](#firebird)
   * [PostgreSQL](#postgresql)
@@ -88,6 +89,16 @@ fluentBuilder
 This new feature will allow you to use dynamic columns in your queries. Check [this](https://github.com/linq2db/linq2db/pull/964) PR for more details.
 
 Note that column name is not limited to constant string and could be e.g. passed through parameter.
+
+## SQL Generation
+
+#### `CROSS/OUTER APPLY` support
+For databases that support `APPLY` joins you can disable this functionality using following flag:
+```cs
+// set to true by default
+// v2.0-beta5 has typo in property name : PrefereApply
+Configuration.PreferApply = false;
+```
 
 # Provider-specific changes
 
