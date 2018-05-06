@@ -10,6 +10,7 @@ LINQ To DB 2.0 contains a lot of major changes, new features and fixes. Below is
 * [Provider-specific changes](#provider-specific-changes)
   * [DB2](#db2)
   * [Firebird](#firebird)
+  * [Oracle](#oracle)
   * [PostgreSQL](#postgresql)
 * [I Use Entity Framework](#i-use-entity-framework-feelsbadman)
 
@@ -137,6 +138,12 @@ If you are affected by this change, just restore old quotation mode using follow
 ```cs
 FirebirdSqlBuilder.IdentifierQuoteMode = FirebirdIdentifierQuoteMode.None;
 ```
+
+## Oracle
+
+### .NET Core provider support
+
+Support for [beta](http://www.oracle.com/technetwork/topics/dotnet/downloads/index.html) version of .NET Core provider added.
 
 ## PostgreSQL
 
