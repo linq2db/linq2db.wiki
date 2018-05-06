@@ -8,6 +8,7 @@ LINQ To DB 2.0 contains a lot of major changes, new features and fixes. Below is
   * [SQL Generation](#sql-generation)
   * [New Extensions](#new-extensions)
 * [Provider-specific changes](#provider-specific-changes)
+  * [DB2](#db2)
   * [Firebird](#firebird)
   * [PostgreSQL](#postgresql)
 * [I Use Entity Framework](#i-use-entity-framework-feelsbadman)
@@ -116,6 +117,12 @@ db.Table.Where(r => r.Id.In(ids));
 
 # Provider-specific changes
 
+## DB2
+
+### `IBM.Data.DB2.Core` provider support
+
+.NET Core DB2 provider support was added.
+
 ## Firebird
 
 ### Default identifier quotation mode change
@@ -130,7 +137,6 @@ If you are affected by this change, just restore old quotation mode using follow
 ```cs
 FirebirdSqlBuilder.IdentifierQuoteMode = FirebirdIdentifierQuoteMode.None;
 ```
-
 
 ## PostgreSQL
 
