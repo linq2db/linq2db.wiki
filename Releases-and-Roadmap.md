@@ -1,6 +1,6 @@
 # Roadmap
 
-Below is the list of some features on our radar for upcoming releases.
+Below is the list of some features on our radar for upcoming releases. Also check what is included into our release [milestones](https://github.com/linq2db/linq2db/milestones).
 
 ## v2.1
 - [CTE support](https://github.com/linq2db/linq2db/issues/890)
