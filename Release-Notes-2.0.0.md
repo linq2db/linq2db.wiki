@@ -7,7 +7,7 @@ LINQ To DB 2.0 contains a lot of major changes, new features and fixes. Below is
 * [Provider-specific changes](#provider-specific-changes)
   * [Firebird](#firebird)
   * [PostgreSQL](#postgresql)
-* [I Use Entity Framework](#i-use-entity-framework-(feelsbadman))
+* [I Use Entity Framework](#i-use-entity-framework-feelsbadman)
 
 # General changes
 
