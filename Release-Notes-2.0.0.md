@@ -7,6 +7,7 @@ LINQ To DB 2.0 contains a lot of major changes, new features and fixes. Below is
 * [Provider-specific changes](#provider-specific-changes)
   * [Firebird](#firebird)
   * [PostgreSQL](#postgresql)
+* [I Use Entity Framework (:feelsbadman:)](#i-use-entity-framework-(:feelsbadman:))
 
 # General changes
 
@@ -113,3 +114,7 @@ Why it could be a breaking change? Because `COPY` command (we use `BINARY` mode)
 You can read about type requirements more in out new article about `BulkCopy` API [here](https://github.com/linq2db/linq2db/wiki/Bulk-Copy).
 
 Implementation supports `COPY` API from both npgsql 3.x and npgsql 4.x (4.0 brings breaking changes to API).
+
+# I Use Entity Framework (:feelsbadman:)
+
+Don't wory, check this [new project](https://github.com/linq2db/linq2db.EntityFrameworkCore) we created recently. It is still early prototype so don't expect it to work flawlessly. We will appreciate your feedback!
