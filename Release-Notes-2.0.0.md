@@ -10,9 +10,9 @@ LINQ To DB 2.0 contains a lot of major changes, new features and fixes. Below is
 
 # General changes
 
-## Breaking Changes
-
 Also check provider-specific changes for your provider as this section contains only provider-independent changes.
+
+## Breaking Changes
 
 ### Changes to target frameworks
 Version 2.0 drops support for legacy frameworks: net4.0, silverlight, windows8 store.
