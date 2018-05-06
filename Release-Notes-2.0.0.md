@@ -2,6 +2,8 @@ LINQ To DB 2.0 contains a lot of major changes, new features and fixes. Below is
 
 * [General Changes](#general-changes)
   * [Breaking Changes](#breaking-changes)
+  * [Mapping](#mapping)
+    * [Fluent Mapping](#fluent-mapping)
 * [Provider-specific changes](#provider-specific-changes)
   * [Firebird](#firebird)
   * [PostgreSQL](#postgresql)
@@ -63,6 +65,17 @@ First of all you can re-enable old behavior using following configuration flag:
 Configuration.UseEnumValueNameForStringColumns = false;
 ```
 But we recommend to add explicit mappings to your enumeration.
+
+## Mapping
+
+### Fluent Mapping
+
+#### Custom join predicate exression support for associations
+```cs
+fluentBuilder
+    .Entity<Entity>()
+    .Association(e => e.AssociationProperty, (thisSide, otherSide) => thisSide.Id == otherSide.ID1);
+```
 
 # Provider-specific changes
 
