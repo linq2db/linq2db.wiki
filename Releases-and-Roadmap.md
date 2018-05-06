@@ -6,4 +6,4 @@ TODO
 
 For detailed release notes on specific version, check links below.
 
-TODO
+[[Release Notes 2.0.0]]
