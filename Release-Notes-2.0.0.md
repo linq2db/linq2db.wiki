@@ -117,4 +117,4 @@ Implementation supports `COPY` API from both npgsql 3.x and npgsql 4.x (4.0 brin
 
 # I Use Entity Framework (:feelsbadman:)
 
-Don't wory, check this [new project](https://github.com/linq2db/linq2db.EntityFrameworkCore) we created recently. It is still early prototype so don't expect it to work flawlessly. We will appreciate your feedback!
+Don't wory, check this [new project](https://github.com/linq2db/linq2db.EntityFrameworkCore) we created recently. It is still an early prototype so don't expect it to work flawlessly. We will appreciate your feedback!
