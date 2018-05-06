@@ -6,7 +6,7 @@ LINQ To DB 2.0 contains a lot of major changes, new features and fixes. Below is
     * [Fluent Mapping](#fluent-mapping)
     * [Dynamic Columns](#dynamic-columns)
   * [SQL Generation](#sql-generation)
-  * [New Extensions](#new-extensions)
+  * [Extensions](#extensions)
 * [Provider-specific changes](#provider-specific-changes)
   * [DB2](#db2)
   * [Firebird](#firebird)
@@ -103,9 +103,9 @@ For databases that support `APPLY` joins you can disable this functionality usin
 Configuration.PreferApply = false;
 ```
 
-## New Extensions
+## Extensions
 
-#### `In`/`NotIn`
+#### New `In`/`NotIn` extension methods
 `SqlExtensions` class contains new extension methods `In`/`NotIn`, applied to a value. In general it is just a reverse `Contains` methods to better mimic SQL.
 ```
 // filter table by id
@@ -115,6 +115,14 @@ db.Table.Where(r => ids.Contains(r.Id));
 // now it could be written like you do it in raw SQL
 db.Table.Where(r => r.Id.In(ids));
 ```
+
+### Added missing support for table, schema/owner and database name parameters in some methods
+
+Those optional parameters now available also for following IDataContext extension methods:
+- `InsertOrReplace*`
+- `InsertWith*Identity*`
+- `Update*`
+- `Delete*`
 
 # Provider-specific changes
 
