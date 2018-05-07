@@ -183,6 +183,10 @@ using (var db = new DataConnection())
 }
 ```
 
+#### `DataContext.OnTraceConnection` callback
+
+Added trace callback for `DataContext` class similar to one that already exist on `DataConnection` class.
+
 ## Bulk Copy
 
 ### Documentation
