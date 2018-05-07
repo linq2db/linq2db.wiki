@@ -152,6 +152,18 @@ Those optional parameters now available also for following IDataContext extensio
 - `Update*`
 - `Delete*`
 
+### New extensibility points
+
+#### `LinqExtensions.ProcessSourceQueryable` delegate
+
+You can use it to preprocess IQueryable sources, passed to other APIs.
+
+E.g. it is used by our other project [https://github.com/linq2db/linq2db.EntityFrameworkCore](https://github.com/linq2db/linq2db.EntityFrameworkCore) to replace `EntityFramework` queryable provider with `LINQ To DB` provider.
+
+#### `LinqExtensions.ExtensionsAdapter` interface
+
+You can override implementation of `LINQ To DB` async methods using this interface. Note that right now it is all-or-nothing interface, so you need to implement all methods you use, even if you want to change behavior of only one method. In this case you need to call original `LINQ To DB` method for others.
+
 ## Bulk Copy
 
 ### Documentation
@@ -214,6 +226,7 @@ Implementation supports `COPY` API from both npgsql 3.x and npgsql 4.x (4.0 brin
 
 ### Upsert support
 `InsertOrUpdate` API will use `INSERT ON CONFLICT UPDATE` statement for PostgreSQL 9.5+ instead of several statements on previous versions.
+
 You will need to use `PostgreSQLVersion.v95` provider version if you don't use version autodetect.
 
 ## SAP HANA
