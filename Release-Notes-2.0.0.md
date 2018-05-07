@@ -171,8 +171,13 @@ This delegate will be called after entity instantiation for contexts that implem
 using (var db = new DataConnection())
 {
     var cnt = 0;
-    // just count how many entities were instantiated
-    db.OnEntityCreated += e => cnt++;
+
+    // just count how many User entities were instantiated
+    db.OnEntityCreated += e =>
+    {
+        if (e.Entity is User)
+            cnt++;
+    }
 
    // do some queries
 }
