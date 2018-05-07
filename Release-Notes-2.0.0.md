@@ -8,7 +8,7 @@ LINQ To DB 2.0 contains a lot of major changes, new features and fixes. Below is
     * [Calculated Columns](#calculated-columns)
   * [SQL Generation](#sql-generation)
   * [Extensions](#extensions)
-  * [Temp Tables API](temp-tables-api)
+  * [Temp Tables API](#temp-tables-api)
   * [Bulk Copy](#bulk-copy)
 * [Provider-specific changes](#provider-specific-changes)
   * [DB2](#db2)
