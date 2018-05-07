@@ -164,6 +164,20 @@ E.g. it is used by our other project [https://github.com/linq2db/linq2db.EntityF
 
 You can override implementation of `LINQ To DB` async methods using this interface. Note that right now it is all-or-nothing interface, so you need to implement all methods you use, even if you want to change behavior of only one method. In this case you need to call original `LINQ To DB` method for others.
 
+#### `IEntityServices.OnEntityCreated` delegate
+
+This delegate will be called after entity instantiation for contexts that implement `IEntityServices` interface. It allows you to preprocess or even replace created entity. `LINQ To DB` already implements this interface for default contexts: `DataContext`, `DataConnection` and `RemoteDataContextBase` classes.
+```cs
+using (var db = new DataConnection())
+{
+    var cnt = 0;
+    // just count how many entities were instantiated
+    db.OnEntityCreated += e => cnt++;
+
+   // do some queries
+}
+```
+
 ## Bulk Copy
 
 ### Documentation
