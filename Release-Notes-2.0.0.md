@@ -5,6 +5,7 @@ LINQ To DB 2.0 contains a lot of major changes, new features and fixes. Below is
   * [Mapping](#mapping)
     * [Fluent Mapping](#fluent-mapping)
     * [Dynamic Columns](#dynamic-columns)
+    * [Calculated Columns](#calculated-columns)
   * [SQL Generation](#sql-generation)
   * [Extensions](#extensions)
   * [Bulk Copy](#bulk-copy)
@@ -96,6 +97,29 @@ fluentBuilder
 This new feature will allow you to use dynamic columns in your queries. Check [this](https://github.com/linq2db/linq2db/pull/964) PR for more details.
 
 Note that column name is not limited to constant string and could be e.g. passed through parameter.
+
+### Calculated Columns
+
+You can use expressions to define calculated columns using `IsColumn` property of `ExpressionMethodAttribute` attribute.
+```cs
+[Table]
+public class Entity
+{
+    // normal read/write columns
+    [Column] public string FirstName { get; set; }
+    [Column] public string LastName  { get; set; }
+
+    // read-only expression-based property
+    [ExpressionMethod(nameof(FullNameExpr), IsColumn = true)]
+    public string FullName { get; set; }
+
+    private static Expression<Fun<Entity, string>> FullNameExpr()
+    {
+        return e => e.LastName + ", " + e,FirstName;
+    }
+}
+```
+
 
 ## SQL Generation
 
