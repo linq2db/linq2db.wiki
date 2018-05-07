@@ -8,6 +8,7 @@ LINQ To DB 2.0 contains a lot of major changes, new features and fixes. Below is
     * [Calculated Columns](#calculated-columns)
   * [SQL Generation](#sql-generation)
   * [Extensions](#extensions)
+  * [Temp Tables API](temp-tables-api)
   * [Bulk Copy](#bulk-copy)
 * [Provider-specific changes](#provider-specific-changes)
   * [DB2](#db2)
@@ -186,6 +187,39 @@ using (var db = new DataConnection())
 #### `DataContext.OnTraceConnection` callback
 
 Added trace callback for `DataContext` class similar to one that already exist on `DataConnection` class.
+
+## Temp Tables API
+
+New API to create temporary tables added to IDataContext as a set of `CreateTempTable()` extension methods.
+
+Using this API you can create queryable table, populate it with data, perform queries and then delete by disposing it.
+
+Example below shows you how can you use merge with client-side source in more effective way by adding those records into temp table and merge them into main table.
+```cs
+public void MergePersons(this IDataContext db, IEnumerable<Person> persons)
+{
+    // create new table for existing Person mapping and populate it using bulk copy
+    using (var tmp = db.CreateTempTable<Person>(persons, tableName: "PersonTemp"))
+    {
+        db.Persons // target table
+            .Merge()
+            .Using(tmp) // use data from temp table
+            .OnTargetKey()
+            .InsertWhenNotMatched() // insert new records
+            .UpdateWhenMatched() // update known records
+            .DeleteWhenNotMatchedBySource() // delete others
+            .Merge();
+
+    } // here dispose will delete temp table
+}
+```
+
+API allows you:
+- specify new table, owner/schema, database name using corresponding parameters
+- populate table using data from IQueryable source parameter
+- populate table using bulk copy from IEnumerable source parameter and `BulkCopyOptions`
+- adjust entity mapping for temporary table using fluent mapping delegate using `setTable` parameter
+- call some action on created table before populating it with data using `action` parameter
 
 ## Bulk Copy
 
