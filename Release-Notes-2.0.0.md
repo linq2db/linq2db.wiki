@@ -212,6 +212,10 @@ You can read about type requirements more in out new article about `BulkCopy` AP
 
 Implementation supports `COPY` API from both npgsql 3.x and npgsql 4.x (4.0 brings breaking changes to API).
 
+### Upsert support
+`InsertOrUpdate` API will use `INSERT ON CONFLICT UPDATE` statement for PostgreSQL 9.5+ instead of several statements on previous versions.
+You will need to use `PostgreSQLVersion.v95` provider version if you don't use version autodetect.
+
 ## SAP HANA
 
 ### `BulkCopy` `KeepIdentity` option support
