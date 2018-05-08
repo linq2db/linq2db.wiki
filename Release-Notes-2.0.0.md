@@ -84,6 +84,23 @@ But we recommend to add explicit mappings to your enumeration.
 
 ## Mapping
 
+### `MappingSchema.EntityDescriptorCreatedCallback`
+
+This new callback could be used to modify entity mapping descriptor after creation.
+
+E.g. you can use it to change columns name notation to snake-case.
+```cs
+ms.EntityDescriptorCreatedCallback = (mappingSchema, entityDescriptor) =>
+{
+    // let's imagine we have ToSnakeCase string extension method somewhere in our project
+    entityDescriptor.TableName = entityDescriptor.TableName.ToSnakeCase();
+    foreach (var entityDescriptorColumn in entityDescriptor.Columns)
+    {
+        entityDescriptorColumn.ColumnName = entityDescriptorColumn.ColumnName.ToSnakeCase();
+    }
+};
+```
+
 ### Fluent Mapping
 
 #### Custom join predicate exression support for associations
@@ -267,7 +284,7 @@ db.Persons.Merge()
 
 ## Schema Provider
 
-Requesting schema for procedures and functions will wrap it internally in transaction with rollback, when called without transaction. This is done to avoid situations when some providers execute(sic!) procedures instead of just returning their schema. Taking into account such bugs it is recommended to never wrap schema provider calls into transaction and let `LINQ To DB` handle it.
+Requesting schema for procedures and functions will wrap it internally in transaction with rollback, when called without transaction. This is done to avoid situations when some providers execute (sic!) procedures instead of just returning their schema. Taking into account such bugs it is recommended to never wrap schema provider calls into transaction and let `LINQ To DB` handle it.
 
 # Provider-specific changes
 
