@@ -11,6 +11,7 @@ LINQ To DB 2.0 contains a lot of major changes, new features and fixes. Below is
   * [Temp Tables API](#temp-tables-api)
   * [Bulk Copy](#bulk-copy)
   * [Merge](#merge)
+  * [Schema Provider](#schema-provider)
 * [Provider-specific changes](#provider-specific-changes)
   * [DB2](#db2)
   * [Firebird](#firebird)
@@ -263,6 +264,10 @@ db.Persons.Merge()
     .InsertWhenNotMatched(s => new Person() { Title = s.Title })
     .Merge();
 ```
+
+## Schema Provider
+
+Requesting schema for procedures and functions will wrap it internally in transaction with rollback, when called without transaction. This is done to avoid situations when some providers execute(sic!) procedures instead of just returning their schema. Taking into account such bugs it is recommended to never wrap schema provider calls into transaction and let `LINQ To DB` handle it.
 
 # Provider-specific changes
 
