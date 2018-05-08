@@ -266,6 +266,9 @@ Schema provider for MySQL/MariaDB was updated to return procedures and functions
 
 Support for [beta](http://www.oracle.com/technetwork/topics/dotnet/downloads/index.html) version of .NET Core provider added.
 
+### Other changes and fixes
+- `date` literal generation fixes
+
 ## PostgreSQL
 
 ### Native bulk copy support
@@ -297,6 +300,11 @@ Note that this option requires support from provider, so make sure you use recen
 
 ### `BulkCopy` `KeepIdentity` option support
 As a part of `KeepIdentity` option review, support for it added to SQL CE provider. Check [documentation](https://github.com/linq2db/linq2db/wiki/Bulk-Copy) for more details.
+
+## SQL Server
+
+### Other changes and fixes
+- `varchar`/`nvarchar` parameters will use 8000/4000 as length to improve query plans caching
 
 # I Use Entity Framework (:feelsbadman:)
 
