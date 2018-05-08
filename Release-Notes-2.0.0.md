@@ -291,6 +291,7 @@ Requesting schema for procedures and functions will wrap it internally in transa
 
 ## Other Changes and Fixes
 - errors during mapping of data from database to mapping class field on selects will now be wrapped into `LinqToDBException` with details what field failed with original error in `InnerException`
+- fixed issue when selected of `NULL` value using `SelectMany` method could have resulted in `default(T)` value for value types even with cast to T?
 
 # Provider-specific changes
 
@@ -372,9 +373,17 @@ Note that this option requires support from provider, so make sure you use recen
 ### `BulkCopy` `KeepIdentity` option support
 As a part of `KeepIdentity` option review, support for it added to SQL CE provider. Check [documentation](https://github.com/linq2db/linq2db/wiki/Bulk-Copy) for more details.
 
+## Sybase
+- `MERGE` insert operation will respect `SkipOnInsert` on identity fields when `InsertWhenNotMatched()` without custom setter used and allow database to generate field's value
+
+## SQLite
+- `DateTime.AddDays()` method to `SQL` conversion fixed
+
 ## SQL Server
 - `varchar`/`nvarchar` parameters will use 8000/4000 as length to improve query plans caching
 - `MERGE` will use parameters instead of literals for binary data in client-side (IEnumerable) source
+- `MERGE` insert operation will respect `SkipOnInsert` on identity fields when `InsertWhenNotMatched()` without custom setter used and allow database to generate field's value
+- legacy `MERGE` API will not try to update identity columns anymore on update operation anymore
 
 # I Use Entity Framework (:feelsbadman:)
 
