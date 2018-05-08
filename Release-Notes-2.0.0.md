@@ -250,7 +250,11 @@ class Person
 // bad query
 db.Persons.Merge()
     // note that Id and Title columns is not selected by query
-    .Using(db.NewPersons.Select(p => new Person() { FirstName = p.LastName, LastName = p.FirstName }))
+    .Using(db.NewPersons.Select(p => new Person()
+        {
+            FirstName = p.LastName,
+            LastName = p.FirstName
+        }))
     // will throw exception that Id key field missing in source
     .OnTargetKey()
     // will throw exception that Title field missing in source
