@@ -13,6 +13,7 @@ LINQ To DB 2.0 contains a lot of major changes, new features and fixes. Below is
   * [Bulk Copy](#bulk-copy)
   * [Merge](#merge)
   * [Schema Provider](#schema-provider)
+  * [Other Changes and Fixes](#other-changes-and-fixes)
 * [Provider-specific changes](#provider-specific-changes)
   * [DB2](#db2)
   * [Firebird](#firebird)
@@ -288,6 +289,9 @@ db.Persons.Merge()
 
 Requesting schema for procedures and functions will wrap it internally in transaction with rollback, when called without transaction. This is done to avoid situations when some providers execute (sic!) procedures instead of just returning their schema. Taking into account such bugs it is recommended to never wrap schema provider calls into transaction and let `LINQ To DB` handle it.
 
+## Other Changes and Fixes
+- errors during mapping of data from database to mapping class field on selects will now be wrapped into `LinqToDBException` with details what field failed with original error in `InnerException`
+
 # Provider-specific changes
 
 ## DB2
@@ -313,6 +317,10 @@ FirebirdSqlBuilder.IdentifierQuoteMode = FirebirdIdentifierQuoteMode.None;
 
 ### Other changes and fixes
 - `BulkCopy` will throw exception if `KeepIdentity = true` option specified as this option is not supported for Firebird. Check [BulkCopy](https://github.com/linq2db/linq2db/wiki/Bulk-Copy) documentation for more details
+- `DropTable` API will check if dropped objects exist before dropping them
+
+## Informix
+- Added delimited identifiers support
 
 ## MySQL and MariaDB
 
@@ -349,6 +357,9 @@ Implementation supports `COPY` API from both npgsql 3.x and npgsql 4.x (4.0 brin
 
 You will need to use `PostgreSQLVersion.v95` provider version if you don't use version autodetect.
 
+### Other changes and fixes
+- improved support for some database types as a part of `BulkCopy` improvements
+
 ## SAP HANA
 
 ### `BulkCopy` `KeepIdentity` option support
@@ -362,8 +373,6 @@ Note that this option requires support from provider, so make sure you use recen
 As a part of `KeepIdentity` option review, support for it added to SQL CE provider. Check [documentation](https://github.com/linq2db/linq2db/wiki/Bulk-Copy) for more details.
 
 ## SQL Server
-
-### Other changes and fixes
 - `varchar`/`nvarchar` parameters will use 8000/4000 as length to improve query plans caching
 - `MERGE` will use parameters instead of literals for binary data in client-side (IEnumerable) source
 
