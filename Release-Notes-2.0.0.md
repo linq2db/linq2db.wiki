@@ -232,6 +232,8 @@ New [wiki page](https://github.com/linq2db/linq2db/wiki/Bulk-Copy) created for `
 
 `KeepIdentity` option were documented and existing implementations tested/fixed to follow it.
 
+Setting this option to `true` for `RowByRow` copy mode was never supported and if you have it set to true - starting from version 2.0 it will start throwing exception instead of silently ignore it. Check copy mode support table to see what mode actually used for your provider, as `BulkCopy` will downgrade copy mode, if requested one is not supported by provider.
+
 ## Merge
 
 ### Partial projections in source query improvements
@@ -285,6 +287,9 @@ If you are affected by this change, just restore old quotation mode using follow
 FirebirdSqlBuilder.IdentifierQuoteMode = FirebirdIdentifierQuoteMode.None;
 ```
 
+### Other changes and fixes
+- `BulkCopy` will throw exception if `KeepIdentity = true` option specified as this option is not supported for Firebird. Check [BulkCopy](https://github.com/linq2db/linq2db/wiki/Bulk-Copy) documentation for more details
+
 ## MySQL and MariaDB
 
 ### Procedures and functions support by schema provider
@@ -325,7 +330,7 @@ You will need to use `PostgreSQLVersion.v95` provider version if you don't use v
 ### `BulkCopy` `KeepIdentity` option support
 As a part of `KeepIdentity` option review, support for it added to SAP HANA provider. Check [documentation](https://github.com/linq2db/linq2db/wiki/Bulk-Copy) for more details.
 
-Note that this option requires support from provider, so make sure you use recent provider version with `enum HanaBulkCopyOptions` having `KeepIdentity` field and not all versions had it.
+Note that this option requires support from provider, so make sure you use recent provider version with `enum HanaBulkCopyOptions` having `KeepIdentity` field and not all versions had it. Otherwise `BulkCopy` will throw exception.
 
 ## SQL CE
 
@@ -336,6 +341,7 @@ As a part of `KeepIdentity` option review, support for it added to SQL CE provid
 
 ### Other changes and fixes
 - `varchar`/`nvarchar` parameters will use 8000/4000 as length to improve query plans caching
+- `MERGE` will use parameters instead of literals for binary data in client-side (IEnumerable) source
 
 # I Use Entity Framework (:feelsbadman:)
 
