@@ -10,6 +10,7 @@ LINQ To DB 2.0 contains a lot of major changes, new features and fixes. Below is
   * [Extensions](#extensions)
   * [Temp Tables API](#temp-tables-api)
   * [Bulk Copy](#bulk-copy)
+  * [Merge](#merge)
 * [Provider-specific changes](#provider-specific-changes)
   * [DB2](#db2)
   * [Firebird](#firebird)
@@ -230,6 +231,32 @@ New [wiki page](https://github.com/linq2db/linq2db/wiki/Bulk-Copy) created for `
 ### KeepIdentity option
 
 `KeepIdentity` option were documented and existing implementations tested/fixed to follow it.
+
+## Merge
+
+### Partial projections in source query improvements
+
+Now merge will properly detect and throw exception when source query element type contains more fields than query returns.
+
+```cs
+class Person
+{
+    [PrimaryKey, Column, Identity] public int Id { get; set; }
+    [Column] public string FirstName { get; set; }
+    [Column] public string LastName { get; set; }
+    [Column] public string Title { get; set; }
+}
+
+// bad query
+db.Persons.Merge()
+    // note that Id and Title columns is not selected by query
+    .Using(db.NewPersons.Select(p => new Person() { FirstName = p.LastName, LastName = p.FirstName }))
+    // will throw exception that Id key field missing in source
+    .OnTargetKey()
+    // will throw exception that Title field missing in source
+    .InsertWhenNotMatched(s => new Person() { Title = s.Title })
+    .Merge();
+```
 
 # Provider-specific changes
 
