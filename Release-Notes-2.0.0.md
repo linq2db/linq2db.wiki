@@ -3,6 +3,7 @@ LINQ To DB 2.0 contains a lot of major changes, new features and fixes. Below is
 * [General Changes](#general-changes)
   * [Breaking Changes](#breaking-changes)
   * [Mapping](#mapping)
+    * [MappingSchema.EntityDescriptorCreatedCallback](#mappingschemaentitydescriptorcreatedcallback)
     * [Fluent Mapping](#fluent-mapping)
     * [Dynamic Columns](#dynamic-columns)
     * [Calculated Columns](#calculated-columns)
@@ -92,7 +93,8 @@ E.g. you can use it to change columns name notation to snake-case.
 ```cs
 ms.EntityDescriptorCreatedCallback = (mappingSchema, entityDescriptor) =>
 {
-    // let's imagine we have ToSnakeCase string extension method somewhere in our project
+    // let's imagine we have ToSnakeCase string
+    // extension method somewhere in our project
     entityDescriptor.TableName = entityDescriptor.TableName.ToSnakeCase();
     foreach (var entityDescriptorColumn in entityDescriptor.Columns)
     {
