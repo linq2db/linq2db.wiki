@@ -158,6 +158,7 @@ Configuration.PreferApply = false;
 - fixed incorrect query filter generation for left join associations for entities with inheritance mapping [(956)](/linq2db/linq2db/issues/956)
 - fixed exception generated for some cases when joins optimization enabled and table hints used [(956)](/linq2db/linq2db/issues/956)
 - fixed SQL generation regression for some complex subqueries [(928)](/linq2db/linq2db/issues/928)
+- fixed invalid SQL generated for empty select combined with `Take`/`Skip` [(817)](/linq2db/linq2db/issues/817)
 
 ## Extensions
 
@@ -290,6 +291,9 @@ db.Persons.Merge()
     .Merge();
 ```
 
+### Other Changes and Fixes
+- `CROSS JOIN` and `SelectMany` support in source query [(956)](/linq2db/linq2db/issues/896)
+
 ## Schema Provider
 
 Requesting schema for procedures and functions will wrap it internally in transaction with rollback, when called without transaction. This is done to avoid situations when some providers execute (sic!) procedures instead of just returning their schema. Taking into account such bugs it is recommended to never wrap schema provider calls into transaction and let `LINQ To DB` handle it.
@@ -298,6 +302,9 @@ Requesting schema for procedures and functions will wrap it internally in transa
 - errors during mapping of data from database to mapping class field on selects will now be wrapped into `LinqToDBException` with details what field failed with original error in `InnerException`
 - fixed issue when selected of `NULL` value using `SelectMany` method could have resulted in `default(T)` value for value types even with cast to T?
 - fixed exception passing binary data over WCF [(925)](/linq2db/linq2db/issues/925)
+- spelling error fixed for `ForeignKeyInfo` [(941)](/linq2db/linq2db/issues/941)
+- enforce server-side evaluation if `Sql.Lower`/`Sql.Upper` functions [(819)](/linq2db/linq2db/issues/819)
+- fixed case when async code could be blocked on synchronous `Connection.Open` call [(1023)](/linq2db/linq2db/issues/1023)
 
 # Provider-specific changes
 
@@ -325,6 +332,7 @@ FirebirdSqlBuilder.IdentifierQuoteMode = FirebirdIdentifierQuoteMode.None;
 ### Other changes and fixes
 - `BulkCopy` will throw exception if `KeepIdentity = true` option specified as this option is not supported for Firebird. Check [BulkCopy](https://github.com/linq2db/linq2db/wiki/Bulk-Copy) documentation for more details
 - `DropTable` API will check if dropped objects exist before dropping them
+- fixed support of seconds and milliseconds by `Sql.DatePart` function [(967)](/linq2db/linq2db/issues/967)
 
 ## Informix
 - Added delimited identifiers support
