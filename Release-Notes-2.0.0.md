@@ -8,13 +8,14 @@ LINQ To DB 2.0 contains a lot of major changes, new features and fixes. Below is
     * [Dynamic Columns](#dynamic-columns)
     * [Calculated Columns](#calculated-columns)
     * [Inheritance Mapping](#inheritance-mapping)
+    * [Other Changes and Fixes](#other-changes-and-fixes-2)
   * [SQL Generation](#sql-generation)
   * [Extensions](#extensions)
   * [Temp Tables API](#temp-tables-api)
   * [Bulk Copy](#bulk-copy)
   * [Merge](#merge)
   * [Schema Provider](#schema-provider)
-  * [Other Changes and Fixes](#other-changes-and-fixes-3)
+  * [Other Changes and Fixes](#other-changes-and-fixes-4)
 * [Provider-specific changes](#provider-specific-changes)
   * [DB2](#db2)
   * [Firebird](#firebird)
@@ -116,6 +117,9 @@ fluentBuilder
         (thisSide, otherSide) => thisSide.Id == otherSide.ID1);
 ```
 
+#### Other Changes and Fixes
+- complex types mapping fixed [(1005)](/linq2db/linq2db/issues/1005)
+
 ### Dynamic Columns
 
 This new feature will allow you to use dynamic columns in your queries. Check [this](https://github.com/linq2db/linq2db/pull/964) PR for more details.
@@ -147,6 +151,7 @@ public class Entity
 ### Inheritance Mapping
 - fixed incorrect query filter generation for left join associations for entities with inheritance mapping [(956)](/linq2db/linq2db/issues/956)
 - fixed exception when inherited entity selected into property of base type [(1040)](/linq2db/linq2db/issues/1040)
+- `Update`/`Delete`/`Insert`/`InsertOrReplace` extensions will properly recognize inherited values when passed as parameter of base type. Important: entities without inheritance mapping not affected by this change and query generation will use parameter type as before [(1017)](/linq2db/linq2db/issues/1017)
 
 ### Other Changes and Fixes
 - fixed `MappingSchema` converters were ignored for enums [(1006)](/linq2db/linq2db/issues/1006)
