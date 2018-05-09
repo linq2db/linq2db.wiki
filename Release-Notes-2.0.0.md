@@ -148,6 +148,9 @@ public class Entity
 - fixed incorrect query filter generation for left join associations for entities with inheritance mapping [(956)](/linq2db/linq2db/issues/956)
 - fixed exception when inherited entity selected into property of base type [(1040)](/linq2db/linq2db/issues/1040)
 
+### Other Changes and Fixes
+- fixed `MappingSchema` converters were ignored for enums [(1006)](/linq2db/linq2db/issues/1006)
+
 ## SQL Generation
 
 #### `CROSS/OUTER APPLY` support
@@ -296,6 +299,7 @@ db.Persons.Merge()
 
 ### Other Changes and Fixes
 - `CROSS JOIN` and `SelectMany` support in source query [(956)](/linq2db/linq2db/issues/896)
+- `Merge` call will not be available anymore if you didn't specified any operations yet
 
 ## Schema Provider
 
@@ -316,6 +320,9 @@ Requesting schema for procedures and functions will wrap it internally in transa
 ### `IBM.Data.DB2.Core` provider support
 
 .NET Core DB2 provider support was added.
+
+### Other Changes and Fixes
+- schema provider doesn't return procedures and functions if `GetTables = false` specified [(1068)](/linq2db/linq2db/issues/1068)
 
 ## Firebird
 
@@ -344,7 +351,7 @@ FirebirdSqlBuilder.IdentifierQuoteMode = FirebirdIdentifierQuoteMode.None;
 
 ### Procedures and functions support by schema provider
 
-Schema provider for MySQL/MariaDB was updated to return procedures and functions.
+Schema provider for MySQL/MariaDB was updated to return procedures and functions. Requesting procedures and functions from transaction will throw exception as schema provider need to wrap in internally into transaction to avoid procedure execution due to bug in provider [(792)](/linq2db/linq2db/issues/792)
 
 ## Oracle
 
@@ -354,6 +361,7 @@ Support for [beta](http://www.oracle.com/technetwork/topics/dotnet/downloads/ind
 
 ### Other changes and fixes
 - `date` literal generation fixes
+- schema provider doesn't return procedures and functions if `GetTables = false` specified [(1068)](/linq2db/linq2db/issues/1068)
 
 ## PostgreSQL
 
@@ -392,6 +400,9 @@ As a part of `KeepIdentity` option review, support for it added to SQL CE provid
 
 ## Sybase
 - `MERGE` insert operation will respect `SkipOnInsert` on identity fields when `InsertWhenNotMatched()` without custom setter used and allow database to generate field's value
+
+### Other changes and fixes
+- requesting procedures and functions from schema provider will throw exception if called from transaction to avoid database corruction due to bug in provider [(792)](/linq2db/linq2db/issues/792)
 
 ## SQLite
 - `DateTime.AddDays()` method to `SQL` conversion fixed
