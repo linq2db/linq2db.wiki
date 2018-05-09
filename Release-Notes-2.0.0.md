@@ -159,6 +159,7 @@ public class Entity
 - fixed `MappingSchema` converters were ignored for enums [(1006)](/linq2db/linq2db/issues/1006)
 - fixed issue when adding new metadata reader to `MappingSchema.Default` could result in previously added readers being ignored [(1066)](/linq2db/linq2db/issues/1066)
 - default `char` mapping will now use `Length = 1` [(1091)](/linq2db/linq2db/issues/1091)
+- improved support of interfaces [(1099)](/linq2db/linq2db/issues/1099)
 
 ## SQL Generation
 
@@ -174,6 +175,7 @@ Configuration.PreferApply = false;
 - fixed exception generated for some cases when joins optimization enabled and table hints used [(956)](/linq2db/linq2db/issues/956)
 - fixed SQL generation regression for some complex subqueries [(928)](/linq2db/linq2db/issues/928)
 - fixed invalid SQL generated for empty select combined with `Take`/`Skip` [(817)](/linq2db/linq2db/issues/817)
+- fixed issue when joined subquery condition were moved to outer query condition [(922)](/linq2db/linq2db/issues/922)
 
 ## Extensions
 
@@ -326,6 +328,10 @@ Requesting schema for procedures and functions will wrap it internally in transa
 
 # Provider-specific changes
 
+## Access
+- handle exceptions from OleDb provider on schema read calls when ACE provider used [(10)](/linq2db/linq2db.LINQPad/issues/10)
+- schema provider will now return system tables too (`TableInfo.IsProviderSpecific == true`) [(1119)](/linq2db/linq2db/issues/1119)
+
 ## DB2
 
 ### `IBM.Data.DB2.Core` provider support
@@ -355,6 +361,8 @@ FirebirdSqlBuilder.IdentifierQuoteMode = FirebirdIdentifierQuoteMode.None;
 - `DropTable` API will check if dropped objects exist before dropping them
 - fixed support of seconds and milliseconds by `Sql.DatePart` function [(967)](/linq2db/linq2db/issues/967)
 - detect and escape identifiers that use reserved words in `FirebirdIdentifierQuoteMode.Auto` mode ([1095](/linq2db/linq2db/issues/1095), [1110](/linq2db/linq2db/issues/1110))
+- T4 templates support in .NET Core projects [(1067)](/linq2db/linq2db/issues/1067)
+- `CreateTable`/`DropTable`/`TruncateTable` will respect identifier quotation mode during query generation [(1120)](/linq2db/linq2db/issues/1120)
 
 ## Informix
 - Added delimited identifiers support
@@ -428,6 +436,7 @@ As a part of `KeepIdentity` option review, support for it added to SQL CE provid
 - `MERGE` insert operation will respect `SkipOnInsert` on identity fields when `InsertWhenNotMatched()` without custom setter used and allow database to generate field's value
 - legacy `MERGE` API will not try to update identity columns anymore on update operation anymore
 - fixed `DropTable` method not dropping table in another database [(1030)](/linq2db/linq2db/issues/1030)
+- fixed DateTime literal generation [(1107)](/linq2db/linq2db/issues/1107)
 
 # I Use Entity Framework (:feelsbadman:)
 
