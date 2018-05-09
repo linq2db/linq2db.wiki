@@ -155,9 +155,9 @@ Configuration.PreferApply = false;
 ```
 
 #### Other Changes and Fixes
-- fixed incorrect query filter generation for left join associations for entities with inheritance mapping [(#956)](/linq2db/linq2db/issues/956)
-- fixed exception generated for some cases when joins optimization enabled and table hints used [(#956)](/linq2db/linq2db/issues/956)
-- fixed SQL generation regression for some complex subqueries [(#928)](/linq2db/linq2db/issues/928)
+- fixed incorrect query filter generation for left join associations for entities with inheritance mapping [(956)](/linq2db/linq2db/issues/956)
+- fixed exception generated for some cases when joins optimization enabled and table hints used [(956)](/linq2db/linq2db/issues/956)
+- fixed SQL generation regression for some complex subqueries [(928)](/linq2db/linq2db/issues/928)
 
 ## Extensions
 
@@ -297,6 +297,7 @@ Requesting schema for procedures and functions will wrap it internally in transa
 ## Other Changes and Fixes
 - errors during mapping of data from database to mapping class field on selects will now be wrapped into `LinqToDBException` with details what field failed with original error in `InnerException`
 - fixed issue when selected of `NULL` value using `SelectMany` method could have resulted in `default(T)` value for value types even with cast to T?
+- fixed exception passing binary data over WCF [(925)](/linq2db/linq2db/issues/925)
 
 # Provider-specific changes
 
