@@ -13,7 +13,7 @@ LINQ To DB 2.0 contains a lot of major changes, new features and fixes. Below is
   * [Bulk Copy](#bulk-copy)
   * [Merge](#merge)
   * [Schema Provider](#schema-provider)
-  * [Other Changes and Fixes](#other-changes-and-fixes)
+  * [Other Changes and Fixes](#other-changes-and-fixes-1)
 * [Provider-specific changes](#provider-specific-changes)
   * [DB2](#db2)
   * [Firebird](#firebird)
