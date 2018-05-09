@@ -155,9 +155,9 @@ Configuration.PreferApply = false;
 ```
 
 #### Other Changes and Fixes
-- fixed incorrect query filter generation for left join associations for entities with inheritance mapping (#956)
-- fixed exception generated for some cases when joins optimization enabled and table hints used (#956)
-- fixed SQL generation regression for some complex subqueries (#928)
+- fixed incorrect query filter generation for left join associations for entities with inheritance mapping [(#956)](/linq2db/linq2db/issues/956)
+- fixed exception generated for some cases when joins optimization enabled and table hints used [(#956)](/linq2db/linq2db/issues/956)
+- fixed SQL generation regression for some complex subqueries [(#928)](/linq2db/linq2db/issues/928)
 
 ## Extensions
 
