@@ -119,6 +119,8 @@ fluentBuilder
 
 #### Other Changes and Fixes
 - complex types mapping fixed [(1005)](/linq2db/linq2db/issues/1005)
+- `LoadWith` fixed to properly load derived entities [(994)](/linq2db/linq2db/issues/994)
+- fixed several issues with type conversion in expressions between base and derived types ([1057](/linq2db/linq2db/issues/1057), [1065](/linq2db/linq2db/issues/1065))
 
 ### Dynamic Columns
 
@@ -155,6 +157,7 @@ public class Entity
 
 ### Other Changes and Fixes
 - fixed `MappingSchema` converters were ignored for enums [(1006)](/linq2db/linq2db/issues/1006)
+- fixed issue when adding new metadata reader to `MappingSchema.Default` could result in previously added readers being ignored [(1066)](/linq2db/linq2db/issues/1066)
 
 ## SQL Generation
 
@@ -317,6 +320,7 @@ Requesting schema for procedures and functions will wrap it internally in transa
 - spelling error fixed for `ForeignKeyInfo` [(941)](/linq2db/linq2db/issues/941)
 - enforce server-side evaluation if `Sql.Lower`/`Sql.Upper` functions [(819)](/linq2db/linq2db/issues/819)
 - fixed case when async code could be blocked on synchronous `Connection.Open` call [(1023)](/linq2db/linq2db/issues/1023)
+- fixed support for type casts in `LoadWith` expression [(1069)](/linq2db/linq2db/issues/1069)
 
 # Provider-specific changes
 
