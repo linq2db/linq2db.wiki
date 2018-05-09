@@ -8,7 +8,7 @@ LINQ To DB 2.0 contains a lot of major changes, new features and fixes. Below is
     * [Dynamic Columns](#dynamic-columns)
     * [Calculated Columns](#calculated-columns)
     * [Inheritance Mapping](#inheritance-mapping)
-    * [Other Changes and Fixes](#other-changes-and-fixes-2)
+    * [Other Changes and Fixes](#other-changes-and-fixes-1)
   * [SQL Generation](#sql-generation)
   * [Extensions](#extensions)
   * [Temp Tables API](#temp-tables-api)
