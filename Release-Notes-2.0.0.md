@@ -158,6 +158,7 @@ public class Entity
 ### Other Changes and Fixes
 - fixed `MappingSchema` converters were ignored for enums [(1006)](/linq2db/linq2db/issues/1006)
 - fixed issue when adding new metadata reader to `MappingSchema.Default` could result in previously added readers being ignored [(1066)](/linq2db/linq2db/issues/1066)
+- default `char` mapping will now use `Length = 1` [(1091)](/linq2db/linq2db/issues/1091)
 
 ## SQL Generation
 
@@ -321,6 +322,7 @@ Requesting schema for procedures and functions will wrap it internally in transa
 - enforce server-side evaluation if `Sql.Lower`/`Sql.Upper` functions [(819)](/linq2db/linq2db/issues/819)
 - fixed case when async code could be blocked on synchronous `Connection.Open` call [(1023)](/linq2db/linq2db/issues/1023)
 - fixed support for type casts in `LoadWith` expression [(1069)](/linq2db/linq2db/issues/1069)
+- fixed issue when insert query with sub-query data source will fail on next calls if it has nullable parameter and first call uses `null` for parameter value [(1098)](/linq2db/linq2db/issues/1098)
 
 # Provider-specific changes
 
@@ -352,6 +354,7 @@ FirebirdSqlBuilder.IdentifierQuoteMode = FirebirdIdentifierQuoteMode.None;
 - `BulkCopy` will throw exception if `KeepIdentity = true` option specified as this option is not supported for Firebird. Check [BulkCopy](https://github.com/linq2db/linq2db/wiki/Bulk-Copy) documentation for more details
 - `DropTable` API will check if dropped objects exist before dropping them
 - fixed support of seconds and milliseconds by `Sql.DatePart` function [(967)](/linq2db/linq2db/issues/967)
+- detect and escape identifiers that use reserved words in `FirebirdIdentifierQuoteMode.Auto` mode ([1095](/linq2db/linq2db/issues/1095), [1110](/linq2db/linq2db/issues/1110))
 
 ## Informix
 - Added delimited identifiers support
@@ -371,6 +374,7 @@ Support for [beta](http://www.oracle.com/technetwork/topics/dotnet/downloads/ind
 ### Other changes and fixes
 - `date` literal generation fixes
 - schema provider doesn't return procedures and functions if `GetTables = false` specified [(1068)](/linq2db/linq2db/issues/1068)
+- detect and escape identifiers that use reserved words ([1095](/linq2db/linq2db/issues/1095), [1110](/linq2db/linq2db/issues/1110))
 
 ## PostgreSQL
 
@@ -394,6 +398,8 @@ You will need to use `PostgreSQLVersion.v95` provider version if you don't use v
 
 ### Other changes and fixes
 - improved support for some database types as a part of `BulkCopy` improvements
+- fixed support for following types in `CreateTable` API: `Int16`/`Int64` identity columns, `System.Linq.Binary`, `DataType.VarBinary`, `DataType.NChar(1)`, `char` [(1091)](/linq2db/linq2db/issues/1091)
+- support for interval type mapping to both `NpgsqlTimeSpan` and `NpgsqlInterval` types [(1091)](/linq2db/linq2db/issues/1091)
 
 ## SAP HANA
 
