@@ -7,6 +7,7 @@ LINQ To DB 2.0 contains a lot of major changes, new features and fixes. Below is
     * [Fluent Mapping](#fluent-mapping)
     * [Dynamic Columns](#dynamic-columns)
     * [Calculated Columns](#calculated-columns)
+    * [Inheritance Mapping](#inheritance-mapping)
   * [SQL Generation](#sql-generation)
   * [Extensions](#extensions)
   * [Temp Tables API](#temp-tables-api)
@@ -143,6 +144,9 @@ public class Entity
 }
 ```
 
+### Inheritance Mapping
+- fixed incorrect query filter generation for left join associations for entities with inheritance mapping [(956)](/linq2db/linq2db/issues/956)
+- fixed exception when inherited entity selected into property of base type [(1040)](/linq2db/linq2db/issues/1040)
 
 ## SQL Generation
 
@@ -155,7 +159,6 @@ Configuration.PreferApply = false;
 ```
 
 #### Other Changes and Fixes
-- fixed incorrect query filter generation for left join associations for entities with inheritance mapping [(956)](/linq2db/linq2db/issues/956)
 - fixed exception generated for some cases when joins optimization enabled and table hints used [(956)](/linq2db/linq2db/issues/956)
 - fixed SQL generation regression for some complex subqueries [(928)](/linq2db/linq2db/issues/928)
 - fixed invalid SQL generated for empty select combined with `Take`/`Skip` [(817)](/linq2db/linq2db/issues/817)
@@ -398,6 +401,7 @@ As a part of `KeepIdentity` option review, support for it added to SQL CE provid
 - `MERGE` will use parameters instead of literals for binary data in client-side (IEnumerable) source
 - `MERGE` insert operation will respect `SkipOnInsert` on identity fields when `InsertWhenNotMatched()` without custom setter used and allow database to generate field's value
 - legacy `MERGE` API will not try to update identity columns anymore on update operation anymore
+- fixed `DropTable` method not dropping table in another database [(1030)](/linq2db/linq2db/issues/1030)
 
 # I Use Entity Framework (:feelsbadman:)
 
