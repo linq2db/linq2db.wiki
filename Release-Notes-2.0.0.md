@@ -161,7 +161,7 @@ public class Entity
 
 ### Inheritance Mapping
 - fixed incorrect query filter generation for left join associations for entities with inheritance mapping [(956)](/linq2db/linq2db/issues/956)
-- fixed exception when inherited entity selected into property of base type [(1040)](/linq2db/linq2db/issues/1040)
+- fixed exception when inherited entity selected into property of base type [(1046)](/linq2db/linq2db/issues/1046)
 - `Update`/`Delete`/`Insert`/`InsertOrReplace` extensions will properly recognize inherited values when passed as parameter of base type. Important: entities without inheritance mapping not affected by this change and query generation will use parameter type as before [(1017)](/linq2db/linq2db/issues/1017)
 - `LoadWith` fixed to properly load derived entities [(994)](/linq2db/linq2db/issues/994)
 - fixed several issues with type conversion in expressions between base and derived types ([1057](/linq2db/linq2db/issues/1057), [1065](/linq2db/linq2db/issues/1065))
