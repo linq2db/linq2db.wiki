@@ -200,6 +200,22 @@ db.Table.Where(r => ids.Contains(r.Id));
 db.Table.Where(r => r.Id.In(ids));
 ```
 
+### New *Join extension methods ([1076](/linq2db/linq2db/issues/1076), [1076](/linq2db/linq2db/issues/1088))
+Additional extension methods added to define join using two queryable sources, join predicate expression and result selector.
+Following methods added: `InnerJoin`, `LeftJoin`, `RightJoin`, `FullJoin` and `CrossJoin`.
+
+```cs
+// left outer join
+db.Parent.LeftJoin(
+    db.Child,
+    (p, c) => p.ParentID == c.ParentID,
+    (p, c) => new { ParentID = p.ParentID, ChildID = (int?)c.ChildID });
+// cross join - note that join condition is not applicable here
+db.Parent.LeftJoin(
+    db.Child,
+    (p, c) => new { ParentID = (int?)p.ParentID, ChildID = (int?)c.ChildID });
+```
+
 ### Added missing support for table, schema/owner and database name parameters in some methods
 
 Those optional parameters now available also for following IDataContext extension methods:
