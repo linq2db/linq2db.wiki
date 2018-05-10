@@ -490,8 +490,6 @@ As a part of `KeepIdentity` option review, support for it added to SQL CE provid
 
 ## Sybase
 - `MERGE` insert operation will respect `SkipOnInsert` on identity fields when `InsertWhenNotMatched()` without custom setter used and allow database to generate field's value [(914)](/linq2db/linq2db/issues/914)
-
-### Other changes and fixes
 - requesting procedures and functions from schema provider will throw exception if called from transaction to avoid database corruction due to bug in provider [(792)](/linq2db/linq2db/issues/792)
 
 ## SQLite
