@@ -205,6 +205,40 @@ Those optional parameters now available also for following IDataContext extensio
 - `Update*`
 - `Delete*`
 
+### Parameters creation in extension builders
+
+You can add new query parameters from extension builders [(973)](/linq2db/linq2db/issues/973).
+```cs
+class InWithParametersBuilder : Sql.IExtensionCallBuilder
+{
+    public void Build(Sql.ISqExtensionBuilder builder)
+    {
+        // get extension parameter
+        var values = builder.GetValue<System.Collections.IEnumerable>("values");
+        // tell linq2db that query uses non-static parameters
+        builder.Query.IsParameterDependent = true;
+
+        foreach (var value in values)
+        {
+            // create query parameter
+            var param = new SqlParameter(value?.GetType() ?? typeof(object), "p", value);
+            // add parameter (note that we can add multiple parameters for one placeholder)
+            builder.AddParameter("values", param);
+        }
+    }
+}
+
+public static class Extensions
+{
+    // note that for values we specify comma as parameters delimiter
+    [Sql.Extension("{field} IN ({values, ', '})", IsPredicate = true, BuilderType = typeof(InWithParametersBuilder))]
+    public static bool In<T>(this Sql.ISqlExtension ext, [ExprParameter] T field, params T[] values)
+    {
+        throw new NotImplementedException();
+    }
+}
+```
+
 ### New extensibility points
 
 #### `LinqExtensions.ProcessSourceQueryable` delegate
