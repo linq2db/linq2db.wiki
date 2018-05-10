@@ -44,7 +44,7 @@ List of supported targets now includes:
 - netstandard2.0
 - netcoreapp2.0
 
-Also you can notice that now linq2db nuget package supports all those thargets and you don't need to use linq2db.core package if you want to target .net core projects. This package is now deprecated and will not be updated anymore.
+Also you can notice that now linq2db nuget package supports all those targets and you don't need to use linq2db.core package if you want to target .net core projects. This package is now deprecated and will not be updated anymore.
 
 Who will be affected by this change:
 - People that used deprecated frameworks. They should continue use 1.x version or migrate their projects.
