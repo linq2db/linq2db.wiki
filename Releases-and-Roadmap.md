@@ -11,7 +11,7 @@ Below is the list of some features on our radar for upcoming releases. Also chec
 - [OUTPUT clause support](https://github.com/linq2db/linq2db/issues/869). This feature planned for implementation after CTE
 - Better providers versioning to simplify support of different providers, provider versions and SQL dialects
 
-# Extended Release Notes
+# Release Notes
 
 For detailed release notes on specific version, check links below.
 
