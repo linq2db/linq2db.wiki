@@ -390,6 +390,7 @@ Requesting schema for procedures and functions will wrap it internally in transa
 - fixed issue when insert query with sub-query data source will fail on next calls if it has nullable parameter and first call uses `null` for parameter value [(1098)](/linq2db/linq2db/issues/1098)
 - T4.Models repository was obsolete project and moved to linq2db repo
 - removed use of database object `owner` name from many APIs to reduce confusion with having `owner` and `schema` overrides at the same time, meaning the same concept
+- T4 templates support in .NET Core projects [(1067)](/linq2db/linq2db/issues/1067)
 
 # Provider-specific changes
 
@@ -426,7 +427,6 @@ FirebirdSqlBuilder.IdentifierQuoteMode = FirebirdIdentifierQuoteMode.None;
 - `DropTable` API will check if dropped objects exist before dropping them [(1120)](/linq2db/linq2db/issues/1120)
 - fixed support of seconds and milliseconds by `Sql.DatePart` function [(967)](/linq2db/linq2db/issues/967)
 - detect and escape identifiers that use reserved words in `FirebirdIdentifierQuoteMode.Auto` mode ([1095](/linq2db/linq2db/issues/1095), [1110](/linq2db/linq2db/issues/1110))
-- T4 templates support in .NET Core projects [(1067)](/linq2db/linq2db/issues/1067)
 - `CreateTable`/`DropTable`/`TruncateTable` will respect identifier quotation mode during query generation [(1120)](/linq2db/linq2db/issues/1120)
 - `FirebirdDataProvider` and `FirebirdSqlOptimizer` classes made public to help users override default implementation [(1000)](/linq2db/linq2db/issues/1000)
 
