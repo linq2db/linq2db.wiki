@@ -113,6 +113,9 @@ ms.EntityDescriptorCreatedCallback = (mappingSchema, entityDescriptor) =>
 ### Fluent Mapping
 
 #### Custom join predicate exression support for associations
+
+[961](/linq2db/linq2db/issues/961)
+
 ```cs
 fluentBuilder
     .Entity<Entity>()
@@ -351,7 +354,7 @@ Requesting schema for procedures and functions will wrap it internally in transa
 
 ### Default identifier quotation mode change
 
-Default identifier quotation mode changed from `FirebirdIdentifierQuoteMode.None` to `FirebirdIdentifierQuoteMode.Auto`.
+Default identifier quotation mode changed from `FirebirdIdentifierQuoteMode.None` to `FirebirdIdentifierQuoteMode.Auto` [(1120)](/linq2db/linq2db/issues/1120).
 
 Normally it shouldn't affect anybody, as `Auto` mode will quote only invalid and reserved identifiers and they will not work anyway in `None` mode.
 
