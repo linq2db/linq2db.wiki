@@ -18,6 +18,7 @@
   * [Access](#access)
   * [DB2](#db2)
   * [Firebird](#firebird)
+  * [Informix](#informix)
   * [MySQL and MariaDB](#mysql-and-mariadb)
   * [Oracle](#oracle)
   * [PostgreSQL](#postgresql)
