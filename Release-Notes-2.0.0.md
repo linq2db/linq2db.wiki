@@ -48,6 +48,9 @@ Who will be affected by this change:
 - Users of linq2db.core package. They should update their nuget references to use linq2db package.
 
 ### Default enumeration mapping behavior changes for text columns
+
+[1006](/linq2db/linq2db/issues/1006), [1071](/linq2db/linq2db/issues/1071)
+
 Starting from version 2.0, LINQ To DB will use ToString() method to create database value for enums, mapped to text column. Prior versions used numeric representation of enumeration value, converted to string.
 
 How to find out if I'm affected by this change?
