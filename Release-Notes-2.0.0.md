@@ -502,6 +502,7 @@ As a part of `KeepIdentity` option review, support for it added to SQL CE provid
 - legacy `MERGE` API will not try to update identity columns anymore on update operation anymore [(1007)](/linq2db/linq2db/issues/1007)
 - fixed `DropTable` method not dropping table in another database [(1030)](/linq2db/linq2db/issues/1030)
 - fixed DateTime literal generation [(1107)](/linq2db/linq2db/issues/1107)
+- fixed incompatibility between `BulkCopy` and `RetryingDbConnection` [(1035)](/linq2db/linq2db/issues/1035)
 
 # Changes for developers
 - Query AST was refactored. See `SelectQuery` class ([936](/linq2db/linq2db/issues/936), [938](/linq2db/linq2db/issues/938))
