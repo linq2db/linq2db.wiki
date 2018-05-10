@@ -82,7 +82,7 @@ public enum BadEnum
 }
 ```
 
-We want to say that it is generally bad idea to have no explicit enumeration field mappings as you depend on library behavior which could change and change to enumeration (adding/removing/reordering fields) could lead to mapped value change.
+We want to say that it is generally bad idea to have no explicit enumeration field mappings as you depend on library behavior, which could change, and changes to enumeration (adding/removing/reordering fields) could lead to mapped value change.
 
 #### I'm affected. What should I do?
 First of all you can re-enable old behavior using following configuration flag:
