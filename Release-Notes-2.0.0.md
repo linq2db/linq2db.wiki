@@ -414,7 +414,7 @@ Default identifier quotation mode changed from `FirebirdIdentifierQuoteMode.None
 
 Normally it shouldn't affect anybody, as `Auto` mode will quote only invalid and reserved identifiers and they will not work anyway in `None` mode.
 
-Still, technically it could be a case for people who used quoted identifier in mappings. This is not something you should do, as mapping should contain raw identifers and quotation should be handled by LINQ To DB. Still if you did that we want to hear why you need to do it and how we can improve LINQ To DB in this area.
+Still, technically it could be a case for people who used quoted identifier in mappings. This is not something you should do, as mapping should contain raw identifers and quotation should be handled by LINQ To DB. If you did that we want to hear why you need to do it and how we can improve LINQ To DB in this area.
 
 If you are affected by this change, just restore old quotation mode using following code:
 ```cs
