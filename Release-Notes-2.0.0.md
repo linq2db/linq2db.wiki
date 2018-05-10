@@ -201,7 +201,7 @@ db.Table.Where(r => ids.Contains(r.Id));
 db.Table.Where(r => r.Id.In(ids));
 ```
 
-### New *Join extension methods ([1076](/linq2db/linq2db/issues/1076), [1076](/linq2db/linq2db/issues/1088))
+### New *Join extension methods ([1076](/linq2db/linq2db/issues/1076), [1088](/linq2db/linq2db/issues/1088))
 Additional extension methods added to define join using two queryable sources, join predicate expression and result selector.
 Following methods added: `InnerJoin`, `LeftJoin`, `RightJoin`, `FullJoin` and `CrossJoin`.
 
