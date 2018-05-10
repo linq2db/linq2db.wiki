@@ -383,7 +383,7 @@ Requesting schema for procedures and functions will wrap it internally in transa
 - errors during mapping of data from database to mapping class field on selects will now be wrapped into `LinqToDBException` with details what field failed with original error in `InnerException` [(1065)](/linq2db/linq2db/issues/1065)
 - fixed issue when selected of `NULL` value using `SelectMany` method could have resulted in `default(T)` value for value types even with cast to T? [(1012)](/linq2db/linq2db/issues/1012)
 - fixed exception passing binary data over WCF [(925)](/linq2db/linq2db/issues/925)
-- spelling error fixed for `ForeignKeyInfo` [(941)](/linq2db/linq2db/issues/941)
+- spelling error fixed for `SchemaProvider.ForeignKeyInfo` [(941)](/linq2db/linq2db/issues/941)
 - enforce server-side evaluation if `Sql.Lower`/`Sql.Upper` functions [(819)](/linq2db/linq2db/issues/819)
 - fixed case when async code could be blocked on synchronous `Connection.Open` call [(1023)](/linq2db/linq2db/issues/1023)
 - fixed support for type casts in `LoadWith` expression [(1069)](/linq2db/linq2db/issues/1069)
