@@ -129,13 +129,16 @@ fluentBuilder
 
 ### Dynamic Columns
 
+[507](/linq2db/linq2db/issues/507), [744](/linq2db/linq2db/issues/744), [964](/linq2db/linq2db/issues/964),[1083](/linq2db/linq2db/issues/1083)
+
 This new feature will allow you to use dynamic columns in your queries. Check [this](https://github.com/linq2db/linq2db/pull/964) PR for more details.
 
 Note that column name is not limited to constant string and could be e.g. passed through parameter.
 
 ### Calculated Columns
 
-You can use expressions to define calculated columns using `IsColumn` property of `ExpressionMethodAttribute` attribute.
+You can use expressions to define calculated columns using `IsColumn` property of `ExpressionMethodAttribute` attribute [(1004)](/linq2db/linq2db/issues/1004).
+
 ```cs
 [Table]
 public class Entity
@@ -243,7 +246,7 @@ public static class Extensions
 
 #### `LinqExtensions.ProcessSourceQueryable` delegate
 
-You can use it to preprocess IQueryable sources, passed to other APIs.
+You can use it to preprocess IQueryable sources, passed to other APIs [(1116)](/linq2db/linq2db/issues/1116).
 
 E.g. it is used by our other project [https://github.com/linq2db/linq2db.EntityFrameworkCore](https://github.com/linq2db/linq2db.EntityFrameworkCore) to replace `EntityFramework` queryable provider with `LINQ To DB` provider.
 
@@ -415,6 +418,8 @@ FirebirdSqlBuilder.IdentifierQuoteMode = FirebirdIdentifierQuoteMode.None;
 
 ### Procedures and functions support by schema provider
 
+[991](/linq2db/linq2db/issues/991)
+
 Schema provider for MySQL/MariaDB was updated to return procedures and functions. Requesting procedures and functions from transaction will throw exception as schema provider need to wrap in internally into transaction to avoid procedure execution due to bug in provider [(792)](/linq2db/linq2db/issues/792)
 
 ## Oracle
@@ -432,6 +437,8 @@ Support for [beta](http://www.oracle.com/technetwork/topics/dotnet/downloads/ind
 
 ### Native bulk copy support
 
+[935](/linq2db/linq2db/issues/935)
+
 Version 2.0 adds support for native bulk copy method. It is available through existing `BulkCopy` LINQ To DB API by specifying `BulkCopyOptions.BulkCopyType = BulkCopyType.ProviderSpecific`.
 It is a high-level wrapper over [`COPY`](https://www.postgresql.org/docs/current/static/sql-copy.html) command.
 
@@ -444,7 +451,7 @@ You can read about type requirements more in out new article about `BulkCopy` AP
 Implementation supports `COPY` API from both npgsql 3.x and npgsql 4.x (4.0 brings breaking changes to API).
 
 ### Upsert support
-`InsertOrUpdate` API will use `INSERT ON CONFLICT UPDATE` statement for PostgreSQL 9.5+ instead of several statements on previous versions.
+`InsertOrUpdate` API will use `INSERT ON CONFLICT UPDATE` statement for PostgreSQL 9.5+ instead of several statements on previous versions [(948)](/linq2db/linq2db/issues/948).
 
 You will need to use `PostgreSQLVersion.v95` provider version if you don't use version autodetect.
 
@@ -456,14 +463,14 @@ You will need to use `PostgreSQLVersion.v95` provider version if you don't use v
 ## SAP HANA
 
 ### `BulkCopy` `KeepIdentity` option support
-As a part of `KeepIdentity` option review, support for it added to SAP HANA provider. Check [documentation](https://github.com/linq2db/linq2db/wiki/Bulk-Copy) for more details.
+As a part of `KeepIdentity` option review, support for it added to SAP HANA provider. Check [documentation](https://github.com/linq2db/linq2db/wiki/Bulk-Copy) for more details [(1037)](/linq2db/linq2db/issues/1037).
 
 Note that this option requires support from provider, so make sure you use recent provider version with `enum HanaBulkCopyOptions` having `KeepIdentity` field and not all versions had it. Otherwise `BulkCopy` will throw exception.
 
 ## SQL CE
 
 ### `BulkCopy` `KeepIdentity` option support
-As a part of `KeepIdentity` option review, support for it added to SQL CE provider. Check [documentation](https://github.com/linq2db/linq2db/wiki/Bulk-Copy) for more details.
+As a part of `KeepIdentity` option review, support for it added to SQL CE provider. Check [documentation](https://github.com/linq2db/linq2db/wiki/Bulk-Copy) for more details [(1037)](/linq2db/linq2db/issues/1037).
 
 ## Sybase
 - `MERGE` insert operation will respect `SkipOnInsert` on identity fields when `InsertWhenNotMatched()` without custom setter used and allow database to generate field's value
