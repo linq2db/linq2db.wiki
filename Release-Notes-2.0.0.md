@@ -24,6 +24,9 @@
   * [PostgreSQL](#postgresql)
   * [SAP HANA](#sap-hana)
   * [SQL CE](#sql-ce)
+  * [Sybase/SAP ASE](#sybase)
+  * [SQLite](#sqlite)
+  * [SQL Server](#sql-server)
 * [Changes for developers](#changes-for-developers)
 * [I Use Entity Framework](#i-use-entity-framework-feelsbadman)
 
