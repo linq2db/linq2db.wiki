@@ -107,7 +107,8 @@ ms.EntityDescriptorCreatedCallback = (mappingSchema, entityDescriptor) =>
     entityDescriptor.TableName = entityDescriptor.TableName.ToSnakeCase();
     foreach (var entityDescriptorColumn in entityDescriptor.Columns)
     {
-        entityDescriptorColumn.ColumnName = entityDescriptorColumn.ColumnName.ToSnakeCase();
+        entityDescriptorColumn.ColumnName
+            = entityDescriptorColumn.ColumnName.ToSnakeCase();
     }
 };
 ```
