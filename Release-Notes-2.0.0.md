@@ -1,5 +1,3 @@
-LINQ To DB 2.0 contains a lot of major changes, new features and fixes. Below is the list of most important changes.
-
 * [General Changes](#general-changes)
   * [Breaking Changes](#breaking-changes)
   * [Mapping](#mapping)
