@@ -437,7 +437,7 @@ FirebirdSqlBuilder.IdentifierQuoteMode = FirebirdIdentifierQuoteMode.None;
 
 ### Procedures and functions support by schema provider
 
-Schema provider for MySQL/MariaDB was updated to return procedures and functions [(991)](/linq2db/linq2db/issues/991). Requesting procedures and functions from transaction will throw exception as schema provider need to wrap in internally into transaction to avoid procedure execution due to bug in provider [(792)](/linq2db/linq2db/issues/792)
+Schema provider for MySQL/MariaDB was updated to return procedures and functions [(991)](/linq2db/linq2db/issues/991). Requesting procedures and functions from transaction will throw exception because schema provider need to wrap it internally into transaction to avoid procedure execution due to bug in provider [(792)](/linq2db/linq2db/issues/792)
 
 ## Oracle
 
