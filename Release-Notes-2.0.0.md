@@ -457,7 +457,7 @@ Support for [beta](http://www.oracle.com/technetwork/topics/dotnet/downloads/ind
 Version 2.0 adds support for native bulk copy method [(935)](/linq2db/linq2db/issues/935). It is available through existing `BulkCopy` LINQ To DB API by specifying `BulkCopyOptions.BulkCopyType = BulkCopyType.ProviderSpecific`.
 It is a high-level wrapper over [`COPY`](https://www.postgresql.org/docs/current/static/sql-copy.html) command.
 
-Note that if you already used this mode for your bulk copy operations it could be a breaking change because now it will switch to COPY instead of silent fallback to `BulkCopyType.MultipleRows` in previous versions.
+Note that if you already used this mode for your bulk copy operations it could be a breaking change because now it will use COPY instead of silent fallback to `BulkCopyType.MultipleRows` in previous versions.
 
 Why it could be a breaking change? Because `COPY` command (we use `BINARY` mode) demands that proper column types specified and will fail if types doesn't match. You will need to add type information to your mappings or switch to other copy method.
 
