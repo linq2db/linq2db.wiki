@@ -479,14 +479,14 @@ You will need to use `PostgreSQLVersion.v95` provider version if you don't use v
 
 ### `BulkCopy` `KeepIdentity` option support
 
-As a part of `KeepIdentity` option review, support for it added to SAP HANA provider. Check [documentation](https://github.com/linq2db/linq2db/wiki/Bulk-Copy) for more details [(1037)](/linq2db/linq2db/issues/1037).
+As a part of `KeepIdentity` option review, support for it added to SAP HANA provider. Check [documentation](https://github.com/linq2db/linq2db/wiki/Bulk-Copy#keepidentity-option-default--false) for more details [(1037)](/linq2db/linq2db/issues/1037).
 
 Note that this option requires support from provider, so make sure you use recent provider version with `enum HanaBulkCopyOptions` having `KeepIdentity` field and not all versions had it. Otherwise `BulkCopy` will throw exception.
 
 ## SQL CE
 
 ### `BulkCopy` `KeepIdentity` option support
-As a part of `KeepIdentity` option review, support for it added to SQL CE provider. Check [documentation](https://github.com/linq2db/linq2db/wiki/Bulk-Copy) for more details [(1037)](/linq2db/linq2db/issues/1037).
+As a part of `KeepIdentity` option review, support for it added to SQL CE provider. Check [documentation](https://github.com/linq2db/linq2db/wiki/Bulk-Copy#keepidentity-option-default--false) for more details [(1037)](/linq2db/linq2db/issues/1037).
 
 ## Sybase
 - `MERGE` insert operation will respect `SkipOnInsert` on identity fields when `InsertWhenNotMatched()` without custom setter used and allow database to generate field's value [(914)](/linq2db/linq2db/issues/914)
