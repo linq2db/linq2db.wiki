@@ -60,7 +60,8 @@ You are affected if you have text columns mapped to enumeration without explicit
 
 See following example:
 ```cs
-// enums like that are not affected, because they have explicit mappings from enum fields to database values
+// enums like that are not affected, because they
+// have explicit mappings from enum fields to database values
 public enum GoodEnum
 {
     [MapValue("1")]
