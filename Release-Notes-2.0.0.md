@@ -183,7 +183,7 @@ Configuration.PreferApply = false;
 ```
 
 #### Other Changes and Fixes
-- fixed exception generated for some cases when joins optimization enabled and table hints used [(956)](/linq2db/linq2db/issues/956)
+- fixed exception generated for some cases when joins optimization enabled and table hints used [(949)](/linq2db/linq2db/issues/949)
 - fixed SQL generation regression for some complex subqueries [(928)](/linq2db/linq2db/issues/928)
 - fixed invalid SQL generated for empty select combined with `Take`/`Skip` [(817)](/linq2db/linq2db/issues/817)
 - fixed issue when joined subquery condition were moved to outer query condition [(922)](/linq2db/linq2db/issues/922)
