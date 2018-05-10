@@ -15,6 +15,7 @@
   * [Schema Provider](#schema-provider)
   * [Other Changes and Fixes](#other-changes-and-fixes-4)
 * [Provider-specific changes](#provider-specific-changes)
+  * [Access](#access)
   * [DB2](#db2)
   * [Firebird](#firebird)
   * [MySQL and MariaDB](#mysql-and-mariadb)
