@@ -49,9 +49,7 @@ Who will be affected by this change:
 
 ### Default enumeration mapping behavior changes for text columns
 
-[1006](/linq2db/linq2db/issues/1006), [1071](/linq2db/linq2db/issues/1071)
-
-Starting from version 2.0, LINQ To DB will use ToString() method to create database value for enums, mapped to text column. Prior versions used numeric representation of enumeration value, converted to string.
+Starting from version 2.0, LINQ To DB will use ToString() method to create database value for enums, mapped to text column ([1006](/linq2db/linq2db/issues/1006), [1071](/linq2db/linq2db/issues/1071)). Prior versions used numeric representation of enumeration value, converted to string.
 
 How to find out if I'm affected by this change?
 
@@ -94,7 +92,7 @@ But we recommend to add explicit mappings to your enumeration.
 
 ### `MappingSchema.EntityDescriptorCreatedCallback`
 
-This new callback could be used to modify entity mapping descriptor after creation.
+This new callback could be used to modify entity mapping descriptor after creation [(1074)](/linq2db/linq2db/issues/1074).
 
 E.g. you can use it to change columns name notation to snake-case.
 ```cs
@@ -129,9 +127,7 @@ fluentBuilder
 
 ### Dynamic Columns
 
-[507](/linq2db/linq2db/issues/507), [744](/linq2db/linq2db/issues/744), [964](/linq2db/linq2db/issues/964),[1083](/linq2db/linq2db/issues/1083)
-
-This new feature will allow you to use dynamic columns in your queries. Check [this](https://github.com/linq2db/linq2db/pull/964) PR for more details.
+This new feature will allow you to use dynamic columns in your queries ([507](/linq2db/linq2db/issues/507), [744](/linq2db/linq2db/issues/744), [964](/linq2db/linq2db/issues/964),[1083](/linq2db/linq2db/issues/1083)). Check [this](https://github.com/linq2db/linq2db/pull/964) PR for more details.
 
 Note that column name is not limited to constant string and could be e.g. passed through parameter.
 
@@ -210,6 +206,7 @@ db.Parent.LeftJoin(
     db.Child,
     (p, c) => p.ParentID == c.ParentID,
     (p, c) => new { ParentID = p.ParentID, ChildID = (int?)c.ChildID });
+
 // cross join - note that join condition is not applicable here
 db.Parent.LeftJoin(
     db.Child,
@@ -272,7 +269,8 @@ You can override implementation of `LINQ To DB` async methods using this interfa
 
 #### `IEntityServices.OnEntityCreated` delegate
 
-This delegate will be called after entity instantiation for contexts that implement `IEntityServices` interface. It allows you to preprocess or even replace created entity. `LINQ To DB` already implements this interface for default contexts: `DataContext`, `DataConnection` and `RemoteDataContextBase` classes.
+This delegate will be called after entity instantiation for contexts that implement `IEntityServices` interface [(1112)](/linq2db/linq2db/issues/1112). It allows you to pre-process or even replace created entity. `LINQ To DB` already implements this interface for default contexts: `DataContext`, `DataConnection` and `RemoteDataContextBase` classes.
+
 ```cs
 using (var db = new DataConnection())
 {
@@ -291,7 +289,7 @@ using (var db = new DataConnection())
 
 #### `DataContext.OnTraceConnection` callback
 
-Added trace callback for `DataContext` class similar to one that already exist on `DataConnection` class.
+Added trace callback for `DataContext` class similar to one that already exist on `DataConnection` class [(1131)](/linq2db/linq2db/issues/1131).
 
 ## Temp Tables API
 
@@ -334,7 +332,7 @@ New [wiki page](https://github.com/linq2db/linq2db/wiki/Bulk-Copy) created for `
 
 ### KeepIdentity option
 
-`KeepIdentity` option were documented and existing implementations tested/fixed to follow it.
+`KeepIdentity` option were documented and existing implementations tested/fixed to follow it [(1037)](/linq2db/linq2db/issues/1037).
 
 Setting this option to `true` for `RowByRow` copy mode was never supported and if you have it set to true - starting from version 2.0 it will start throwing exception instead of silently ignore it. Check copy mode support table to see what mode actually used for your provider, as `BulkCopy` will downgrade copy mode, if requested one is not supported by provider.
 
@@ -377,8 +375,8 @@ db.Persons.Merge()
 Requesting schema for procedures and functions will wrap it internally in transaction with rollback, when called without transaction. This is done to avoid situations when some providers execute (sic!) procedures instead of just returning their schema. Taking into account such bugs it is recommended to never wrap schema provider calls into transaction and let `LINQ To DB` handle it.
 
 ## Other Changes and Fixes
-- errors during mapping of data from database to mapping class field on selects will now be wrapped into `LinqToDBException` with details what field failed with original error in `InnerException`
-- fixed issue when selected of `NULL` value using `SelectMany` method could have resulted in `default(T)` value for value types even with cast to T?
+- errors during mapping of data from database to mapping class field on selects will now be wrapped into `LinqToDBException` with details what field failed with original error in `InnerException` [(1065)](/linq2db/linq2db/issues/1065)
+- fixed issue when selected of `NULL` value using `SelectMany` method could have resulted in `default(T)` value for value types even with cast to T? [(1012)](/linq2db/linq2db/issues/1012)
 - fixed exception passing binary data over WCF [(925)](/linq2db/linq2db/issues/925)
 - spelling error fixed for `ForeignKeyInfo` [(941)](/linq2db/linq2db/issues/941)
 - enforce server-side evaluation if `Sql.Lower`/`Sql.Upper` functions [(819)](/linq2db/linq2db/issues/819)
@@ -419,8 +417,8 @@ FirebirdSqlBuilder.IdentifierQuoteMode = FirebirdIdentifierQuoteMode.None;
 ```
 
 ### Other changes and fixes
-- `BulkCopy` will throw exception if `KeepIdentity = true` option specified as this option is not supported for Firebird. Check [BulkCopy](https://github.com/linq2db/linq2db/wiki/Bulk-Copy) documentation for more details
-- `DropTable` API will check if dropped objects exist before dropping them
+- `BulkCopy` will throw exception if `KeepIdentity = true` option specified as this option is not supported for Firebird [(1037)](/linq2db/linq2db/issues/1037). Check [BulkCopy](https://github.com/linq2db/linq2db/wiki/Bulk-Copy) documentation for more details
+- `DropTable` API will check if dropped objects exist before dropping them [(1120)](/linq2db/linq2db/issues/1120)
 - fixed support of seconds and milliseconds by `Sql.DatePart` function [(967)](/linq2db/linq2db/issues/967)
 - detect and escape identifiers that use reserved words in `FirebirdIdentifierQuoteMode.Auto` mode ([1095](/linq2db/linq2db/issues/1095), [1110](/linq2db/linq2db/issues/1110))
 - T4 templates support in .NET Core projects [(1067)](/linq2db/linq2db/issues/1067)
@@ -434,9 +432,7 @@ FirebirdSqlBuilder.IdentifierQuoteMode = FirebirdIdentifierQuoteMode.None;
 
 ### Procedures and functions support by schema provider
 
-[991](/linq2db/linq2db/issues/991)
-
-Schema provider for MySQL/MariaDB was updated to return procedures and functions. Requesting procedures and functions from transaction will throw exception as schema provider need to wrap in internally into transaction to avoid procedure execution due to bug in provider [(792)](/linq2db/linq2db/issues/792)
+Schema provider for MySQL/MariaDB was updated to return procedures and functions [(991)](/linq2db/linq2db/issues/991). Requesting procedures and functions from transaction will throw exception as schema provider need to wrap in internally into transaction to avoid procedure execution due to bug in provider [(792)](/linq2db/linq2db/issues/792)
 
 ## Oracle
 
@@ -445,7 +441,7 @@ Schema provider for MySQL/MariaDB was updated to return procedures and functions
 Support for [beta](http://www.oracle.com/technetwork/topics/dotnet/downloads/index.html) version of .NET Core provider added.
 
 ### Other changes and fixes
-- `date` literal generation fixes
+- `date` literal generation fixes [(969)](/linq2db/linq2db/issues/969)
 - schema provider doesn't return procedures and functions if `GetTables = false` specified [(1068)](/linq2db/linq2db/issues/1068)
 - detect and escape identifiers that use reserved words ([1095](/linq2db/linq2db/issues/1095), [1110](/linq2db/linq2db/issues/1110))
 
@@ -453,9 +449,7 @@ Support for [beta](http://www.oracle.com/technetwork/topics/dotnet/downloads/ind
 
 ### Native bulk copy support
 
-[935](/linq2db/linq2db/issues/935)
-
-Version 2.0 adds support for native bulk copy method. It is available through existing `BulkCopy` LINQ To DB API by specifying `BulkCopyOptions.BulkCopyType = BulkCopyType.ProviderSpecific`.
+Version 2.0 adds support for native bulk copy method [(935)](/linq2db/linq2db/issues/935). It is available through existing `BulkCopy` LINQ To DB API by specifying `BulkCopyOptions.BulkCopyType = BulkCopyType.ProviderSpecific`.
 It is a high-level wrapper over [`COPY`](https://www.postgresql.org/docs/current/static/sql-copy.html) command.
 
 Note that if you already used this mode for your bulk copy operations it could be a breaking change because now it will switch to COPY instead of silent fallback to `BulkCopyType.MultipleRows` in previous versions.
@@ -472,13 +466,14 @@ Implementation supports `COPY` API from both npgsql 3.x and npgsql 4.x (4.0 brin
 You will need to use `PostgreSQLVersion.v95` provider version if you don't use version autodetect.
 
 ### Other changes and fixes
-- improved support for some database types as a part of `BulkCopy` improvements
+- improved support for some database types as a part of `BulkCopy` improvements [(1091)](/linq2db/linq2db/issues/1091)
 - fixed support for following types in `CreateTable` API: `Int16`/`Int64` identity columns, `System.Linq.Binary`, `DataType.VarBinary`, `DataType.NChar(1)`, `char` [(1091)](/linq2db/linq2db/issues/1091)
 - support for interval type mapping to both `NpgsqlTimeSpan` and `NpgsqlInterval` types [(1091)](/linq2db/linq2db/issues/1091)
 
 ## SAP HANA
 
 ### `BulkCopy` `KeepIdentity` option support
+
 As a part of `KeepIdentity` option review, support for it added to SAP HANA provider. Check [documentation](https://github.com/linq2db/linq2db/wiki/Bulk-Copy) for more details [(1037)](/linq2db/linq2db/issues/1037).
 
 Note that this option requires support from provider, so make sure you use recent provider version with `enum HanaBulkCopyOptions` having `KeepIdentity` field and not all versions had it. Otherwise `BulkCopy` will throw exception.
@@ -489,19 +484,19 @@ Note that this option requires support from provider, so make sure you use recen
 As a part of `KeepIdentity` option review, support for it added to SQL CE provider. Check [documentation](https://github.com/linq2db/linq2db/wiki/Bulk-Copy) for more details [(1037)](/linq2db/linq2db/issues/1037).
 
 ## Sybase
-- `MERGE` insert operation will respect `SkipOnInsert` on identity fields when `InsertWhenNotMatched()` without custom setter used and allow database to generate field's value
+- `MERGE` insert operation will respect `SkipOnInsert` on identity fields when `InsertWhenNotMatched()` without custom setter used and allow database to generate field's value [(914)](/linq2db/linq2db/issues/914)
 
 ### Other changes and fixes
 - requesting procedures and functions from schema provider will throw exception if called from transaction to avoid database corruction due to bug in provider [(792)](/linq2db/linq2db/issues/792)
 
 ## SQLite
-- `DateTime.AddDays()` method to `SQL` conversion fixed
+- `DateTime.AddDays()` method to `SQL` conversion fixed [(998)](/linq2db/linq2db/issues/998)
 
 ## SQL Server
-- `varchar`/`nvarchar` parameters will use 8000/4000 as length to improve query plans caching
+- `varchar`/`nvarchar` parameters will use 8000/4000 as length to improve query plans caching [(989)](/linq2db/linq2db/issues/989)
 - `MERGE` will use parameters instead of literals for binary data in client-side (IEnumerable) source
-- `MERGE` insert operation will respect `SkipOnInsert` on identity fields when `InsertWhenNotMatched()` without custom setter used and allow database to generate field's value
-- legacy `MERGE` API will not try to update identity columns anymore on update operation anymore
+- `MERGE` insert operation will respect `SkipOnInsert` on identity fields when `InsertWhenNotMatched()` without custom setter used and allow database to generate field's value [(914)](/linq2db/linq2db/issues/914)
+- legacy `MERGE` API will not try to update identity columns anymore on update operation anymore [(1007)](/linq2db/linq2db/issues/1007)
 - fixed `DropTable` method not dropping table in another database [(1030)](/linq2db/linq2db/issues/1030)
 - fixed DateTime literal generation [(1107)](/linq2db/linq2db/issues/1107)
 
