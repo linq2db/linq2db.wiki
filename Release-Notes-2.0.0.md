@@ -372,7 +372,7 @@ db.Persons.Merge()
 ```
 
 ### Other Changes and Fixes
-- `CROSS JOIN` and `SelectMany` support in source query [(956)](/linq2db/linq2db/issues/896)
+- `CROSS JOIN` and `SelectMany` support in source query [(896)](/linq2db/linq2db/issues/896)
 - `Merge` call will not be available anymore if you didn't specified any operations yet
 
 ## Schema Provider
