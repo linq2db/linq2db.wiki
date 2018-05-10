@@ -24,6 +24,7 @@ LINQ To DB 2.0 contains a lot of major changes, new features and fixes. Below is
   * [PostgreSQL](#postgresql)
   * [SAP HANA](#sap-hana)
   * [SQL CE](#sql-ce)
+* [Changes for developers](#changes-for-developers)
 * [I Use Entity Framework](#i-use-entity-framework-feelsbadman)
 
 # General changes
@@ -325,6 +326,8 @@ Requesting schema for procedures and functions will wrap it internally in transa
 - fixed case when async code could be blocked on synchronous `Connection.Open` call [(1023)](/linq2db/linq2db/issues/1023)
 - fixed support for type casts in `LoadWith` expression [(1069)](/linq2db/linq2db/issues/1069)
 - fixed issue when insert query with sub-query data source will fail on next calls if it has nullable parameter and first call uses `null` for parameter value [(1098)](/linq2db/linq2db/issues/1098)
+- T4.Models repository was obsolete project and moved to linq2db repo
+- removed use of database object `owner` name from many APIs to reduce confusion with having `owner` and `schema` overrides at the same time, meaning the same concept
 
 # Provider-specific changes
 
@@ -363,6 +366,7 @@ FirebirdSqlBuilder.IdentifierQuoteMode = FirebirdIdentifierQuoteMode.None;
 - detect and escape identifiers that use reserved words in `FirebirdIdentifierQuoteMode.Auto` mode ([1095](/linq2db/linq2db/issues/1095), [1110](/linq2db/linq2db/issues/1110))
 - T4 templates support in .NET Core projects [(1067)](/linq2db/linq2db/issues/1067)
 - `CreateTable`/`DropTable`/`TruncateTable` will respect identifier quotation mode during query generation [(1120)](/linq2db/linq2db/issues/1120)
+- `FirebirdDataProvider` and `FirebirdSqlOptimizer` classes made public to help users override default implementation [(1000)](/linq2db/linq2db/issues/1000)
 
 ## Informix
 - Added delimited identifiers support
@@ -437,6 +441,12 @@ As a part of `KeepIdentity` option review, support for it added to SQL CE provid
 - legacy `MERGE` API will not try to update identity columns anymore on update operation anymore
 - fixed `DropTable` method not dropping table in another database [(1030)](/linq2db/linq2db/issues/1030)
 - fixed DateTime literal generation [(1107)](/linq2db/linq2db/issues/1107)
+
+# Changes for developers
+- Query AST was refactored. See `SelectQuery` class ([936](/linq2db/linq2db/issues/936), [938](/linq2db/linq2db/issues/938))
+- Tests configuration changed format and use *DataProviders.json files instead of *DataPRoviders.txt. [More details] (/linq2db/linq2db/blob/master/CONTRIBUTING.md#configure-data-providers-for-tests)
+- Project migrated to support latest C# version
+- You can use new `ActiveIssueAttribute` to mark tests for non-fixed issues. This will allow to merge test-only PRs immediately
 
 # I Use Entity Framework (:feelsbadman:)
 
