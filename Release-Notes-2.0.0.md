@@ -134,8 +134,6 @@ fluentBuilder
 
 This new feature will allow you to use dynamic columns in your queries ([507](/linq2db/linq2db/issues/507), [744](/linq2db/linq2db/issues/744), [964](/linq2db/linq2db/issues/964),[1083](/linq2db/linq2db/issues/1083)). Check [this](https://github.com/linq2db/linq2db/pull/964) PR for more details.
 
-Note that column name is not limited to constant string and could be e.g. passed through parameter.
-
 ### Calculated Columns
 
 You can use expressions to define calculated columns using `IsColumn` property of `ExpressionMethodAttribute` attribute [(1004)](/linq2db/linq2db/issues/1004).
