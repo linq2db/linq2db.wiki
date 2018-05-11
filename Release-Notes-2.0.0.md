@@ -213,7 +213,7 @@ db.Parent.LeftJoin(
     (p, c) => new { ParentID = p.ParentID, ChildID = (int?)c.ChildID });
 
 // cross join - note that join condition is not applicable here
-db.Parent.LeftJoin(
+db.Parent.CrossJoin(
     db.Child,
     (p, c) => new { ParentID = (int?)p.ParentID, ChildID = (int?)c.ChildID });
 ```
