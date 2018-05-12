@@ -163,13 +163,13 @@ public class Entity
 - `Update`/`Delete`/`Insert`/`InsertOrReplace` extensions will properly recognize inherited values when passed as parameter of base type. Important: entities without inheritance mapping not affected by this change and query generation will use parameter type as before [(1017)](/linq2db/linq2db/issues/1017)
 - `LoadWith` fixed to properly load derived entities [(994)](/linq2db/linq2db/issues/994)
 - fixed several issues with type conversion in expressions between base and derived types ([1057](/linq2db/linq2db/issues/1057), [1065](/linq2db/linq2db/issues/1065))
+- fixed exception when `LoadWith` called for nullable reference to entity with inheritance mapping [(996)](/linq2db/linq2db/issues/996)
 
 ### Other Changes and Fixes
 - fixed `MappingSchema` converters were ignored for enums [(1006)](/linq2db/linq2db/issues/1006)
 - fixed issue when adding new metadata reader to `MappingSchema.Default` could result in previously added readers being ignored [(1066)](/linq2db/linq2db/issues/1066)
 - default `char` mapping will now use `Length = 1` [(1091)](/linq2db/linq2db/issues/1091)
 - improved support of interfaces [(1099)](/linq2db/linq2db/issues/1099)
-- fixed exception when `LoadWith` called for nullable reference to entity with inheritance mapping [(996)](/linq2db/linq2db/issues/996)
 
 ## SQL Generation
 
