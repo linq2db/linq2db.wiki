@@ -169,6 +169,7 @@ public class Entity
 - fixed issue when adding new metadata reader to `MappingSchema.Default` could result in previously added readers being ignored [(1066)](/linq2db/linq2db/issues/1066)
 - default `char` mapping will now use `Length = 1` [(1091)](/linq2db/linq2db/issues/1091)
 - improved support of interfaces [(1099)](/linq2db/linq2db/issues/1099)
+- fixed exception when `LoadWith` called for nullable reference to entity with inheritance mapping [(996)](/linq2db/linq2db/issues/996)
 
 ## SQL Generation
 
