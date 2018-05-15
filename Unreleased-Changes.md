@@ -12,3 +12,4 @@ none yet
 - error in [(1099)](/linq2db/linq2db/issues/1099) fix (some cases not handled by previous fix)
 - expose `SqlExtensions` class for provider developers
 - xml documentation for TempTable API
+- CTE support
