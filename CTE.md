@@ -81,7 +81,7 @@ FROM
 ### Defining recursive CTE
 > Recursive CTEs are special in the sense they are allowed to reference themselves! Because of this special ability, you can use recursive CTEs to solve problems other queries cannot. Recursive CTEs are really good at working with hierarchical data such as org charts for bill of materials. [Recursive CTEs Explained](https://www.essentialsql.com/recursive-ctes-explained/)
 
-CTEs have limitations that are not handled by `LinqToDB`, so you have to be aware with them before start of usage - [Guidelines for Defining and Using Recursive Common Table Expressions](https://docs.microsoft.com/en-us/sql/t-sql/queries/with-common-table-expression-transact-sql?view=sql-server-2017#guidelines-for-defining-and-using-recursive-common-table-expressions)
+CTEs have limitations that are not handled by `LinqToDB`, so you have to be aware of them before start of usage - [Guidelines for Defining and Using Recursive Common Table Expressions](https://docs.microsoft.com/en-us/sql/t-sql/queries/with-common-table-expression-transact-sql?view=sql-server-2017#guidelines-for-defining-and-using-recursive-common-table-expressions)
 
 Since in C# language we can not use variable's reference in it's own initialization part, we have created function that helps in defining such queries `GetCte<TCteProjection>(cte => ...)`. `TCteProjection` is required generic parameter that is needed for resolving type of lambda paramater.
 The following example shows how to define CTE for calculation of employee hierarchy level
