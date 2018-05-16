@@ -20,7 +20,8 @@ var employeeSubordinatesReport  =
       e.ReportsTo
    };
 
-var employeeSubordinatesReportCte = employeeSubordinatesReport.AsCte("EmployeeSubordinatesReport");
+var employeeSubordinatesReportCte = employeeSubordinatesReport
+                                     .AsCte("EmployeeSubordinatesReport");
 ```
 Variable `employeeSubordinatesReportCte` can be reused in other parts of linq query.
 ```cs
