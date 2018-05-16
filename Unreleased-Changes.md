@@ -13,4 +13,4 @@ none yet
 - expose `SqlExtensions` class for provider developers
 - xml documentation for TempTable API
 - [CTE support](https://github.com/linq2db/linq2db/wiki/CTE)
-- Fix to merge with empty local source with type != target type
+- Fix to merge with empty local source with type != target type [(1153)](/linq2db/linq2db/issues/1153)
