@@ -83,7 +83,7 @@ FROM
 
 CTEs have limitations that are not handled by `LinqToDB`, so you have to be aware of them before start of usage - [Guidelines for Defining and Using Recursive Common Table Expressions](https://docs.microsoft.com/en-us/sql/t-sql/queries/with-common-table-expression-transact-sql?view=sql-server-2017#guidelines-for-defining-and-using-recursive-common-table-expressions)
 
-Since in C# language we can not use variable's reference in it's own initialization part, we have created function that helps in defining such queries `GetCte<TCteProjection>(cte => ...)`. `TCteProjection` is required generic parameter that is needed for resolving type of lambda paramater.
+Since in C# language we can not use variable's reference in it's own initialization part, we have created function that helps in defining such queries `GetCte<TCteProjection>(cte => ...)`. `TCteProjection` is required generic parameter that is needed for resolving type of lambda parameter.
 The following example shows how to define CTE for calculation of employee hierarchy level
 ```cs
 // defining class for representing Recursive CTE
