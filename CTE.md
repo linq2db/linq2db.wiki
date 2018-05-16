@@ -5,7 +5,7 @@ See documentation for Transact SQL: [WITH common_table_expression](https://docs.
 * Recursive table processing
 
 ### Defining simple CTE
-CTE in `LinqToDB` is also `IQueryable`. Every `IQueryable` can be converted to CTE by extension method `AsCte("optional_name")`.
+CTE in `LinqToDB` is also `IQueryable`. Any `IQueryable` can be converted to CTE by extension method `AsCte("optional_name")`.
 ```cs
 var employeeSubordinatesReport  =
    from e in db.Employee
@@ -22,7 +22,7 @@ var employeeSubordinatesReport  =
 
 var employeeSubordinatesReportCte = employeeSubordinatesReport.AsCte("EmployeeSubordinatesReport");
 ```
-Variable `employeeSubordinatesReportCte` can be be reused in other parts of linq query.
+Variable `employeeSubordinatesReportCte` can be reused in other parts of linq query.
 ```cs
 var result =
    from employee in employeeSubordinatesReportCte
@@ -37,7 +37,7 @@ var result =
       ManagerNumberOfSubordinates = manager.NumberOfSubordinates
    };
 ```
-You are not limited in defining as many CTE as you need and they can reference each other. `LinqToDB` will put them in correct order and generate SQL with one limitation - **if they not define circular reference**. 
+You are not limited in defining as many CTEs as you need and they can reference each other. `LinqToDB` will put them in correct order and generate SQL with one limitation - **if they not define circular reference**. 
 ```sql
 WITH [EmployeeSubordinatesReport]
 (
