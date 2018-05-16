@@ -27,7 +27,8 @@ Variable `employeeSubordinatesReportCte` can be reused in other parts of linq qu
 ```cs
 var result =
    from employee in employeeSubordinatesReportCte
-   from manager in employeeSubordinatesReportCte.LeftJoin(manager => employee.ReportsTo == manager.EmployeeID)
+   from manager in employeeSubordinatesReportCte
+                      .LeftJoin(manager => employee.ReportsTo == manager.EmployeeID)
    select new
    {
       employee.LastName,
