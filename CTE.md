@@ -1,11 +1,11 @@
-Common Table Expression (CTE) support introduced for supporting advanced SQL techniques in `LinqToDB`.
+Common Table Expression (CTE) support introduced for supporting advanced SQL techniques in `LINQ To DB`.
 See documentation for Transact SQL: [WITH common_table_expression](https://docs.microsoft.com/en-us/sql/t-sql/queries/with-common-table-expression-transact-sql?view=sql-server-2017)
 ### When it is useful
 * Reusing same SQL part in complex query
 * Recursive table processing
 
 ### Defining simple CTE
-CTE in `LinqToDB` is also `IQueryable`. Any `IQueryable` can be converted to CTE by extension method `AsCte("optional_name")`.
+CTE in `LINQ To DB` is also `IQueryable`. Any `IQueryable` can be converted to CTE by extension method `AsCte("optional_name")`.
 ```cs
 var employeeSubordinatesReport  =
    from e in db.Employee
@@ -37,7 +37,7 @@ var result =
       ManagerNumberOfSubordinates = manager.NumberOfSubordinates
    };
 ```
-You are not limited in defining as many CTEs as you need and they can reference each other. `LinqToDB` will put them in correct order and generate SQL with one limitation - **if they not define circular reference**. 
+You are not limited in defining as many CTEs as you need and they can reference each other. `LINQ To DB` will put them in correct order and generate SQL with one limitation - **there should be no circular references between CTEs**.
 ```sql
 WITH [EmployeeSubordinatesReport]
 (
@@ -81,7 +81,7 @@ FROM
 ### Defining recursive CTE
 > Recursive CTEs are special in the sense they are allowed to reference themselves! Because of this special ability, you can use recursive CTEs to solve problems other queries cannot. Recursive CTEs are really good at working with hierarchical data such as org charts for bill of materials. [Recursive CTEs Explained](https://www.essentialsql.com/recursive-ctes-explained/)
 
-CTEs have limitations that are not handled by `LinqToDB`, so you have to be aware of them before start of usage - [Guidelines for Defining and Using Recursive Common Table Expressions](https://docs.microsoft.com/en-us/sql/t-sql/queries/with-common-table-expression-transact-sql?view=sql-server-2017#guidelines-for-defining-and-using-recursive-common-table-expressions)
+CTEs have limitations that are not handled by `LINQ To DB`, so you have to be aware of them before start of usage - [Guidelines for Defining and Using Recursive Common Table Expressions](https://docs.microsoft.com/en-us/sql/t-sql/queries/with-common-table-expression-transact-sql?view=sql-server-2017#guidelines-for-defining-and-using-recursive-common-table-expressions)
 
 Since in C# language we can not use variable's reference in it's own initialization part, we have created function that helps in defining such queries `GetCte<TCteProjection>(cte => ...)`. `TCteProjection` is required generic parameter that is needed for resolving type of lambda parameter.
 The following example shows how to define CTE for calculation of employee hierarchy level
@@ -117,7 +117,8 @@ using (var db = new NorthwindDB(context))
          .Concat
          (
             from e in db.Employee
-            from eh in employeeHierarchy.InnerJoin(eh => e.ReportsTo == eh.EmployeeID)
+            from eh in employeeHierarchy
+                        .InnerJoin(eh => e.ReportsTo == eh.EmployeeID)
             select new EmployeeHierarchyCTE
             {
                EmployeeID = e.EmployeeID,
