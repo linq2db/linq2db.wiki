@@ -76,7 +76,8 @@ SELECT
    [manager].[NumberOfSubordinates] as [NumberOfSubordinates1]
 FROM
    [EmployeeSubordinatesReport] [t3]
-      LEFT JOIN [EmployeeSubordinatesReport] [manager] ON [t3].[ReportsTo] = [manager].[EmployeeID]
+      LEFT JOIN [EmployeeSubordinatesReport] [manager]
+           ON [t3].[ReportsTo] = [manager].[EmployeeID]
 ```
 ### Defining recursive CTE
 > Recursive CTEs are special in the sense they are allowed to reference themselves! Because of this special ability, you can use recursive CTEs to solve problems other queries cannot. Recursive CTEs are really good at working with hierarchical data such as org charts for bill of materials. [Recursive CTEs Explained](https://www.essentialsql.com/recursive-ctes-explained/)
