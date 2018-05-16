@@ -200,7 +200,6 @@ ORDER BY
 |[PostgreSQL](https://www.postgresql.org/docs/9.1/static/queries-with.html)|8.4|
 |[SQLite](https://www.sqlite.org/lang_with.html)|3.8.3|
 |[IBM DB2](https://www.ibm.com/support/knowledgecenter/en/SSEPEK_11.0.0/sqlref/src/tpc/db2z_sql_commontableexpression.html)| 8 |
-|IBM Informix|11.50|
 ### Known limitations
 * Oracle and Firebird DML operations that use CTE is not completely implemented.
 * _TBD_
