@@ -197,7 +197,7 @@ ORDER BY
 |[MS SQL](https://docs.microsoft.com/en-us/sql/t-sql/queries/with-common-table-expression-transact-sql?view=sql-server-2017)|2008|
 |[MySQL](https://dev.mysql.com/doc/refman/8.0/en/with.html)|8.0.1|
 |[Oracle](https://docs.oracle.com/database/121/SQLRF/statements_10002.htm#BABCGAAJ)|11g Release 2|
-|[PostgreSQL](https://www.postgresql.org/docs/9.1/static/queries-with.html)"|8.4|
+|[PostgreSQL](https://www.postgresql.org/docs/9.1/static/queries-with.html)|8.4|
 |[SQLite](https://www.sqlite.org/lang_with.html)|3.8.3|
 |[IBM DB2](https://www.ibm.com/support/knowledgecenter/en/SSEPEK_11.0.0/sqlref/src/tpc/db2z_sql_commontableexpression.html)| 8 |
 |IBM Informix|11.50|
