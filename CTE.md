@@ -190,8 +190,17 @@ ORDER BY
    [t3].[LastName],
    [t3].[FirstName]
 ```
-### Server engines that support CTE
-_TBD_
+### Database engines that support CTE
+|Database Engine| Minimal version|
+|----------|----------|
+|[Firebird](https://firebirdsql.org/refdocs/langrefupd21-select.html#langrefupd21-select-cte)|2.1|
+|[MS SQL](https://docs.microsoft.com/en-us/sql/t-sql/queries/with-common-table-expression-transact-sql?view=sql-server-2017)|2008|
+|[MySQL](https://dev.mysql.com/doc/refman/8.0/en/with.html)|8.0.1|
+|[Oracle](https://docs.oracle.com/database/121/SQLRF/statements_10002.htm#BABCGAAJ)|11g Release 2|
+|[PostgreSQL](https://www.postgresql.org/docs/9.1/static/queries-with.html)"|8.4|
+|[SQLite](https://www.sqlite.org/lang_with.html)|3.8.3|
+|[IBM DB2](https://www.ibm.com/support/knowledgecenter/en/SSEPEK_11.0.0/sqlref/src/tpc/db2z_sql_commontableexpression.html)| 8 |
+|IBM Informix|11.50|
 ### Known limitations
 * Oracle and Firebird DML operations that use CTE is not completely implemented.
 * _TBD_
