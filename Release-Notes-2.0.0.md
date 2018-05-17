@@ -395,6 +395,7 @@ Requesting schema for procedures and functions will wrap it internally in transa
 - T4.Models repository was obsolete project and moved to linq2db repo
 - removed use of database object `owner` name from many APIs to reduce confusion with having `owner` and `schema` overrides at the same time, meaning the same concept
 - T4 templates support in .NET Core projects [(1067)](/linq2db/linq2db/issues/1067)
+- new `DataConnection.GetRegisteredProviders` method to return list of all registered data providers
 
 # Provider-specific changes
 
