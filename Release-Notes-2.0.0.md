@@ -95,7 +95,7 @@ But we recommend to add explicit mappings to your enumeration.
 
 ## CTE Support
 
-This release adds native support for common table expressions, including recursive CTE ([(534)](/linq2db/linq2db/issues/534), [(890)](/linq2db/linq2db/issues/890)). You can read more about this feature [here](https://github.com/linq2db/linq2db/wiki/CTE).
+This release adds native support for common table expressions, including recursive CTE ([534](/linq2db/linq2db/issues/534), [890](/linq2db/linq2db/issues/890)). You can read more about this feature [here](https://github.com/linq2db/linq2db/wiki/CTE).
 
 ## Mapping
 
