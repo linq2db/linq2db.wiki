@@ -516,6 +516,7 @@ As a part of `KeepIdentity` option review, support for it added to SQL CE provid
 - You can use new `ActiveIssueAttribute` to mark tests for non-fixed issues. This will allow to merge test-only PRs immediately
 - `SchemaProviderBase` methods `ToTypeName` and `ToValidName` made public ([944](/linq2db/linq2db/issues/944), [963](/linq2db/linq2db/issues/963))
 - `SqlProviderFlags.CustomFlags` list added to allow store custom provider flags [(1154)](/linq2db/linq2db/issues/1154)
+- expose `SqlExtensions` class for provider developers
 
 # I Use Entity Framework (:feelsbadman:)
 
