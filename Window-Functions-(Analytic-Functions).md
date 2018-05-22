@@ -1,7 +1,6 @@
-Starting from version 1.8.0, linq2db supports Window Functions also known as Analytic Functions.
-Implementation is based on [Oracle's Documentation](https://docs.oracle.com/cd/E11882_01/server.112/e41084/functions004.htm) and all mentioned functions are supported. 
+Support of Window Functions also known as Analytic Functions in `LINQ To DB` is based on [Oracle's Documentation](https://docs.oracle.com/cd/E11882_01/server.112/e41084/functions004.htm) and all mentioned functions are supported. 
 
-Window functions are implemented as extension methods for static Sql.Ext property. For defining Partitioning and Ordering fluent syntax is used and it is closest as possible to original SQL syntax.
+Window functions are implemented as extension methods for static `Sql.Ext` property. For defining Partitioning and Ordering fluent syntax is used and it is closest as possible to original SQL syntax.
 
 #### C# Syntax:
 ```cs
@@ -80,10 +79,10 @@ FROM
 		INNER JOIN [Child] [c7] ON [p].[ParentID] = [c7].[ParentID]
 ```
 
->**Note** There is no limitation in window functions usage. Linq2db will create SQL and run query, if function is not supported or some part of function is limited in particular Database - error will be thrown on database side.
+>**Note** There is no limitation in window functions usage. `LINQ To DB` will create SQL and run query, if function is not supported or some part of function is limited in particular Database - error will be thrown on database side.
 
 #### Functions mapping
-The following table contains list of supported Window Functions and linq2db representation of these functions. Some functions have overloads for supporting full Window Functions syntax.
+The following table contains list of supported Window Functions and `LINQ To DB` representation of these functions. Some functions have overloads for supporting full Window Functions syntax.
 
 SQL Function Name                                                                                              | Linq2db Function Name 
 ------------------------------------                                                                           |----------------------
