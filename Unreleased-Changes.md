@@ -12,6 +12,8 @@ This page contains changes and fixes that were not inluded in any release yet an
 - Added support for Oracle `NVARCHAR2` type ([#633](https://github.com/linq2db/linq2db/issues/633)). Note that default mapping will map `System.String` to VARCHAR type for backward compatibility. To use `NVARCHAR2` type, you need to specify proper type in your column mapping using `DataType.NVarChar` enumeration value or override default mapping for `System.String` in your MappingSchema:
 ```cs
 // set default string mapping
-MappingSchema.Default.SetDataType(typeof(string), new SqlDataType(DataType.NVarChar, typeof(string), 255));
+MappingSchema.Default.SetDataType(
+    typeof(string),
+    new SqlDataType(DataType.NVarChar, typeof(string), 255));
 ```
 
