@@ -17,3 +17,5 @@ MappingSchema.Default.SetDataType(
     new SqlDataType(DataType.NVarChar, typeof(string), 255));
 ```
 
+### SAP HANA
+- Fixed provider assembly discovery when referenced from GAC ([#239](https://github.com/linq2db/linq2db/issues/239))
