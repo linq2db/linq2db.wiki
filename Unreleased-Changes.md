@@ -19,3 +19,14 @@ MappingSchema.Default.SetDataType(
 
 ### SAP HANA
 - Fixed provider assembly discovery when referenced from GAC ([#239](https://github.com/linq2db/linq2db/issues/239))
+
+### SAP/Sybase ASE
+##### DataAction AdoNetCore.AseClient provider support
+
+Added support for fully managed provider with .NET Core support from [DataAction](https://github.com/DataAction/AdoNetCore.AseClient). To use new provider you just need to add reference to this provider to your project instead of official provider and linq2db will start to use it.
+
+If you want to use both providers at the same time, you will need to explicitly specify provider using provider name `AdoNetCore.AseClient` or `Sybase.Managed`.
+
+New T4 model generator nuget package `linq2db.Sybase.DataAction` created for this provider.
+
+We would recommend to use post-0.10.1 `DataAction` provider when it will be released as we discovered several issues during integration and fixes for them were not yet released when those notes created. Or you can build provider from master branch to get version with latest fixes.
