@@ -34,3 +34,6 @@ If you want to use both providers at the same time, you will need to explicitly 
 New `T4` model generator nuget package `linq2db.Sybase.DataAction` created for this provider.
 
 We would recommend to use post-0.10.1 `DataAction` provider when it will be released as we discovered several issues during integration and fixes for them were not yet released when those notes created. Or you can build provider from master branch to get version with latest fixes.
+
+##### Other fixes
+- `InvalidCastException` from ASE native provider when loading schema for some procedure parameters. `LINQ To DB` will not use provider's functionality to load parameters metadata. Note that such parameters will have their direction properties (`IsIn`, `IsOut`, `IsResult`) set to `false` ([#1060](https://github.com/linq2db/linq2db/issues/1060))
