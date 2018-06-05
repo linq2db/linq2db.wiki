@@ -9,6 +9,9 @@ This page contains changes and fixes that were not inluded in any release yet an
 - Updated schema provider to skip foreign keys that reference columns, not available in schema. Fixes Access schema provider failure, when JET provider fails to return columns for some system tables, but returns foreign keys with references to those columns ([#1164](https://github.com/linq2db/linq2db/issues/1164))
 - Fixed trailing underscore in member name for associations if foreign key column ends with `_id` suffix ([#1173](https://github.com/linq2db/linq2db/issues/1173))
 
+### T4 Templates
+- fixed v2.0 regression in class/property names generation from table and column names, where names like 'SomeName'/`SomeName_OtherName` were converted to `Somename`/`SomenameOthername` instead of `SomeName`/`SomeNameOtherName` ([#1161](https://github.com/linq2db/linq2db/issues/1161))
+
 ### Oracle
 - Added support for Oracle `NVARCHAR2` type ([#633](https://github.com/linq2db/linq2db/issues/633)). Note that default mapping will map `System.String` to VARCHAR type for backward compatibility. To use `NVARCHAR2` type, you need to specify proper type in your column mapping using `DataType.NVarChar` enumeration value or override default mapping for `System.String` in your MappingSchema:
 ```cs
