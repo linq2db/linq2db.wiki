@@ -37,3 +37,4 @@ We would recommend to use post-0.10.1 `DataAction` provider when it will be rele
 
 ##### Other fixes
 - `InvalidCastException` from ASE native provider when loading schema for some procedure parameters. `LINQ To DB` will not use provider's functionality to load parameters metadata. Note that such parameters will have their direction properties (`IsIn`, `IsOut`, `IsResult`) set to `false` ([#1060](https://github.com/linq2db/linq2db/issues/1060))
+- disable quotation for columns with name starting from # ([#1064](https://github.com/linq2db/linq2db/issues/1064))
