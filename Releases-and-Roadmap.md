@@ -4,16 +4,64 @@ Below is the list of some features on our radar for upcoming releases. Also chec
 
 ## v2.1
 - .NET Core Sybase ASE provider [AdoNetCore.AseClient](https://github.com/DataAction/AdoNetCore.AseClient). [PR](https://github.com/linq2db/linq2db/pull/1159)
-- [DevArt Oracle provider](https://github.com/linq2db/linq2db/issues/946)
 
 ## Post-v2.1
+- [DevArt Oracle provider](https://github.com/linq2db/linq2db/issues/946)
 - [OUTPUT clause support](https://github.com/linq2db/linq2db/issues/869). This feature planned for implementation after CTE
 - Better providers versioning to simplify support of different providers, provider versions and SQL dialects
 
 # Release Notes
 
-For detailed release notes on specific version, check links below.
+For unreleased versions you can try implemented changes and fixes using MyGet feed, which contains latest development version.
 
-[[Unreleased Changes]]
+[![MyGet](https://img.shields.io/myget/linq2db/vpre/linq2db.svg)](https://www.myget.org/gallery/linq2db)
+
+### Release 2.1.0 (unreleased)
+
+##### Schema Provider Changes
+
+- Updated schema provider to skip foreign keys that reference columns, not available in schema. Fixes Access schema provider failure, when JET provider fails to return columns for some system tables, but returns foreign keys with references to those columns ([#1164](https://github.com/linq2db/linq2db/issues/1164))
+- Fixed trailing underscore in member name for associations if foreign key column ends with `_id` suffix ([#1173](https://github.com/linq2db/linq2db/issues/1173))
+
+##### T4 Templates
+
+- fixed v2.0 regression in class/property names generation from table and column names, where names like 'SomeName'/`SomeName_OtherName` were converted to `Somename`/`SomenameOthername` instead of `SomeName`/`SomeNameOtherName` ([#1161](https://github.com/linq2db/linq2db/issues/1161))
+
+##### Extensions
+
+- fixed too aggressive caching of parameters, added to query by extension builders ([#1177](https://github.com/linq2db/linq2db/issues/1177))
+
+##### Oracle
+
+- Added support for Oracle `NVARCHAR2` type ([#633](https://github.com/linq2db/linq2db/issues/633)). Note that default mapping will map `System.String` to VARCHAR type for backward compatibility. To use `NVARCHAR2` type, you need to specify proper type in your column mapping using `DataType.NVarChar` enumeration value or override default mapping for `System.String` in your MappingSchema:
+```cs
+// set default string mapping
+MappingSchema.Default.SetDataType(
+    typeof(string),
+    new SqlDataType(DataType.NVarChar, typeof(string), 255));
+```
+
+##### SAP HANA
+
+- Fixed provider assembly discovery when referenced from GAC ([#239](https://github.com/linq2db/linq2db/issues/239))
+
+##### SAP/Sybase ASE
+
+###### DataAction AdoNetCore.AseClient provider support
+
+Added support for fully managed provider with .NET Core support from [DataAction](https://github.com/DataAction/AdoNetCore.AseClient). To use new provider you just need to add reference to this provider to your project instead of official provider and `LINQ To DB` will start to use it.
+
+If you want to use both providers at the same time, you will need to explicitly specify provider using provider name `AdoNetCore.AseClient` or `Sybase.Managed`.
+
+New `T4` model generator nuget package `linq2db.Sybase.DataAction` created for this provider.
+
+We would recommend to use post-0.10.1 `DataAction` provider when it will be released as we discovered several issues during integration and fixes for them were not yet released when those notes created. Or you can build provider from master branch to get version with latest fixes.
+
+###### Other fixes
+- `InvalidCastException` from ASE native provider when loading schema for some procedure parameters. `LINQ To DB` will not use provider's functionality to load parameters metadata. Note that such parameters will have their direction properties (`IsIn`, `IsOut`, `IsResult`) set to `false` ([#1060](https://github.com/linq2db/linq2db/issues/1060))
+- disable quotation for columns with name starting from # ([#1064](https://github.com/linq2db/linq2db/issues/1064))
+
+
+### Release 2.0.0
 
 [[Release Notes 2.0.0]]
