@@ -18,18 +18,23 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 ### Release 2.1.0 (unreleased)
 
-##### Schema Provider Changes
+#### Schema Provider Changes
 
 - Updated schema provider to skip foreign keys that reference columns, not available in schema. Fixes Access schema provider failure, when JET provider fails to return columns for some system tables, but returns foreign keys with references to those columns ([#1164](https://github.com/linq2db/linq2db/issues/1164))
 - Fixed trailing underscore in member name for associations if foreign key column ends with `_id` suffix ([#1173](https://github.com/linq2db/linq2db/issues/1173))
 
-##### T4 Templates
+#### T4 Templates
 
 - fixed v2.0 regression in class/property names generation from table and column names, where names like 'SomeName'/`SomeName_OtherName` were converted to `Somename`/`SomenameOthername` instead of `SomeName`/`SomeNameOtherName` ([#1161](https://github.com/linq2db/linq2db/issues/1161))
 
-##### Extensions
+#### Extensions
 
 - fixed too aggressive caching of parameters, added to query by extension builders ([#1177](https://github.com/linq2db/linq2db/issues/1177))
+
+#### Other changes and fixes
+- Added new `GetDataProvider` API to `DataConnection` class to get data provider instance by provider name, configuration name and connection string ([#1177](https://github.com/linq2db/linq2db/issues/1177))
+
+#### Provider-specific changes
 
 ##### Oracle
 
