@@ -32,7 +32,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 - fixed too aggressive caching of parameters, added to query by extension builders ([#1177](https://github.com/linq2db/linq2db/issues/1177))
 
 #### Other changes and fixes
-- Added new `GetDataProvider` API to `DataConnection` class to get data provider instance by provider name, configuration name and connection string ([#1177](https://github.com/linq2db/linq2db/issues/1177))
+- Added new `GetDataProvider` API to `DataConnection` class to get data provider instance by provider name, configuration name and connection string
 
 #### Provider-specific changes
 
