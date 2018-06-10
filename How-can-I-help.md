@@ -8,6 +8,7 @@ If you are not ready to start as developer you can:
 1. Testing! It is really great if you can spent some of your time to run your projects tests with new RC version.
 1. Proof-reading. If you are native english speaker, it would be nice if you can spend some time proof-reading documentation.
 1. Can run Linq To DB tests on DB2 z/OS database? Ping us [here](https://github.com/linq2db/linq2db/issues/734).
+1. Check issues marked as [up-for-grabs](https://github.com/linq2db/linq2db/labels/up-for-grabs)
 
 ## Testing how to
 1. Open new issue "Invite me to testers team", we'll send you an invitation.
