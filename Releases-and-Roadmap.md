@@ -31,6 +31,28 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 - Added new `GetDataProvider` API to `DataConnection` class to get data provider instance by provider name, configuration name and connection string
 - fixed bug with association predicate expression that could lead to various errors ([#975](https://github.com/linq2db/linq2db/issues/975), [#1195](https://github.com/linq2db/linq2db/issues/1195), [#1196](https://github.com/linq2db/linq2db/issues/1196))
 
+##### Prefix query hints support
+
+Added support for query hints, added before query. To add such hint, you need to start it with `**`.
+
+Postfix hints example (`SQL Server`):
+```cs
+// adds suffix OPTION(RECOMPILE) hint only to next query
+db.NextQueryHints.Add(SqlServerTools.Sql.OptionRecompile);
+
+// adds suffix OPTION(RECOMPILE) hint to all queries
+db.QueryHints.Add(SqlServerTools.Sql.OptionRecompile);
+```
+
+Prefix hints example (`EXPLAIN` modifier for MySQL):
+```cs
+// adds prefix EXPLAIN only to next query
+db.NextQueryHints.Add("**EXPLAIN ");
+
+// adds prefix EXPLAIN to all queries
+db.QueryHints.Add("**EXPLAIN ");
+```
+
 #### Provider-specific changes
 
 ##### DB2
