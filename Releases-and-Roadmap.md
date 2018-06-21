@@ -29,6 +29,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 #### Other changes and fixes
 - Added new `GetDataProvider` API to `DataConnection` class to get data provider instance by provider name, configuration name and connection string
+- fixed bug with association predicate expression that could lead to various errors ([#975](https://github.com/linq2db/linq2db/issues/975), [#1195](https://github.com/linq2db/linq2db/issues/1195), [#1196](https://github.com/linq2db/linq2db/issues/1196))
 
 #### Provider-specific changes
 
