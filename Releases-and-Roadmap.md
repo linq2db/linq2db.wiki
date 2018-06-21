@@ -2,10 +2,6 @@
 
 Below is the list of some features on our radar for upcoming releases. Also check what is included into our release [milestones](https://github.com/linq2db/linq2db/milestones).
 
-## v2.1
-- .NET Core Sybase ASE provider [AdoNetCore.AseClient](https://github.com/DataAction/AdoNetCore.AseClient). [PR](https://github.com/linq2db/linq2db/pull/1159)
-
-## Post-v2.1
 - [DevArt Oracle provider](https://github.com/linq2db/linq2db/issues/946)
 - [OUTPUT clause support](https://github.com/linq2db/linq2db/issues/869). This feature planned for implementation after CTE
 - Better providers versioning to simplify support of different providers, provider versions and SQL dialects
