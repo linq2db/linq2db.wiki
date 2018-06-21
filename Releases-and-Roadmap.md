@@ -32,6 +32,18 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 #### Provider-specific changes
 
+##### DB2
+
+- CTE support enabled
+
+##### Firebird
+
+- added recursive CTE support ([#1168](https://github.com/linq2db/linq2db/issues/1168))
+
+##### MySQL
+
+- added recursive CTE support ([#1168](https://github.com/linq2db/linq2db/issues/1168))
+
 ##### Oracle
 
 - Added support for Oracle `NVARCHAR2` type ([#633](https://github.com/linq2db/linq2db/issues/633)). Note that default mapping will map `System.String` to VARCHAR type for backward compatibility. To use `NVARCHAR2` type, you need to specify proper type in your column mapping using `DataType.NVarChar` enumeration value or override default mapping for `System.String` in your MappingSchema:
@@ -41,6 +53,10 @@ MappingSchema.Default.SetDataType(
     typeof(string),
     new SqlDataType(DataType.NVarChar, typeof(string), 255));
 ```
+
+##### PostgreSQL
+
+- added recursive CTE support ([#1168](https://github.com/linq2db/linq2db/issues/1168))
 
 ##### SAP HANA
 
