@@ -14,7 +14,10 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 ### Release 2.2.0 (unreleased)
 
-none yet
+#### Provider-specific changes
+
+##### SQL Server
+- fixed dialect detection logic to use database compatibility level instead of server version when it is not specified explicitly ([#1204](https://github.com/linq2db/linq2db/issues/1204))
 
 ### Release 2.1.0
 
