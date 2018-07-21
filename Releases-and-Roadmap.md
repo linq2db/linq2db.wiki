@@ -15,11 +15,15 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 ### Release 2.2.0 (unreleased)
 
 #### LINQ
-- added support for null checks using ternary operator like `p ==/!= null ? p.SomeProperty : null` ([#1202](https://github.com/linq2db/linq2db/issues/1202)). Note: you don't need to use this pattern in your code with `LinqToDB`. `p.SomeProperty`/`(StructType?)p.SomeStructProperty` will work just fine.
+- added support for null checks using ternary operator like `p ==/!= null ? p.SomeProperty : null` ([#1202](https://github.com/linq2db/linq2db/issues/1202))
+
+    Note: you don't need to use this pattern in your code with `LinqToDB`.
+
+   `p.SomeProperty`/`(StructType?)p.SomeStructProperty` will work just fine.
 - added proper support of `Nullable<T>.HasValue` property ([#1213](https://github.com/linq2db/linq2db/issues/1213))
 
 #### SQL Generation
-- fixed incorrect query generation for full outer join of sub-queries with filters when sub-query filter were moved to join condition ([#1210](https://github.com/linq2db/linq2db/issues/1210)).
+- fixed incorrect query generation for full outer join of sub-queries with filters when sub-query filter were moved to join condition ([#1210](https://github.com/linq2db/linq2db/issues/1210))
 
 
 #### Provider-specific changes
