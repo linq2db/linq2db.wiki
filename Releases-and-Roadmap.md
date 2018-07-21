@@ -14,6 +14,9 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 ### Release 2.2.0 (unreleased)
 
+#### LINQ
+- added support for null checks using ternary operator like `p ==/!= null ? p.SomeProperty : null` ([#1202](https://github.com/linq2db/linq2db/issues/1202)). Note: you don't need to use this pattern in your code with `LinqToDB`. `p.SomeProperty`/`(StructType?)p.SomeStructProperty` will work just fine.
+
 #### Provider-specific changes
 
 ##### SQL Server
