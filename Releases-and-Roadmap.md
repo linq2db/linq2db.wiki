@@ -17,6 +17,9 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 #### LINQ
 - added support for null checks using ternary operator like `p ==/!= null ? p.SomeProperty : null` ([#1202](https://github.com/linq2db/linq2db/issues/1202)). Note: you don't need to use this pattern in your code with `LinqToDB`. `p.SomeProperty`/`(StructType?)p.SomeStructProperty` will work just fine.
 
+#### SQL Generation
+- fixed incorrect query generation for full outer join of sub-queries with filters when sub-query filter were moved to join condition ([#1210](https://github.com/linq2db/linq2db/issues/1210)).
+
 #### Provider-specific changes
 
 ##### SQL Server
