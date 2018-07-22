@@ -33,6 +33,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 #### Other changes and fixes
 - `ITable<TEntity>` interface implementation improved to initialize it's properties (name, schema, database name) from mapping schema on creation
+- fixed exception when async query used with `RetryPolicy` ([#1174](https://github.com/linq2db/linq2db/issues/1174))
 
 #### Provider-specific changes
 
