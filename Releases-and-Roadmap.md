@@ -34,7 +34,9 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 #### T4 Templates
 - fixed generation of classes and functions names for tables, views and functions with duplicate names. This could happen when you don't use `GenerateSchemaAsType = true;` generation option and generate objects for all schemas in single class ([#1191](https://github.com/linq2db/linq2db/issues/1191))
 - fixed generation of function parameters and association properties names if they use C# keyword for name ([#1205](https://github.com/linq2db/linq2db/issues/1205))
-- added initial support for custom aggregate functions generation ([#1184](https://github.com/linq2db/linq2db/issues/1184)). Right now only schema provider for `PostgreSQL` returns such functions. If you need this feature for some other provider, please create new feature request. In meantime, you can add aggregate function metadata to your T4 template manually.
+- added initial support for custom aggregate functions generation ([#1184](https://github.com/linq2db/linq2db/issues/1184)). Right now only schema provider for `PostgreSQL` returns such functions. If you need this feature for some other provider, please create new feature request. In meantime, you can add aggregate function metadata to your T4 template manually
+- fixed `GenerateSchemaAsType=true;` option to generate separate type for schema without tables or views (function-only schemas). Before fix, such functions were generated in class for default schema ([#1184](https://github.com/linq2db/linq2db/issues/1184))
+- added new `InitMappingSchema` method to generated code. This method will contain required `MappingSchema` registration code. For now this method used only for `PostgreSQL` model generation, but later we can use it for other providers, so if you don't use generated constructors, you should add call to this function to your custom constructors ([#1184](https://github.com/linq2db/linq2db/issues/1184))
 
 #### Other changes and fixes
 - `ITable<TEntity>` interface implementation improved to initialize it's properties (name, schema, database name) from mapping schema on creation
