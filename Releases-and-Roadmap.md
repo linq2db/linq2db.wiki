@@ -15,7 +15,8 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 ### Release 2.2.0 (unreleased)
 
 #### Documentation
-- new `LinqToDB` [installation article](https://linq2db.github.io/articles/get-started/install/index.html)
+- new article: [install `LinqToDB` using nuget](https://linq2db.github.io/articles/get-started/install/index.html)
+- new article: [create .NET Framework application for existing database](https://linq2db.github.io/articles/get-started/full-dotnet/existing-db.html)
 
 #### LINQ
 - added support for null checks using ternary operator like `p ==/!= null ? p.SomeProperty : null` ([#1202](https://github.com/linq2db/linq2db/issues/1202))
