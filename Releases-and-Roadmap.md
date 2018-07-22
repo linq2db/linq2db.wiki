@@ -30,6 +30,8 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 #### SQL Generation
 - fixed incorrect query generation for full outer join of sub-queries with filters when sub-query filter were moved to join condition ([#1210](https://github.com/linq2db/linq2db/issues/1210))
 
+#### Other changes and fixes
+- `ITable<TEntity>` interface implementation improved to initialize it's properties (name, schema, database name) from mapping schema on creation
 
 #### Provider-specific changes
 
