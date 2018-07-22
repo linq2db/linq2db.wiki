@@ -32,6 +32,8 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 - fixed incorrect query generation for full outer join of sub-queries with filters when sub-query filter were moved to join condition ([#1210](https://github.com/linq2db/linq2db/issues/1210))
 
 #### T4 Templates
+- fixed generation of classes and functions names for tables, views and functions with duplicate names. This could happen when you don't use `GenerateSchemaAsType = true;` generation option and generate objects for all schemas in single class ([#1191](https://github.com/linq2db/linq2db/issues/1191))
+- fixed generation of function parameters and association properties names if they use C# keyword for name ([#1205](https://github.com/linq2db/linq2db/issues/1205))
 
 #### Other changes and fixes
 - `ITable<TEntity>` interface implementation improved to initialize it's properties (name, schema, database name) from mapping schema on creation
