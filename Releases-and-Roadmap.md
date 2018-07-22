@@ -63,14 +63,16 @@ Because PostgreSQL didn't have stored procedures prior to version 11, it had sup
 **Void functions**. Those are functions that doesn't return anything, but still have function semantic. This means you should be able to call such function in a place where you can call normal function. Because C# doesn't allow you to call void function in context, where it expected to have some result returned, we generate such functions using following signature:
 ```cs
 [Sql.Function("some_void_function", ServerSideOnly = true)]
-public static object SomeVoidFunction(/*input parameters*/) => throw new InvalidOperationException();
+public static object SomeVoidFunction(/*input parameters*/)
+    => throw new InvalidOperationException();
 ```
 Note that generated function has `object` return type. It will allways return default value (`null`), Take into account that for `PostgreSQL` `VOID = NULL` will result in `false`, so don't try to make decisions on return value in your queries for such functions.
 
 **Functions with `OUT`/`INOUT` parameters**. Because output parameters is a feature for stored procedures and functions should return data only using return value, `PostgreSQL` return such parameters as a single return value of `record` type, which contains all output parameter values. `LinqToDB` also don't break function semantics here and generate such functions in following way:
 ```cs
 [Sql.Function("test_parameters", ServerSideOnly = true)]
-public static TestParametersResult TestParameters(int? param1, int? param2) => throw new InvalidOperationException();
+public static TestParametersResult TestParameters(int? param1, int? param2)
+    => throw new InvalidOperationException();
 
 public class TestParametersResult
 {
