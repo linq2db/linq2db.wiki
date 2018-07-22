@@ -22,6 +22,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
    `p.SomeProperty`/`(StructType?)p.SomeStructProperty` will work just fine.
 - added proper support of `Nullable<T>.HasValue` property ([#1213](https://github.com/linq2db/linq2db/issues/1213))
 - added support for expressions that could return `DataParameter | null` type
+- added support for `AsQueryable()` method use in queries, e.g. on `IGrouping<,>` value ([#1225](https://github.com/linq2db/linq2db/issues/1225))
 
 #### SQL Generation
 - fixed incorrect query generation for full outer join of sub-queries with filters when sub-query filter were moved to join condition ([#1210](https://github.com/linq2db/linq2db/issues/1210))
