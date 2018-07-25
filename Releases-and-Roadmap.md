@@ -29,7 +29,28 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 - added support for `AsQueryable()` method use in queries, e.g. on `IGrouping<,>` value ([#1225](https://github.com/linq2db/linq2db/issues/1225))
 
 #### SQL Generation
-- fixed incorrect query generation for full outer join of sub-queries with filters when sub-query filter were moved to join condition ([#1210](https://github.com/linq2db/linq2db/issues/1210))
+- fixed incorrect query generation for full outer join of sub-queries with filters when sub-query filter were moved to join condition ([#1210](https://github.com/linq2db/linq2db/issues/1210), [#426](https://github.com/linq2db/linq2db/issues/426), [#437](https://github.com/linq2db/linq2db/issues/437), [#1218](https://github.com/linq2db/linq2db/issues/1218))
+
+###### `ORDER BY` with `DISTINCT` support
+Fixed bad `SQL` generation for queries with `ORDER BY` and `DISTINCT` when sorted column not selected by query for providers that doesn't support such queries ([#1221](https://github.com/linq2db/linq2db/issues/1221)).
+
+Now it will convert query to use `GROUP BY` instead of `DISTINCT`. You can disable this functionality using following option:
+```cs
+// query transformation enabled by default
+Configuration.Linq.KeepDistinctOrdered = false;
+```
+When you disable this option, `LinqToDB` will remove columns, not selected by query, from `ORDER BY` clause.
+
+Affected providers:
+- Access
+- DB2
+- Informix
+- Oracle
+- PostgreSQL
+- SAP HANA
+- SQL Server CE
+- SQL Server
+- Sybase/SAP ASE
 
 #### T4 Templates
 - fixed generation of classes and functions names for tables, views and functions with duplicate names. This could happen when you don't use `GenerateSchemaAsType = true;` generation option and generate objects for all schemas in single class ([#1191](https://github.com/linq2db/linq2db/issues/1191))
