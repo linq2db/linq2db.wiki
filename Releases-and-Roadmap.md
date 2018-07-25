@@ -30,6 +30,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 #### SQL Generation
 - fixed incorrect query generation for full outer join of sub-queries with filters when sub-query filter were moved to join condition ([#1210](https://github.com/linq2db/linq2db/issues/1210), [#426](https://github.com/linq2db/linq2db/issues/426), [#437](https://github.com/linq2db/linq2db/issues/437), [#1218](https://github.com/linq2db/linq2db/issues/1218))
+- fixed incorrect comparison generation for nullable primary key columns in `MERGE` `ON` conditions for `InsertOrReplace`, `InsertOrUpdate` and Merge API's `OnTargetKey` methods ([#1238](https://github.com/linq2db/linq2db/issues/1238))
 
 ###### `ORDER BY` with `DISTINCT` support
 Fixed bad `SQL` generation for queries with `ORDER BY` and `DISTINCT` when sorted column not selected by query for providers that doesn't support such queries ([#1221](https://github.com/linq2db/linq2db/issues/1221)).
@@ -65,6 +66,10 @@ Affected providers:
 - fixed binding of output parameters values for async call of stored procedure ([#1223](https://github.com/linq2db/linq2db/issues/1223))
 
 #### Provider-specific changes
+
+##### DB2
+- improved support for client-side source columns that contain only `null` values in `Merge` ([#1239](https://github.com/linq2db/linq2db/issues/1239))
+- specified default mappings to database types: `DataType.Boolean` -> `smallint`, `DataType.Guid` -> `char(16) for bit data` ([#1239](https://github.com/linq2db/linq2db/issues/1239))
 
 ##### PostgreSQL
 
