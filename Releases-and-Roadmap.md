@@ -59,6 +59,9 @@ Affected providers:
 - added initial support for custom aggregate functions generation ([#1184](https://github.com/linq2db/linq2db/issues/1184)). Right now only schema provider for `PostgreSQL` returns such functions. If you need this feature for some other provider, please create new feature request. In meantime, you can add aggregate function metadata to your T4 template manually
 - fixed `GenerateSchemaAsType=true;` option to generate separate type for schema without tables or views (function-only schemas). Before fix, such functions were generated in class for default schema ([#1184](https://github.com/linq2db/linq2db/issues/1184))
 - added new `InitMappingSchema` method to generated code. This method will contain required `MappingSchema` registration code. For now this method used only for `PostgreSQL` model generation, but later we can use it for other providers, so if you don't use generated constructors, you should add call to this function to your custom constructors ([#1184](https://github.com/linq2db/linq2db/issues/1184))
+- added missing generation of `OUT` stored procedure parameters ([#1236](https://github.com/linq2db/linq2db/issues/1236))
+- fixed generation of stored procedures with table result to initialize `OUT`\`INOUT` parameters with results after procedure call ([#1237](https://github.com/linq2db/linq2db/issues/1237)). Note that this will disable delayed execution of stored procedure till result enumeration.
+- fixed function name incorrectly prefixed with dot (`.`) when function has default schema ([#1237](https://github.com/linq2db/linq2db/issues/1237))
 
 #### Other changes and fixes
 - `ITable<TEntity>` interface implementation improved to initialize it's properties (name, schema, database name) from mapping schema on creation
@@ -70,6 +73,9 @@ Affected providers:
 ##### DB2
 - improved support for client-side source columns that contain only `null` values in `Merge` ([#1239](https://github.com/linq2db/linq2db/issues/1239))
 - specified default mappings to database types: `DataType.Boolean` -> `smallint`, `DataType.Guid` -> `char(16) for bit data` ([#1239](https://github.com/linq2db/linq2db/issues/1239))
+
+##### MySQL/MariaDB
+- fixed incorrect read of stored procedure metadata by SchemaProvider (with incorrect T4 model generated) if procedure has output parameters and doesn't return table results ([#1237](https://github.com/linq2db/linq2db/issues/1237))
 
 ##### PostgreSQL
 
