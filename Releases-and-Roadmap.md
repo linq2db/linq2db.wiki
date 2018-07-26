@@ -77,6 +77,9 @@ Affected providers:
 ##### MySQL/MariaDB
 - fixed incorrect read of stored procedure metadata by SchemaProvider (with incorrect T4 model generated) if procedure has output parameters and doesn't return table results ([#1237](https://github.com/linq2db/linq2db/issues/1237))
 
+##### Oracle
+- `linq2db.Oracle.managed` NuGet package supports `netstandard2.0` using [Oracle.ManagedDataAccess.Core](https://www.nuget.org/packages/Oracle.ManagedDataAccess.Core/) package ([#1156](https://github.com/linq2db/linq2db/issues/1156))
+
 ##### PostgreSQL
 
 ###### Functions support by SchemaProvider
