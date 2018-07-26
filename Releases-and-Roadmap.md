@@ -100,16 +100,16 @@ Example:
 public class Table1
 {
 //    [Column] // old mapping
-    [Column("ID")]
+    [Column("ID")] // fixed mapping
     public int Id { get; set; }
 }
 
 //[Table("SomeTable")] // old mapping
-[Table("SOMETABLE")]
+[Table("SOMETABLE")] // fixed mapping
 public class Table1
 {
 //    [Column("SomeColumn")] // old mapping
-    [Column("SOMECOLUMN")]// fixed mapping
+    [Column("SOMECOLUMN")] // fixed mapping
     public int Id { get; set; }
 }
 
