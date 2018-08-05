@@ -14,7 +14,11 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 ### Release 2.3.0 (unreleased)
 
-None yet
+#### T4
+- updated T4 templates instructions to create new template file instead of copying of sample template, as it doesn't work with new project types ([#1194](https://github.com/linq2db/linq2db/issues/1194))
+
+#### Other changes and fixes
+- added [SourceLink](https://github.com/dotnet/designs/blob/master/accepted/diagnostics/source-link.md) support ([#1217](https://github.com/linq2db/linq2db/issues/1217))
 
 ### Release 2.2.0
 
