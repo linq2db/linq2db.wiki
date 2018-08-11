@@ -23,6 +23,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 #### Other changes and fixes
 - added [SourceLink](https://github.com/dotnet/designs/blob/master/accepted/diagnostics/source-link.md) support ([#1217](https://github.com/linq2db/linq2db/issues/1217))
+- `linq2db.t4models` nuget package updated to work with latest `linq2db` version ([#1251](https://github.com/linq2db/linq2db/issues/1251))
 
 #### Provider-specific changes
 
