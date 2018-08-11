@@ -20,6 +20,17 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 #### Other changes and fixes
 - added [SourceLink](https://github.com/dotnet/designs/blob/master/accepted/diagnostics/source-link.md) support ([#1217](https://github.com/linq2db/linq2db/issues/1217))
 
+#### Provider-specific changes
+
+##### Informix
+###### New option to control `TO_DATE` fractional seconds formatting
+Starting from Informix releases v11.70.xC8 and v12.10.xC2 IBM [changed](https://www.ibm.com/support/knowledgecenter/SSGU8G_12.1.0/com.ibm.po.doc/new_features_ce.htm#newxc2__xc2_datetime) [behavior](https://www.ibm.com/support/knowledgecenter/SSGU8G_11.70.0/com.ibm.po.doc/new_features.htm#xc8__xc8_datetime) of `%F` directive. To support both old and new behavior, new option were introduced:
+```cs
+// set it to true, if you use v11.70.xC8/v12.10.xC2 or newer release on Informix database
+LinqToDB.DataProvider.Informix.InformixConfiguration.ExplicitFractionalSecondsSeparator = false;
+```
+Having this option configured incorrectly will result in `ERROR [HY000] [Informix .NET provider][Informix]Missing decimal point in datetime or interval fraction.` error from Informix for queries with DateTime literals with fractional second values.
+
 ### Release 2.2.0
 
 #### Documentation
