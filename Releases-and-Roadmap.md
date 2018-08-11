@@ -24,7 +24,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 ##### Informix
 
-###### New option to control `TO_DATE` fractional seconds formatting
+###### New option to control `TO_DATE` fractional seconds formatting ([#1265](https://github.com/linq2db/linq2db/issues/1265))
 
 Starting from Informix releases v11.70.xC8 and v12.10.xC2 IBM [changed](https://www.ibm.com/support/knowledgecenter/SSGU8G_12.1.0/com.ibm.po.doc/new_features_ce.htm#newxc2__xc2_datetime) [behavior](https://www.ibm.com/support/knowledgecenter/SSGU8G_11.70.0/com.ibm.po.doc/new_features.htm#xc8__xc8_datetime) of `%F` directive. To support both old and new behavior, new option was introduced:
 ```cs
