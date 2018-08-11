@@ -14,6 +14,10 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 ### Release 2.3.0 (unreleased)
 
+#### LINQ
+- fixed support for dynamic properties in DML operations ([#1268](https://github.com/linq2db/linq2db/issues/1268))
+- enabled use of default value (`default(T)`) for dynamic property, if it doesn't have value in `DynamicColumnsStore` ([#1268](https://github.com/linq2db/linq2db/issues/1268))
+
 #### T4
 - updated T4 templates instructions to create new template file instead of copying of sample template, as it doesn't work with new project types ([#1194](https://github.com/linq2db/linq2db/issues/1194))
 
