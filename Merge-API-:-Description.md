@@ -70,19 +70,29 @@ IMergeableUsing<TTarget> Merge<TTarget>(this ITable<TTarget> target, string hint
 IMergeableUsing<TTarget> Merge<TTarget>(this ITable<TTarget> target);
 
 // adds source query to merge, started by Merge() method
-IMergeableOn<TTarget, TSource> Using<TTarget, TSource>(this IMergeableUsing<TTarget> merge, IQueryable<TSource> source);
+IMergeableOn<TTarget, TSource> Using<TTarget, TSource>(
+    this IMergeableUsing<TTarget> merge,
+    IQueryable<TSource> source);
 
 // adds source collection to merge, started by Merge() method
-IMergeableOn<TTarget, TSource> Using<TTarget, TSource>(this IMergeableUsing<TTarget> merge, IEnumerable<TSource> source);
+IMergeableOn<TTarget, TSource> Using<TTarget, TSource>(
+    this IMergeableUsing<TTarget> merge,
+    IEnumerable<TSource> source);
 
 // adds target as source to merge, started by Merge() method
-IMergeableOn<TTarget, TTarget> UsingTarget<TTarget>(this IMergeableUsing<TTarget> merge);
+IMergeableOn<TTarget, TTarget> UsingTarget<TTarget>(
+    this IMergeableUsing<TTarget> merge);
 
 // starts merge command using source query and target table
-IMergeableOn<TTarget, TSource> MergeInto<TTarget, TSource>(this IQueryable<TSource> source, ITable<TTarget> target);
+IMergeableOn<TTarget, TSource> MergeInto<TTarget, TSource>(
+    this IQueryable<TSource> source,
+    ITable<TTarget> target);
 
 // starts merge command with hint using source query and target table
-IMergeableOn<TTarget, TSource> MergeInto<TTarget, TSource>(this IQueryable<TSource> source, ITable<TTarget> target, string hint);
+IMergeableOn<TTarget, TSource> MergeInto<TTarget, TSource>(
+    this IQueryable<TSource> source,
+    ITable<TTarget> target,
+    string hint);
 ```
 
 Those methods allow you to create merge builder and specify source and target.
@@ -107,13 +117,19 @@ Source data set, that should be merged into target table. Could be a client-side
 // Examples:
 // merge.On(target => new { target.Field1, target.Field2 }, source => new { source.Field1, source.Field2 })
 // merge.On(target => target.Id, source => source.Id)
-IMergeable<TTarget, TSource> On<TTarget, TSource, TKey>(this IMergeableOn<TTarget, TSource> merge, Expression<Func<TTarget, TKey>> targetKey, Expression<Func<TSource, TKey>> sourceKey);
+IMergeable<TTarget, TSource> On<TTarget, TSource, TKey>(
+    this IMergeableOn<TTarget, TSource> merge,
+    Expression<Func<TTarget, TKey>> targetKey,
+    Expression<Func<TSource, TKey>> sourceKey);
 
 // add match condition using boolean expression over target and source record
-IMergeable<TTarget, TSource> On<TTarget, TSource>(this IMergeableOn<TTarget, TSource> merge, Expression<Func<TTarget, TSource, bool>> matchCondition);
+IMergeable<TTarget, TSource> On<TTarget, TSource>(
+    this IMergeableOn<TTarget, TSource> merge,
+    Expression<Func<TTarget, TSource, bool>> matchCondition);
 
 // adds match condition using primary key columns
-IMergeable<TTarget, TTarget> OnTargetKey<TTarget>(this IMergeableOn<TTarget, TTarget> merge);
+IMergeable<TTarget, TTarget> OnTargetKey<TTarget>(
+    this IMergeableOn<TTarget, TTarget> merge);
 ```
 
 `On`\`OnTargetKey` adds match condition to merge command builder.
@@ -125,14 +141,22 @@ IMergeable<TTarget, TTarget> OnTargetKey<TTarget>(this IMergeableOn<TTarget, TTa
 
 ## InsertWhenNotMatched
 ```cs
-IMergeable<TTarget, TTarget> InsertWhenNotMatched<TTarget>(this IMergeableSource<TTarget, TTarget> merge);
+IMergeable<TTarget, TTarget> InsertWhenNotMatched<TTarget>(
+    this IMergeableSource<TTarget, TTarget> merge);
 
-IMergeable<TTarget, TTarget> InsertWhenNotMatchedAnd<TTarget>(this IMergeableSource<TTarget, TTarget> merge, Expression<Func<TTarget, bool>> searchCondition);
+IMergeable<TTarget, TTarget> InsertWhenNotMatchedAnd<TTarget>(
+    this IMergeableSource<TTarget, TTarget> merge,
+    Expression<Func<TTarget, bool>> searchCondition);
 ```
 ```cs
-IMergeable<TTarget, TSource> InsertWhenNotMatched<TTarget, TSource>(this IMergeableSource<TTarget, TSource> merge, Expression<Func<TSource, TTarget>> setter);
+IMergeable<TTarget, TSource> InsertWhenNotMatched<TTarget, TSource>(
+    this IMergeableSource<TTarget, TSource> merge,
+    Expression<Func<TSource, TTarget>> setter);
 
-IMergeable<TTarget, TSource> InsertWhenNotMatchedAnd<TTarget, TSource>(this IMergeableSource<TTarget, TSource> merge, Expression<Func<TSource, bool>> searchCondition, Expression<Func<TSource, TTarget>> setter)
+IMergeable<TTarget, TSource> InsertWhenNotMatchedAnd<TTarget, TSource>(
+    this IMergeableSource<TTarget, TSource> merge,
+    Expression<Func<TSource, bool>> searchCondition,
+    Expression<Func<TSource, TTarget>> setter)
 ```
 
 `InsertWhenNotMatched` takes insert operation options and returns new merge command builder with new operation. `InsertWhenNotMatchedAnd` method additionally takes operation condition expression.
@@ -167,14 +191,22 @@ db.Table
 ## UpdateWhenMatched
 
 ```cs
-IMergeable<TTarget, TTarget> UpdateWhenMatched<TTarget>(this IMergeableSource<TTarget, TTarget> merge);
+IMergeable<TTarget, TTarget> UpdateWhenMatched<TTarget>(
+    this IMergeableSource<TTarget, TTarget> merge);
 
-IMergeable<TTarget, TTarget> UpdateWhenMatchedAnd<TTarget>(this IMergeableSource<TTarget, TTarget> merge, Expression<Func<TTarget, TTarget, bool>> searchCondition)
+IMergeable<TTarget, TTarget> UpdateWhenMatchedAnd<TTarget>(
+    this IMergeableSource<TTarget, TTarget> merge,
+    Expression<Func<TTarget, TTarget, bool>> searchCondition)
 ```
 ```cs
-IMergeable<TTarget, TSource> UpdateWhenMatched<TTarget, TSource>(this IMergeableSource<TTarget, TSource> merge, Expression<Func<TTarget, TSource, TTarget>> setter);
+IMergeable<TTarget, TSource> UpdateWhenMatched<TTarget, TSource>(
+    this IMergeableSource<TTarget, TSource> merge,
+    Expression<Func<TTarget, TSource, TTarget>> setter);
 
-IMergeable<TTarget, TSource> UpdateWhenMatchedAnd<TTarget, TSource>(this IMergeableSource<TTarget, TSource> merge, Expression<Func<TTarget, TSource, bool>> searchCondition, Expression<Func<TTarget, TSource, TTarget>> setter);
+IMergeable<TTarget, TSource> UpdateWhenMatchedAnd<TTarget, TSource>(
+    this IMergeableSource<TTarget, TSource> merge,
+    Expression<Func<TTarget, TSource, bool>> searchCondition,
+    Expression<Func<TTarget, TSource, TTarget>> setter);
 ```
 
 `UpdateWhenMatched` takes update operation options and returns new merge command builder with new operation. `UpdateWhenMatchedAnd` method additionally takes operation condition expression.
@@ -208,9 +240,12 @@ db.Table
 
 ## DeleteWhenMatched
 ```cs
-IMergeable<TTarget, TSource> DeleteWhenMatched<TTarget, TSource>(this IMergeableSource<TTarget, TSource> merge);
+IMergeable<TTarget, TSource> DeleteWhenMatched<TTarget, TSource>(
+    this IMergeableSource<TTarget, TSource> merge);
 
-IMergeable<TTarget, TSource> DeleteWhenMatchedAnd<TTarget, TSource>(this IMergeableSource<TTarget, TSource> merge, Expression<Func<TTarget, TSource, bool>> searchCondition);
+IMergeable<TTarget, TSource> DeleteWhenMatchedAnd<TTarget, TSource>(
+    this IMergeableSource<TTarget, TSource> merge,
+    Expression<Func<TTarget, TSource, bool>> searchCondition);
 ```
 
 `DeleteWhenMatched` takes delete operation options and returns new merge command builder with new operation.
@@ -227,9 +262,14 @@ If there are multiple operations within same match group - only last one could o
 ## UpdateWhenNotMatchedBySource
 
 ```cs
-IMergeable<TTarget, TSource> UpdateWhenNotMatchedBySource<TTarget, TSource>(this IMergeableSource<TTarget, TSource> merge, Expression<Func<TTarget, TTarget>> setter);
+IMergeable<TTarget, TSource> UpdateWhenNotMatchedBySource<TTarget, TSource>(
+    this IMergeableSource<TTarget, TSource> merge,
+    Expression<Func<TTarget, TTarget>> setter);
 
-IMergeable<TTarget, TSource> UpdateWhenNotMatchedBySourceAnd<TTarget, TSource>(this IMergeableSource<TTarget, TSource> merge, Expression<Func<TTarget, bool>> searchCondition, Expression<Func<TTarget, TTarget>> setter);
+IMergeable<TTarget, TSource> UpdateWhenNotMatchedBySourceAnd<TTarget, TSource>(
+    this IMergeableSource<TTarget, TSource> merge,
+    Expression<Func<TTarget, bool>> searchCondition,
+    Expression<Func<TTarget, TTarget>> setter);
 ```
 
 IMPORTANT: This method could be used only with SQL Server.
@@ -266,9 +306,12 @@ db.Table
 ## DeleteWhenNotMatchedBySource
 
 ```cs
-IMergeable<TTarget, TSource> DeleteWhenNotMatchedBySource<TTarget, TSource>(this IMergeableSource<TTarget, TSource> merge);
+IMergeable<TTarget, TSource> DeleteWhenNotMatchedBySource<TTarget, TSource>(
+    this IMergeableSource<TTarget, TSource> merge);
 
-IMergeable<TTarget, TSource> DeleteWhenNotMatchedBySourceAnd<TTarget, TSource>(this IMergeableSource<TTarget, TSource> merge, Expression<Func<TTarget, bool>> searchCondition);
+IMergeable<TTarget, TSource> DeleteWhenNotMatchedBySourceAnd<TTarget, TSource>(
+    this IMergeableSource<TTarget, TSource> merge,
+    Expression<Func<TTarget, bool>> searchCondition);
 ```
 
 IMPORTANT: This method could be used only with SQL Server.
@@ -287,14 +330,27 @@ If there are multiple operations within same group - only last one could omit co
 ## UpdateWhenMatchedThenDelete
 
 ```cs
-IMergeable<TTarget, TTarget> UpdateWhenMatchedThenDelete<TTarget>(this IMergeableSource<TTarget, TTarget> merge, Expression<Func<TTarget, TTarget, bool>> deleteCondition);
+IMergeable<TTarget, TTarget> UpdateWhenMatchedThenDelete<TTarget>(
+    this IMergeableSource<TTarget, TTarget> merge,
+    Expression<Func<TTarget, TTarget, bool>> deleteCondition);
 
-IMergeable<TTarget, TTarget> UpdateWhenMatchedAndThenDelete<TTarget>(this IMergeableSource<TTarget, TTarget> merge, Expression<Func<TTarget, TTarget, bool>> searchCondition, Expression<Func<TTarget, TTarget, bool>> deleteCondition);
+IMergeable<TTarget, TTarget> UpdateWhenMatchedAndThenDelete<TTarget>(
+    this IMergeableSource<TTarget, TTarget> merge,
+    Expression<Func<TTarget, TTarget, bool>> searchCondition,
+    Expression<Func<TTarget, TTarget, bool>> deleteCondition);
 ```
-```cs
-IMergeable<TTarget, TSource> UpdateWhenMatchedThenDelete<TTarget, TSource>(this IMergeableSource<TTarget, TSource> merge, Expression<Func<TTarget, TSource, TTarget>> setter, Expression<Func<TTarget, TSource, bool>> deleteCondition);
 
-IMergeable<TTarget, TSource> UpdateWhenMatchedAndThenDelete<TTarget, TSource>(this IMergeableSource<TTarget, TSource> merge, Expression<Func<TTarget, TSource, bool>> searchCondition, Expression<Func<TTarget, TSource, TTarget>> setter, Expression<Func<TTarget, TSource, bool>> deleteCondition);
+```cs
+IMergeable<TTarget, TSource> UpdateWhenMatchedThenDelete<TTarget, TSource>(
+    this IMergeableSource<TTarget, TSource> merge,
+    Expression<Func<TTarget, TSource, TTarget>> setter,
+    Expression<Func<TTarget, TSource, bool>> deleteCondition);
+
+IMergeable<TTarget, TSource> UpdateWhenMatchedAndThenDelete<TTarget, TSource>(
+    this IMergeableSource<TTarget, TSource> merge,
+    Expression<Func<TTarget, TSource, bool>> searchCondition,
+    Expression<Func<TTarget, TSource, TTarget>> setter,
+    Expression<Func<TTarget, TSource, bool>> deleteCondition);
 ```
 
 IMPORTANT: This method could be used only with Oracle Database.
@@ -333,7 +389,9 @@ Delete operation execution condition. Identifies **updated** records that should
 ## Merge
 ```cs
 int Merge<TTarget, TSource>(this IMergeable<TTarget, TSource> merge);
-Task<int> MergeAsync<TTarget, TSource>(this IMergeable<TTarget, TSource> merge, CancellationToken token = default);
+Task<int> MergeAsync<TTarget, TSource>(
+    this IMergeable<TTarget, TSource> merge,
+    CancellationToken token = default);
 ```
 
 `Merge` method builds and executes merge command against database and returns number of affected records. `MergeAsync` does the same job asynchronously.
