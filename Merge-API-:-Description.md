@@ -115,7 +115,9 @@ Source data set, that should be merged into target table. Could be a client-side
 ```cs
 // adds match condition using specified key from target and source record
 // Examples:
-// merge.On(target => new { target.Field1, target.Field2 }, source => new { source.Field1, source.Field2 })
+// merge.On(
+//     target => new { target.Field1, target.Field2 },
+//     source => new { source.Field1, source.Field2 })
 // merge.On(target => target.Id, source => source.Id)
 IMergeable<TTarget, TSource> On<TTarget, TSource, TKey>(
     this IMergeableOn<TTarget, TSource> merge,
