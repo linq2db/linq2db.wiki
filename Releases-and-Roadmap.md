@@ -24,6 +24,53 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 #### Mappings
 - removed `sealed` keyword from `PrimaryKeyAttribute` and `NotNullAttribute` mapping attributes ([#1281](https://github.com/linq2db/linq2db/issues/1281))
 
+#### Merge API
+
+##### Merge hints support ([#1273](https://github.com/linq2db/linq2db/issues/1273))
+Added `MERGE` statement hints support for providers, that support them: Informix, Oracle, MS SQL. Hints could be specified using new overrides to `Merge` and `MergeInto` methods with additional `string hint` parameter.
+
+Below you can find examples how to use API and generated `SQL`.
+
+###### Sql Server
+Hint applied to merge target (OPTIONS clause still not supported). Example:
+```cs
+db.TargetTable
+    .Merge("HOLDLOCK")
+    .UsingTarget()
+    .OnTargetKey()
+    .UpdateWhenMatched()
+    .Merge();
+```
+```sql
+MERGE INTO [TargetTable] WITH(HOLDLOCK) [Target] ....
+```
+
+###### Oracle
+```cs
+db.TargetTable
+    .Merge("append")
+    .UsingTarget()
+    .OnTargetKey()
+    .UpdateWhenMatched()
+    .Merge();
+```
+```sql
+MERGE /*+ append */ INTO TestMerge1 Target ...
+```
+
+###### Informix
+```cs
+db.TargetTable
+    .Merge("AVOID_STMT_CACHE")
+    .UsingTarget()
+    .OnTargetKey()
+    .UpdateWhenMatched()
+    .Merge();
+```
+```sql
+MERGE {+ AVOID_STMT_CACHE } INTO TestMerge1 Target ...
+```
+
 #### Other changes and fixes
 - added [SourceLink](https://github.com/dotnet/designs/blob/master/accepted/diagnostics/source-link.md) support ([#1217](https://github.com/linq2db/linq2db/issues/1217))
 - `linq2db.t4models` nuget package updated to work with latest `linq2db` version ([#1251](https://github.com/linq2db/linq2db/issues/1251))
@@ -31,6 +78,9 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 #### Provider-specific changes
 
 ##### Informix
+
+###### Merge hints support ([#1273](https://github.com/linq2db/linq2db/issues/1273))
+See description above in Merge API section.
 
 ###### New option to control `TO_DATE` fractional seconds formatting ([#1265](https://github.com/linq2db/linq2db/issues/1265))
 
@@ -42,6 +92,12 @@ LinqToDB.DataProvider.Informix
     .InformixConfiguration.ExplicitFractionalSecondsSeparator = false;
 ```
 Having this option configured incorrectly will result in `ERROR [HY000] [Informix .NET provider][Informix]Missing decimal point in datetime or interval fraction.` error from Informix for queries with DateTime literals with fractional second values.
+
+##### Oracle
+- merge hints support ([#1273](https://github.com/linq2db/linq2db/issues/1273)). See description above in Merge API section.
+
+##### MS SQL
+- merge hints support ([#1273](https://github.com/linq2db/linq2db/issues/1273)). See description above in Merge API section.
 
 ### Release 2.2.0
 
