@@ -20,7 +20,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 #### T4
 - updated T4 templates instructions to create new template file instead of copying of sample template, as it doesn't work with new project types ([#1194](https://github.com/linq2db/linq2db/issues/1194))
-- added new nuget package `linq2db.SQLite.MS`, which references `Microsoft.Data.Sqlite.Core` package to allow use of T4 templates in `netstandard2.0` SQLite projects as it is not yet supported by `System.Data.SQLite.Core` ([#1175](https://github.com/linq2db/linq2db/issues/1175))
+- added new nuget package `linq2db.SQLite.MS`, which references `Microsoft.Data.Sqlite.Core` package instead of `System.Data.SQLite.Core` ([#1175](https://github.com/linq2db/linq2db/issues/1175))
 
 #### Mappings
 - removed `sealed` keyword from `PrimaryKeyAttribute` and `NotNullAttribute` mapping attributes ([#1281](https://github.com/linq2db/linq2db/issues/1281))
@@ -101,7 +101,7 @@ Having this option configured incorrectly will result in `ERROR [HY000] [Informi
 - merge hints support ([#1273](https://github.com/linq2db/linq2db/issues/1273)). See description above in Merge API section.
 
 ##### SQLite
-- added new nuget package `linq2db.SQLite.MS`, which references `Microsoft.Data.Sqlite.Core` package to allow use of T4 templates in `netstandard2.0` SQLite projects as it is not yet supported by `System.Data.SQLite.Core` ([#1175](https://github.com/linq2db/linq2db/issues/1175))
+- added new nuget package `linq2db.SQLite.MS`, which references `Microsoft.Data.Sqlite.Core` package instead of `System.Data.SQLite.Core` ([#1175](https://github.com/linq2db/linq2db/issues/1175))
 
 ### Release 2.2.0
 
