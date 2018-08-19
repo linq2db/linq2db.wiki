@@ -21,6 +21,9 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 #### T4
 - updated T4 templates instructions to create new template file instead of copying of sample template, as it doesn't work with new project types ([#1194](https://github.com/linq2db/linq2db/issues/1194))
 
+#### Mappings
+- removed `sealed` keyword from `PrimaryKeyAttribute` and `NotNullAttribute` mapping attributes ([#1281](https://github.com/linq2db/linq2db/issues/1281))
+
 #### Other changes and fixes
 - added [SourceLink](https://github.com/dotnet/designs/blob/master/accepted/diagnostics/source-link.md) support ([#1217](https://github.com/linq2db/linq2db/issues/1217))
 - `linq2db.t4models` nuget package updated to work with latest `linq2db` version ([#1251](https://github.com/linq2db/linq2db/issues/1251))
