@@ -15,7 +15,13 @@ merge.InsertWhenNotMatched();
 merge.Merge();
 
 // CORRECT
-db.Table.Merge().UsingTarget().OnTargetKey().DeleteWhenMatched().InsertWhenNotMatched().Merge();
+db.Table
+    .Merge()
+    .UsingTarget()
+    .OnTargetKey()
+    .DeleteWhenMatched()
+    .InsertWhenNotMatched()
+    .Merge();
 ```
 
 # General notes on API
@@ -57,6 +63,12 @@ Also dont forget to check what your database engine could [[support|Merge-API-:-
 // starts merge command and use table parameter as target
 IMergeableUsing<TTarget> Merge<TTarget>(this ITable<TTarget> target);
 
+// starts merge command with hint and use table parameter as target
+IMergeableUsing<TTarget> Merge<TTarget>(this ITable<TTarget> target, string hint);
+
+// starts merge command and use table parameter as target
+IMergeableUsing<TTarget> Merge<TTarget>(this ITable<TTarget> target);
+
 // adds source query to merge, started by Merge() method
 IMergeableOn<TTarget, TSource> Using<TTarget, TSource>(this IMergeableUsing<TTarget> merge, IQueryable<TSource> source);
 
@@ -68,6 +80,9 @@ IMergeableOn<TTarget, TTarget> UsingTarget<TTarget>(this IMergeableUsing<TTarget
 
 // starts merge command using source query and target table
 IMergeableOn<TTarget, TSource> MergeInto<TTarget, TSource>(this IQueryable<TSource> source, ITable<TTarget> target);
+
+// starts merge command with hint using source query and target table
+IMergeableOn<TTarget, TSource> MergeInto<TTarget, TSource>(this IQueryable<TSource> source, ITable<TTarget> target, string hint);
 ```
 
 Those methods allow you to create merge builder and specify source and target.
