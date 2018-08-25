@@ -18,6 +18,9 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 - fixed support for dynamic properties in DML operations ([#1268](https://github.com/linq2db/linq2db/issues/1268))
 - enabled use of default value (`default(T)`) for dynamic property, if it doesn't have value in `DynamicColumnsStore` ([#1268](https://github.com/linq2db/linq2db/issues/1268))
 
+#### SQL Generation
+- fixed missing `IS (NOT) NULL` check in complex conditions over nullable fields ([#1261](https://github.com/linq2db/linq2db/issues/1261))
+
 #### T4
 - updated T4 templates instructions to create new template file instead of copying of sample template, as it doesn't work with new project types ([#1194](https://github.com/linq2db/linq2db/issues/1194))
 - added new nuget package `linq2db.SQLite.MS`, which references `Microsoft.Data.Sqlite.Core` package instead of `System.Data.SQLite.Core` ([#1175](https://github.com/linq2db/linq2db/issues/1175))
