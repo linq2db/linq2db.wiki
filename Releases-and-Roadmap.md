@@ -17,6 +17,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 #### LINQ
 - fixed support for dynamic properties in DML operations ([#1268](https://github.com/linq2db/linq2db/issues/1268))
 - enabled use of default value (`default(T)`) for dynamic property, if it doesn't have value in `DynamicColumnsStore` ([#1268](https://github.com/linq2db/linq2db/issues/1268))
+- fixed handling of `char? Property == '<SOME_CHAR>'` pattern ([#1287](https://github.com/linq2db/linq2db/issues/1287))
 
 #### SQL Generation
 - fixed missing `IS (NOT) NULL` check in complex conditions over nullable fields ([#1261](https://github.com/linq2db/linq2db/issues/1261))
