@@ -110,6 +110,7 @@ Having this option configured incorrectly will result in `ERROR [HY000] [Informi
 
 ##### SQLite
 - added new nuget package `linq2db.SQLite.MS`, which references `Microsoft.Data.Sqlite.Core` package instead of `System.Data.SQLite.Core` ([#1175](https://github.com/linq2db/linq2db/issues/1175))
+- added workaround for bug in `Microsoft.Data.Sqlite` provider, when it saves char value as string with character code instead of just a string to database if you pass it as parameter ([#1279](https://github.com/linq2db/linq2db/issues/1279))
 
 ### Release 2.2.0
 
