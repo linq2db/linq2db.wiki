@@ -12,6 +12,8 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 [![MyGet](https://img.shields.io/myget/linq2db/vpre/linq2db.svg)](https://www.myget.org/gallery/linq2db)
 
+### Release 2.4.0 (unreleased)
+
 ### Release 2.3.0 (unreleased)
 
 #### LINQ
