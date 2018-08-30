@@ -14,7 +14,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 ### Release 2.4.0 (unreleased)
 
-### Release 2.3.0 (unreleased)
+### Release 2.3.0
 
 #### LINQ
 - fixed support for dynamic properties in DML operations ([#1268](https://github.com/linq2db/linq2db/issues/1268))
