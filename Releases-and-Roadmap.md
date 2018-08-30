@@ -104,7 +104,9 @@ LinqToDB.DataProvider.Informix
 Having this option configured incorrectly will result in `ERROR [HY000] [Informix .NET provider][Informix]Missing decimal point in datetime or interval fraction.` error from Informix for queries with DateTime literals with fractional second values.
 
 ##### MS SQL
-- merge hints support ([#1273](https://github.com/linq2db/linq2db/issues/1273)). See description above in Merge API section.
+- merge hints support ([#1273](https://github.com/linq2db/linq2db/issues/1273)). See description above in Merge API 
+section.
+- improved dialect autodetection ([#1289](https://github.com/linq2db/linq2db/issues/1289), [linq2db.EntityFrameworkCore#7](https://github.com/linq2db/linq2db.EntityFrameworkCore/issues/7))
 
 ##### Oracle
 - merge hints support ([#1273](https://github.com/linq2db/linq2db/issues/1273)). See description above in Merge API section.
