@@ -21,6 +21,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 #### SQL Generation
 - fixed missing `IS (NOT) NULL` check in complex conditions over nullable fields ([#1261](https://github.com/linq2db/linq2db/issues/1261))
+- added `CanBeNull` property to `Sql.ExtensionAttribute` to tell `Linq To DB` if it need to generate extra check for `NULL` in comparison expressions. Default value: `true` ([#1292](https://github.com/linq2db/linq2db/issues/1292))
 
 #### WCF Service
 - fixed culture-dependent serialization for `double`/`decimal` nullable values ([#1290](https://github.com/linq2db/linq2db/issues/1290))
