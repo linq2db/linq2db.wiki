@@ -26,7 +26,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 - added `CanBeNull` property to `Sql.ExtensionAttribute` to tell `Linq To DB` if it needs to generate extra check for `NULL` in comparison expressions. Default value: `true` ([#1292](https://github.com/linq2db/linq2db/issues/1292))
 
 #### WCF Service
-- fixed culture-dependent serialization for `double`/`decimal` nullable values ([#1290](https://github.com/linq2db/linq2db/issues/1290))
+- fixed serialization for `double`/`decimal` nullable values to allways use invariant culture format ([#1290](https://github.com/linq2db/linq2db/issues/1290))
 - apply provider's `ExecutionScope` method to WCF queries ([#1290](https://github.com/linq2db/linq2db/issues/1290))
 
 #### T4
