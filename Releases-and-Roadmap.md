@@ -12,7 +12,17 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 [![MyGet](https://img.shields.io/myget/linq2db/vpre/linq2db.svg)](https://www.myget.org/gallery/linq2db)
 
+### Release 2.5.0 (unreleased)
+
 ### Release 2.4.0 (unreleased)
+
+#### LINQ
+- fixed `InvalidCastException` exception when `LinqExtensions` join methods builder tried to parse `Queryable` join methods ([#1209](https://github.com/linq2db/linq2db/issues/1209), [#1324](https://github.com/linq2db/linq2db/issues/1324))
+
+#### SQL Generation
+- add duplicate parameters detection for all providers except providers with positional parameters (Informix) ([#1315](https://github.com/linq2db/linq2db/issues/1315))
+- fixed incorrect optimization of selected fields for `UNION` sub-queries ([#1222](https://github.com/linq2db/linq2db/issues/1222))
+- fixed comparison of `Nullable<T>` properties with `null`
 
 ### Release 2.3.0
 
