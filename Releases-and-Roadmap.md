@@ -24,6 +24,46 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 - fixed incorrect optimization of selected fields for `UNION` sub-queries ([#1222](https://github.com/linq2db/linq2db/issues/1222))
 - fixed comparison of `Nullable<T>` properties with `null`
 
+#### Mappings
+
+##### Table column ordering for create ([#1305](https://github.com/linq2db/linq2db/issues/1305))
+This feature allows you to specify how columns will be ordered in `CREATE TABLE` statement.
+
+To specify column order using mapping attributes you can use ColumnAttribute.Order property:
+```cs
+[Table]
+public class Table
+{
+    [Column(Order = 1)]
+    public int ID { get; set; }
+```
+For fluent mapping you should use `PropertyMappingBuilder.HasOrder(order)` method:
+```cs
+db.MappingSchema.GetFluentMappingBuilder()
+    .Entity<Table>()
+        .Property(t => t.ID)
+            .HasOrder(1);
+```
+
+Columns ordered using following rules:
+- first columns with non-negative order in ascending order
+- second columns without order specified in arbitrary order
+- last columns with negative order in ascending order
+
+E.g.
+```
+Column order configuration:
+Column1.Order = 1
+Column2.Order = 10
+Column3.Order = -1
+Column4.Order = -10
+Column5.Order = null (unspecified)
+
+Order in CREATE TABLE:
+Column1(1), Column2(10), Column5(unspecified), Column4(-10), Column5(-1)
+```
+
+
 #### Provider-specific changes
 
 ##### Sybase/SAP ASE
