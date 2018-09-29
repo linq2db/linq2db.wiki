@@ -24,6 +24,11 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 - fixed incorrect optimization of selected fields for `UNION` sub-queries ([#1222](https://github.com/linq2db/linq2db/issues/1222))
 - fixed comparison of `Nullable<T>` properties with `null`
 
+#### Provider-specific changes
+
+##### Sybase/SAP ASE
+- stopped generating `N` prefix for string literals as it doesn't have special meaning in ASE and conflicts with `u&` prefix ([#1300](https://github.com/linq2db/linq2db/issues/1300))
+
 ### Release 2.3.0
 
 #### LINQ
