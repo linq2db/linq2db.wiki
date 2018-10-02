@@ -30,6 +30,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 - add duplicate parameters detection for all providers except providers with positional parameters (Informix) ([#1315](https://github.com/linq2db/linq2db/issues/1315))
 - fixed incorrect optimization of selected fields for `UNION` sub-queries ([#1222](https://github.com/linq2db/linq2db/issues/1222))
 - fixed comparison of `Nullable<T>` properties with `null`
+- fixed `IDataContext.InlineParameters = true` flag to be honored by `byte[]`-typed parameters (`System.Linq.Data.Binary`-typed parameters already worked) ([#1304](https://github.com/linq2db/linq2db/issues/1304))
 
 #### T4
 - fixed code generation for procedure/function with name, used by C# keyword ([#1295](https://github.com/linq2db
