@@ -74,7 +74,7 @@ Column1(1), Column2(10), Column5(unspecified), Column4(-10), Column5(-1)
 #### Provider-specific changes
 
 ##### Oracle
-- `linq2db.Oracle.Managed` dependency for `netstandard2.0` projects updated to release version (2.18.3) of `Oracle.ManagedDataAccess.Core` ([#1329](https://github.com/linq2db/linq2db/issues/1329))
+- `linq2db.Oracle.Managed` nuget package dependency for `netstandard2.0` projects updated to release version (2.18.3) of `Oracle.ManagedDataAccess.Core` ([#1329](https://github.com/linq2db/linq2db/issues/1329))
 
 ##### Sybase/SAP ASE
 - stopped generating `N` prefix for string literals as it doesn't have special meaning in ASE and conflicts with `u&` prefix ([#1300](https://github.com/linq2db/linq2db/issues/1300))
