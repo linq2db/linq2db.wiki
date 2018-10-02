@@ -35,7 +35,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 - fixed code generation for procedure/function with name, used by C# keyword ([#1295](https://github.com/linq2db
 /linq2db/issues/1295))
 - fixed namespaces generation to take into account types, used by procedure/function parameters ([#1295](https://github.com/linq2db/linq2db/issues/1295))
-- fixed `SqlFunctionAttribute`.`Name` generation to include schema/owner if it is not default schema ([#1328](https://github.com/linq2db/linq2db/issues/1328))
+- fixed `Sql.FunctionAttribute.Name` generation to include schema/owner if it is not default schema ([#1328](https://github.com/linq2db/linq2db/issues/1328))
 
 #### Mappings
 
