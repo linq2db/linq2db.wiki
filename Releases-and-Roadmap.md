@@ -80,12 +80,39 @@ Column1(1), Column2(10), Column5(unspecified), Column4(-10), Column5(-1)
 
 #### Provider-specific changes
 
+##### Access
+- add support for binary literals for `byte[]` and `System.Linq.Data.Binary` types ([#1304](https://github.com/linq2db/linq2db/issues/1304))
+
+##### DB2
+- add support for binary literals for `byte[]` and `System.Linq.Data.Binary` types ([#1304](https://github.com/linq2db/linq2db/issues/1304))
+
+##### Firebird
+- add support for `byte[]` and `System.Linq.Data.Binary` fields in `CreateTable()` using `BLOB` type ([#1304](https://github.com/linq2db/linq2db/issues/1304))
+- add support for binary literals for `byte[]` and `System.Linq.Data.Binary` types ([#1304](https://github.com/linq2db/linq2db/issues/1304))
+
+##### MySQL/MariaDB
+- add support for binary literals for `byte[]` and `System.Linq.Data.Binary` types ([#1304](https://github.com/linq2db/linq2db/issues/1304))
+
 ##### Oracle
 - `linq2db.Oracle.Managed` nuget package dependency for `netstandard2.0` projects updated to release version (2.18.3) of `Oracle.ManagedDataAccess.Core` ([#1329](https://github.com/linq2db/linq2db/issues/1329))
+- add support for binary literals for `byte[]` and `System.Linq.Data.Binary` types using `HEXTORAW` function ([#1304](https://github.com/linq2db/linq2db/issues/1304))
+
+##### PostgreSQL
+- add support for binary literals for `byte[]` and `System.Linq.Data.Binary` types ([#1304](https://github.com/linq2db/linq2db/issues/1304))
+
+##### SAP HANA
+- add support for binary literals for `System.Linq.Data.Binary` type ([#1304](https://github.com/linq2db/linq2db/issues/1304))
+
+##### SQL Sever CE
+- add support for binary literals for `byte[]` and `System.Linq.Data.Binary` types ([#1304](https://github.com/linq2db/linq2db/issues/1304))
+
+##### SQLite
+- add support for binary literals for `byte[]` and `System.Linq.Data.Binary` types ([#1304](https://github.com/linq2db/linq2db/issues/1304))
 
 ##### Sybase/SAP ASE
 - stopped generating `N` prefix for string literals as it doesn't have special meaning in ASE and conflicts with `u&` prefix ([#1300](https://github.com/linq2db/linq2db/issues/1300))
 - `linq2db.Sybase.DataAction` nuget package `AdoNetCore.AseClient` dependency version bumped to `0.11.0`. We recommed to use this version (or higher) as it contains fixes to all issues, discovered during `Linq To DB` testing with this provider.
+- add support for binary literals for `byte[]` and `System.Linq.Data.Binary` types ([#1304](https://github.com/linq2db/linq2db/issues/1304))
 
 ***
 
