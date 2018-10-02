@@ -14,6 +14,8 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 ### Release 2.5.0 (unreleased)
 
+***
+
 ### Release 2.4.0 (unreleased)
 
 #### LINQ
@@ -69,6 +71,8 @@ Column1(1), Column2(10), Column5(unspecified), Column4(-10), Column5(-1)
 ##### Sybase/SAP ASE
 - stopped generating `N` prefix for string literals as it doesn't have special meaning in ASE and conflicts with `u&` prefix ([#1300](https://github.com/linq2db/linq2db/issues/1300))
 - `linq2db.Sybase.DataAction` nuget package `AdoNetCore.AseClient` dependency version bumped to `0.11.0`. We recommed to use this version (or higher) as it contains fixes to all issues, discovered during `Linq To DB` testing with this provider.
+
+***
 
 ### Release 2.3.0
 
@@ -173,6 +177,8 @@ section.
 - added new nuget package `linq2db.SQLite.MS`, which references `Microsoft.Data.Sqlite.Core` package instead of `System.Data.SQLite.Core` ([#1175](https://github.com/linq2db/linq2db/issues/1175))
 - added workaround for bug in `Microsoft.Data.Sqlite` provider, when it saves char value as string with character code instead of just a string to database if you pass it as parameter ([#1279](https://github.com/linq2db/linq2db/issues/1279))
 
+***
+
 ### Release 2.2.0
 
 #### Documentation
@@ -276,7 +282,6 @@ public class Table1
 
 ```
 
-
 ##### PostgreSQL
 
 ###### Functions support by SchemaProvider
@@ -319,6 +324,8 @@ As you can see we generate separate `POCO` class to store values for output para
 
 ##### SQL Server
 - fixed dialect detection logic to use database compatibility level instead of server version when it is not specified explicitly ([#1204](https://github.com/linq2db/linq2db/issues/1204))
+
+***
 
 ### Release 2.1.0
 
@@ -409,6 +416,7 @@ We would recommend to use post-0.10.1 `DataAction` provider when it will be rele
 - `InvalidCastException` from ASE native provider when loading schema for some procedure parameters. `LINQ To DB` will not use provider's functionality to load parameters metadata. Note that such parameters will have their direction properties (`IsIn`, `IsOut`, `IsResult`) set to `false` ([#1060](https://github.com/linq2db/linq2db/issues/1060))
 - disable quotation for columns with name starting from # ([#1064](https://github.com/linq2db/linq2db/issues/1064))
 
+***
 
 ### Release 2.0.0
 
