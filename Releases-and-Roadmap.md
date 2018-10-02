@@ -8,6 +8,11 @@ Below is the list of some features on our radar for upcoming releases. Also chec
 
 # Release Notes
 
+- [Release 2.3.0](#release-230)
+- [Release 2.2.0](#release-220)
+- [Release 2.1.0](#release-210)
+- [Release 2.0.0](#release-200)
+
 For unreleased versions you can try implemented changes and fixes using MyGet feed, which contains latest development version.
 
 [![MyGet](https://img.shields.io/myget/linq2db/vpre/linq2db.svg)](https://www.myget.org/gallery/linq2db)
