@@ -31,6 +31,12 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 - fixed incorrect optimization of selected fields for `UNION` sub-queries ([#1222](https://github.com/linq2db/linq2db/issues/1222))
 - fixed comparison of `Nullable<T>` properties with `null`
 
+#### T4
+- fixed code generation for procedure/function with name, used by C# keyword ([#1295](https://github.com/linq2db
+/linq2db/issues/1295))
+- fixed namespaces generation to take into account types, used by procedure/function parameters ([#1295](https://github.com/linq2db/linq2db/issues/1295))
+- fixed SqlFunctionAttribute.Name generation to include schema/owner if it is not default schema ([#1328](https://github.com/linq2db/linq2db/issues/1328))
+
 #### Mappings
 
 ##### Table column ordering for create ([#1305](https://github.com/linq2db/linq2db/issues/1305))
