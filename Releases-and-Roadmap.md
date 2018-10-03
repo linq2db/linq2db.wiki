@@ -100,6 +100,7 @@ Column1(1), Column2(10), Column5(unspecified), Column4(-10), Column5(-1)
 
 ##### PostgreSQL
 - add support for binary literals for `byte[]` and `System.Linq.Data.Binary` types ([#1304](https://github.com/linq2db/linq2db/issues/1304))
+- fixed issue with generation of properties/parameters of `object` type instead of `Npgsql*Type` type by T4 model generator ([#1331](https://github.com/linq2db/linq2db/issues/1331))
 
 ##### SAP HANA
 - add support for binary literals for `System.Linq.Data.Binary` type ([#1304](https://github.com/linq2db/linq2db/issues/1304))
