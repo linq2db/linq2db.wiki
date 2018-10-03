@@ -34,8 +34,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 - fixed `IDataContext.InlineParameters = true` flag to be honored by `byte[]`-typed parameters (`System.Linq.Data.Binary`-typed parameters already worked) ([#1304](https://github.com/linq2db/linq2db/issues/1304))
 
 #### T4
-- fixed code generation for procedure/function with name, used by C# keyword ([#1295](https://github.com/linq2db
-/linq2db/issues/1295))
+- fixed code generation for procedure/function with name, used by C# keyword ([#1295](https://github.com/linq2db/linq2db/issues/1295))
 - fixed namespaces generation to take into account types, used by procedure/function parameters ([#1295](https://github.com/linq2db/linq2db/issues/1295))
 - fixed `Sql.FunctionAttribute.Name` generation to include schema/owner if it is not default schema ([#1328](https://github.com/linq2db/linq2db/issues/1328))
 
