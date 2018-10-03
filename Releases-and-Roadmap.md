@@ -25,6 +25,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 #### LINQ
 - fixed `InvalidCastException` exception when `LinqExtensions` join methods builder tried to parse `Queryable` join methods ([#1209](https://github.com/linq2db/linq2db/issues/1209), [#1324](https://github.com/linq2db/linq2db/issues/1324))
+- fixed exception on use of dynamic columns feature with `UNION` queries ([#1319](https://github.com/linq2db/linq2db/issues/1319))
 
 #### SQL Generation
 - add duplicate parameters detection for all providers except providers with positional parameters (Informix) ([#1315](https://github.com/linq2db/linq2db/issues/1315))
