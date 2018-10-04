@@ -8,6 +8,7 @@ Below is the list of some features on our radar for upcoming releases. Also chec
 
 # Release Notes
 
+- [Release 2.4.0](#release-240)
 - [Release 2.3.0](#release-230)
 - [Release 2.2.0](#release-220)
 - [Release 2.1.0](#release-210)
@@ -21,7 +22,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 ***
 
-### Release 2.4.0 (unreleased)
+### Release 2.4.0
 
 #### LINQ
 - fixed `InvalidCastException` exception when `LinqExtensions` join methods builder tried to parse `Queryable` join methods ([#1209](https://github.com/linq2db/linq2db/issues/1209), [#1324](https://github.com/linq2db/linq2db/issues/1324))
