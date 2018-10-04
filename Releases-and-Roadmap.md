@@ -112,7 +112,7 @@ Column1(1), Column2(10), Column5(unspecified), Column4(-10), Column5(-1)
 
 ##### Sybase/SAP ASE
 - stopped generating `N` prefix for string literals as it doesn't have special meaning in ASE and conflicts with `u&` prefix ([#1300](https://github.com/linq2db/linq2db/issues/1300))
-- `linq2db.Sybase.DataAction` nuget package `AdoNetCore.AseClient` dependency version bumped to `0.11.0`. We recommed to use this version (or higher) as it contains fixes to all issues, discovered during `Linq To DB` testing with this provider.
+- `linq2db.Sybase.DataAction` nuget package `AdoNetCore.AseClient` dependency version bumped to `0.11.0`. We recommed to use this version (or higher) as it contains fixes to most of issues, discovered during `Linq To DB` testing with this provider (remaining issues will be fixed with 0.12 release).
 - add support for binary literals for `byte[]` and `System.Linq.Data.Binary` types ([#1304](https://github.com/linq2db/linq2db/issues/1304))
 
 ***
