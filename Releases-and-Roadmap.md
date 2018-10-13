@@ -23,8 +23,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 #### LINQ
 
 #### SQL
-- fixed CTE name generation in expressions with multiple CTEs ([#1340](https://github.com/linq2db/linq2db/issues
-/1340)) [not merged yet]
+- fixed CTE name generation in expressions with multiple CTEs ([#1340](https://github.com/linq2db/linq2db/issues/1340)) [not merged yet]
 - fixed incorrect CTE `RECURSIVE` keyword placing in expressions with multiple CTEs ([#1340](https://github.com/linq2db/linq2db/issues/1340)) [not merged yet]
 - fixed issues with CTE ordering in expressions with multiple CTEs ([#1340](https://github.com/linq2db/linq2db/issues/1340)) [not merged yet]
 
