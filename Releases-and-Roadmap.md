@@ -21,6 +21,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 ### Release 2.5.0 (unreleased)
 
 #### LINQ
+- fixed `LinqException("Sequence '{0}' cannot be converted to SQL")` when LINQ expression use client-side methods with lambda parameters ([#1316](https://github.com/linq2db/linq2db/issues/1316)) [not merged yet]
 
 #### SQL Generation
 - fixed CTE name generation in expressions with multiple CTEs ([#1340](https://github.com/linq2db/linq2db/issues/1340)) [not merged yet]
