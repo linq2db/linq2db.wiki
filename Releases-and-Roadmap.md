@@ -29,7 +29,8 @@ You can use lambda expression parameters for query composition in LINQ expressio
 public IQueryable<T> SampleQuery<T>(Expression<Func<T, bool>> filter)
 {
     return from record in _db.GetTable<T>
-        // add Compile() call here to make code compilable and Linq To DB will interpret it correctly
+        // add Compile() call here to make code compilable
+        // and Linq To DB will interpret it correctly
         where filter.Compile()(record)
         select record;
 }
