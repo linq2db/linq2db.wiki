@@ -23,6 +23,18 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 #### LINQ
 - fixed `LinqException("Sequence '{0}' cannot be converted to SQL")` when LINQ expression use client-side methods with lambda parameters ([#1316](https://github.com/linq2db/linq2db/issues/1316)) [not merged yet]
 
+##### Support for lambda expression parameters in query expressions [not merged yet]
+You can use lambda expression parameters for query composition in LINQ expressions using `Compile` method call ([#1343](https://github.com/linq2db/linq2db/issues/1343)).
+```cs
+public IQueryable<T> SampleQuery<T>(Expression<Func<T, bool>> filter)
+{
+    return from record in _db.GetTable<T>
+        // add Compile() call here to make code compilable and Linq To DB will interpret it correctly
+        where filter.Compile()(record)
+        select record;
+}
+```
+
 #### SQL Generation
 - fixed CTE name generation in expressions with multiple CTEs ([#1340](https://github.com/linq2db/linq2db/issues/1340)) [not merged yet]
 - fixed incorrect CTE `RECURSIVE` keyword placing in expressions with multiple CTEs ([#1340](https://github.com/linq2db/linq2db/issues/1340)) [not merged yet]
