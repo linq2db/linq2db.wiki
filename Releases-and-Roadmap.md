@@ -41,11 +41,20 @@ public IQueryable<T> SampleQuery<T>(Expression<Func<T, bool>> filter)
 - fixed incorrect CTE `RECURSIVE` keyword placing in expressions with multiple CTEs ([#1340](https://github.com/linq2db/linq2db/issues/1340)) [not merged yet]
 - fixed issues with CTE ordering in expressions with multiple CTEs ([#1340](https://github.com/linq2db/linq2db/issues/1340)) [not merged yet]
 
+#### T4 and Schema
+- fixed issue with incorrect name generation for generic classes and methods with duplicate names ([#1346](https://github.com/linq2db/linq2db/issues/1346)) [not merged yet]
+
+
 #### Mappings
 - fixed support of members with `new` modifier ([#1313](https://github.com/linq2db/linq2db/issues/1313)) [not merged yet]
 
 #### Packaging
 - minimal `System.Data.SqlClient` dependency bumped to `v4.5.1` ([#1342](https://github.com/linq2db/linq2db/issues/1342)) [not merged yet]
+
+#### Provider-specific changes
+
+##### SQL Server
+- fixed issue with duplicate column entry in table schema when column participate in index and both index and column have description ([#1144](https://github.com/linq2db/linq2db/issues/1144)) [not merged yet]
 
 ***
 
