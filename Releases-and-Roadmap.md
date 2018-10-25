@@ -56,6 +56,7 @@ public IQueryable<T> SampleQuery<T>(Expression<Func<T, bool>> filter)
 
 #### Other changes
 - added `Completed` trace event to `DataReader`\`DataReaderAsync` ([#1358](https://github.com/linq2db/linq2db/issues/1358))
+- updating `DataConnection.CommandTimeout` will update existing `CommandTimeout` for associated `DbCommand` instance ([#1354](https://github.com/linq2db/linq2db/issues/1354))
 
 #### Provider-specific changes
 
