@@ -48,6 +48,7 @@ public IQueryable<T> SampleQuery<T>(Expression<Func<T, bool>> filter)
 
 #### Mappings
 - fixed support of members with `new` modifier ([#1313](https://github.com/linq2db/linq2db/issues/1313))
+- fixed missing `sbyte` type handling ([#1351](https://github.com/linq2db/linq2db/issues/1351))
 
 #### Packaging
 - minimal `System.Data.SqlClient` dependency bumped to `v4.5.1` ([#1342](https://github.com/linq2db/linq2db/issues/1342))
