@@ -21,9 +21,9 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 ### Release 2.5.0 (unreleased)
 
 #### LINQ
-- fixed `LinqException("Sequence '{0}' cannot be converted to SQL")` when LINQ expression use client-side methods with lambda parameters ([#1316](https://github.com/linq2db/linq2db/issues/1316)) [not merged yet]
+- fixed `LinqException("Sequence '{0}' cannot be converted to SQL")` when LINQ expression use client-side methods with lambda parameters ([#1316](https://github.com/linq2db/linq2db/issues/1316))
 
-##### Support for lambda expression parameters in query expressions [not merged yet]
+##### Support for lambda expression parameters in query expressions
 You can use lambda expression parameters for query composition in LINQ expressions using `Compile` method call ([#1343](https://github.com/linq2db/linq2db/issues/1343)).
 ```cs
 public IQueryable<T> SampleQuery<T>(Expression<Func<T, bool>> filter)
@@ -43,19 +43,19 @@ public IQueryable<T> SampleQuery<T>(Expression<Func<T, bool>> filter)
 - fixed invalid SQL generation for CTE combined with COUNT ([#1348](https://github.com/linq2db/linq2db/issues/1348))
 
 #### T4 and Schema
-- fixed issue with incorrect name generation for generic classes and methods with duplicate names ([#1346](https://github.com/linq2db/linq2db/issues/1346)) [not merged yet]
+- fixed issue with incorrect name generation for generic classes and methods with duplicate names ([#1346](https://github.com/linq2db/linq2db/issues/1346))
 
 
 #### Mappings
-- fixed support of members with `new` modifier ([#1313](https://github.com/linq2db/linq2db/issues/1313)) [not merged yet]
+- fixed support of members with `new` modifier ([#1313](https://github.com/linq2db/linq2db/issues/1313))
 
 #### Packaging
-- minimal `System.Data.SqlClient` dependency bumped to `v4.5.1` ([#1342](https://github.com/linq2db/linq2db/issues/1342)) [not merged yet]
+- minimal `System.Data.SqlClient` dependency bumped to `v4.5.1` ([#1342](https://github.com/linq2db/linq2db/issues/1342))
 
 #### Provider-specific changes
 
 ##### SQL Server
-- fixed issue with duplicate column entry in table schema when column participate in index and both index and column have description ([#1144](https://github.com/linq2db/linq2db/issues/1144)) [not merged yet]
+- fixed issue with duplicate column entry in table schema when column participate in index and both index and column have description ([#1144](https://github.com/linq2db/linq2db/issues/1144))
 
 ***
 
