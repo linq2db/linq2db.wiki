@@ -47,13 +47,15 @@ public IQueryable<T> SampleQuery<T>(Expression<Func<T, bool>> filter)
 #### T4 and Schema
 - fixed issue with incorrect name generation for generic classes and methods with duplicate names ([#1346](https://github.com/linq2db/linq2db/issues/1346))
 
-
 #### Mappings
 - fixed support of members with `new` modifier ([#1313](https://github.com/linq2db/linq2db/issues/1313))
 - fixed missing `sbyte` type handling ([#1351](https://github.com/linq2db/linq2db/issues/1351))
 
 #### Packaging
 - minimal `System.Data.SqlClient` dependency bumped to `v4.5.1` ([#1342](https://github.com/linq2db/linq2db/issues/1342))
+
+#### Other changes
+- added `Completed` trace event to `DataReader`\`DataReaderAsync` ([#1358](https://github.com/linq2db/linq2db/issues/1358))
 
 #### Provider-specific changes
 
