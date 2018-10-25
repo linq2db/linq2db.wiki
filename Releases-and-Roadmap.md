@@ -41,6 +41,7 @@ public IQueryable<T> SampleQuery<T>(Expression<Func<T, bool>> filter)
 - fixed incorrect CTE `RECURSIVE` keyword placing in expressions with multiple CTEs ([#1340](https://github.com/linq2db/linq2db/issues/1340))
 - fixed issues with CTE ordering in expressions with multiple CTEs ([#1340](https://github.com/linq2db/linq2db/issues/1340))
 - fixed invalid SQL generation for CTE combined with COUNT ([#1348](https://github.com/linq2db/linq2db/issues/1348))
+- fixed incorrect detection of parameters in sub-queries ([#1363](https://github.com/linq2db/linq2db/issues/1363))
 
 #### T4 and Schema
 - fixed issue with incorrect name generation for generic classes and methods with duplicate names ([#1346](https://github.com/linq2db/linq2db/issues/1346))
