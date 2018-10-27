@@ -56,9 +56,9 @@ public IQueryable<T> SampleQuery<T>(Expression<Func<T, bool>> filter)
 
 #### Other changes
 - added `Completed` trace event to `DataReader`\\`DataReaderAsync` ([#1358](https://github.com/linq2db/linq2db/issues/1358))
-- added `StartTime` property with event time in UTC to `BeforeExecute` trace event ([#1368](https://github.com/linq2db/linq2db/issues/1368))
-- added `StartTime` property with event time in UTC and `ExecutionTime` property to `Completed` trace event ([#1368](https://github.com/linq2db/linq2db/issues/1368))
-- fixed `TraceInfo.ExecutionTime` property having invalid value if DST shift occured between `BeforeExecute` and `Completed` trace events ([#1368](https://github.com/linq2db/linq2db/issues/1368))
+- added `StartTime` property to all trace events to provide operation start time in UTC ([#1368](https://github.com/linq2db/linq2db/issues/1368))
+- added `ExecutionTime` property to all trace events except `BeforeExecute` event to provide elapsed time since operation start ([#1368](https://github.com/linq2db/linq2db/issues/1368))
+- fixed trace event's `ExecutionTime` property having invalid value if DST shift occured between operation start and generated trace event ([#1368](https://github.com/linq2db/linq2db/issues/1368))
 - updating `DataConnection.CommandTimeout` will update existing `CommandTimeout` for associated `DbCommand` instance ([#1354](https://github.com/linq2db/linq2db/issues/1354))
 
 #### Provider-specific changes
