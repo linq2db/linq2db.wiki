@@ -63,6 +63,9 @@ public IQueryable<T> SampleQuery<T>(Expression<Func<T, bool>> filter)
 
 #### Provider-specific changes
 
+##### SQL CE
+- add new option `SqlCeConfiguration.InlineFunctionParameters` to force function parameters inlining to support SQL CE 3.0 ([#1350](https://github.com/linq2db/linq2db/issues/1350)) [not merged yet]
+
 ##### SQL Server
 - fixed issue with duplicate column entry in table schema when column participate in index and both index and column have description ([#1144](https://github.com/linq2db/linq2db/issues/1144))
 - enabled UDT support for netstandard2.0 build ([#1349](https://github.com/linq2db/linq2db/issues/1349))
