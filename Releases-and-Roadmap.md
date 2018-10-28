@@ -65,7 +65,7 @@ public IQueryable<T> SampleQuery<T>(Expression<Func<T, bool>> filter)
 
 ##### SQL Server
 - fixed issue with duplicate column entry in table schema when column participate in index and both index and column have description ([#1144](https://github.com/linq2db/linq2db/issues/1144))
-- enabled UDT support for netstandard2.0 build ([#1349](https://github.com/linq2db/linq2db/issues/1349)) [*not merged yet*]
+- enabled UDT support for netstandard2.0 build ([#1349](https://github.com/linq2db/linq2db/issues/1349))
 
 ***
 
