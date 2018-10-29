@@ -60,12 +60,12 @@ public IQueryable<T> SampleQuery<T>(Expression<Func<T, bool>> filter)
 - added `ExecutionTime` property to all trace events except `BeforeExecute` event to provide elapsed time since operation start ([#1368](https://github.com/linq2db/linq2db/issues/1368))
 - fixed trace event's `ExecutionTime` property having invalid value if DST shift occured between operation start and generated trace event ([#1368](https://github.com/linq2db/linq2db/issues/1368))
 - updating `DataConnection.CommandTimeout` will update existing `CommandTimeout` for associated `DbCommand` instance ([#1354](https://github.com/linq2db/linq2db/issues/1354))
-- added new events `DataConnection.OnConnectionOpened` and `DataConnection.OnConnectionOpenedAsync` ([#1372](https://github.com/linq2db/linq2db/issues/1372)). Those events triggered when database connection opened using synchonous or asynchronous API and could be used to perform some connection initialization logic. E.g. you can use it with SQLite to [configure encryption keys](https://www.bricelam.net/2016/06/13/sqlite-encryption.html)  [not merged yet]
+- added new events `DataConnection.OnConnectionOpened` and `DataConnection.OnConnectionOpenedAsync` ([#1372](https://github.com/linq2db/linq2db/issues/1372)). Those events triggered when database connection opened using synchonous or asynchronous API and could be used to perform some connection initialization logic. E.g. you can use it with SQLite to [configure encryption keys](https://www.bricelam.net/2016/06/13/sqlite-encryption.html)
 
 #### Provider-specific changes
 
 ##### SQL CE
-- add new option `SqlCeConfiguration.InlineFunctionParameters` to force function parameters inlining to support SQL CE 3.0 ([#1350](https://github.com/linq2db/linq2db/issues/1350)) [not merged yet]
+- add new option `SqlCeConfiguration.InlineFunctionParameters` to force function parameters inlining to support SQL CE 3.0 ([#1350](https://github.com/linq2db/linq2db/issues/1350))
 
 ##### SQL Server
 - fixed issue with duplicate column entry in table schema when column participate in index and both index and column have description ([#1144](https://github.com/linq2db/linq2db/issues/1144))
