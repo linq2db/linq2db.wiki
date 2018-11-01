@@ -21,6 +21,8 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 ### Release 2.6.0 (unreleased)
 
+***
+
 ### Release 2.5.0
 
 #### LINQ
