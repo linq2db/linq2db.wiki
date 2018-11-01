@@ -8,6 +8,7 @@ Below is the list of some features on our radar for upcoming releases. Also chec
 
 # Release Notes
 
+- [Release 2.5.0](#release-250)
 - [Release 2.4.0](#release-240)
 - [Release 2.3.0](#release-230)
 - [Release 2.2.0](#release-220)
@@ -18,7 +19,9 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 [![MyGet](https://img.shields.io/myget/linq2db/vpre/linq2db.svg)](https://www.myget.org/gallery/linq2db)
 
-### Release 2.5.0 (unreleased)
+### Release 2.6.0 (unreleased)
+
+### Release 2.5.0
 
 #### LINQ
 - fixed `LinqException("Sequence '{0}' cannot be converted to SQL")` when LINQ expression use client-side methods with lambda parameters ([#1316](https://github.com/linq2db/linq2db/issues/1316))
