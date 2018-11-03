@@ -23,6 +23,12 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 ***
 
+### Release 2.5.1 (unreleased)
+
+Small bugfix release to address several CTE issues, reported by users ([#1284](https://github.com/linq2db/linq2db/issues/1284), [#1380](https://github.com/linq2db/linq2db/issues/1380)).
+
+***
+
 ### Release 2.5.0
 
 #### LINQ
