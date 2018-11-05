@@ -8,6 +8,7 @@ Below is the list of some features on our radar for upcoming releases. Also chec
 
 # Release Notes
 
+- [Release 2.5.1](#release-251)
 - [Release 2.5.0](#release-250)
 - [Release 2.4.0](#release-240)
 - [Release 2.3.0](#release-230)
@@ -23,7 +24,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 ***
 
-### Release 2.5.1 (unreleased)
+### Release 2.5.1
 
 Small bugfix release to address:
 - Several CTE issues, reported by users ([#1284](https://github.com/linq2db/linq2db/issues/1284), [#1380](https://github.com/linq2db/linq2db/issues/1380)).
