@@ -24,6 +24,12 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 ***
 
+### Release 2.5.2 (unreleased)
+
+- contains fix to `UNION` queries regression, introduced in 2.4.0 ([#1347](https://github.com/linq2db/linq2db/issues/1347))
+
+***
+
 ### Release 2.5.1
 
 Small bugfix release to address:
