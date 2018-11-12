@@ -8,6 +8,7 @@ Below is the list of some features on our radar for upcoming releases. Also chec
 
 # Release Notes
 
+- [Release 2.5.2](#release-252)
 - [Release 2.5.1](#release-251)
 - [Release 2.5.0](#release-250)
 - [Release 2.4.0](#release-240)
@@ -24,9 +25,9 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 ***
 
-### Release 2.5.2 (unreleased)
+### Release 2.5.2
 
-- contains fix to `UNION` queries regression, introduced in 2.4.0 ([#1347](https://github.com/linq2db/linq2db/issues/1347))
+- contains important fix to `UNION` queries regression, introduced in 2.4.0 ([#1347](https://github.com/linq2db/linq2db/issues/1347))
 
 ***
 
