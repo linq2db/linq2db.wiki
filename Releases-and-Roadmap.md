@@ -76,6 +76,8 @@ List of new APIs:
 - `IsAlias(string aliasedMember)` - marks mapping member as alias using target member name
 - `IsExpression(Expression expression, bool materialized = false)` - marks mapping member as calculated property using expression (with or without materialization)
 
+#### Merge API
+- fixed issue where `Linq To DB` could use parameter value from parallel `MERGE` query, if same query (with different parameters) executed in parallel on another thread ([#1398](https://github.com/linq2db/linq2db/issues/1398))
 
 ***
 
