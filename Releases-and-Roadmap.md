@@ -67,10 +67,10 @@ MappingSchema.Default.GetFluentMappingBuilder().Entity<Entity>()
     .Member(e => e.ValueWithId).IsExpression(e => e.Value - e.Id, true);
 ```
 
-List of new APIs.
-###### `EntityMappingBuilder`:
+List of new APIs:
+###### `EntityMappingBuilder`
 - `Member(Expression propertyOrFieldSelector)` - defines mapping member of entity
-###### `PropertyMappingBuilder`:
+###### `PropertyMappingBuilder`
 - `Member(Expression propertyOrFieldSelector)` - defines mapping member of entity
 - `IsAlias(Expression aliasedMemberSelector)` - marks mapping member as alias using expression
 - `IsAlias(string aliasedMember)` - marks mapping member as alias using target member name
