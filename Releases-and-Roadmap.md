@@ -23,6 +23,10 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 ### Release 2.6.0 (unreleased)
 
+#### LINQ
+- fixed issue with handling of `Count` function in subqueries ([#873](https://github.com/linq2db/linq2db/issues/873))
+
+
 ***
 
 ### Release 2.5.2
