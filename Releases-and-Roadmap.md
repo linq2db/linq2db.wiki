@@ -58,19 +58,23 @@ MappingSchema.Default.GetFluentMappingBuilder().Entity<Entity>()
     .Property(e => e.Value) // column Value
      // Alias: EntityId is just an alias for Id property
     .Member(e => e.EntityId).IsAlias(e => e.Id)
-     // Calculated property: in generated SQL will be replaced with "t.Id + t.Value"
+     // Calculated property
+     // in generated SQL will be replaced with "t.Id + t.Value"
     .Member(e => e.ValueWithId).IsExpression(e => e.Id + e.Value)
-     // Materialized calculated property: in generated SQL will be replaced with "t.Value - t.Id"
+     // Materialized calculated property
+     // in generated SQL will be replaced with "t.Value - t.Id"
      // during materialization, will select value of expression into property
     .Member(e => e.ValueWithId).IsExpression(e => e.Value - e.Id, true);
 ```
 
-List of new APIs:
-- `EntityMappingBuilder.Member(Expression propertyOrFieldSelector)` - defines mapping member of entity
-- `PropertyMappingBuilder.Member(Expression propertyOrFieldSelector)` - defines mapping member of entity
-- `PropertyMappingBuilder.IsAlias(Expression aliasedMemberSelector)` - marks mapping member as alias using expression
-- `PropertyMappingBuilder.IsAlias(string aliasedMember)` - marks mapping member as alias using target member name
-- `PropertyMappingBuilder.IsExpression(Expression expression, bool materialized = false)` - marks mapping member as calculated property using expression (with or without materialization)
+List of new APIs.
+###### `EntityMappingBuilder`:
+- `Member(Expression propertyOrFieldSelector)` - defines mapping member of entity
+###### `PropertyMappingBuilder`:
+- `Member(Expression propertyOrFieldSelector)` - defines mapping member of entity
+- `IsAlias(Expression aliasedMemberSelector)` - marks mapping member as alias using expression
+- `IsAlias(string aliasedMember)` - marks mapping member as alias using target member name
+- `IsExpression(Expression expression, bool materialized = false)` - marks mapping member as calculated property using expression (with or without materialization)
 
 
 ***
