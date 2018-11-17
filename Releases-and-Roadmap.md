@@ -26,6 +26,52 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 #### LINQ
 - fixed issue with handling of `Count` function in subqueries ([#873](https://github.com/linq2db/linq2db/issues/873))
 
+#### Mappings
+
+##### Aliases and calculated fields support in fluent mapper ([#1365](https://github.com/linq2db/linq2db/issues/1365), [#1389](https://github.com/linq2db/linq2db/issues/1389))
+With this change you can easily configure aliases, expression properties and calculated properties using fluent mapper (attribute-based mapper already had support for it):
+- lias means that some member is just an alias for another existing member in your mapping and when you query database using alias, `Linq To DB` should use member, referenced by alias.
+- expression property is a property, defined as some expression. When such property used in query, `Linq To DB` replace it with configured expression
+- calculated property is an expression property, that additionally filled in with value on entity materialization.
+
+```cs
+interface IEntity
+{
+    int    Id             { get; set; }
+    int    Value          { get; set; }
+    string ValueWithId    { get; set; }
+    string ValueWithoutId { get; set; }
+}
+
+class Entity : IEntity
+{
+    int    Id              { get; set; }
+    int    Value           { get; set; }
+    string ValueWithId     => Id + Value; // calculated property in C#
+    string ValueWithoutId  { get; set; }
+
+    public int    EntityId { get => Id; set => Id = value; }
+}
+
+MappingSchema.Default.GetFluentMappingBuilder().Entity<Entity>()
+    .Property(e => e.Id) // column Id
+    .Property(e => e.Value) // column Value
+     // Alias: EntityId is just an alias for Id property
+    .Member(e => e.EntityId).IsAlias(e => e.Id)
+     // Calculated property: in generated SQL will be replaced with "t.Id + t.Value"
+    .Member(e => e.ValueWithId).IsExpression(e => e.Id + e.Value)
+     // Materialized calculated property: in generated SQL will be replaced with "t.Value - t.Id"
+     // during materialization, will select value of expression into property
+    .Member(e => e.ValueWithId).IsExpression(e => e.Value - e.Id, true);
+```
+
+List of new APIs:
+- `EntityMappingBuilder.Member(Expression propertyOrFieldSelector)` - defines mapping member of entity
+- `PropertyMappingBuilder.Member(Expression propertyOrFieldSelector)` - defines mapping member of entity
+- `PropertyMappingBuilder.IsAlias(Expression aliasedMemberSelector)` - marks mapping member as alias using expression
+- `PropertyMappingBuilder.IsAlias(string aliasedMember)` - marks mapping member as alias using target member name
+- `PropertyMappingBuilder.IsExpression(Expression expression, bool materialized = false)` - marks mapping member as calculated property using expression (with or without materialization)
+
 
 ***
 
