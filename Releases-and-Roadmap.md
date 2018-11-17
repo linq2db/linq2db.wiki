@@ -23,6 +23,9 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 ### Release 2.6.0 (unreleased)
 
+#### Packaging
+- added missing `MSBUILD` namepace to props files to fix Visual Studio 2015 compatibility ([#1401](https://github.com/linq2db/linq2db/issues/1401))
+
 #### LINQ
 - fixed issue with handling of `Count` function in subqueries ([#873](https://github.com/linq2db/linq2db/issues/873))
 
