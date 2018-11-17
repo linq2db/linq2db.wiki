@@ -82,6 +82,11 @@ List of new APIs:
 #### Merge API
 - fixed issue where `Linq To DB` could use parameter value from parallel `MERGE` query, if same query (with different parameters) executed in parallel on another thread ([#1398](https://github.com/linq2db/linq2db/issues/1398))
 
+#### Provider-specific changes
+
+##### SAP/Sybase ASE
+- `linq2db.Sybase.DataAction` nuget package `AdoNetCore.AseClient` dependency version bumped to `0.13.0`. This version contains fixes to remaining issues, discovered during `Linq To DB` testing with this provider.
+
 ***
 
 ### Release 2.5.2
