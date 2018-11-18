@@ -31,6 +31,8 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 #### Mappings
 
+- fixed issue when selection of mapped entity without explicit list of selected fields fails if you have column order configured in your mapping for this entity ([#1403](https://github.com/linq2db/linq2db/issues/1403))
+
 ##### Aliases and calculated fields support in fluent mapper ([#1365](https://github.com/linq2db/linq2db/issues/1365), [#1389](https://github.com/linq2db/linq2db/issues/1389))
 With this change you can easily configure aliases, expression properties and calculated properties using fluent mapper (attribute-based mapper already had support for it):
 - lias means that some member is just an alias for another existing member in your mapping and when you query database using alias, `Linq To DB` should use member, referenced by alias.
