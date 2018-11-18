@@ -86,8 +86,18 @@ List of new APIs:
 
 #### Provider-specific changes
 
+##### DB2
+- added support for installed provider discovery using `DbProviderFactories` ([#1385](https://github.com/linq2db/linq2db/issues/1385))
+
+##### Informix
+- added support for installed provider discovery using `DbProviderFactories` ([#1385](https://github.com/linq2db/linq2db/issues/1385))
+
 ##### SAP/Sybase ASE
 - `linq2db.Sybase.DataAction` nuget package `AdoNetCore.AseClient` dependency version bumped to `0.13.0`. This version contains fixes to remaining issues, discovered during `Linq To DB` testing with this provider.
+- added support for installed provider discovery using `DbProviderFactories` ([#1385](https://github.com/linq2db/linq2db/issues/1385))
+
+##### SQL Sever CE
+- added support for installed provider discovery using `DbProviderFactories` ([#1385](https://github.com/linq2db/linq2db/issues/1385))
 
 ***
 
