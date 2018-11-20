@@ -8,6 +8,7 @@ Below is the list of some features on our radar for upcoming releases. Also chec
 
 # Release Notes
 
+- [Release 2.5.2](#release-253)
 - [Release 2.5.2](#release-252)
 - [Release 2.5.1](#release-251)
 - [Release 2.5.0](#release-250)
@@ -98,6 +99,12 @@ List of new APIs:
 
 ##### SQL Sever CE
 - added support for installed provider discovery using `DbProviderFactories` ([#1385](https://github.com/linq2db/linq2db/issues/1385))
+
+***
+
+### Release 2.5.3
+
+- contains another fix to `UNION` queries regression ([#1412](https://github.com/linq2db/linq2db/issues/1412))
 
 ***
 
