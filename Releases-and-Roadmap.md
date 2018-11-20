@@ -8,7 +8,7 @@ Below is the list of some features on our radar for upcoming releases. Also chec
 
 # Release Notes
 
-- [Release 2.5.2](#release-253)
+- [Release 2.5.3](#release-253)
 - [Release 2.5.2](#release-252)
 - [Release 2.5.1](#release-251)
 - [Release 2.5.0](#release-250)
