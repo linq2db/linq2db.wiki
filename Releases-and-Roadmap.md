@@ -30,7 +30,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 #### LINQ
 - fixed issue with handling of `Count` function in subqueries ([#873](https://github.com/linq2db/linq2db/issues/873))
-- fixed issues in `CTE` and `UNION` with selects into wrapper objects ([#1435](https://github.com/linq2db/linq2db/issues/1435))
+- fixed issues in `CTE` and `UNION` queries with selects into wrapper objects ([#1435](https://github.com/linq2db/linq2db/issues/1435))
 
 #### Mappings
 
