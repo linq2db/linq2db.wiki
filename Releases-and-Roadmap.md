@@ -124,7 +124,16 @@ List of new APIs:
 #### Merge API
 - fixed issue where `Linq To DB` could use parameter value from parallel `MERGE` query, if same query (with different parameters) executed in parallel on another thread ([#1398](https://github.com/linq2db/linq2db/issues/1398))
 
+#### Other changes
+
+- `Query.CleanCaches()` will also clean caches for `IDataContext` non-linq extension methods: `Insert`, `Delete`, `InsertOrReplace`, `InsertWithIdentity`, `Update` and their variations ([#1428](https://github.com/linq2db/linq2db/issues/1428))
+- `CreateTable` will throw `LinqToDBException` when it is unable to generate database type for column instead of generating `UNKNOWN` type and fail on query execution ([#1428](https://github.com/linq2db/linq2db/issues/1428))
+- `CreateTable` will generate `db_text_type(max_supported_value)` instead of `db_text_type`/`db_text_type(invalid_value)` if column length is not specified or outside of supported range ([#1428](https://github.com/linq2db/linq2db/issues/1428)). See provider-specific notes to see if it applies to your provider.
+
 #### Provider-specific changes
+
+##### Access
+- added missed `DateTime?` mapping configuration ([#1428](https://github.com/linq2db/linq2db/issues/1428))
 
 ##### DB2
 - added support for installed provider discovery using `DbProviderFactories` ([#1385](https://github.com/linq2db/linq2db/issues/1385))
@@ -132,15 +141,25 @@ List of new APIs:
 ##### Informix
 - added support for installed provider discovery using `DbProviderFactories` ([#1385](https://github.com/linq2db/linq2db/issues/1385))
 
+##### Firebird
+- added default support for `System.Boolean` in `CreateTable`. By default it is mapped to `CHAR` type to support Firebird versions without `BOOLEAN` type support ([#1428](https://github.com/linq2db/linq2db/issues/1428))
+
+##### Oracle
+- added missed `Guid?` mapping configuration ([#1428](https://github.com/linq2db/linq2db/issues/1428))
+
 ##### PostgreSQL
-- fixed issue with `CreateTable` failing to generate proper column type for enum property, mapped to string, without explicit `DbType` or `Length`  ([#1394](https://github.com/linq2db/linq2db/issues/1394))
+- fixed issue with `CreateTable` failing to generate proper column type for enum property, mapped to string, without explicit `DbType` or `Length` ([#1394](https://github.com/linq2db/linq2db/issues/1394))
 
 ##### SAP/Sybase ASE
 - `linq2db.Sybase.DataAction` nuget package `AdoNetCore.AseClient` dependency version bumped to `0.13.0`. This version contains fixes to remaining issues, discovered during `Linq To DB` testing with this provider.
 - added support for installed provider discovery using `DbProviderFactories` ([#1385](https://github.com/linq2db/linq2db/issues/1385))
 
+##### SQL Server
+- added missed `System.Data.SqlTypes.Sql*?` structs mapping configuration ([#1428](https://github.com/linq2db/linq2db/issues/1428))
+
 ##### SQL Sever CE
 - added support for installed provider discovery using `DbProviderFactories` ([#1385](https://github.com/linq2db/linq2db/issues/1385))
+- added missed `System.Data.SqlTypes.Sql*?` structs mapping configuration ([#1428](https://github.com/linq2db/linq2db/issues/1428))
 
 ***
 
