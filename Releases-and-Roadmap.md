@@ -33,6 +33,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 - fixed issues in `CTE` and `UNION` queries with selects into wrapper objects ([#1435](https://github.com/linq2db/linq2db/issues/1435))
 
 #### SQL
+- added support for `CreateTable` column type inferrence from `DataParameter` converter ([#1032](https://github.com/linq2db/linq2db/issues/1032))
 
 ##### Human-readable aliases support ([#1405](https://github.com/linq2db/linq2db/issues/1405))
 
