@@ -56,7 +56,8 @@ var query = from child in db.Child
 SQL (comments are not a part of generated SQL):
 ```sql
 SELECT
-    -- "GenerateFinalAliases = true" enables generation of alias based on name of field in C# code (Child, Counter)
+    -- "GenerateFinalAliases = true" enables generation of alias
+    -- based on name of field in C# code (Child, Counter)
     [child].[ChildID] as [Child],
     [a_Parent].[Value1] as [Counter]
 FROM
