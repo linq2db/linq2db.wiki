@@ -33,7 +33,6 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 - fixed issues in `CTE` and `UNION` queries with selects into wrapper objects ([#1435](https://github.com/linq2db/linq2db/issues/1435))
 
 #### SQL
-- added support for `CreateTable` column type inferrence from `DataParameter` converter ([#1032](https://github.com/linq2db/linq2db/issues/1032))
 
 ##### Human-readable aliases support ([#1405](https://github.com/linq2db/linq2db/issues/1405))
 
@@ -72,6 +71,7 @@ FROM
 #### Mappings
 
 - fixed issue when selection of mapped entity without explicit list of selected fields fails if you have column order configured in your mapping for this entity ([#1403](https://github.com/linq2db/linq2db/issues/1403))
+- added support for `CreateTable` column type inferrence from `DataParameter` converter ([#1032](https://github.com/linq2db/linq2db/issues/1032))
 
 ##### Aliases and calculated fields support in fluent mapper ([#1365](https://github.com/linq2db/linq2db/issues/1365), [#1389](https://github.com/linq2db/linq2db/issues/1389))
 With this change you can easily configure aliases, expression properties and calculated properties using fluent mapper (attribute-based mapper already had support for it):
