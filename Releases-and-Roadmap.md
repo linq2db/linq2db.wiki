@@ -131,6 +131,9 @@ List of new APIs:
 ##### Informix
 - added support for installed provider discovery using `DbProviderFactories` ([#1385](https://github.com/linq2db/linq2db/issues/1385))
 
+##### PostgreSQL
+- fixed issue with `CreateTable` failing to generate proper column type for enum property, mapped to string, without explicit `DbType` or `Length`  ([#1394](https://github.com/linq2db/linq2db/issues/1394))
+
 ##### SAP/Sybase ASE
 - `linq2db.Sybase.DataAction` nuget package `AdoNetCore.AseClient` dependency version bumped to `0.13.0`. This version contains fixes to remaining issues, discovered during `Linq To DB` testing with this provider.
 - added support for installed provider discovery using `DbProviderFactories` ([#1385](https://github.com/linq2db/linq2db/issues/1385))
