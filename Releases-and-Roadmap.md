@@ -35,7 +35,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 ##### Raw SQL support in Linq queries ([#1388](https://github.com/linq2db/linq2db/issues/1388))
 
-This feature adds support for raw SQL queries use in Linq queries. API is available as a set of `FromSql` extension methods that accept raw SQL string with or without parameters. Both `string.Format`-like `{N}` and interpolated string parameter placeholders supported.
+This feature adds support for raw SQL queries use in Linq queries. API is available as a set of `FromSql<TResult>` extension methods that accept raw SQL string with or without parameters. Both `string.Format`-like `{N}` and interpolated string parameter placeholders supported. Note that query should return columns with names, matching mapping information from mapped entity `TResult`.
 
 To support interpolated string templates with .net framework, new `net46` build target was added.
 
@@ -60,7 +60,8 @@ SELECT *
 var result2 = db.FromSql<SampleClass>($@"
 SELECT *
     FROM sample_class
-    WHERE id >= {new DataParameter("startId", startId, DataType.Int64)} and id < {endId}")
+    WHERE id >= {new DataParameter("startId", startId, DataType.Int64)}
+        and id < {endId}")
     .Where(c => c.Id > 10)
     .Select(c => new { c.Value, c.Id })
     .ToArray();
