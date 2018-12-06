@@ -197,7 +197,7 @@ List of new APIs:
 - `npgsql4` compatibility fix: read of fixed-length column values wasn't trimming trailing spaces ([#1436](https://github.com/linq2db/linq2db/issues/1436))
 - `npgsql4` compatibility fix: fixed `NpgsqlInet` type mapping ([#1436](https://github.com/linq2db/linq2db/issues/1436))
 - `npgsql4` compatibility fix: fixed `character(1)` columns generated as `string` instead of `char` by T4 templates ([#1436](https://github.com/linq2db/linq2db/issues/1436))
-- fixed generation of columns with `NpgsqlDateTime` instead of `DateTimeOffset` by T4 templates for `timestamp` \ `timestamptz` columns ([#1436](https://github.com/linq2db/linq2db/issues/1436))
+- fixed generation of columns with `NpgsqlDateTime` instead of `DateTimeOffset` by T4 templates for `timestamp`/`timestamptz` columns ([#1436](https://github.com/linq2db/linq2db/issues/1436))
 - fixed exception reading procedures schema for PostgreSQL 11 ([#1427](https://github.com/linq2db/linq2db/issues/1427))
 
 ##### SAP HANA
