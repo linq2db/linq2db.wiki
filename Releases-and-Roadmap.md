@@ -130,7 +130,7 @@ List of new APIs:
 - `Query.CleanCaches()` will also clean caches for `IDataContext` non-linq extension methods: `Insert`, `Delete`, `InsertOrReplace`, `InsertWithIdentity`, `Update` and their variations ([#1428](https://github.com/linq2db/linq2db/issues/1428))
 - `CreateTable` will throw `LinqToDBException("Database type cannot be determined automatically and must be specified explicitly")` when it is unable to generate database type for column instead of generating `UNKNOWN` type and fail on query execution ([#1428](https://github.com/linq2db/linq2db/issues/1428))
 - `CreateTable` will generate `db_text_type(max_supported_value)` instead of `db_text_type`/`db_text_type(invalid_value)` if column length is not specified or outside of supported range ([#1428](https://github.com/linq2db/linq2db/issues/1428)). See provider-specific notes to see if it applies to your provider.
-- fixed async read operations to use `CommandBehavior`, provider by data provider instead of hardcoded `CommandBehavior.Default` value ([#1448](https://github.com/linq2db/linq2db/issues/1448))
+- fixed async read operations to use `CommandBehavior`, provided by data provider instead of hardcoded `CommandBehavior.Default` value ([#1448](https://github.com/linq2db/linq2db/issues/1448))
 
 #### Provider-specific changes
 
