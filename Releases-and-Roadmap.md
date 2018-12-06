@@ -31,7 +31,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 #### LINQ
 - fixed issue with handling of `Count` function in subqueries ([#873](https://github.com/linq2db/linq2db/issues/873))
 - fixed issues in `CTE` and `UNION` queries with selects into wrapper objects ([#1435](https://github.com/linq2db/linq2db/issues/1435))
-- added initial support for client-side collections in queries ([#960](https://github.com/linq2db/linq2db/issues/960)). For now implementation limited to collection of scalar values. Full support planned for version 3.
+- added initial support for client-side collections in queries ([#960](https://github.com/linq2db/linq2db/issues/960), [#1415](https://github.com/linq2db/linq2db/issues/1415)). For now implementation limited to collection of scalar values. Full support planned for version 3.
 
 #### SQL
 
