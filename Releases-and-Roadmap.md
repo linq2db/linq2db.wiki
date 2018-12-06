@@ -33,6 +33,39 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 - fixed issues in `CTE` and `UNION` queries with selects into wrapper objects ([#1435](https://github.com/linq2db/linq2db/issues/1435))
 - added initial support for client-side collections in queries ([#957](https://github.com/linq2db/linq2db/issues/957), [#1415](https://github.com/linq2db/linq2db/issues/1415)). For now implementation limited to collection of scalar values. Full support planned for version 3.
 
+##### Raw SQL support in Linq queries ([#1388](https://github.com/linq2db/linq2db/issues/1388))
+
+This feature adds support for raw SQL queries use in Linq queries. API is available as a set of `FromSql` extension methods that accept raw SQL string with or without parameters. Both `string.Format`-like `{N}` and interpolated string parameter placeholders supported.
+
+To support interpolated string templates with .net framework, new `net46` build target was added.
+
+###### Example
+
+```cs
+int startId = 5;
+int endId   = 15;
+
+// using string.Format-like templates
+var result1 = db.FromSql<SampleClass>(@"
+SELECT *
+    FROM sample_class
+    WHERE id >= {0} and id < {1}",
+        new DataParameter("startId", startId, DataType.Int64),
+        endId)
+    .Where(c => c.Id > 10)
+    .Select(c => new { c.Value, c.Id })
+    .ToArray();
+
+// using interpolated string template
+var result2 = db.FromSql<SampleClass>($@"
+SELECT *
+    FROM sample_class
+    WHERE id >= {new DataParameter("startId", startId, DataType.Int64)} and id < {endId}")
+    .Where(c => c.Id > 10)
+    .Select(c => new { c.Value, c.Id })
+    .ToArray();
+```
+
 #### SQL
 
 ##### Human-readable aliases support ([#1405](https://github.com/linq2db/linq2db/issues/1405))
@@ -131,6 +164,7 @@ List of new APIs:
 - `CreateTable` will throw `LinqToDBException("Database type cannot be determined automatically and must be specified explicitly")` when it is unable to generate database type for column instead of generating `UNKNOWN` type and fail on query execution ([#1428](https://github.com/linq2db/linq2db/issues/1428))
 - `CreateTable` will generate `db_text_type(max_supported_value)` instead of `db_text_type`/`db_text_type(invalid_value)` if column length is not specified or outside of supported range ([#1428](https://github.com/linq2db/linq2db/issues/1428)). See provider-specific notes to see if it applies to your provider.
 - fixed async read operations to use `CommandBehavior`, provided by data provider instead of hardcoded `CommandBehavior.Default` value ([#1448](https://github.com/linq2db/linq2db/issues/1448))
+- new build target `net46` added to support interpolated string override for `FromSql` API with .net framework ([#1388](https://github.com/linq2db/linq2db/issues/1388))
 
 #### Provider-specific changes
 
