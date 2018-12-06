@@ -158,6 +158,7 @@ List of new APIs:
 
 ##### PostgreSQL
 - fixed issue with `CreateTable` failing to generate proper column type for enum property, mapped to string, without explicit `DbType` or `Length` ([#1394](https://github.com/linq2db/linq2db/issues/1394))
+- fixed long-standing issue with unusable `PostgreSQL` provider when `Configuration.AvoidSpecificDataProviderAPI` set to `true` or connection wrappers like [MiniProfiler](https://github.com/MiniProfiler/dotnet) used ([#360](https://github.com/linq2db/linq2db/issues/360), [#942](https://github.com/linq2db/linq2db/issues/942), [#1438](https://github.com/linq2db/linq2db/issues/1438))
 
 ##### SAP HANA
 - CreateTable will use `nvarchar(5000)`/`varchar(5000)`/`varbinary(5000)` type for columns with unknown or out-of-range length ([#1428](https://github.com/linq2db/linq2db/issues/1428))
