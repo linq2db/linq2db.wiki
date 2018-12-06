@@ -194,6 +194,11 @@ List of new APIs:
 ##### PostgreSQL
 - fixed issue with `CreateTable` failing to generate proper column type for enum property, mapped to string, without explicit `DbType` or `Length` ([#1394](https://github.com/linq2db/linq2db/issues/1394))
 - fixed long-standing issue with unusable `PostgreSQL` provider when `Configuration.AvoidSpecificDataProviderAPI` set to `true` or connection wrappers like [MiniProfiler](https://github.com/MiniProfiler/dotnet) used ([#360](https://github.com/linq2db/linq2db/issues/360), [#942](https://github.com/linq2db/linq2db/issues/942), [#1438](https://github.com/linq2db/linq2db/issues/1438))
+- `npgsql4` compatibility fix: read of fixed-length column values wasn't trimming trailing spaces ([#1436](https://github.com/linq2db/linq2db/issues/1436))
+- `npgsql4` compatibility fix: fixed `NpgsqlInet` type mapping ([#1436](https://github.com/linq2db/linq2db/issues/1436))
+- `npgsql4` compatibility fix: fixed `character(1)` columns generated as `string` instead of char` by T4 templates ([#1436](https://github.com/linq2db/linq2db/issues/1436))
+- fixed generation of columns with `NpgsqlDateTime` instead of `DateTimeOffset` by T4 templates for `timestamp`\`timestamptz` columns ([#1436](https://github.com/linq2db/linq2db/issues/1436))
+- fixed exception reading procedures schema for PostgreSQL 11 ([#1427](https://github.com/linq2db/linq2db/issues/1427))
 
 ##### SAP HANA
 - CreateTable will use `nvarchar(5000)`/`varchar(5000)`/`varbinary(5000)` type for columns with unknown or out-of-range length ([#1428](https://github.com/linq2db/linq2db/issues/1428))
