@@ -200,6 +200,7 @@ List of new APIs:
 - `npgsql4` compatibility fix: fixed `character(1)` columns generated as `string` instead of `char` by T4 templates ([#1436](https://github.com/linq2db/linq2db/issues/1436))
 - fixed generation of columns with `NpgsqlDateTime` instead of `DateTimeOffset` by T4 templates for `timestamp`/`timestamptz` columns ([#1436](https://github.com/linq2db/linq2db/issues/1436))
 - fixed exception reading procedures schema for PostgreSQL 11 ([#1427](https://github.com/linq2db/linq2db/issues/1427))
+- fixed incorrect type name in types normalization code from `varchar varying` to `character varying` ([#1452](https://github.com/linq2db/linq2db/issues/1452))
 
 ##### SAP HANA
 - CreateTable will use `nvarchar(5000)`/`varchar(5000)`/`varbinary(5000)` type for columns with unknown or out-of-range length ([#1428](https://github.com/linq2db/linq2db/issues/1428))
