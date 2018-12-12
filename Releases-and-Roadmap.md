@@ -167,6 +167,8 @@ List of new APIs:
 - fixed issue when classes with the same name generated for tables with same name but different schema and `GenerateSchemaAsType` option set to `false` ([#1425](https://github.com/linq2db/linq2db/issues/1425))
 - fixed issues with last word detection for pluralization logic, when detected "word" could contain non-letter characters ([#1439](https://github.com/linq2db/linq2db/issues/1439))
 - fixed casing of pluralized upper-cased words, when word remained pluralized with lower-cased plural suffix (e.g. `TABLE` -> `TABLEs` instead of proper `Tables`) ([#1433](https://github.com/linq2db/linq2db/issues/1433))
+- `linq2db.t4models` package now contains `tt` templates for all supported databases and can generate models for them ([#1433](https://github.com/linq2db/linq2db/issues/1433))
+- T4 [documentation](https://github.com/linq2db/linq2db/blob/master/Source/LinqToDB.Templates/README.md) reviewed to include all available flags and provide more clear descriptions for them ([#1433](https://github.com/linq2db/linq2db/issues/1433))
 
 ##### T4 generator refactoring ([#1433](https://github.com/linq2db/linq2db/issues/1433))
 
