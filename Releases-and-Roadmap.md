@@ -169,6 +169,8 @@ List of new APIs:
 - fixed casing of pluralized upper-cased words, when word remained pluralized with lower-cased plural suffix (e.g. `TABLE` -> `TABLEs` instead of proper `Tables`) ([#1433](https://github.com/linq2db/linq2db/issues/1433))
 - `linq2db.t4models` package now contains `tt` templates for all supported databases and can generate models for them ([#1433](https://github.com/linq2db/linq2db/issues/1433))
 - T4 [documentation](https://github.com/linq2db/linq2db/blob/master/Source/LinqToDB.Templates/README.md) reviewed to include all available flags and provide more clear descriptions for them ([#1433](https://github.com/linq2db/linq2db/issues/1433))
+- fixed procedure method name generation producing non-valid C# method name if procedure name contains unsupported characters ([#1433](https://github.com/linq2db/linq2db/issues/1433))
+- fixed invalid C# generation for procedures with output-only parameters and table results ([#1433](https://github.com/linq2db/linq2db/issues/1433))
 
 ##### T4 generator refactoring ([#1433](https://github.com/linq2db/linq2db/issues/1433))
 
