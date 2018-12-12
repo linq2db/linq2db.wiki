@@ -163,6 +163,15 @@ List of new APIs:
 #### Merge API
 - fixed issue where `Linq To DB` could use parameter value from parallel `MERGE` query, if same query (with different parameters) executed in parallel on another thread ([#1398](https://github.com/linq2db/linq2db/issues/1398))
 
+#### T4 Models
+- fixed issue when classes with the same name generated for tables with same name but different schema and `GenerateSchemaAsType` option set to `false` ([#1425](https://github.com/linq2db/linq2db/issues/1425))
+- fixed issues with last word detection for pluralization logic, when detected "word" could contain non-letter characters ([#1439](https://github.com/linq2db/linq2db/issues/1439))
+- fixed casing of pluralized upper-cased words, when word remained pluralized with lower-cased plural suffix (e.g. `TABLE` -> `TABLEs` instead of proper `Tables`) ([#1433](https://github.com/linq2db/linq2db/issues/1433))
+
+##### T4 generator refactoring ([#1433](https://github.com/linq2db/linq2db/issues/1433))
+
+T4 model generator implementation refactored to use lazy/delayed generation approach. This allowed to fix multiple issues, when model builder was renaming mapping classes to avoid name clashes, but references to those classes still used original name. That resulted in generation of non-compilable code.
+
 #### Other changes
 
 - `Query.CleanCaches()` will also clean caches for `IDataContext` non-linq extension methods: `Insert`, `Delete`, `InsertOrReplace`, `InsertWithIdentity`, `Update` and their variations ([#1428](https://github.com/linq2db/linq2db/issues/1428))
@@ -208,6 +217,7 @@ List of new APIs:
 
 ##### SAP HANA
 - CreateTable will use `nvarchar(5000)`/`varchar(5000)`/`varbinary(5000)` type for columns with unknown or out-of-range length ([#1428](https://github.com/linq2db/linq2db/issues/1428))
+- fixed issue when incorrect identifier (e.g. table, view or procedure name) generated in query, if it contained dots ([#1462](https://github.com/linq2db/linq2db/issues/1462))
 
 ##### SAP/Sybase ASE
 - `linq2db.Sybase.DataAction` nuget package `AdoNetCore.AseClient` dependency version bumped to `0.13.0`. This version contains fixes to remaining issues, discovered during `Linq To DB` testing with this provider.
