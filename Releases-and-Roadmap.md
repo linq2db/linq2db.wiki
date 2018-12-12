@@ -261,10 +261,12 @@ Example of stored procedure call:
 db.QueryProc<TVPRecord>(
     "ProcedureWithTVPParameter",
     new DataParameter("@param_name", value));
+
 // or with DataType
 db.QueryProc<TVPRecord>(
    "ProcedureWithTVPParameter",
    new DataParameter("@param_name", value, DataType.Structured));
+
 // or also with udt type name
 db.QueryProc<TVPRecord>(
    "ProcedureWithTVPParameter",
