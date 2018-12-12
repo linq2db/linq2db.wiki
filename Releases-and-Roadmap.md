@@ -168,6 +168,7 @@ List of new APIs:
 - `CreateTable` will generate `db_text_type(max_supported_value)` instead of `db_text_type`/`db_text_type(invalid_value)` if column length is not specified or outside of supported range ([#1428](https://github.com/linq2db/linq2db/issues/1428)). See provider-specific notes to see if it applies to your provider.
 - fixed async read operations to use `CommandBehavior`, provided by data provider instead of hardcoded `CommandBehavior.Default` value ([#1448](https://github.com/linq2db/linq2db/issues/1448))
 - new build target `net46` added to support interpolated string override for `FromSql` API with .net framework ([#1388](https://github.com/linq2db/linq2db/issues/1388))
+- updated mapper to throw `LinqToDBConvertException` with `ColumnName` property set on error to help diagnose mapping errors ([#1417](https://github.com/linq2db/linq2db/issues/1417))
 
 #### Provider-specific changes
 
