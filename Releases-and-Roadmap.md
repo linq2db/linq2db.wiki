@@ -125,6 +125,7 @@ FROM
 - fixed issue when selection of mapped entity without explicit list of selected fields fails if you have column order configured in your mapping for this entity ([#1403](https://github.com/linq2db/linq2db/issues/1403))
 - added support for `CreateTable` column type inferrence from `DataParameter` converter ([#1032](https://github.com/linq2db/linq2db/issues/1032))
 - added support for procedures, that could return table data with different shape (e.g. based on input parameter value) ([#1423](https://github.com/linq2db/linq2db/issues/1423))
+- more fine-grained mapping configuration support. For more details check [this](#type-system-refactoring-1263) ([#1219](https://github.com/linq2db/linq2db/issues/1219))
 
 ##### Aliases and calculated fields support in fluent mapper ([#1365](https://github.com/linq2db/linq2db/issues/1365), [#1389](https://github.com/linq2db/linq2db/issues/1389))
 With this change you can easily configure aliases, expression properties and calculated properties using fluent mapper (attribute-based mapper already had support for it):
