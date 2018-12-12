@@ -175,6 +175,48 @@ List of new APIs:
 - `IsAlias(string aliasedMember)` - marks mapping member as alias using target member name
 - `IsExpression(Expression expression, bool materialized = false)` - marks mapping member as calculated property using expression (with or without materialization)
 
+##### Associations to queries support ([#1457](https://github.com/linq2db/linq2db/issues/1457), [#1465](https://github.com/linq2db/linq2db/issues/1465))
+
+This feature allows to define association as join to a custom query or even table function and available using both atrribute and fluent mappings:
+```cs
+[Table]
+public class SomeEntity
+{
+   [Column]
+   public int Id { get; set; }
+
+   [Column]
+   public string OwnerStr { get; set; }
+
+   [Association(QueryExpressionMethod = nameof(OtherImpl), CanBeNull = true)]
+   public SomeOtherEntity Other { get; set; }
+
+   // new QueryExpressionMethod property allow us to specify source of linq query to join with
+   [Association(QueryExpressionMethod = nameof(OtherImpl), CanBeNull = true)]
+   public List<SomeOtherEntity> Others { get; set; } = new List<SomeOtherEntity>();
+
+   // query method should return expression with 2 input parameters:
+   // - current entity,
+   // - data context;
+   // and return value of IQueryable<QUERY_RESULT_MAPPING> type
+   private static Expression<Func<SomeEntity, IDataContext, IQueryable<SomeOtherEntity>>> OtherImpl()
+   {
+      return (e, db) => db.GetTable<SomeOtherEntity>().Where(se => se.Id == e.Id)
+         .Select(o => new SomeOtherEntity { Id = o.Id, StrValue = o.StrValue + "_A" })
+         .Take(1);
+   }
+}
+
+// or using fluent mapping
+db.MappingSchema.GetFluentMappingBuilder()
+    .Entity<SomeEntity>()
+    .Association(
+        e => Other,
+        (e, db) => db.GetTable<SomeOtherEntity>().Where(se => se.Id == e.Id)
+         .Select(o => new SomeOtherEntity { Id = o.Id, StrValue = o.StrValue + "_A" })
+         .Take(1));
+```
+
 #### Merge API
 - fixed issue where `Linq To DB` could use parameter value from parallel `MERGE` query, if same query (with different parameters) executed in parallel on another thread ([#1398](https://github.com/linq2db/linq2db/issues/1398))
 
