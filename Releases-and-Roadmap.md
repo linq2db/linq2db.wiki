@@ -26,7 +26,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 ### Release 2.6.0 (unreleased)
 
 #### Breaking changes
-This release will introduce minor breaking changes for those, who implements custom database/schema providers or inherit from them to override existing functionality. Main goal of those changes is to improve type system to support more fine-grained mappings and implement new features, that cannot be implemented with old types. More details could be found [here](#type-system-refactoring-1263) and here.
+This release will introduce minor breaking changes for those, who implements custom database/schema providers or inherit from them to override existing functionality. Main goal of those changes is to improve type system to support more fine-grained mappings and implement new features, that cannot be implemented with old types. More details could be found [here](#type-system-refactoring-1263) and [here](##table-valued-parameters-support-332-1034-1451-1459).
 
 #### Type system refactoring ([#1263](https://github.com/linq2db/linq2db/issues/1263))
 This feature made changes to `Linq To DB` type-system by introducing new type descriptor class `DbDataType(Type, DataType, string dbType)` and use it in places, where only one of those type components used before or all components used without aggregation into single object.
@@ -247,8 +247,52 @@ T4 model generator implementation refactored to use lazy/delayed generation appr
 - added missed `System.Data.SqlTypes.Sql*?` structs mapping configuration ([#1428](https://github.com/linq2db/linq2db/issues/1428))
 - CreateTable will use `nvarchar(max)`/`varchar(max)`/`varbinary(max)` type for columns with unknown or out-of-range length ([#1428](https://github.com/linq2db/linq2db/issues/1428))
 - fix `Find` method generation by T4 for tables with `hierarchyid` primary key fields ([#1115](https://github.com/linq2db/linq2db/issues/1115))
+- improved identifiers quotation logic ([#1459](https://github.com/linq2db/linq2db/issues/1459))
 
 ###### Table-valued parameters support ([#332](https://github.com/linq2db/linq2db/issues/332), [#1034](https://github.com/linq2db/linq2db/issues/1034), [#1451](https://github.com/linq2db/linq2db/issues/1451), [#1459](https://github.com/linq2db/linq2db/issues/1459))
+This feature adds support for table-valued parameters (TVP) in queries, procedure calls and T4 templates using parameters of `DataTable` or `IEnumerable<SqlDataRecord>` type.
+
+Because TVP parameters must provide name of user-defined table type, you cannot use `DataTable` or `IEnumerable<SqlDataRecord>` values directly, and should wrap them into `DataParameter` type.
+
+Example of stored procedure call:
+```cs
+// for procedure parameters you can skip type name
+// because usually it could be taken from procedure definition
+db.QueryProc<TVPRecord>(
+    "ProcedureWithTVPParameter",
+    new DataParameter("@param_name", value));
+// or with DataType
+db.QueryProc<TVPRecord>(
+   "ProcedureWithTVPParameter",
+   new DataParameter("@param_name", value, DataType.Structured));
+// or also with udt type name
+db.QueryProc<TVPRecord>(
+   "ProcedureWithTVPParameter",
+   new DataParameter("@param_name", value, DataType.Structured, "dbo.CustomType"));
+```
+
+Example of Linq query (note that we use another new feature from this release: [FromSql method](#raw-sql-support-in-linq-queries-1388)):
+```cs
+// TVP mapping class
+public class TVPRecord
+{
+    public int?   Id   { get; set; }
+    public string Name { get; set; }
+}
+
+// sample query (not very usefull, as we just roundtrip data to server and back)
+// DataType could be omitted, but udt type name is required!
+from record in
+    db.FromSql<TVPRecord>(
+        $"select * from  {new DataParameter("param_name", value, "dbo.CustomType")}")
+    select new { record.Id, record.Name };
+```
+
+For full examples check tests [here](https://github.com/linq2db/linq2db/blob/master/Tests/Linq/DataProvider/SqlServerTypesTests.TVP.cs)
+
+Public API changes, introduced by this feature:
+- `SchemaProviderBase.GetDbType` method accepts 3 new parameters: `string udtCatalog, string udtSchema, string udtName`
+
 
 ##### SQL Sever CE
 - added support for installed provider discovery using `DbProviderFactories` ([#1385](https://github.com/linq2db/linq2db/issues/1385))
