@@ -25,6 +25,20 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 ### Release 2.6.0 (unreleased)
 
+#### Breaking changes
+This release will introduce minor breaking changes for those, who implements custom database/schema providers or inherit from them to override existing functionality. Main goal of those changes is to improve type system to support more fine-grained mappings and implement new features, that cannot be implemented with old types. More details could be found [here](#type-system-refactoring-1263) and here.
+
+#### Type system refactoring ([#1263](https://github.com/linq2db/linq2db/issues/1263))
+This feature made changes to `Linq To DB` type-system by introducing new type descriptor class `DbDataType(Type, DataType, string dbType)` and use it in places, where only one of those type components used before or all components used without aggregation into single object.
+
+List of changes and additions to public interfaces (don't include changes to query AST):
+- added new field `string DataParameter.DbType`. Having database type name information for parameters allows us to support features like table-valued parameters for SQL Server that require UDT type name provided or hint parameter type in places, where database have difficulties to infer type
+- `IDataProvider.SetParameter` `dataType` parameter changed type from `DataType` to new type `DbDataType`
+- `IDataProvider.ConvertParameterType` `dataType` parameter changed type from `DataType` to new type `DbDataType`
+- `DataProviderBase.SetParameterType` `dataType` parameter changed type from `DataType` to new type `DbDataType`
+- `BasicMergeBuilder.AddSourceValueAsParameter` accepts additional `string dbType` parameter
+- new overrides with `DbDataType` support added to `MappingSchema`: `GetConvertExpression`, `SetConvertExpression`, `SetConverter`
+
 #### Packaging
 - added missing `MSBUILD` namepace to props files to fix Visual Studio 2015 compatibility ([#1401](https://github.com/linq2db/linq2db/issues/1401))
 
