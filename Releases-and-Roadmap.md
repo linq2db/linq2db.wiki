@@ -220,7 +220,7 @@ T4 model generator implementation refactored to use lazy/delayed generation appr
 - fixed issue when incorrect identifier (e.g. table, view or procedure name) generated in query, if it contained dots ([#1462](https://github.com/linq2db/linq2db/issues/1462))
 
 ##### SAP/Sybase ASE
-- `linq2db.Sybase.DataAction` nuget package `AdoNetCore.AseClient` dependency version bumped to `0.13.0`. This version contains fixes to remaining issues, discovered during `Linq To DB` testing with this provider.
+- `linq2db.Sybase.DataAction` nuget package `AdoNetCore.AseClient` dependency version bumped to `0.13.1`. This version contains fixes to remaining issues, discovered during `Linq To DB` testing with this provider.
 - added support for installed provider discovery using `DbProviderFactories` ([#1385](https://github.com/linq2db/linq2db/issues/1385))
 - CreateTable will use `nvarchar(5461)` type for columns with unknown or out-of-range length ([#1428](https://github.com/linq2db/linq2db/issues/1428))
 
