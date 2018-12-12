@@ -68,6 +68,8 @@ SELECT *
     .ToArray();
 ```
 
+Note: queries, starting from `SELECT` word, will be wrapped into parentheses in resulting SQL. If you need parentheses in other cases, you must add them to your SQL.
+
 #### SQL
 
 ##### Human-readable aliases support ([#1405](https://github.com/linq2db/linq2db/issues/1405))
