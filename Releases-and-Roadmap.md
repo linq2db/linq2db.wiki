@@ -191,7 +191,8 @@ public class SomeEntity
    [Association(QueryExpressionMethod = nameof(OtherImpl), CanBeNull = true)]
    public SomeOtherEntity Other { get; set; }
 
-   // new QueryExpressionMethod property allow us to specify source of linq query to join with
+   // new QueryExpressionMethod property allow
+   // us to specify source of linq query to join with
    [Association(QueryExpressionMethod = nameof(OtherImpl), CanBeNull = true)]
    public List<SomeOtherEntity> Others { get; set; } = new List<SomeOtherEntity>();
 
@@ -199,7 +200,8 @@ public class SomeEntity
    // - current entity,
    // - data context;
    // and return value of IQueryable<QUERY_RESULT_MAPPING> type
-   private static Expression<Func<SomeEntity, IDataContext, IQueryable<SomeOtherEntity>>> OtherImpl()
+   private static
+   Expression<Func<SomeEntity, IDataContext, IQueryable<SomeOtherEntity>>> OtherImpl()
    {
       return (e, db) => db.GetTable<SomeOtherEntity>().Where(se => se.Id == e.Id)
          .Select(o => new SomeOtherEntity { Id = o.Id, StrValue = o.StrValue + "_A" })
