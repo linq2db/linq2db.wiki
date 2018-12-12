@@ -227,6 +227,7 @@ T4 model generator implementation refactored to use lazy/delayed generation appr
 ##### SQL Server
 - added missed `System.Data.SqlTypes.Sql*?` structs mapping configuration ([#1428](https://github.com/linq2db/linq2db/issues/1428))
 - CreateTable will use `nvarchar(max)`/`varchar(max)`/`varbinary(max)` type for columns with unknown or out-of-range length ([#1428](https://github.com/linq2db/linq2db/issues/1428))
+- fix `Find` method generation by T4 for tables with `hierarchyid` primary key fields ([#1115](https://github.com/linq2db/linq2db/issues/1115))
 
 ##### SQL Sever CE
 - added support for installed provider discovery using `DbProviderFactories` ([#1385](https://github.com/linq2db/linq2db/issues/1385))
