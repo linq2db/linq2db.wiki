@@ -329,7 +329,8 @@ public class TVPRecord
 // sample query (not very usefull, as we just roundtrip data to server and back)
 // DataType could be omitted, but udt type name is required!
 from record in
-    db.FromSql<TVPRecord>($"{new DataParameter("param_name", value, "dbo.CustomType")}")
+    db.FromSql<TVPRecord>(
+        $"{new DataParameter("param_name", value, "dbo.CustomType")}")
     select new { record.Id, record.Name };
 ```
 
