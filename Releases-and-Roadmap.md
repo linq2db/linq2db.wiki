@@ -54,6 +54,8 @@ This feature adds support for raw SQL queries use in Linq queries. API is availa
 
 To support interpolated string templates with .net framework, new `net46` build target was added.
 
+Note: right now, `TResult` cannot be scalar value and for single-column queries, you need to use wrapping class with one column. This limitation will be removed in future.
+
 ###### Example
 
 ```cs
