@@ -8,6 +8,7 @@ Below is the list of some features on our radar for upcoming releases. Also chec
 
 # Release Notes
 
+- [Release 2.6.0](#release-260)
 - [Release 2.5.4](#release-254)
 - [Release 2.5.3](#release-253)
 - [Release 2.5.2](#release-252)
@@ -23,7 +24,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 [![MyGet](https://img.shields.io/myget/linq2db/vpre/linq2db.svg)](https://www.myget.org/gallery/linq2db)
 
-### Release 2.6.0 (unreleased)
+### Release 2.6.0
 
 #### Breaking changes
 This release will introduce minor breaking changes for those, who implements custom database/schema providers or inherit from them to override existing functionality. Main goal of those changes is to improve type system to support more fine-grained mappings and implement new features, that cannot be implemented with old types. More details could be found [here](#type-system-refactoring-1263) and [here](##table-valued-parameters-support-332-1034-1451-1459).
