@@ -27,7 +27,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 ### Release 2.6.0
 
 #### Breaking changes
-This release will introduce minor breaking changes for those, who implement custom database/schema providers or inherit from them to override existing functionality. Main goal of those changes is to improve type system to support more fine-grained mappings and implement new features, that cannot be implemented with old types. More details could be found [here](#type-system-refactoring-1263) and [here](##table-valued-parameters-support-332-1034-1451-1459).
+This release will introduce minor breaking changes for those, who implement custom database/schema providers or inherit from them to override existing functionality. Main goal of those changes is to improve type system to support more fine-grained mappings and implement new features, that cannot be implemented with old types. More details could be found [here](#type-system-refactoring-1263) and [here](#table-valued-parameters-support-332-1034-1451-1459).
 
 #### Type system refactoring ([#1263](https://github.com/linq2db/linq2db/issues/1263))
 This feature made changes to `Linq To DB` type-system by introducing new type descriptor class `DbDataType(Type, DataType, string dbType)` and use it in places, where only one of those type components used before or all components used without aggregation into single object.
