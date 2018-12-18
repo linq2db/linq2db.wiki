@@ -24,6 +24,10 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 [![MyGet](https://img.shields.io/myget/linq2db/vpre/linq2db.svg)](https://www.myget.org/gallery/linq2db)
 
+### Release 2.7.0 (Unreleased)
+
+### Release 2.6.1 (Unreleased)
+
 ### Release 2.6.0
 
 #### Breaking changes
