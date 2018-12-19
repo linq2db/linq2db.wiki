@@ -33,7 +33,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 ### Release 2.6.1 (Unreleased)
 
 Bug-fix release.
-- fixed issue with async queries to `MySQL` using `netstandard1.x` targets not closing data reader properly due to incorrect disposal implementation by provider for that target (all 'MySql.Data' provider versions)
+- fixed issue with async queries to `MySQL` using `netstandard1.x` targets not closing data reader properly due to incorrect disposal implementation by provider for that target (all `MySql.Data` provider versions)
 
 ***
 
