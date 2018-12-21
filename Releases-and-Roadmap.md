@@ -40,6 +40,7 @@ Bug-fix release.
 - [T4] fixed generation of procedures for non-default schemas with `GenerateSchemaAsType = true;` option set ([#1479](https://github.com/linq2db/linq2db/issues/1479))
 - [T4] fixed generation of one-to-many extension methods with `GenerateAssociationExtensions = true;` option set ([#1482](https://github.com/linq2db/linq2db/issues/1482))
 - [T4] fixed duplicate names of members in `TableExtensions` class ([#1482](https://github.com/linq2db/linq2db/issues/1482))
+- [T4] fixed connection leak in T4 templates
 ***
 
 ### Release 2.6.0
