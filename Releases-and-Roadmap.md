@@ -34,6 +34,8 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 Bug-fix release.
 - fixed issue with async queries to `MySQL` using `netstandard1.x` targets not closing data reader properly due to incorrect disposal implementation by provider for that target (all `MySql.Data` provider versions)
+- `IDataContext` non-linq extension methods `Insert`, `Delete`, `InsertOrReplace`, `InsertWithIdentity`, `Update` and their variations will respect `Common.Configuration.Linq.DisableQueryCache` option ([#1474](https://github.com/linq2db/linq2db/issues/1474))
+- assign unique configuration name to new `MappingSchema` object, if it is not specififed explicitly, to avoid situation, when new schema not used for query, if similar query exists in query cache ([#1471](https://github.com/linq2db/linq2db/issues/1471))
 
 ***
 
