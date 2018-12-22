@@ -8,6 +8,7 @@ Below is the list of some features on our radar for upcoming releases. Also chec
 
 # Release Notes
 
+- [Release 2.6.1](#release-261)
 - [Release 2.6.0](#release-260)
 - [Release 2.5.4](#release-254)
 - [Release 2.5.3](#release-253)
@@ -28,6 +29,18 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 ### Release 2.7.0 (Unreleased)
 
+#### Provider-specific changes
+
+##### MySQL/MariaDB
+
+###### MySqlConnector provider support ([#1470](https://github.com/linq2db/linq2db/issues/1470))
+
+Thanks to @Mitch528 now we have support for [MySqlConnector](https://github.com/mysql-net/MySqlConnector) provider for MySQL. To use new provider you just need to add reference to this provider to your project instead of `MySql.Data` provider.
+
+In cases when you need to use both providers in same application, you should use `MySql.Data` and `MySqlConnector` provider names in your connection string settings to tel `Linq To DB` explicitly, which provider to use with specific connection.
+
+New `T4` model generator nuget package `linq2db.MySqlConnector` also released for this provider. (pending)
+
 ***
 
 ### Release 2.6.1
@@ -41,6 +54,7 @@ Bug-fix release.
 - [T4] fixed generation of one-to-many extension methods with `GenerateAssociationExtensions = true;` option set ([#1482](https://github.com/linq2db/linq2db/issues/1482))
 - [T4] fixed duplicate names of members in `TableExtensions` class ([#1482](https://github.com/linq2db/linq2db/issues/1482))
 - [T4] fixed connection leak in T4 templates
+
 ***
 
 ### Release 2.6.0
