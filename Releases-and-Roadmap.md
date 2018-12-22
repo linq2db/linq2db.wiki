@@ -33,13 +33,13 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 ##### MySQL/MariaDB
 
-###### MySqlConnector provider support ([#1470](https://github.com/linq2db/linq2db/issues/1470))
+###### MySqlConnector provider support ([#1470](https://github.com/linq2db/linq2db/issues/1470), [#1484](https://github.com/linq2db/linq2db/issues/1484))
 
 Thanks to [@Mitch528](https://github.com/Mitch528) now we have support for [MySqlConnector](https://github.com/mysql-net/MySqlConnector) provider for MySQL. To use new provider you just need to add reference to this provider to your project instead of `MySql.Data` provider.
 
 In cases when you need to use both providers in same application, you should use `MySql.Data` and `MySqlConnector` provider names in your connection string settings to tel `Linq To DB` explicitly, which provider to use with specific connection.
 
-New `T4` model generator nuget package `linq2db.MySqlConnector` also released for this provider. (pending)
+New `T4` model generator nuget package `linq2db.MySqlConnector` also released for this provider.
 
 ***
 
