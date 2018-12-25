@@ -25,6 +25,14 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 [![MyGet](https://img.shields.io/myget/linq2db/vpre/linq2db.svg)](https://www.myget.org/gallery/linq2db)
 
+
+***
+
+### Release 3.0.0 (Unreleased)
+
+#### Breaking changes
+- fixed typo in `MappingSchema` and `MappingSchemaInfo` method `GetEntites` -> `GetEntities` ([#1275](https://github.com/linq2db/linq2db/issues/1275))
+
 ***
 
 ### Release 2.7.0 (Unreleased)
