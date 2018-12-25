@@ -31,7 +31,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 ### Release 3.0.0 (Unreleased)
 
 #### Breaking changes
-- fixed typo in `MappingSchema` and `MappingSchemaInfo` classes method `GetEntites` -> `GetEntities` ([#1275](https://github.com/linq2db/linq2db/issues/1275))
+- fixed typo in `MappingSchema` and `MappingSchemaInfo` classes method `GetEntites` name -> `GetEntities` ([#1275](https://github.com/linq2db/linq2db/issues/1275))
 
 ***
 
