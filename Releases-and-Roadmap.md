@@ -55,7 +55,8 @@ New `T4` model generator nuget package `linq2db.MySqlConnector` also released fo
 ### Release 2.6.2 (Unreleased)
 
 Bug-fix release.
-- [T4] fixed regression in 2.6.1 in generation of `Find` methods names with counter at the end ([#1490](https://github.com/linq2db/linq2db/issues/1490))
+- [CTE] fixed regression in 2.5.1+ causing `NotImplementedException` exception for recursive `CTE` queries ([#1492](https://github.com/linq2db/linq2db/issues/1492))
+- [T4] fixed regression in 2.6.1 causing generation of `Find` methods names with counter at the end ([#1490](https://github.com/linq2db/linq2db/issues/1490))
 
 ***
 
