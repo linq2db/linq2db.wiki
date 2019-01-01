@@ -49,6 +49,13 @@ In cases when you need to use both providers in same application, you should use
 
 New `T4` model generator nuget package `linq2db.MySqlConnector` also released for this provider.
 
+
+***
+
+### Release 2.6.2 (Unreleased)
+
+Bug-fix release.
+
 ***
 
 ### Release 2.6.1
