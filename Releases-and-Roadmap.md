@@ -61,6 +61,7 @@ Bug-fix release.
 - [T4] added new `T4` option `GenerateProcedureResultAsList` (false by default to preserve existing behavior) to generate procedure methods with `List<T>` result instead of IEnumerable<T>. Note that it will lead to load of all data into list on method call and could lead to performance issues on big datasets ([#1489](https://github.com/linq2db/linq2db/issues/1489), [#1505](https://github.com/linq2db/linq2db/issues/1505))
 - improved `AllowMultipleQueries` option support for situations, when you need to pass existing `IDbConnection` to `DataConnection` constructor. Now it will also work for `sqlce` and Microsoft's `sqlite` providers ([#1486](https://github.com/linq2db/linq2db/issues/1486))
 - added `DataConnection` constructors that accept `IDbConnection` factory method. This will also fix lack of support for `AllowMultipleQueries` option with external `IDbConnection` scenarios for `SAP HANA`, `Oracle` and `MySqlConnector` (will be shipped in v2.7.0) providers ([#1486](https://github.com/linq2db/linq2db/issues/1486))
+- fixed regression in 2.6.0 causing `TypeLoadException` exception for Xamarin projects ([#1487](https://github.com/linq2db/linq2db/issues/1487))
 
 ***
 
