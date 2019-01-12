@@ -57,7 +57,7 @@ New `T4` model generator nuget package `linq2db.MySqlConnector` also released fo
 ### Release 2.6.3 (Unreleased)
 
 Bug-fix release.
-
+- [T4] don't prefix table mappings with schema name for default schema and add option to disable prefixing for non-default schemas ([#1515](https://github.com/linq2db/linq2db/issues/1515))
 
 ***
 
