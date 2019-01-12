@@ -59,6 +59,7 @@ New `T4` model generator nuget package `linq2db.MySqlConnector` also released fo
 Bug-fix release.
 - [T4] don't prefix table mappings with schema name for default schema and add option to disable prefixing for non-default schemas ([#1515](https://github.com/linq2db/linq2db/issues/1515))
 - [T4] use proper escaping logic for C# string literals generation ([#1516](https://github.com/linq2db/linq2db/issues/1516))
+- [SAP HANA] fixed 'Parameter/Column (N) not bound' error for queries with same parameter used multiple times ([#1528](https://github.com/linq2db/linq2db/issues/1528))
 
 ***
 
