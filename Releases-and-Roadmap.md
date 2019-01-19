@@ -66,7 +66,7 @@ Bug-fix release.
 ToPlural   = Pluralization.ToPluralVersion1;
 ToSingular = Pluralization.ToSingularVersion1;
 ```
-- [T4] Added back `Type` property to `T4` model `MemberBase` class, replaced with `TypeBuilder` delegate in `release 2.6.0` to support existing custom user's templates without rewrite to `TypeBuilder` and to support configuring type using string as before, when type is static and cannot change during generation process ([#1520](https://github.com/linq2db/linq2db/issues/1520)). Also 
+- [T4] Added back `Type` property to `T4` model `MemberBase` class, replaced with `TypeBuilder` delegate in `release 2.6.0` to support existing custom user's templates without rewrite to `TypeBuilder` and to support configuring type using string as before, when type is static and cannot change during generation process ([#1520](https://github.com/linq2db/linq2db/issues/1520))
 ***
 
 ### Release 2.6.2
