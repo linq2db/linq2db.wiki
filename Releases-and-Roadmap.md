@@ -70,6 +70,7 @@ ToSingular = Pluralization.ToSingularVersion1;
 - [Informix] Improve provider support by ignoring absense of `GetBigInt` and `GetIfxTimeSpan` methods in some provider versions ([#1520](https://github.com/linq2db/linq2db/issues/1520))
 - [Fluent Mapping] Fixed expression properties, defined for members of base class ([#1543](https://github.com/linq2db/linq2db/issues/1543))
 - [Async] Add `BeginTransactionAsync` methods. Currently it will only open connection in async manner if required ([#1497](https://github.com/linq2db/linq2db/issues/1497)). For next release we will bring better async support for transaction API for providers that support such API. More details could be found [here](https://github.com/linq2db/linq2db/issues/1540)
+- [T4][Refactoring] `InitMappingSchema` method generated as partial method ([#1537](https://github.com/linq2db/linq2db/issues/1537))
 ***
 
 ### Release 2.6.2
