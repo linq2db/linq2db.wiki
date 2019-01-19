@@ -60,7 +60,13 @@ Bug-fix release.
 - [T4] don't prefix table mappings with schema name for default schema and add option to disable prefixing for non-default schemas ([#1515](https://github.com/linq2db/linq2db/issues/1515))
 - [T4] use proper escaping logic for C# string literals generation ([#1516](https://github.com/linq2db/linq2db/issues/1516))
 - [SAP HANA] fixed `Parameter/Column (N) not bound` error for queries with same parameter used multiple times ([#1528](https://github.com/linq2db/linq2db/issues/1528))
-
+- [BulkCopy] Don't update `BulkCopyOptions` instance, passed by user to `Linq To DB`, to avoid issues when it reused for multiple calls ([#1541](https://github.com/linq2db/linq2db/issues/1541))
+- [T4] Added back old pluralization logic, replaced with fix for [#1439](https://github.com/linq2db/linq2db/issues/1439) in `release 2.6.0` ([#1520](https://github.com/linq2db/linq2db/issues/1520)). To enable old logic, add following code to your `T4` template:
+```cs
+ToPlural   = Pluralization.ToPluralVersion1;
+ToSingular = Pluralization.ToSingularVersion1;
+```
+- [T4] Added back `Type` property to `T4` model `MemberBase` class, replaced with `TypeBuilder` delegate in `release 2.6.0` to support existing custom user's templates without rewrite to `TypeBuilder` and to support configuring type using string as before, when type is static and cannot change during generation process ([#1520](https://github.com/linq2db/linq2db/issues/1520)). Also 
 ***
 
 ### Release 2.6.2
