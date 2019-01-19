@@ -68,6 +68,7 @@ ToSingular = Pluralization.ToSingularVersion1;
 ```
 - [T4] Added back `Type` property to `T4` model `MemberBase` class, replaced with `TypeBuilder` delegate in `release 2.6.0` to support existing custom user's templates without rewrite to `TypeBuilder` and to support configuring type using string as before, when type is static and cannot change during generation process ([#1520](https://github.com/linq2db/linq2db/issues/1520))
 - [Informix] Improve provider support by ignoring absense of `GetBigInt` and `GetIfxTimeSpan` methods in some provider versions ([#1520](https://github.com/linq2db/linq2db/issues/1520))
+- [Fluent Mapping] Fixed expression properties, defined for members of base class ([#1543](https://github.com/linq2db/linq2db/issues/1543))
 ***
 
 ### Release 2.6.2
