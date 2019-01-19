@@ -73,6 +73,7 @@ ToSingular = Pluralization.ToSingularVersion1;
 - [T4][Refactoring] `InitMappingSchema` method generated as partial method ([#1537](https://github.com/linq2db/linq2db/issues/1537))
 - [LINQ] Fixed issues with association queries loading with `LoadWith` when hints applied to source table ([#1523](https://github.com/linq2db/linq2db/issues/1523))
 - [Dynamic] Fix support for dynamic columns in update/insert setters ([#1529](https://github.com/linq2db/linq2db/issues/1529))
+- [Mapping] Fix mapping to complex properties for non-linq queries ([#1524](https://github.com/linq2db/linq2db/issues/1524))
 
 ***
 
