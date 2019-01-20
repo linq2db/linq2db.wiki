@@ -8,6 +8,7 @@ Below is the list of some features on our radar for upcoming releases. Also chec
 
 # Release Notes
 
+- [Release 2.6.3](#release-263)
 - [Release 2.6.2](#release-262)
 - [Release 2.6.1](#release-261)
 - [Release 2.6.0](#release-260)
@@ -54,7 +55,7 @@ New `T4` model generator nuget package `linq2db.MySqlConnector` also released fo
 
 ***
 
-### Release 2.6.3 (Unreleased)
+### Release 2.6.3
 
 Bug-fix release.
 - [T4] don't prefix table mappings with schema name for default schema and add option to disable prefixing for non-default schemas ([#1515](https://github.com/linq2db/linq2db/issues/1515))
