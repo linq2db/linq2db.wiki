@@ -75,7 +75,7 @@ ToSingular = Pluralization.ToSingularVersion1;
 - [Dynamic] Fix support for dynamic columns in update/insert setters ([#1529](https://github.com/linq2db/linq2db/issues/1529))
 - [Mapping] Fix mapping to complex properties for non-linq queries ([#1524](https://github.com/linq2db/linq2db/issues/1524))
 - fixed race conditions in connection creation
-
+- improved handling of `throwExceptionIfNotExists=false` parameter in `DropTable` methods to execute SQL with schema check instead of `DROP TABLE` with exception catching for some providers (DB2) and plain `DROP TABLE` when `throwExceptionIfNotExists=true`. Partially fixes [#798](https://github.com/linq2db/linq2db/issues/798)
 
 ***
 
