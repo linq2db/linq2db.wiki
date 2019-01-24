@@ -39,7 +39,20 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 ### Release 2.7.0 (Unreleased)
 
+#### Linq
+- TODO: IToSqlConverter release notes
+- TODO: check null bugfix
+
+#### Other changes
+- removed `System.ValueTuple` dependency, added with `npgsql4` support changes in `2.6.0`
+
 #### Provider-specific changes
+
+##### DB2
+- fixed schema provider issue with foreign keys load
+
+##### Informix
+- changed default value `LinqToDB.DataProvider.Informix.InformixConfiguration.ExplicitFractionalSecondsSeparator` from `false` to `true` to support modern server versions by default. If you use versions, older than v11.70.xC8/v12.10.xC2, you should set it back to false.
 
 ##### MySQL/MariaDB
 
