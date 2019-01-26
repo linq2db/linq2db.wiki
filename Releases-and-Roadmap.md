@@ -40,8 +40,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 ### Release 2.7.0 (Unreleased)
 
 #### Linq
-- TODO: IToSqlConverter release notes
-- TODO: check null bugfix
+- fixed incorrect `SQL` generation for conditions like `!(field == null)`
 
 #### Other changes
 - removed `System.ValueTuple` dependency, added with `npgsql4` support changes in `2.6.0`
