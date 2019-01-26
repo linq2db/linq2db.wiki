@@ -44,7 +44,9 @@ To improve `NULL` values handling in generated SQL, we introduced new property `
 
 E.g. here we tell `Linq To DB` that `Convert` function could return `NULL` value only if second parameter (original value) could be `NULL`:
 ```cs
-Sql.Function("Convert", 0, 1, 2, ServerSideOnly = true, IsNullable = IsNullableType.SameAsSecondParameter)]
+Sql.Function("Convert", 0, 1, 2,
+    ServerSideOnly = true,
+    IsNullable = IsNullableType.SameAsSecondParameter)]
 public static TTo Convert<TTo, TFrom>(TTo to, TFrom from, int format) {...}
 ```
 
