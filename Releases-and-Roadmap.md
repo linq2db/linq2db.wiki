@@ -39,6 +39,37 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 ### Release 2.7.0 (Unreleased)
 
+#### NULL handling improvements
+To improve `NULL` values handling in generated SQL, we introduced new property `Sql.IsNullableType Sql.ExpressionAttribute.IsNullable` to `Sql.ExpressionAttribute` (and it's descendands `Sql.PropertyAttribute`, `Sql.FunctionAttribute`) to allow more fine-grained specification if expression result could be `NULL` than already existing `CanBeNull` boolean property. Using this new property you can specify conditions, when expression could return `NULL`.
+
+E.g. here we tell `Linq To DB` that `Convert` function could return `NULL` value only if second parameter (original value) could be `NULL`:
+```cs
+Sql.Function("Convert", 0, 1, 2, ServerSideOnly = true, IsNullable = IsNullableType.SameAsSecondParameter)]
+public static TTo Convert<TTo, TFrom>(TTo to, TFrom from, int format) {...}
+```
+
+In other words this improvement will allow `Linq To DB` to generate `IS (NOT) NULL` checks more reasonably.
+
+Available options:
+```cs
+public static class Sql
+{
+    public enum IsNullableType
+    {
+        Undefined = 0,
+        Nullable,
+        NotNullable,
+        IfAnyParameterNullable,
+        SameAsFirstParameter,
+        SameAsSecondParameter,
+        SameAsThirdParameter,
+        SameAsLastParameter
+    }
+}
+```
+
+Existing `Sql` class properties/functions were updated to use new property.
+
 #### Linq
 - fixed incorrect `SQL` generation for conditions like `!(field == null)`
 
