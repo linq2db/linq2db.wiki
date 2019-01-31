@@ -102,6 +102,9 @@ New `T4` model generator nuget package `linq2db.MySqlConnector` also released fo
 
 ### Release 2.6.4 (Unreleased)
 
+Bug-fix release.
+- fixed `NotImplementedException` from `SelectContext.ConvertToIndexInternal` on some complex queries with record comparison ([#1569](https://github.com/linq2db/linq2db/issues/1569))
+
 
 ***
 
