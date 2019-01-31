@@ -99,6 +99,7 @@ Bug-fix release.
 - [DB2, Schema] fixed schema provider issue with foreign keys load
 - removed `System.ValueTuple` dependency, added with `npgsql4` support changes in `2.6.0`
 - [Oracle] improved generated SQL for `DropTable()` API for Oracle
+- fixed `NullReferenceException` when using associations in join conditions ([#1556](https://github.com/linq2db/linq2db/issues/1556))
 
 ***
 
