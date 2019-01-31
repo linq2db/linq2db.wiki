@@ -102,6 +102,7 @@ Bug-fix release.
 - fixed `NullReferenceException` when using associations in join conditions ([#1556](https://github.com/linq2db/linq2db/issues/1556))
 - fixed support for joins of `UNION` subqueries ([#1397](https://github.com/linq2db/linq2db/issues/1397))
 - fixed incorrect optimization of `APPLY` joins ([#1560](https://github.com/linq2db/linq2db/issues/1560))
+- [PostgreSQL, MS SQL] added support for `string.Join()` translation to SQL for PostgreSQL (using `concat_ws` aggregate) and SQL Server 2017 (using `STRING_AGG`) ([#1559](https://github.com/linq2db/linq2db/issues/1559))
 
 ***
 
