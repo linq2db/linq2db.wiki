@@ -72,9 +72,6 @@ public static class Sql
 
 Existing `Sql` class properties/functions were updated to use new property.
 
-#### Other changes
-- removed `System.ValueTuple` dependency, added with `npgsql4` support changes in `2.6.0`
-
 #### Provider-specific changes
 
 ##### Informix
@@ -100,6 +97,7 @@ Bug-fix release.
 - fixed `NotImplementedException` from `SelectContext.ConvertToIndexInternal` on some complex queries with record comparison ([#1569](https://github.com/linq2db/linq2db/issues/1569))
 - fixed incorrect `SQL` generation for conditions like `!(field == null)`
 - [DB2, Schema] fixed schema provider issue with foreign keys load
+- removed `System.ValueTuple` dependency, added with `npgsql4` support changes in `2.6.0`
 
 ***
 
