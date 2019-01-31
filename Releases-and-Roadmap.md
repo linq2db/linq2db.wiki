@@ -103,6 +103,7 @@ Bug-fix release.
 - fixed support for joins of `UNION` subqueries ([#1397](https://github.com/linq2db/linq2db/issues/1397))
 - fixed incorrect optimization of `APPLY` joins ([#1560](https://github.com/linq2db/linq2db/issues/1560))
 - fixed issues with custom aggregates (required for [#1559](https://github.com/linq2db/linq2db/issues/1559))
+- fixed support for async compiled queries ([#1472](https://github.com/linq2db/linq2db/issues/1472))
 
 ***
 
