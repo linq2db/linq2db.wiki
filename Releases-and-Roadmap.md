@@ -72,9 +72,6 @@ public static class Sql
 
 Existing `Sql` class properties/functions were updated to use new property.
 
-#### Linq
-- fixed incorrect `SQL` generation for conditions like `!(field == null)`
-
 #### Other changes
 - removed `System.ValueTuple` dependency, added with `npgsql4` support changes in `2.6.0`
 
@@ -104,7 +101,7 @@ New `T4` model generator nuget package `linq2db.MySqlConnector` also released fo
 
 Bug-fix release.
 - fixed `NotImplementedException` from `SelectContext.ConvertToIndexInternal` on some complex queries with record comparison ([#1569](https://github.com/linq2db/linq2db/issues/1569))
-
+- fixed incorrect `SQL` generation for conditions like `!(field == null)`
 
 ***
 
