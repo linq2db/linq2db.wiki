@@ -77,9 +77,6 @@ Existing `Sql` class properties/functions were updated to use new property.
 
 #### Provider-specific changes
 
-##### DB2
-- fixed schema provider issue with foreign keys load
-
 ##### Informix
 - changed default value `LinqToDB.DataProvider.Informix.InformixConfiguration.ExplicitFractionalSecondsSeparator` from `false` to `true` to support modern server versions by default. If you use versions, older than v11.70.xC8/v12.10.xC2, you should set it back to false.
 
@@ -102,6 +99,7 @@ New `T4` model generator nuget package `linq2db.MySqlConnector` also released fo
 Bug-fix release.
 - fixed `NotImplementedException` from `SelectContext.ConvertToIndexInternal` on some complex queries with record comparison ([#1569](https://github.com/linq2db/linq2db/issues/1569))
 - fixed incorrect `SQL` generation for conditions like `!(field == null)`
+- [DB2, Schema] fixed schema provider issue with foreign keys load
 
 ***
 
