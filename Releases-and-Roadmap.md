@@ -98,6 +98,7 @@ Bug-fix release.
 - fixed incorrect `SQL` generation for conditions like `!(field == null)`
 - [DB2, Schema] fixed schema provider issue with foreign keys load
 - removed `System.ValueTuple` dependency, added with `npgsql4` support changes in `2.6.0`
+- [Oracle] improved generated SQL for `DeleteTable()` for Oracle
 
 ***
 
