@@ -101,6 +101,7 @@ Bug-fix release.
 - [Oracle] improved generated SQL for `DropTable()` API for Oracle
 - fixed `NullReferenceException` when using associations in join conditions ([#1556](https://github.com/linq2db/linq2db/issues/1556))
 - fixed support for joins of `UNION` subqueries ([#1397](https://github.com/linq2db/linq2db/issues/1397))
+- fixed incorrect optimization of `APPLY` joins ([#1560](https://github.com/linq2db/linq2db/issues/1560))
 
 ***
 
