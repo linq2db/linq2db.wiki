@@ -105,6 +105,8 @@ Bug-fix release.
 - fixed issues with custom aggregates (required for [#1559](https://github.com/linq2db/linq2db/issues/1559))
 - fixed support for async compiled queries ([#1472](https://github.com/linq2db/linq2db/issues/1472))
 - fixed support for expressions as parameters for `FromSql(string format, params object[] parameters)` override (already works properly for interpolated string override) ([#1566](https://github.com/linq2db/linq2db/issues/1566))
+- [T4] add `#pragma warning disable 1591` to generated files to avoid `CS1591 Missing XML comment for publicly visible type or member` warnings from generated code ([#1551](https://github.com/linq2db/linq2db/issues/1551))
+- [T4] moved `BeforeGenerateModel` method call after header comment generation, to have header comment on top of file when `BeforeGenerateModel` performs code generation ([#1550](https://github.com/linq2db/linq2db/issues/1550))
 
 ***
 
