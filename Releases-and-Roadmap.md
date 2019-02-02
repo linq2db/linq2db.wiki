@@ -8,6 +8,7 @@ Below is the list of some features on our radar for upcoming releases. Also chec
 
 # Release Notes
 
+- [Release 2.6.4](#release-264)
 - [Release 2.6.3](#release-263)
 - [Release 2.6.2](#release-262)
 - [Release 2.6.1](#release-261)
@@ -91,7 +92,7 @@ New `T4` model generator nuget package `linq2db.MySqlConnector` also released fo
 
 ***
 
-### Release 2.6.4 (Unreleased)
+### Release 2.6.4
 
 Bug-fix release.
 - fixed `NotImplementedException` from `SelectContext.ConvertToIndexInternal` on some complex queries with record comparison ([#1569](https://github.com/linq2db/linq2db/issues/1569))
