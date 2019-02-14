@@ -88,6 +88,9 @@ In cases when you need to use both providers in same application, you should use
 
 New `T4` model generator nuget package `linq2db.MySqlConnector` also released for this provider.
 
+##### PostgreSQL
+- added `Schema` property to `SequenceNameAttribute` to specify sequence generator schema name ([#1580](https://github.com/linq2db/linq2db/issues/1580))
+- updated `InsertWithIdentity` methods SQL to use `RETURNING id` statement instead of extra query to select sequence value ([#1581](https://github.com/linq2db/linq2db/issues/1581))
 
 
 ***
