@@ -82,6 +82,7 @@ Existing `Sql` class properties/functions were updated to use new property.
 - changed default value `LinqToDB.DataProvider.Informix.InformixConfiguration.ExplicitFractionalSecondsSeparator` from `false` to `true` to support modern server versions by default. If you use versions, older than v11.70.xC8/v12.10.xC2, you should set it back to false.
 
 ##### MySQL/MariaDB
+- fixed `SqlNullValueException` thrown from `MySql.Data` provider on `GetSchema` calls for databases with full-text index ([#1606](https://github.com/linq2db/linq2db/issues/1606))
 
 ###### MySqlConnector provider support ([#1470](https://github.com/linq2db/linq2db/issues/1470), [#1484](https://github.com/linq2db/linq2db/issues/1484))
 
