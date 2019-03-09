@@ -104,7 +104,7 @@ New `T4` model generator nuget package `linq2db.MySqlConnector` also released fo
 - fix issue with explicitly sizing `varchar` and `nvarchar` parameters as `varchar(8000)`/`nvarchar(4000)`, when non-string type used for value ([#1555](https://github.com/linq2db/linq2db/issues/1555))
 
 ###### `varchar`, `nvarchar`, `varbinary` parameter size improvements ([#1578](https://github.com/linq2db/linq2db/issues/1578), [#1628](https://github.com/linq2db/linq2db/issues/1628))
-Previously `linq2db` were using following logic for `varchar`/`nvarchar` parameters size configuration: if value size is not bigger than max configurable size (8000 for `varchar` and 4000 for `nvarchar`), we were setting parameter size to `8000`/`4000` respectively to reduce number of cached query plans, otherwize `Size=-1` used.
+Previously `linq2db` was using following logic for `varchar`/`nvarchar` parameters size configuration: if value size is not bigger than max configurable size (8000 for `varchar` and 4000 for `nvarchar`), we were setting parameter size to `8000`/`4000` respectively to reduce number of cached query plans, otherwize `Size=-1` used.
 
 With this release we made following changes to it:
 - added `varbinary` type support
