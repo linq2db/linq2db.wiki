@@ -73,6 +73,9 @@ public static class Sql
 
 Existing `Sql` class properties/functions were updated to use new property.
 
+#### Mapping
+- `DbDataType` class now includes type length/size information, which could be usefull e.g. for cases when you need to specify query parameter size explicitly ([#1628](https://github.com/linq2db/linq2db/issues/1628))
+
 #### Other changes
 - added new `DataConnenction` events `OnBeforeConnectionOpen` and `OnBeforeConnectionOpenAsync`, triggered before database connection open for synchronous and asynchronous code. Events accept `IDbConnection` instance as one of parameter, which allows you to pre-configure it. E.g. it can be used to set `SqlConnection.AccessToken` for SQL Server Azure connection ([#1604](https://github.com/linq2db/linq2db/issues/1604), [#1607](https://github.com/linq2db/linq2db/issues/1607))
 - added new `DataConnection(providerName, connectionString)` constructor ([#1513](https://github.com/linq2db/linq2db/issues/1513))
@@ -97,6 +100,15 @@ New `T4` model generator nuget package `linq2db.MySqlConnector` also released fo
 - added `Schema` property to `SequenceNameAttribute` to specify sequence generator schema name ([#1580](https://github.com/linq2db/linq2db/issues/1580))
 - updated `InsertWithIdentity` methods SQL to use `RETURNING id` statement instead of extra query to select sequence value ([#1581](https://github.com/linq2db/linq2db/issues/1581))
 
+##### SQL Server
+- fix issue with explicitly sizing `varchar` and `nvarchar` parameters as `varchar(8000)`\`nvarchar(4000)`, when non-string type used for value ([#1555](https://github.com/linq2db/linq2db/issues/1555))
+
+###### `varchar`, `nvarchar`, `varbinary` parameter size improvements ([#1578](https://github.com/linq2db/linq2db/issues/1578), [#1628](https://github.com/linq2db/linq2db/issues/1628))
+Previously `linq2db` were using following logic for `varchar`\`nvarchar` parameters size configuration: if value size is not bigger than max configurable size (8000 for `varchar` and 4000 for `nvarchar`), we were setting parameter size to `8000`\`4000` respectively to reduce number of cached query plans, otherwize `Size=-1` used.
+
+With this release we made following changes to it:
+- added `varbinary` type support
+- if mapping for corresponding column has length specified, `linq2db` will use it instead of `4000`\`8000` values.
 
 ***
 
