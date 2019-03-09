@@ -101,14 +101,14 @@ New `T4` model generator nuget package `linq2db.MySqlConnector` also released fo
 - updated `InsertWithIdentity` methods SQL to use `RETURNING id` statement instead of extra query to select sequence value ([#1581](https://github.com/linq2db/linq2db/issues/1581))
 
 ##### SQL Server
-- fix issue with explicitly sizing `varchar` and `nvarchar` parameters as `varchar(8000)`\`nvarchar(4000)`, when non-string type used for value ([#1555](https://github.com/linq2db/linq2db/issues/1555))
+- fix issue with explicitly sizing `varchar` and `nvarchar` parameters as `varchar(8000)`/`nvarchar(4000)`, when non-string type used for value ([#1555](https://github.com/linq2db/linq2db/issues/1555))
 
 ###### `varchar`, `nvarchar`, `varbinary` parameter size improvements ([#1578](https://github.com/linq2db/linq2db/issues/1578), [#1628](https://github.com/linq2db/linq2db/issues/1628))
-Previously `linq2db` were using following logic for `varchar`\`nvarchar` parameters size configuration: if value size is not bigger than max configurable size (8000 for `varchar` and 4000 for `nvarchar`), we were setting parameter size to `8000`\`4000` respectively to reduce number of cached query plans, otherwize `Size=-1` used.
+Previously `linq2db` were using following logic for `varchar`/`nvarchar` parameters size configuration: if value size is not bigger than max configurable size (8000 for `varchar` and 4000 for `nvarchar`), we were setting parameter size to `8000`/`4000` respectively to reduce number of cached query plans, otherwize `Size=-1` used.
 
 With this release we made following changes to it:
 - added `varbinary` type support
-- if mapping for corresponding column has length specified, `linq2db` will use it instead of `4000`\`8000` values.
+- if mapping for corresponding column has length specified, `linq2db` will use it instead of `4000`/`8000` values.
 
 ***
 
@@ -578,7 +578,7 @@ public IQueryable<T> SampleQuery<T>(Expression<Func<T, bool>> filter)
 - minimal `System.Data.SqlClient` dependency bumped to `v4.5.1` ([#1342](https://github.com/linq2db/linq2db/issues/1342))
 
 #### Other changes
-- added `Completed` trace event to `DataReader`\\`DataReaderAsync` ([#1358](https://github.com/linq2db/linq2db/issues/1358))
+- added `Completed` trace event to `DataReader`/`DataReaderAsync` ([#1358](https://github.com/linq2db/linq2db/issues/1358))
 - added `StartTime` property to all trace events to provide operation start time in UTC ([#1368](https://github.com/linq2db/linq2db/issues/1368))
 - added `ExecutionTime` property to all trace events except `BeforeExecute` event to provide elapsed time since operation start ([#1368](https://github.com/linq2db/linq2db/issues/1368))
 - fixed trace event's `ExecutionTime` property having invalid value if DST shift occured between operation start and generated trace event ([#1368](https://github.com/linq2db/linq2db/issues/1368))
@@ -845,7 +845,7 @@ Affected providers:
 - fixed `GenerateSchemaAsType=true;` option to generate separate type for schema without tables or views (function-only schemas). Before fix, such functions were generated in class for default schema ([#1184](https://github.com/linq2db/linq2db/issues/1184))
 - added new `InitMappingSchema` method to generated code. This method will contain required `MappingSchema` registration code. For now this method used only for `PostgreSQL` model generation, but later we can use it for other providers, so if you don't use generated constructors, you should add call to this function to your custom constructors ([#1184](https://github.com/linq2db/linq2db/issues/1184))
 - added missing generation of `OUT` stored procedure parameters ([#1236](https://github.com/linq2db/linq2db/issues/1236))
-- fixed generation of stored procedures with table result to initialize `OUT`\`INOUT` parameters with results after procedure call ([#1237](https://github.com/linq2db/linq2db/issues/1237)). Note that this will disable delayed execution of stored procedure till result enumeration.
+- fixed generation of stored procedures with table result to initialize `OUT`/`INOUT` parameters with results after procedure call ([#1237](https://github.com/linq2db/linq2db/issues/1237)). Note that this will disable delayed execution of stored procedure till result enumeration.
 - fixed function name incorrectly prefixed with dot (`.`) when function has default schema ([#1237](https://github.com/linq2db/linq2db/issues/1237))
 
 #### Other changes and fixes
