@@ -40,6 +40,9 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 ### Release 2.7.0 (Unreleased)
 
+#### Breaking changes
+- behavior of `DatabaseName`/`SchemaName`/`TableName` `ITable` extensions changed to return new instance instead of mutating current one. For more details check this issue: [#1274](https://github.com/linq2db/linq2db/issues/1274)
+
 #### NULL handling improvements
 To improve `NULL` values handling in generated SQL, we introduced new property `Sql.IsNullableType Sql.ExpressionAttribute.IsNullable` to `Sql.ExpressionAttribute` (and it's descendands `Sql.PropertyAttribute`, `Sql.FunctionAttribute`) to allow more fine-grained specification if expression result could be `NULL` than already existing `CanBeNull` boolean property. Using this new property you can specify conditions, when expression could return `NULL`.
 
@@ -76,6 +79,9 @@ Existing `Sql` class properties/functions were updated to use new property.
 #### Mapping
 - `DbDataType` class now includes type length/size information, which could be usefull e.g. for cases when you need to specify query parameter size explicitly ([#1628](https://github.com/linq2db/linq2db/issues/1628))
 - fixed several cases when default value assigned to selected non-nullable field from nullable association even if user specified cast to nullable type or used `Sql.ToNullable` helper ([#1546](https://github.com/linq2db/linq2db/issues/1546))
+
+#### LINQ
+- fixed long-standing issue with `DatabaseName`/`SchemaName`/`TableName` `ITable` extensions mutating and returning original object instead of creating new `ITable` instance ([#1274](https://github.com/linq2db/linq2db/issues/1274)). Starting from this release those extensions will always return new `ITable` instance.
 
 #### SQL
 - added new property `Sql.CurrentTimestampUtc`, which will be converted to corresponding SQL to get UTC time, when used in query ([#1577](https://github.com/linq2db/linq2db/issues/1577)). Note that for Firebird, SQL CE and Access it will be converted to query parameter/literal, as they doesn't provide such functionality on server-side.
