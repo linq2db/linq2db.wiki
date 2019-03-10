@@ -75,6 +75,7 @@ Existing `Sql` class properties/functions were updated to use new property.
 
 #### Mapping
 - `DbDataType` class now includes type length/size information, which could be usefull e.g. for cases when you need to specify query parameter size explicitly ([#1628](https://github.com/linq2db/linq2db/issues/1628))
+- fixed several cases when default value assigned to selected non-nullable field from nullable association even if user specified cast to nullable type or used `Sql.ToNullable` helper ([#1546](https://github.com/linq2db/linq2db/issues/1546))
 
 #### SQL
 - added new property `Sql.CurrentTimestampUtc`, which will be converted to corresponding SQL to get UTC time, when used in query ([#1577](https://github.com/linq2db/linq2db/issues/1577)). Note that for Firebird, SQL CE and Access it will be converted to query parameter/literal, as they doesn't provide such functionality on server-side.
