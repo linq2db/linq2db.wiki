@@ -85,6 +85,7 @@ Existing `Sql` class properties/functions were updated to use new property.
 
 #### SQL
 - added new property `Sql.CurrentTimestampUtc`, which will be converted to corresponding SQL to get UTC time, when used in query ([#1577](https://github.com/linq2db/linq2db/issues/1577)). Note that for Firebird, SQL CE and Access it will be converted to query parameter/literal, as they doesn't provide such functionality on server-side.
+- fixed issue when dependent CTE statement wasn't emitted in resulting SQL ([#1653](https://github.com/linq2db/linq2db/issues/1653))
 
 #### Other changes
 - added new `DataConnenction` events `OnBeforeConnectionOpen` and `OnBeforeConnectionOpenAsync`, triggered before database connection open for synchronous and asynchronous code. Events accept `IDbConnection` instance as one of parameter, which allows you to pre-configure it. E.g. it can be used to set `SqlConnection.AccessToken` for SQL Server Azure connection ([#1604](https://github.com/linq2db/linq2db/issues/1604), [#1607](https://github.com/linq2db/linq2db/issues/1607))
