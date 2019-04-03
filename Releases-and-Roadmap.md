@@ -110,6 +110,7 @@ New `T4` model generator nuget package `linq2db.MySqlConnector` also released fo
 ##### PostgreSQL
 - added `Schema` property to `SequenceNameAttribute` to specify sequence generator schema name ([#1580](https://github.com/linq2db/linq2db/issues/1580))
 - updated `InsertWithIdentity` methods SQL to use `RETURNING id` statement instead of extra query to select sequence value ([#1581](https://github.com/linq2db/linq2db/issues/1581))
+- added `Description` field population for tables in columns in `GetSchema` API ([#1658](https://github.com/linq2db/linq2db/issues/1658))
 
 ##### SQL Server
 - fix issue with explicitly sizing `varchar` and `nvarchar` parameters as `varchar(8000)`/`nvarchar(4000)`, when non-string type used for value ([#1555](https://github.com/linq2db/linq2db/issues/1555))
