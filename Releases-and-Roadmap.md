@@ -89,15 +89,60 @@ Cache control options:
 - to force clear cached queries use already existing `Query.ClearCaches()` method.
 
 ##### Mapping schema caching ([#1587](https://github.com/linq2db/linq2db/issues/1587))
-Mapping schema entity descriptors now will be cached. Fixes perofrmance issues in some cases: [#1585](https://github.com/linq2db/linq2db/issues/1585).
+Mapping schema entity descriptors now will be cached. Fixes perofrmance issues in some cases ([#1585](https://github.com/linq2db/linq2db/issues/1585)).
 
 Cache control options:
 - to change query expiration timeout use new `LinqToDB.Common.Configuration.Linq.CacheSlidingExpiration` option (shared with DML queries caching);
 - to force clear cached descriptors use new method `MappingSchema.ClearCache()`.
 
+#### Better support for async connection and transaction methods ([#1540](https://github.com/linq2db/linq2db/issues/1540), [#1582](https://github.com/linq2db/linq2db/issues/1582))
+
+This change adds new async methods for connection and transaction management:
+```cs
+// already added in 2.6.4 and only updated to use provider's BeginTransactionAsync method when awailable
+Task<DataConnectionTransaction> DataConnection.BeginTransactionAsync(CancellationToken);
+Task<DataConnectionTransaction> DataConnection.BeginTransactionAsync(IsolationLevel, CancellationToken);
+
+// new API
+Task DataConnection.CommitTransactionAsync(CancellationToken);
+Task DataConnection.RollbackTransactionAsync(CancellationToken);
+Task DataConnection.CloseAsync(CancellationToken);
+Task DataConnection.DisposeAsync(CancellationToken);
+
+Task DataConnectionTransaction.CommitAsync(CancellationToken);
+Task DataConnectionTransaction.RollbackAsync(CancellationToken);
+
+Task DataContextTransaction.CommitTransactionAsync(CancellationToken);
+Task DataContextTransaction.RollbackTransactionAsync(CancellationToken);
+```
+
+##### Providers support
+IMPORTANT: new methods will work in synchronous mode for most of providers as they require support from underlying provider.
+
+Currently only following providers have some of required methods:
+- `npgsql`: CommitAsync, RollbackAsync (BeginTransactionAsync not needed for npgsql, as it is not async operation for it)
+- `MySqlConnector`: CommitAsync, RollbackAsync, BeginTransactionAsync
+
+`MySql.Data` provides following methods: BeginTransactionAsync, CloseAsync (connection), but implement them synchronously, so you will not benefit from them.
+
+Currently linq2db detects and use following methods (if some provider will later add method with mentioned below signature, it will be used by linq2db automatically):
+```cs
+// Connection methods
+Task CloseAsync(CancellationToken);
+Task<IDbTransactionBasedType> BeginTransactionAsync(CancellationToken);
+Task<IDbTransactionBasedType> BeginTransactionAsync(IsolationLevel, CancellationToken);
+
+// Transaction methods
+Task CommitAsync(CancellationToken);
+Task RollbackAsync(CancellationToken);
+```
+
+To support required methods if they have other signature, you can implement your own `IAsyncDbConnection` or `IAsyncDbTransaction` wrapper and register factory for it in `AsyncFactory` class. Still it is recommended to report it to linq2db, so we can add new signature support it latter versions.
+
 #### Mapping
 - `DbDataType` class now includes type length/size information, which could be usefull e.g. for cases when you need to specify query parameter size explicitly ([#1628](https://github.com/linq2db/linq2db/issues/1628))
 - fixed several cases when default value assigned to selected non-nullable field from nullable association even if user specified cast to nullable type or used `Sql.ToNullable` helper ([#1546](https://github.com/linq2db/linq2db/issues/1546))
+- fixed issue with fluent mapper, where some changes to mapping were ignored ([#446](https://github.com/linq2db/linq2db/issues/446))
 
 #### LINQ
 - fixed long-standing issue with `DatabaseName`/`SchemaName`/`TableName` `ITable` extensions mutating and returning original object instead of creating new `ITable` instance ([#1274](https://github.com/linq2db/linq2db/issues/1274)). Starting from this release those extensions will always return new `ITable` instance.
