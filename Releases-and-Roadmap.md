@@ -133,8 +133,11 @@ Currently linq2db detects and use following methods (if some provider will later
 ```cs
 // Connection methods
 Task CloseAsync(CancellationToken);
-Task<IDbTransactionBasedType> BeginTransactionAsync(CancellationToken);
-Task<IDbTransactionBasedType> BeginTransactionAsync(IsolationLevel, CancellationToken);
+Task<IDbTransactionBasedType> BeginTransactionAsync(
+    CancellationToken);
+Task<IDbTransactionBasedType> BeginTransactionAsync(
+    IsolationLevel,
+    CancellationToken);
 
 // Transaction methods
 Task CommitAsync(CancellationToken);
