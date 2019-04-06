@@ -76,6 +76,25 @@ public static class Sql
 
 Existing `Sql` class properties/functions were updated to use new property.
 
+#### Caching improvements
+
+linq2db adopted Microsoft's `MemoryCache` in-proc cache implementation for several places.
+
+##### DML queries cache ([#1491](https://github.com/linq2db/linq2db/issues/1491))
+
+Old query caching mechanisms for `Delete`/`Insert`/`InsertOrReplace`/`Update` operations replaced with `MemoryCache`. Now cached queries will be evicted from cache if they were not used for 1 hour.
+
+Cache control options:
+- to change query expiration timeout use new `LinqToDB.Common.Configuration.Linq.CacheSlidingExpiration` option;
+- to force clear cached queries use already existing `Query.ClearCaches()` method.
+
+##### Mapping schema caching ([#1587](https://github.com/linq2db/linq2db/issues/1587))
+Mapping schema entity descriptors now will be cached. Fixes perofrmance issues in some cases: [#1585](https://github.com/linq2db/linq2db/issues/1585).
+
+Cache control options:
+- to change query expiration timeout use new `LinqToDB.Common.Configuration.Linq.CacheSlidingExpiration` option (shared with DML queries caching);
+- to force clear cached descriptors use new method `MappingSchema.ClearCache()`.
+
 #### Mapping
 - `DbDataType` class now includes type length/size information, which could be usefull e.g. for cases when you need to specify query parameter size explicitly ([#1628](https://github.com/linq2db/linq2db/issues/1628))
 - fixed several cases when default value assigned to selected non-nullable field from nullable association even if user specified cast to nullable type or used `Sql.ToNullable` helper ([#1546](https://github.com/linq2db/linq2db/issues/1546))
