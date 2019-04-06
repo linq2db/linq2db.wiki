@@ -191,7 +191,7 @@ abstract class SkipValuesByListAttribute {}
 - fixed issue when dependent CTE statement wasn't emitted in resulting SQL ([#1653](https://github.com/linq2db/linq2db/issues/1653))
 
 #### Remote Context
-- fixed `DateTime` values serialization to preserve `Kind` ([#1638](https://github.com/linq2db/linq2db/issues/1638))
+- fixed `DateTime` values serialization to preserve `Kind` ([#1629](https://github.com/linq2db/linq2db/issues/1629))
 - updated `DateTime` and `DateTimeOffset` values serialization to be more compact ([#1638](https://github.com/linq2db/linq2db/issues/1638))
 
 #### Other changes
