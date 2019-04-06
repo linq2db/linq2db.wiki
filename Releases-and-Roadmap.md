@@ -150,6 +150,7 @@ To support required methods if they have other signature, you can implement your
 - `DbDataType` class now includes type length/size information, which could be usefull e.g. for cases when you need to specify query parameter size explicitly ([#1628](https://github.com/linq2db/linq2db/issues/1628))
 - fixed several cases when default value assigned to selected non-nullable field from nullable association even if user specified cast to nullable type or used `Sql.ToNullable` helper ([#1546](https://github.com/linq2db/linq2db/issues/1546))
 - fixed issue with fluent mapper, where some changes to mapping were ignored ([#446](https://github.com/linq2db/linq2db/issues/446))
+- fixed reading out list of mapped types from mapping schema for fluent mapping using new `MappingSchema.GetDefinedTypes()` method. Method returns only known types, so it will not work for attribute-based mapping ([#924](https://github.com/linq2db/linq2db/issues/924))
 
 ##### Skipping field update/insert based on provided value ([#981](https://github.com/linq2db/linq2db/issues/981), [#1598](https://github.com/linq2db/linq2db/issues/1598))
 This feature adds set of mapping attributes to dynamically exclude column from insert or update operation for DataConnection`s Insert/Update/InsertOrUpdate/InsertWithIdentity* methods (IMPORTANT: feature doesn't affect LINQ-based insert/update operations).
