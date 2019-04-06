@@ -99,9 +99,13 @@ Cache control options:
 
 This change adds new async methods for connection and transaction management:
 ```cs
-// already added in 2.6.4 and only updated to use provider's BeginTransactionAsync method when awailable
-Task<DataConnectionTransaction> DataConnection.BeginTransactionAsync(CancellationToken);
-Task<DataConnectionTransaction> DataConnection.BeginTransactionAsync(IsolationLevel, CancellationToken);
+// already added in 2.6.4 and only updated
+// to use provider's BeginTransactionAsync method when awailable
+Task<DataConnectionTransaction> DataConnection.BeginTransactionAsync(
+    CancellationToken);
+Task<DataConnectionTransaction> DataConnection.BeginTransactionAsync(
+    IsolationLevel,
+    CancellationToken);
 
 // new API
 Task DataConnection.CommitTransactionAsync(CancellationToken);
