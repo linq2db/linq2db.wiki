@@ -151,6 +151,35 @@ To support required methods if they have other signature, you can implement your
 - fixed several cases when default value assigned to selected non-nullable field from nullable association even if user specified cast to nullable type or used `Sql.ToNullable` helper ([#1546](https://github.com/linq2db/linq2db/issues/1546))
 - fixed issue with fluent mapper, where some changes to mapping were ignored ([#446](https://github.com/linq2db/linq2db/issues/446))
 
+##### Skipping field update/insert based on provided value ([#981](https://github.com/linq2db/linq2db/issues/981), [#1598](https://github.com/linq2db/linq2db/issues/1598))
+This feature adds set of mapping attributes to dynamically exclude column from insert or update operation for DataConnection`s Insert/Update/InsertOrUpdate/InsertWithIdentity* methods (IMPORTANT: feature doesn't affect LINQ-based insert/update operations).
+
+Following attributes available:
+```cs
+// specify column values to skip on insert operation
+[SkipValuesOnInsertAttribute(comma, separated, list, of, values, to, skip)]
+// specify column values to skip on update operation
+[SkipValuesOnUpdateAttribute(comma, separated, list, of, values, to, skip)]
+
+// Following classes could be used to implement own skip attributes.
+//
+// They could be usefull if you want to implement
+// custom skip logic, that doesn't just check column's value against list
+// of values to skip
+//
+// or
+// 
+// to load list of skipped values from somewhere else or to support
+// values of types, not allowed as attribute parameter
+
+// use to implement custom skip logic
+abstract class SkipBaseAttribute {}
+
+// use to implement custom skipped values load logic
+abstract class SkipValuesByListAttribute {}
+```
+
+
 #### LINQ
 - fixed long-standing issue with `DatabaseName`/`SchemaName`/`TableName` `ITable` extensions mutating and returning original object instead of creating new `ITable` instance ([#1274](https://github.com/linq2db/linq2db/issues/1274)). Starting from this release those extensions will always return new `ITable` instance.
 - added support for `ExpressionMethodAttribute` on type conversion methods, e.g. on conversion operators ([#1664](https://github.com/linq2db/linq2db/issues/1664))
