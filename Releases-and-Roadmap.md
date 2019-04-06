@@ -96,6 +96,7 @@ Existing `Sql` class properties/functions were updated to use new property.
 #### Other changes
 - added new `DataConnenction` events `OnBeforeConnectionOpen` and `OnBeforeConnectionOpenAsync`, triggered before database connection open for synchronous and asynchronous code. Events accept `IDbConnection` instance as one of parameter, which allows you to pre-configure it. E.g. it can be used to set `SqlConnection.AccessToken` for SQL Server Azure connection ([#1604](https://github.com/linq2db/linq2db/issues/1604), [#1607](https://github.com/linq2db/linq2db/issues/1607))
 - added new `DataConnection(providerName, connectionString)` constructor ([#1513](https://github.com/linq2db/linq2db/issues/1513))
+- removed `System.Data.DataRowExtensions` extensions from `netstandard2.0`/`netcoreapp2.0` builds. Replaced by Microsoft's [nuget](https://www.nuget.org/packages/System.Data.DataSetExtensions) ([#1635](https://github.com/linq2db/linq2db/issues/1635)).
 
 #### Provider-specific changes
 
