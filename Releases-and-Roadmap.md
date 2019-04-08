@@ -1162,6 +1162,8 @@ We would recommend to use post-0.10.1 `DataAction` provider when it will be rele
 
 [[Release Notes 2.0.0]]
 
+***
+
 ### Release 1.10.1
 
 - fix async retry policy (#919)
@@ -1170,6 +1172,8 @@ We would recommend to use post-0.10.1 `DataAction` provider when it will be rele
 - feature: allow to configure null checking in predicates (#932)
 
 - obsoletes: LinqToDB.Configuration.Linq.CheckNullForNotEquals, use CompareNullsAsValues instead
+
+***
 
 ### Release 1.10.0
 
@@ -1207,3 +1211,5 @@ We would recommend to use post-0.10.1 `DataAction` provider when it will be rele
 - fix: generating in (#909)
 
 All changes: https://github.com/linq2db/linq2db/milestone/6
+
+***
