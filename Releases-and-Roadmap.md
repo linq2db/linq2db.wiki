@@ -23,6 +23,8 @@ Below is the list of some features on our radar for upcoming releases. Also chec
 - [Release 2.2.0](#release-220)
 - [Release 2.1.0](#release-210)
 - [Release 2.0.0](Release-Notes-2.0.0)
+- [Release 1.10.1](#release-1101)
+- [Release 1.10.0](#release-1100)
 
 For unreleased versions you can try implemented changes and fixes using MyGet feed, which contains latest development version.
 
