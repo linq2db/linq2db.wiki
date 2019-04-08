@@ -1342,10 +1342,10 @@ All changes: https://github.com/linq2db/linq2db/milestone/5
 
 ```cs
 (
-	from p1 in db.Parent
-	join p2 in db.Parent on p1.ParentID equals p2.ParentID
-	where p1.ParentID < 3
-	select new { p1, p2 }
+    from p1 in db.Parent
+    join p2 in db.Parent on p1.ParentID equals p2.ParentID
+    where p1.ParentID < 3
+    select new { p1, p2 }
 )
 .Update(q => q.p1, q => new Parent { ParentID = q.p2.ParentID });
 ```
@@ -1363,8 +1363,8 @@ All changes: https://github.com/linq2db/linq2db/milestone/5
 ```cs
 using (var db = new DataConnection())
 {
-	var table = db.CreateTable<MyTable>("#TempTable");
-	table.DropTable();
+    var table = db.CreateTable<MyTable>("#TempTable");
+    table.DropTable();
 }
 ```
 
@@ -1373,8 +1373,8 @@ using (var db = new DataConnection())
 ```cs
 using (var db = new DataConnection())
 {
-	var table = db.CreateTable<MyTable>("#TempTable");
-	table.BulkCopy(...);
+    var table = db.CreateTable<MyTable>("#TempTable");
+    table.BulkCopy(...);
 }
 ```
 
@@ -1383,8 +1383,8 @@ using (var db = new DataConnection())
 ```cs
 using (var db = new DataConnection())
 {
-	var table = db.CreateTable<MyTable>("#TempTable");
-	table.Merge(...);
+    var table = db.CreateTable<MyTable>("#TempTable");
+    table.Merge(...);
 }
 ```
 
