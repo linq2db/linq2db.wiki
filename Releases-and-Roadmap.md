@@ -30,6 +30,10 @@ Below is the list of some features on our radar for upcoming releases. Also chec
 - [Release 1.8.2](#release-182)
 - [Release 1.8.1](#release-181)
 - [Release 1.8.0](#release-180)
+- [Release 1.7.6](#release-176)
+- [Release 1.0.7.5](#release-1075)
+- [Release 1.0.7.4](#release-1074)
+- [Release 1.0.7.3](#release-1073)
 
 For unreleased versions you can try implemented changes and fixes using MyGet feed, which contains latest development version.
 
@@ -1312,5 +1316,70 @@ All changes: https://github.com/linq2db/linq2db/milestone/5
 - Fluent mapping enchantments (fixed inheritance & changing attributes several times) 
 
 - Number of bug fixes and optimizations
+
+***
+
+### Release 1.7.6
+
+- Multi-threading issues fixes
+- Inner Joins optimizations (Configuration.Linq.OptimizeJoins)
+- Fixed issues with paths on Linux
+- F# options support
+
+***
+
+### Release 1.0.7.5
+
+- Added JOIN LATERAL support for PostgreSQL.
+
+***
+
+### Release 1.0.7.4
+
+- SqlServer Guid Identity support.
+
+- New Update method overload:
+
+	(
+		from p1 in db.Parent
+		join p2 in db.Parent on p1.ParentID equals p2.ParentID
+		where p1.ParentID < 3
+		select new { p1, p2 }
+	)
+	.Update(q => q.p1, q => new Parent { ParentID = q.p2.ParentID });
+
+- New configuration option - LinqToDB.DataProvider.SqlServer.SqlServerConfiguration.GenerateScopeIdentity.
+- New DataConnection event OnTraceConnection.
+- PostgreSQL v3+ support.
+
+***
+
+### Release 1.0.7.3
+
+- New DropTable method overload:
+
+	using (var db = new DataConnection())
+	{
+		var table = db.CreateTable<MyTable>("#TempTable");
+		table.DropTable();
+	}
+
+- New BulkCopy method overload:
+
+	using (var db = new DataConnection())
+	{
+		var table = db.CreateTable<MyTable>("#TempTable");
+		table.BulkCopy(...);
+	}
+
+- New Merge method overload:
+
+	using (var db = new DataConnection())
+	{
+		var table = db.CreateTable<MyTable>("#TempTable");
+		table.Merge(...);
+	}
+
+- New LinqToDBConvertException class is thrown for invalid convertion.
 
 ***
