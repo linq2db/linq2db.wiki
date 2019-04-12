@@ -196,6 +196,7 @@ abstract class SkipValuesByListAttribute {}
 - fixed long-standing issue with `DatabaseName`/`SchemaName`/`TableName` `ITable` extensions mutating and returning original object instead of creating new `ITable` instance ([#1274](https://github.com/linq2db/linq2db/issues/1274)). Starting from this release those extensions will always return new `ITable` instance.
 - added support for `ExpressionMethodAttribute` on type conversion methods, e.g. on conversion operators ([#1664](https://github.com/linq2db/linq2db/issues/1664))
 - fixed nullability tracking issues in projection expressions, when null record could have been replaced with record with default values ([#1665](https://github.com/linq2db/linq2db/issues/1665))
+- fixed `IndexOutOfRangeException` in some cases for single-select subqueries ([#1675](https://github.com/linq2db/linq2db/issues/1675))
 
 #### SQL
 - added new property `Sql.CurrentTimestampUtc`, which will be converted to corresponding SQL to get UTC time, when used in query ([#1577](https://github.com/linq2db/linq2db/issues/1577)). Note that for Firebird, SQL CE and Access it will be converted to query parameter/literal, as they doesn't provide such functionality on server-side.
