@@ -220,6 +220,7 @@ abstract class SkipValuesByListAttribute {}
 - added new `DataConnection(providerName, connectionString)` constructor ([#1513](https://github.com/linq2db/linq2db/issues/1513))
 - removed `System.Data.DataRowExtensions` extensions from `netstandard2.0`/`netcoreapp2.0` builds. Replaced by Microsoft's [nuget](https://www.nuget.org/packages/System.Data.DataSetExtensions) ([#1635](https://github.com/linq2db/linq2db/issues/1635))
 - fixed incorrect documentation for `DataConnection.CommandTimeout`. Previously it was saying that by default `CommantTimeout` is 0 (infinite). Now it properly states that by default it use provider's default timeout (must be 30 seconds, but could depend on provider's implementation). Also now `CommandTimeout` will return -1 instead of 0, if default value used, to indicate that provider's default timout used. Assigning negative value to this property will also reset timeout to default value ([#1668](https://github.com/linq2db/linq2db/issues/1668), [#1670](https://github.com/linq2db/linq2db/issues/1670))
+- restored Xamarin compatibility, broken since linq2db 2.6.0 release ([#1487](https://github.com/linq2db/linq2db/issues/1487))
 
 #### Provider-specific changes
 
