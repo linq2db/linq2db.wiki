@@ -295,14 +295,14 @@ Sql.Ext.SQLite().FTS5Highlight(table, columnIndex, startMatch, endMatch);
 Sql.Ext.SQLite().FTS5Snippet(table, columnIndex, startMatch, endMatch, ellipses
                                                                      , tokensNumber);
 
-// FTS3 commands
+// FTS3/4 commands (extension methods for DataConnection)
 dc.FTS3Optimize(table);
 dc.FTS3Rebuild(table);
 dc.FTS3IntegrityCheck(table);
 dc.FTS3Merge(table, blocks, segments);
 dc.FTS3AutoMerge(table, segments);
 
-// FTS5 commands
+// FTS5 commands (extension methods for DataConnection)
 dc.FTS5AutoMerge(table, value);
 dc.FTS5CrisisMerge(table, value);
 dc.FTS5Delete(table, rowid, record);
