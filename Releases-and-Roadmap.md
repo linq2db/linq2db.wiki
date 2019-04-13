@@ -233,18 +233,18 @@ Added following extension methods to use `MATCH AGAINST` full-text search clause
 
 ```cs
 // MATCH AGAINST as predicate
-bool Sql.Ext.MySql().Match(string search, params object[] columns)
+bool Sql.Ext.MySql().Match(string search, params object[] columns);
 bool Sql.Ext.MySql().Match(
     MatchModifier modifier,
     string search,
-    params object[] columns)
+    params object[] columns);
 
 // MATCH AGAINST as relevance
-double Sql.Ext.MySql().MatchRelevance(string search, params object[] columns)
+double Sql.Ext.MySql().MatchRelevance(string search, params object[] columns);
 double Sql.Ext.MySql().MatchRelevance(
     MatchModifier modifier,
     string search,
-    params object[] columns)
+    params object[] columns);
 ```
 
 Check [tests](https://github.com/linq2db/linq2db/blob/master/Tests/Linq/Linq/FullTextTests.MySql.cs) for use examples.
@@ -261,6 +261,60 @@ New `T4` model generator nuget package `linq2db.MySqlConnector` also released fo
 - added `Schema` property to `SequenceNameAttribute` to specify sequence generator schema name ([#1580](https://github.com/linq2db/linq2db/issues/1580))
 - updated `InsertWithIdentity` methods SQL to use `RETURNING id` statement instead of extra query to select sequence value ([#1581](https://github.com/linq2db/linq2db/issues/1581))
 - added `Description` field population for tables in columns in `GetSchema` API ([#1658](https://github.com/linq2db/linq2db/issues/1658))
+
+##### SQLite
+
+###### Full-text search support ([#1649](https://github.com/linq2db/linq2db/issues/1649))
+Added following extension methods for `FTS3/4` and `FTS5` full-text extensions:
+
+```cs
+// MATCH against table or column
+Sql.Ext.SQLite().Match(entityOrColumn, search);
+Sql.Ext.SQLite().MatchTable(table, search);
+
+// hidden columns
+Sql.Ext.SQLite().RowId(table);
+Sql.Ext.SQLite().Rank(table);
+
+// FTS3/4 functions
+Sql.Ext.SQLite().FTS3Offsets(table);
+Sql.Ext.SQLite().FTS3MatchInfo(table);
+Sql.Ext.SQLite().FTS3MatchInfo(table, format);
+Sql.Ext.SQLite().FTS3Snippet(table);
+Sql.Ext.SQLite().FTS3Snippet(table, startMatch);
+Sql.Ext.SQLite().FTS3Snippet(table, startMatch, endMatch);
+Sql.Ext.SQLite().FTS3Snippet(table, startMatch, endMatch, ellipses);
+Sql.Ext.SQLite().FTS3Snippet(table, startMatch, endMatch, ellipses, columnIndex);
+Sql.Ext.SQLite().FTS3Snippet(table, startMatch, endMatch, ellipses, columnIndex, tokensNumber);
+
+// FTS5 functions
+Sql.Ext.SQLite().FTS5bm25(table);
+Sql.Ext.SQLite().FTS5bm25(table, params[] weights);
+Sql.Ext.SQLite().FTS5Highlight(table, columnIndex, startMatch, endMatch);
+Sql.Ext.SQLite().FTS5Snippet(table, columnIndex, startMatch, endMatch, ellipses, tokensNumber);
+
+// FTS3 commands
+dc.FTS3Optimize(table);
+dc.FTS3Rebuild(table);
+dc.FTS3IntegrityCheck(table);
+dc.FTS3Merge(table, blocks, segments);
+dc.FTS3AutoMerge(table, segments);
+
+// FTS5 commands
+dc.FTS5AutoMerge(table, value);
+dc.FTS5CrisisMerge(table, value);
+dc.FTS5Delete(table, rowid, record);
+dc.FTS5DeleteAll(table);
+dc.FTS5IntegrityCheck(table);
+dc.FTS5Merge(table, value);
+dc.FTS5Optimize(table);
+dc.FTS5Pgsz(table, value);
+dc.FTS5Rank(table, function);
+dc.FTS5Rebuild(table);
+dc.FTS5UserMerge(table, value);
+```
+
+Check [tests](https://github.com/linq2db/linq2db/blob/master/Tests/Linq/Linq/FullTextTests.SQLite.cs) for use examples.
 
 ##### SQL Server
 - fix issue with explicitly sizing `varchar` and `nvarchar` parameters as `varchar(8000)`/`nvarchar(4000)`, when non-string type used for value ([#1555](https://github.com/linq2db/linq2db/issues/1555))
