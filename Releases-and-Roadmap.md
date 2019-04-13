@@ -228,6 +228,21 @@ abstract class SkipValuesByListAttribute {}
 ##### MySQL/MariaDB
 - fixed `SqlNullValueException` thrown from `MySql.Data` provider on `GetSchema` calls for databases with full-text index ([#1606](https://github.com/linq2db/linq2db/issues/1606))
 
+###### Full-text search support ([#1649](https://github.com/linq2db/linq2db/issues/1649))
+Added following extension methods to use `MATCH AGAINST` full-text search clause:
+
+```cs
+// MATCH AGAINST as predicate
+bool Sql.Ext.MySql().Match(string search, params object[] columns)
+bool Sql.Ext.MySql().Match(MatchModifier modifier, search, params object[] columns)
+
+// MATCH AGAINST as relevance
+double Sql.Ext.MySql().MatchRelevance(search, params object[] columns)
+double Sql.Ext.MySql().MatchRelevance(MatchModifier modifier, search, params object[] columns)
+```
+
+Check [tests](https://github.com/linq2db/linq2db/blob/master/Tests/Linq/Linq/FullTextTests.MySql.cs) for use examples.
+
 ###### MySqlConnector provider support ([#1470](https://github.com/linq2db/linq2db/issues/1470), [#1484](https://github.com/linq2db/linq2db/issues/1484))
 
 Thanks to [@Mitch528](https://github.com/Mitch528) now we have support for [MySqlConnector](https://github.com/mysql-net/MySqlConnector) provider for MySQL. To use new provider you just need to add reference to this provider to your project instead of `MySql.Data` provider.
