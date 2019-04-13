@@ -234,11 +234,17 @@ Added following extension methods to use `MATCH AGAINST` full-text search clause
 ```cs
 // MATCH AGAINST as predicate
 bool Sql.Ext.MySql().Match(string search, params object[] columns)
-bool Sql.Ext.MySql().Match(MatchModifier modifier, search, params object[] columns)
+bool Sql.Ext.MySql().Match(
+    MatchModifier modifier,
+    string search,
+    params object[] columns)
 
 // MATCH AGAINST as relevance
 double Sql.Ext.MySql().MatchRelevance(search, params object[] columns)
-double Sql.Ext.MySql().MatchRelevance(MatchModifier modifier, search, params object[] columns)
+double Sql.Ext.MySql().MatchRelevance(
+    MatchModifier modifier,
+    string search,
+    params object[] columns)
 ```
 
 Check [tests](https://github.com/linq2db/linq2db/blob/master/Tests/Linq/Linq/FullTextTests.MySql.cs) for use examples.
