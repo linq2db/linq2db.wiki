@@ -285,13 +285,15 @@ Sql.Ext.SQLite().FTS3Snippet(table, startMatch);
 Sql.Ext.SQLite().FTS3Snippet(table, startMatch, endMatch);
 Sql.Ext.SQLite().FTS3Snippet(table, startMatch, endMatch, ellipses);
 Sql.Ext.SQLite().FTS3Snippet(table, startMatch, endMatch, ellipses, columnIndex);
-Sql.Ext.SQLite().FTS3Snippet(table, startMatch, endMatch, ellipses, columnIndex, tokensNumber);
+Sql.Ext.SQLite().FTS3Snippet(table, startMatch, endMatch, ellipses, columnIndex
+                                                                  , tokensNumber);
 
 // FTS5 functions
 Sql.Ext.SQLite().FTS5bm25(table);
 Sql.Ext.SQLite().FTS5bm25(table, params[] weights);
 Sql.Ext.SQLite().FTS5Highlight(table, columnIndex, startMatch, endMatch);
-Sql.Ext.SQLite().FTS5Snippet(table, columnIndex, startMatch, endMatch, ellipses, tokensNumber);
+Sql.Ext.SQLite().FTS5Snippet(table, columnIndex, startMatch, endMatch, ellipses
+                                                                     , tokensNumber);
 
 // FTS3 commands
 dc.FTS3Optimize(table);
