@@ -328,6 +328,76 @@ With this release we made following changes to it:
 - added `varbinary` type support
 - if mapping for corresponding column has length specified, `linq2db` will use it instead of `4000`/`8000` values.
 
+###### Full-text search support ([#1649](https://github.com/linq2db/linq2db/issues/1649))
+Added following extension methods for full-text search support:
+
+```cs
+// FREETEXTTABLE(table, *, ...)
+Sql.Ext.SqlServer().FreeTextTable(table, search);
+Sql.Ext.SqlServer().FreeTextTable(table, search, top);
+Sql.Ext.SqlServer().FreeTextTableWithLanguage(table, search, top, language_name);
+Sql.Ext.SqlServer().FreeTextTableWithLanguage(table, search, top, language_name, top);
+Sql.Ext.SqlServer().FreeTextTableWithLanguage(table, search, top, language_code);
+Sql.Ext.SqlServer().FreeTextTableWithLanguage(table, search, top, language_code, top);
+
+// FREETEXTTABLE(table, (columns), ...)
+Sql.Ext.SqlServer().FreeTextTable(table, columns_expr, search);
+Sql.Ext.SqlServer().FreeTextTable(table, columns_expr, search, top);
+Sql.Ext.SqlServer().FreeTextTableWithLanguage(table, columns_expr, search, top, language_name);
+Sql.Ext.SqlServer().FreeTextTableWithLanguage(table,, columns_expr search, top, language_name, top);
+Sql.Ext.SqlServer().FreeTextTableWithLanguage(table, columns_expr, search, top, language_code);
+Sql.Ext.SqlServer().FreeTextTableWithLanguage(table, columns_expr, search, top, language_code, top);
+
+// CONTAINSTABLE(table, *, ...)
+Sql.Ext.SqlServer().ContainsTable(table, search);
+Sql.Ext.SqlServer().ContainsTable(table, search, top);
+Sql.Ext.SqlServer().ContainsTableWithLanguage(table, search, top, language_name);
+Sql.Ext.SqlServer().ContainsTableWithLanguage(table, search, top, language_name, top);
+Sql.Ext.SqlServer().ContainsTableWithLanguage(table, search, top, language_code);
+Sql.Ext.SqlServer().ContainsTableWithLanguage(table, search, top, language_code, top);
+
+// CONTAINSTABLE(table, (columns), ...)
+Sql.Ext.SqlServer().ContainsTable(table, columns_expr, search);
+Sql.Ext.SqlServer().ContainsTable(table, columns_expr, search, top);
+Sql.Ext.SqlServer().ContainsTableWithLanguage(table, columns_expr, search, top, language_name);
+Sql.Ext.SqlServer().ContainsTableWithLanguage(table,, columns_expr search, top, language_name, top);
+Sql.Ext.SqlServer().ContainsTableWithLanguage(table, columns_expr, search, top, language_code);
+Sql.Ext.SqlServer().ContainsTableWithLanguage(table, columns_expr, search, top, language_code, top);
+
+// FREETEXT(table.*, ..)
+Sql.Ext.SqlServer().FreeText(table, search);
+Sql.Ext.SqlServer().FreeTextWithLanguage(table, search, language_name);
+Sql.Ext.SqlServer().FreeTextWithLanguage(table, search, language_code);
+
+// FREETEXT((columns), ..)
+Sql.Ext.SqlServer().FreeText(table, search, param[] columns);
+Sql.Ext.SqlServer().FreeTextWithLanguage(table, search, language_name, param[] columns);
+Sql.Ext.SqlServer().FreeTextWithLanguage(table, search, language_code, param[] columns);
+
+// CONTAINS(table.*, ..)
+Sql.Ext.SqlServer().Contains(table, search);
+Sql.Ext.SqlServer().ContainsWithLanguage(table, search, language_name);
+Sql.Ext.SqlServer().ContainsWithLanguage(table, search, language_code);
+
+// CONTAINS((columns), ..)
+Sql.Ext.SqlServer().Contains(table, search, param[] columns);
+Sql.Ext.SqlServer().ContainsWithLanguage(table, search, language_name, param[] columns);
+Sql.Ext.SqlServer().ContainsWithLanguage(table, search, language_code, param[] columns);
+
+// CONTAINS(PROPERTY())
+Sql.Ext.SqlServer().ContainsProperty(column, property, search);
+Sql.Ext.SqlServer().ContainsPropertyWithLanguage(column, property, search, language_name);
+Sql.Ext.SqlServer().ContainsPropertyWithLanguage(column, property, search, language_code);
+```
+
+Check [tests](https://github.com/linq2db/linq2db/blob/master/Tests/Linq/Linq/FullTextTests.SqlServer.cs) for use examples.
+
+###### Obsolete old full-text search functionality
+With adding full support for all full-text search functions and predicates, we obsolete following functionality and highly recommend to migrate to new extensions:
+- `FreeTextTableExpressionAttribute` now obsoleted. We recommend switching to `Sql.Ext.SqlServer().FreeTextTable*` functions as they doesn't require user to define special table access method and support all `FREETEXTTABLE` function options. Also note that this attribute is broken for some queries: [#386](https://github.com/linq2db/linq2db/issues/386);
+- `Sql.FreeText()` function now obsoleted. We recommend switching to new `Sql.Ext.SqlServer().FreeText/FreeTextWithLanguage` functions with full support for all 'FREETEXT' predecate options;
+- T4 SqlServer-specific option `GenerateSqlServerFreeText` changed defaults from to 'false`, as with new extensions you don't need to generate special support for full-text search tables. Option is still here for compatibility reasons.
+
 ***
 
 ### Release 2.6.4
