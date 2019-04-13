@@ -240,7 +240,7 @@ bool Sql.Ext.MySql().Match(
     params object[] columns)
 
 // MATCH AGAINST as relevance
-double Sql.Ext.MySql().MatchRelevance(search, params object[] columns)
+double Sql.Ext.MySql().MatchRelevance(string search, params object[] columns)
 double Sql.Ext.MySql().MatchRelevance(
     MatchModifier modifier,
     string search,
