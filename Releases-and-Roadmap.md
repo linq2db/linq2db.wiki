@@ -54,6 +54,15 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 #### Breaking changes
 - behavior of `DatabaseName`/`SchemaName`/`TableName` `ITable` extensions changed to return new instance instead of mutating current one. For more details check this issue: [#1274](https://github.com/linq2db/linq2db/issues/1274)
 
+#### New package linq2db.Tools
+With this release we introduce new package `linq2db.Tools`, which will be used for various usefull utility classes. Right now it already contains following:
+- `LinqToDB.Tools.Comparers.ComparerBuilder` class to generate comparison utilities for arbitrary types like equality and hash-code delegates, `IEqualityComparer<T>` instances;
+- `LinqToDB.Tools.EntityServices.IdentityMap` class as entity cache over linq2db data context
+- `LinqToDB.Tools.Mapper` namespace contains classes to create mapping of objects of one type to another
+- `LinqToDB.Tools.MappingSchemaExtensions` class contains set of extension methods to generate `IEqualityComparer<T>` for entities, defined in `MappingSchema`
+
+We plan to add more documentation later on this package, but for now you can check [existing tests](https://github.com/linq2db/linq2db/tree/master/Tests/Linq/Tools) for use-cases.
+
 #### NULL handling improvements
 To improve `NULL` values handling in generated SQL, we introduced new property `Sql.IsNullableType Sql.ExpressionAttribute.IsNullable` to `Sql.ExpressionAttribute` (and it's descendands `Sql.PropertyAttribute`, `Sql.FunctionAttribute`) to allow more fine-grained specification if expression result could be `NULL` than already existing `CanBeNull` boolean property. Using this new property you can specify conditions, when expression could return `NULL`.
 
