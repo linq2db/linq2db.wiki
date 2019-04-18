@@ -200,7 +200,6 @@ abstract class SkipBaseAttribute {}
 abstract class SkipValuesByListAttribute {}
 ```
 
-
 #### LINQ
 - fixed long-standing issue with `DatabaseName`/`SchemaName`/`TableName` `ITable` extensions mutating and returning original object instead of creating new `ITable` instance ([#1274](https://github.com/linq2db/linq2db/issues/1274)). Starting from this release those extensions will always return new `ITable` instance.
 - added support for `ExpressionMethodAttribute` on type conversion methods, e.g. on conversion operators ([#1664](https://github.com/linq2db/linq2db/issues/1664))
@@ -210,6 +209,7 @@ abstract class SkipValuesByListAttribute {}
 #### SQL
 - added new property `Sql.CurrentTimestampUtc`, which will be converted to corresponding SQL to get UTC time, when used in query ([#1577](https://github.com/linq2db/linq2db/issues/1577)). Note that for Firebird, SQL CE and Access it will be converted to query parameter/literal, as they doesn't provide such functionality on server-side.
 - fixed issue when dependent CTE statement wasn't emitted in resulting SQL ([#1653](https://github.com/linq2db/linq2db/issues/1653))
+- fixed multiple issues with existing `Sql.DateAdd()`, `Sql.DateDiff()` and `Sq.DatePart()` extensions ([#780](https://github.com/linq2db/linq2db/issues/780), [#1615](https://github.com/linq2db/linq2db/issues/1615))
 
 #### Remote Context
 - fixed `DateTime` values serialization to preserve `Kind` for `Kind = Utc` ([#1629](https://github.com/linq2db/linq2db/issues/1629))
@@ -223,6 +223,9 @@ abstract class SkipValuesByListAttribute {}
 - restored Xamarin compatibility, broken since linq2db 2.6.0 release ([#1487](https://github.com/linq2db/linq2db/issues/1487))
 
 #### Provider-specific changes
+
+##### Firebird
+- added type casts to `DateTime`-based SQL literals to avoid errors when Firebird cannot guess which type to use ([#780](https://github.com/linq2db/linq2db/issues/780))
 
 ##### Informix
 - changed default value `LinqToDB.DataProvider.Informix.InformixConfiguration.ExplicitFractionalSecondsSeparator` from `false` to `true` to support modern server versions by default. If you use versions, older than v11.70.xC8/v12.10.xC2, you should set it back to false.
@@ -263,6 +266,7 @@ New `T4` model generator nuget package `linq2db.MySqlConnector` also released fo
 - added `Schema` property to `SequenceNameAttribute` to specify sequence generator schema name ([#1580](https://github.com/linq2db/linq2db/issues/1580))
 - updated `InsertWithIdentity` methods SQL to use `RETURNING id` statement instead of extra query to select sequence value ([#1581](https://github.com/linq2db/linq2db/issues/1581))
 - added `Description` field population for tables in columns in `GetSchema` API ([#1658](https://github.com/linq2db/linq2db/issues/1658))
+- added type hint to `DateTime`-based SQL literals to avoid errors when PostgreSQL cannot guess which type to use e.g. for functions with overloads ([#780](https://github.com/linq2db/linq2db/issues/780))
 
 ##### SAP HANA
 - fixed `HanaException : Data is Null. This method or property cannot be called on Null values` exception on some complex queries ([#1684](https://github.com/linq2db/linq2db/issues/1684))
