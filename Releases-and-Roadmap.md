@@ -171,6 +171,7 @@ To support required methods if they have other signature, you can implement your
 - fixed several cases when default value assigned to selected non-nullable field from nullable association even if user specified cast to nullable type or used `Sql.ToNullable` helper ([#1546](https://github.com/linq2db/linq2db/issues/1546), [#1659](https://github.com/linq2db/linq2db/issues/1659))
 - fixed issue with fluent mapper, where some changes to mapping were ignored ([#446](https://github.com/linq2db/linq2db/issues/446))
 - fixed reading out list of mapped types from mapping schema for fluent mapping using new `MappingSchema.GetDefinedTypes()` method. Method returns only known types, so it will not work for attribute-based mapping ([#924](https://github.com/linq2db/linq2db/issues/924))
+- added additional parameter to `MappingSchema.GetAttributes(exactForConfiguration: false)` to return result immediately when attributes found for most specific configuration instead of returning attributes for all compatible configurations ([#1562](https://github.com/linq2db/linq2db/issues/1562))
 
 ##### Skipping field update/insert based on provided value ([#981](https://github.com/linq2db/linq2db/issues/981), [#1598](https://github.com/linq2db/linq2db/issues/1598))
 This feature adds set of mapping attributes to dynamically exclude column from insert or update operation for DataConnection`s Insert/Update/InsertOrUpdate/InsertWithIdentity* methods (IMPORTANT: feature doesn't affect LINQ-based insert/update operations).
@@ -210,6 +211,72 @@ abstract class SkipValuesByListAttribute {}
 - added new property `Sql.CurrentTimestampUtc`, which will be converted to corresponding SQL to get UTC time, when used in query ([#1577](https://github.com/linq2db/linq2db/issues/1577)). Note that for Firebird, SQL CE and Access it will be converted to query parameter/literal, as they doesn't provide such functionality on server-side.
 - fixed issue when dependent CTE statement wasn't emitted in resulting SQL ([#1653](https://github.com/linq2db/linq2db/issues/1653))
 - fixed multiple issues with existing `Sql.DateAdd()`, `Sql.DateDiff()` and `Sq.DatePart()` extensions ([#780](https://github.com/linq2db/linq2db/issues/780), [#1615](https://github.com/linq2db/linq2db/issues/1615))
+
+##### Strings join extensions ([#1559](https://github.com/linq2db/linq2db/issues/1559), [#1562](https://github.com/linq2db/linq2db/issues/1562))
+Added new extensions to join strings into single string:
+- `Sql.StringAggregate()` aggregate functions to aggregate column into single string in group with optional sorting
+- `Sql.ConcatStrings()` function to concat string parameters into single string
+
+Those functions require underlying database support.
+
+`Sql.ConcatStrings` support:
+- MySQL
+- PostgreSQL
+- SQLite
+- SQL Server (any version)
+
+`Sql.StringAggregate` support:
+- Firebird (doesn't support ordering of aggregated values)
+- DB2
+- MySQL
+- Oracle Database
+- PostgreSQL
+- SAP HANA
+- SQLite (doesn't support ordering of aggregated values)
+- SQL Server 2017+
+
+How to use (for more examples check our [tests](https://github.com/linq2db/linq2db/blob/master/Tests/Linq/Linq/StringFunctionTests.cs))
+
+`Sql.StringAggregate` aggregate function:
+```cs
+// aggregate should start from StringAggregate() call
+// optionally add sorting using `OrderBy`/`OrderByDescending`/`ThenBy`/`ThenByDescending`
+// methods
+// and end with ToValue() method call (!)
+from t in table
+    group t.Value1 by new {t.Id, Value = t.Value1}
+	into g
+	select new
+	{
+	    Max = g.Max(),
+            // concat Value1 column values in each group using " -> " as
+            // values separator, ordered alphabetically by Value1 column
+	    Values = g.StringAggregate(" -> ").OrderBy(e => e).ToValue(),
+	};
+
+from t in table
+    group t by new {t.Id, Value = t.Value1}
+	into g
+	select new
+	{
+            // concat Value1 column values in each group using " -> " as
+            // values separator, ordered alphabetically by Value3 column
+            // then in descending order by Value1 column
+            Values     = g.StringAggregate(" -> ", e => e.Value1)
+                          .OrderBy(e => e.Value3)
+                          .ThenByDescending(e => e.Value1)
+                          .ToValue(),
+	};
+
+// string concatenation of of whole query results without explicit grouping
+table.Select(t => t.Value1).StringAggregate(" -> ").ToValue();
+```
+
+`Sql.ConcatStrings` function:
+```c#
+// concatenate values of 3 fields into single string with " -> " as values separator
+table.Select(t => Sql.ConcatStrings(" -> ", t.Value3, t.Value1, t.Value2));
+```
 
 #### Remote Context
 - fixed `DateTime` values serialization to preserve `Kind` for `Kind = Utc` ([#1629](https://github.com/linq2db/linq2db/issues/1629))
