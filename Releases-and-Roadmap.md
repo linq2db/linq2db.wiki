@@ -240,7 +240,8 @@ How to use (for more examples check our [tests](https://github.com/linq2db/linq2
 `Sql.StringAggregate` aggregate function:
 ```cs
 // aggregate should start from StringAggregate() call
-// optionally add sorting using `OrderBy`/`OrderByDescending`/`ThenBy`/`ThenByDescending`
+// optionally add sorting using
+// `OrderBy`/`OrderByDescending`/`ThenBy`/`ThenByDescending`
 // methods
 // and end with ToValue() method call (!)
 from t in table
