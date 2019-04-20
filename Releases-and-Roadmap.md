@@ -329,6 +329,7 @@ Check [tests](https://github.com/linq2db/linq2db/blob/master/Tests/Linq/Linq/Ful
 
 ##### SQL Server
 - fix issue with explicitly sizing `varchar` and `nvarchar` parameters as `varchar(8000)`/`nvarchar(4000)`, when non-string type used for value ([#1555](https://github.com/linq2db/linq2db/issues/1555))
+- added new provider version to support `SQL Server 2017+`-specific functionality. Right now it used only for `CONCAT_WS`/`STRING_AGG` functions/aggregates, but later we can add more new features. To switch to new version, just cрange provider version to `2017`, if you specified version explicitly in connection configuration. If you used version autodetect, it will switch to new provider version automatically if your database runs in v2017+ compatibility mode ([#1683](https://github.com/linq2db/linq2db/issues/1683))
 
 ###### `varchar`, `nvarchar`, `varbinary` parameter size improvements ([#1578](https://github.com/linq2db/linq2db/issues/1578), [#1628](https://github.com/linq2db/linq2db/issues/1628))
 Previously `linq2db` was using following logic for `varchar`/`nvarchar` parameters size configuration: if value size is not bigger than max configurable size (8000 for `varchar` and 4000 for `nvarchar`), we were setting parameter size to `8000`/`4000` respectively to reduce number of cached query plans, otherwize `Size=-1` used.
