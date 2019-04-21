@@ -55,7 +55,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 - behavior of `DatabaseName`/`SchemaName`/`TableName` `ITable` extensions changed to return new instance instead of mutating current one. For more details check this issue: [#1274](https://github.com/linq2db/linq2db/issues/1274)
 
 #### New package linq2db.Tools
-With this release we introduce new package `linq2db.Tools`, which will be used for various usefull utility classes. Right now it already contains following:
+With this release we introduce new package `linq2db.Tools`, which will be used for various useful utility classes. Right now it contains the following components:
 - `LinqToDB.Tools.Comparers.ComparerBuilder` class to generate comparison utilities for arbitrary types like equality and hash-code delegates, `IEqualityComparer<T>` instances;
 - `LinqToDB.Tools.EntityServices.IdentityMap` class as entity cache over linq2db data context
 - `LinqToDB.Tools.Mapper` namespace contains classes to create mapping of objects of one type to another
@@ -64,7 +64,7 @@ With this release we introduce new package `linq2db.Tools`, which will be used f
 We plan to add more documentation later on this package, but for now you can check [existing tests](https://github.com/linq2db/linq2db/tree/master/Tests/Linq/Tools) for use-cases.
 
 #### NULL handling improvements
-To improve `NULL` values handling in generated SQL, we introduced new property `Sql.IsNullableType Sql.ExpressionAttribute.IsNullable` to `Sql.ExpressionAttribute` (and it's descendands `Sql.PropertyAttribute`, `Sql.FunctionAttribute`) to allow more fine-grained specification if expression result could be `NULL` than already existing `CanBeNull` boolean property. Using this new property you can specify conditions, when expression could return `NULL`.
+To improve `NULL` values handling in generated SQL, we introduced new property `Sql.IsNullableType Sql.ExpressionAttribute.IsNullable` to `Sql.ExpressionAttribute` (and it's descendands `Sql.PropertyAttribute`, `Sql.FunctionAttribute`) to allow better fine-grained specification if the expression result could be `NULL` (compared to the already existing `CanBeNull` boolean property). Using this new property you can specify conditions when the expression could return `NULL`.
 
 E.g. here we tell `Linq To DB` that `Convert` function could return `NULL` value only if second parameter (original value) could be `NULL`:
 ```cs
@@ -98,21 +98,21 @@ Existing `Sql` class properties/functions were updated to use new property.
 
 #### Caching improvements
 
-linq2db adopted Microsoft's `MemoryCache` in-proc cache implementation for several places.
+linq2db adopted Microsoft's `MemoryCache` in-proc cache implementation in several places.
 
 ##### DML queries cache ([#1491](https://github.com/linq2db/linq2db/issues/1491))
 
-Old query caching mechanisms for `Delete`/`Insert`/`InsertOrReplace`/`Update` operations replaced with `MemoryCache`. Now cached queries will be evicted from cache if they were not used for 1 hour.
+Old query caching mechanisms for `Delete`/`Insert`/`InsertOrReplace`/`Update` operations have been replaced with `MemoryCache`. Now cached queries will be evicted from cache if they have not been used for 1 hour.
 
 Cache control options:
 - to change query expiration timeout use new `LinqToDB.Common.Configuration.Linq.CacheSlidingExpiration` option;
 - to force clear cached queries use already existing `Query.ClearCaches()` method.
 
 ##### Mapping schema caching ([#1587](https://github.com/linq2db/linq2db/issues/1587))
-Mapping schema entity descriptors now will be cached. Fixes perofrmance issues in some cases ([#1585](https://github.com/linq2db/linq2db/issues/1585)).
+Mapping schema entity descriptors now will be cached. Fixes performance issues in some cases ([#1585](https://github.com/linq2db/linq2db/issues/1585)).
 
 Cache control options:
-- to change query expiration timeout use new `LinqToDB.Common.Configuration.Linq.CacheSlidingExpiration` option (shared with DML queries caching);
+- to change query expiration timeout, use the new `LinqToDB.Common.Configuration.Linq.CacheSlidingExpiration` option (shared with DML queries caching);
 - to force clear cached descriptors use new method `MappingSchema.ClearCache()`.
 
 #### Better support for async connection and transaction methods ([#1540](https://github.com/linq2db/linq2db/issues/1540), [#1582](https://github.com/linq2db/linq2db/issues/1582))
@@ -143,13 +143,13 @@ Task DataContextTransaction.RollbackTransactionAsync(CancellationToken);
 ##### Providers support
 IMPORTANT: new methods will work in synchronous mode for most of providers as they require support from underlying provider.
 
-Currently only following providers have some of required methods:
+Currently, only the following providers have some of required methods:
 - `npgsql`: CommitAsync, RollbackAsync (BeginTransactionAsync not needed for npgsql, as it is not async operation for it)
 - `MySqlConnector`: CommitAsync, RollbackAsync, BeginTransactionAsync
 
-`MySql.Data` provides following methods: BeginTransactionAsync, CloseAsync (connection), but implement them synchronously, so you will not benefit from them.
+`MySql.Data` provides the following methods: BeginTransactionAsync, CloseAsync (connection), but implemens them synchronously, so you will not benefit from them.
 
-Currently linq2db detects and use following methods (if some provider will later add method with mentioned below signature, it will be used by linq2db automatically):
+Currently linq2db detects and use following methods (if a provider later adds one of the methods shown below, it will be used by linq2db automatically):
 ```cs
 // Connection methods
 Task CloseAsync(CancellationToken);
@@ -164,17 +164,17 @@ Task CommitAsync(CancellationToken);
 Task RollbackAsync(CancellationToken);
 ```
 
-To support required methods if they have other signature, you can implement your own `IAsyncDbConnection` or `IAsyncDbTransaction` wrapper and register factory for it in `AsyncFactory` class. Still it is recommended to report it to linq2db, so we can add new signature support it latter versions.
+If your provider has methods with other signatures that implement this functionality, you can implement your own `IAsyncDbConnection` or `IAsyncDbTransaction` wrapper and register factory for it in `AsyncFactory` class. Still, it is recommended to report it to linq2db, so we can add new signature support in later versions.
 
 #### Mapping
-- `DbDataType` class now includes type length/size information, which could be usefull e.g. for cases when you need to specify query parameter size explicitly ([#1628](https://github.com/linq2db/linq2db/issues/1628))
-- fixed several cases when default value assigned to selected non-nullable field from nullable association even if user specified cast to nullable type or used `Sql.ToNullable` helper ([#1546](https://github.com/linq2db/linq2db/issues/1546), [#1659](https://github.com/linq2db/linq2db/issues/1659))
+- `DbDataType` class now includes type length/size information, which could be useful e.g. for cases when you need to specify query parameter size explicitly ([#1628](https://github.com/linq2db/linq2db/issues/1628))
+- fixed several cases when default value was assigned to selected non-nullable field from nullable association even if user specified cast to nullable type or used `Sql.ToNullable` helper ([#1546](https://github.com/linq2db/linq2db/issues/1546), [#1659](https://github.com/linq2db/linq2db/issues/1659))
 - fixed issue with fluent mapper, where some changes to mapping were ignored ([#446](https://github.com/linq2db/linq2db/issues/446))
 - fixed reading out list of mapped types from mapping schema for fluent mapping using new `MappingSchema.GetDefinedTypes()` method. Method returns only known types, so it will not work for attribute-based mapping ([#924](https://github.com/linq2db/linq2db/issues/924))
-- added additional parameter to `MappingSchema.GetAttributes(exactForConfiguration: false)` to return result immediately when attributes found for most specific configuration instead of returning attributes for all compatible configurations ([#1562](https://github.com/linq2db/linq2db/issues/1562))
+- added additional parameter to `MappingSchema.GetAttributes(exactForConfiguration: false)` to return result immediately when attributes are found for most specific configuration instead of returning attributes for all compatible configurations ([#1562](https://github.com/linq2db/linq2db/issues/1562))
 
 ##### Skipping field update/insert based on provided value ([#981](https://github.com/linq2db/linq2db/issues/981), [#1598](https://github.com/linq2db/linq2db/issues/1598))
-This feature adds set of mapping attributes to dynamically exclude column from insert or update operation for DataConnection`s Insert/Update/InsertOrUpdate/InsertWithIdentity* methods (IMPORTANT: feature doesn't affect LINQ-based insert/update operations).
+This feature adds set of mapping attributes to dynamically exclude a column from insert or update operation for DataConnection`s Insert/Update/InsertOrUpdate/InsertWithIdentity* methods (IMPORTANT: feature doesn't affect LINQ-based insert/update operations).
 
 Following attributes available:
 ```cs
@@ -185,7 +185,7 @@ Following attributes available:
 
 // Following classes could be used to implement own skip attributes.
 //
-// They could be usefull if you want to implement
+// They could be useful if you want to implement
 // custom skip logic, that doesn't just check column's value against list
 // of values to skip
 //
@@ -202,17 +202,17 @@ abstract class SkipValuesByListAttribute {}
 ```
 
 #### LINQ
-- fixed long-standing issue with `DatabaseName`/`SchemaName`/`TableName` `ITable` extensions mutating and returning original object instead of creating new `ITable` instance ([#1274](https://github.com/linq2db/linq2db/issues/1274)). Starting from this release those extensions will always return new `ITable` instance.
+- fixed long-standing issue with `DatabaseName`/`SchemaName`/`TableName` `ITable` extensions mutating and returning original object instead of creating new `ITable` instance ([#1274](https://github.com/linq2db/linq2db/issues/1274)). Starting from this release those extensions will always return a new `ITable` instance.
 - added support for `ExpressionMethodAttribute` on type conversion methods, e.g. on conversion operators ([#1664](https://github.com/linq2db/linq2db/issues/1664))
-- fixed nullability tracking issues in projection expressions, when null record could have been replaced with record with default values ([#1665](https://github.com/linq2db/linq2db/issues/1665))
+- fixed nullability tracking issues in projection expressions, when null record could have been replaced by a record with default values ([#1665](https://github.com/linq2db/linq2db/issues/1665))
 - fixed `IndexOutOfRangeException` in some cases for single-select subqueries ([#1675](https://github.com/linq2db/linq2db/issues/1675))
 
 #### SQL
-- added new property `Sql.CurrentTimestampUtc`, which will be converted to corresponding SQL to get UTC time, when used in query ([#1577](https://github.com/linq2db/linq2db/issues/1577)). Note that for Firebird, SQL CE and Access it will be converted to query parameter/literal, as they doesn't provide such functionality on server-side.
+- added new property `Sql.CurrentTimestampUtc`, which will be converted to the corresponding SQL to get UTC time, when used in a query ([#1577](https://github.com/linq2db/linq2db/issues/1577)). Note that for Firebird, SQL CE and Access it will be converted to query parameter/literal, as they do not provide such functionality on the server-side.
 - fixed issue when dependent CTE statement wasn't emitted in resulting SQL ([#1653](https://github.com/linq2db/linq2db/issues/1653))
 - fixed multiple issues with existing `Sql.DateAdd()`, `Sql.DateDiff()` and `Sq.DatePart()` extensions ([#780](https://github.com/linq2db/linq2db/issues/780), [#1615](https://github.com/linq2db/linq2db/issues/1615))
 
-##### Strings join extensions ([#1559](https://github.com/linq2db/linq2db/issues/1559), [#1562](https://github.com/linq2db/linq2db/issues/1562))
+##### String join extensions ([#1559](https://github.com/linq2db/linq2db/issues/1559), [#1562](https://github.com/linq2db/linq2db/issues/1562))
 Added new extensions to join strings into single string:
 - `Sql.StringAggregate()` aggregate functions to aggregate column into single string in group with optional sorting
 - `Sql.ConcatStrings()` function to concat string parameters into single string
@@ -269,13 +269,13 @@ from t in table
                           .ToValue(),
 	};
 
-// string concatenation of of whole query results without explicit grouping
+// string concatenation of entire query results without explicit grouping
 table.Select(t => t.Value1).StringAggregate(" -> ").ToValue();
 ```
 
 `Sql.ConcatStrings` function:
 ```c#
-// concatenate values of 3 fields into single string with " -> " as values separator
+// concatenate values of 3 fields into a single string with " -> " as values separator
 table.Select(t => Sql.ConcatStrings(" -> ", t.Value3, t.Value1, t.Value2));
 ```
 
@@ -284,10 +284,10 @@ table.Select(t => Sql.ConcatStrings(" -> ", t.Value3, t.Value1, t.Value2));
 - updated `DateTime` and `DateTimeOffset` values serialization to be more compact ([#1638](https://github.com/linq2db/linq2db/issues/1638))
 
 #### Other changes
-- added new `DataConnenction` events `OnBeforeConnectionOpen` and `OnBeforeConnectionOpenAsync`, triggered before database connection open for synchronous and asynchronous code. Events accept `IDbConnection` instance as one of parameter, which allows you to pre-configure it. E.g. it can be used to set `SqlConnection.AccessToken` for SQL Server Azure connection ([#1604](https://github.com/linq2db/linq2db/issues/1604), [#1607](https://github.com/linq2db/linq2db/issues/1607))
+- added new `DataConnenction` events `OnBeforeConnectionOpen` and `OnBeforeConnectionOpenAsync`, triggered before database connection open for synchronous and asynchronous code. Events accept `IDbConnection` instance as one of the parameters, which allows you to pre-configure it. E.g. it can be used to set `SqlConnection.AccessToken` for SQL Server Azure connection ([#1604](https://github.com/linq2db/linq2db/issues/1604), [#1607](https://github.com/linq2db/linq2db/issues/1607))
 - added new `DataConnection(providerName, connectionString)` constructor ([#1513](https://github.com/linq2db/linq2db/issues/1513))
 - removed `System.Data.DataRowExtensions` extensions from `netstandard2.0`/`netcoreapp2.0` builds. Replaced by Microsoft's [nuget](https://www.nuget.org/packages/System.Data.DataSetExtensions) ([#1635](https://github.com/linq2db/linq2db/issues/1635))
-- fixed incorrect documentation for `DataConnection.CommandTimeout`. Previously it was saying that by default `CommantTimeout` is 0 (infinite). Now it properly states that by default it use provider's default timeout (must be 30 seconds, but could depend on provider's implementation). Also now `CommandTimeout` will return -1 instead of 0, if default value used, to indicate that provider's default timout used. Assigning negative value to this property will also reset timeout to default value ([#1668](https://github.com/linq2db/linq2db/issues/1668), [#1670](https://github.com/linq2db/linq2db/issues/1670))
+- fixed incorrect documentation for `DataConnection.CommandTimeout`. Previously it was saying that by default `CommantTimeout` is 0 (infinite). Now it properly states that by default it use provider's default timeout (must be 30 seconds, but could depend on provider's implementation). Also now `CommandTimeout` will return -1 instead of 0, if the default value is used, to indicate that provider's default timeout used. Assigning a negative value to this property will also reset timeout to default value ([#1668](https://github.com/linq2db/linq2db/issues/1668), [#1670](https://github.com/linq2db/linq2db/issues/1670))
 - restored Xamarin compatibility, broken since linq2db 2.6.0 release ([#1487](https://github.com/linq2db/linq2db/issues/1487))
 
 #### Provider-specific changes
@@ -296,7 +296,7 @@ table.Select(t => Sql.ConcatStrings(" -> ", t.Value3, t.Value1, t.Value2));
 - added type casts to `DateTime`-based SQL literals to avoid errors when Firebird cannot guess which type to use ([#780](https://github.com/linq2db/linq2db/issues/780))
 
 ##### Informix
-- changed default value `LinqToDB.DataProvider.Informix.InformixConfiguration.ExplicitFractionalSecondsSeparator` from `false` to `true` to support modern server versions by default. If you use versions, older than v11.70.xC8/v12.10.xC2, you should set it back to false.
+- changed default value `LinqToDB.DataProvider.Informix.InformixConfiguration.ExplicitFractionalSecondsSeparator` from `false` to `true` to support modern server versions by default. If you use a version older than v11.70.xC8/v12.10.xC2, you should set it back to false.
 
 ##### MySQL/MariaDB
 - fixed `SqlNullValueException` thrown from `MySql.Data` provider on `GetSchema` calls for databases with full-text index ([#1606](https://github.com/linq2db/linq2db/issues/1606))
@@ -326,9 +326,9 @@ Check [tests](https://github.com/linq2db/linq2db/blob/master/Tests/Linq/Linq/Ful
 
 Thanks to [@Mitch528](https://github.com/Mitch528) now we have support for [MySqlConnector](https://github.com/mysql-net/MySqlConnector) provider for MySQL. To use new provider you just need to add reference to this provider to your project instead of `MySql.Data` provider.
 
-In cases when you need to use both providers in same application, you should use `MySql.Data` and `MySqlConnector` provider names in your connection string settings to tel `Linq To DB` explicitly, which provider to use with specific connection.
+In cases when you need to use both providers in same application, you should use `MySql.Data` and `MySqlConnector` provider names in your connection string settings, to tell `Linq To DB` explicitly which provider to use with a specific connection.
 
-New `T4` model generator nuget package `linq2db.MySqlConnector` also released for this provider.
+A new `T4` model generator nuget package `linq2db.MySqlConnector` is also released for this provider.
 
 ##### PostgreSQL
 - added `Schema` property to `SequenceNameAttribute` to specify sequence generator schema name ([#1580](https://github.com/linq2db/linq2db/issues/1580))
@@ -342,7 +342,7 @@ New `T4` model generator nuget package `linq2db.MySqlConnector` also released fo
 ##### SQLite
 
 ###### Full-text search support ([#1649](https://github.com/linq2db/linq2db/issues/1649))
-Added following extension methods for `FTS3/4` and `FTS5` full-text extensions:
+Added the following extension methods for `FTS3/4` and `FTS5` full-text extensions:
 
 ```cs
 // MATCH against table or column
@@ -397,17 +397,17 @@ Check [tests](https://github.com/linq2db/linq2db/blob/master/Tests/Linq/Linq/Ful
 
 ##### SQL Server
 - fix issue with explicitly sizing `varchar` and `nvarchar` parameters as `varchar(8000)`/`nvarchar(4000)`, when non-string type used for value ([#1555](https://github.com/linq2db/linq2db/issues/1555))
-- added new provider version to support `SQL Server 2017+`-specific functionality. Right now it used only for `CONCAT_WS`/`STRING_AGG` functions/aggregates, but later we can add more new features. To switch to new version, just cрange provider version to `2017`, if you specified version explicitly in connection configuration. If you used version autodetect, it will switch to new provider version automatically if your database runs in v2017+ compatibility mode ([#1683](https://github.com/linq2db/linq2db/issues/1683))
+- added new provider version to support `SQL Server 2017+`-specific functionality. Right now it used only for `CONCAT_WS`/`STRING_AGG` functions/aggregates, but later we can add more new features. To switch to new version, just change provider version to `2017`, if you specified version explicitly in connection configuration. If you used version autodetect, it will switch to the new provider version automatically if your database runs in v2017+ compatibility mode ([#1683](https://github.com/linq2db/linq2db/issues/1683))
 
 ###### `varchar`, `nvarchar`, `varbinary` parameter size improvements ([#1578](https://github.com/linq2db/linq2db/issues/1578), [#1628](https://github.com/linq2db/linq2db/issues/1628))
-Previously `linq2db` was using following logic for `varchar`/`nvarchar` parameters size configuration: if value size is not bigger than max configurable size (8000 for `varchar` and 4000 for `nvarchar`), we were setting parameter size to `8000`/`4000` respectively to reduce number of cached query plans, otherwize `Size=-1` used.
+Previously `linq2db` was using the following logic for `varchar`/`nvarchar` parameters size configuration: if value size is not bigger than max configurable size (8000 for `varchar` and 4000 for `nvarchar`), we were setting parameter size to `8000`/`4000` respectively to reduce number of cached query plans, otherwize `Size=-1` used.
 
 With this release we made following changes to it:
 - added `varbinary` type support
 - if mapping for corresponding column has length specified, `linq2db` will use it instead of `4000`/`8000` values.
 
 ###### Full-text search support ([#1649](https://github.com/linq2db/linq2db/issues/1649))
-Added following extension methods for full-text search support:
+Added the following extension methods for full-text search support:
 
 ```cs
 // FREETEXTTABLE(table, *, ...)
@@ -485,10 +485,10 @@ Sql.Ext.SqlServer().ContainsPropertyWithLanguage(column, property, search
 Check [tests](https://github.com/linq2db/linq2db/blob/master/Tests/Linq/Linq/FullTextTests.SqlServer.cs) for use examples.
 
 ###### Obsolete old full-text search functionality
-With adding full support for all full-text search functions and predicates, we obsolete following functionality and highly recommend to migrate to new extensions:
-- `FreeTextTableExpressionAttribute` now obsoleted. We recommend switching to `Sql.Ext.SqlServer().FreeTextTable*` functions as they doesn't require user to define special table access method and support all `FREETEXTTABLE` function options. Also note that this attribute is broken for some queries: [#386](https://github.com/linq2db/linq2db/issues/386);
-- `Sql.FreeText()` function now obsoleted. We recommend switching to new `Sql.Ext.SqlServer().FreeText/FreeTextWithLanguage` functions with full support for all `FREETEXT` predecate options;
-- T4 SqlServer-specific option `GenerateSqlServerFreeText` changed defaults from to 'false`, as with new extensions you don't need to generate special support for full-text search tables. Option is still here for compatibility reasons.
+With adding full support for all full-text search functions and predicates, we have decided to obsolete the following functionality and highly recommend to migrate to new extensions:
+- `FreeTextTableExpressionAttribute` now obsoleted. We recommend switching to `Sql.Ext.SqlServer().FreeTextTable*` functions as they do not require the user to define special table access method and support all `FREETEXTTABLE` function options. Also note that this attribute is broken for some queries: [#386](https://github.com/linq2db/linq2db/issues/386);
+- `Sql.FreeText()` function is now obsoleted. We recommend switching to the new `Sql.Ext.SqlServer().FreeText/FreeTextWithLanguage` functions with full support for all `FREETEXT` predecate options;
+- T4 SqlServer-specific option `GenerateSqlServerFreeText` changed defaults from to 'false`, as with new extensions you don't need to generate special support for full-text search tables. This option is still here for compatibility reasons.
 
 ***
 
