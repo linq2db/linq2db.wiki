@@ -340,6 +340,7 @@ A new `T4` model generator nuget package `linq2db.MySqlConnector` is also releas
 - fixed `HanaException : Data is Null. This method or property cannot be called on Null values` exception on some complex queries ([#1684](https://github.com/linq2db/linq2db/issues/1684))
 
 ##### SQLite
+- added support for `Sql.DateDiff`/`Sql.DateAdd()` extensions ([#1688](https://github.com/linq2db/linq2db/issues/1688))
 
 ###### Full-text search support ([#1649](https://github.com/linq2db/linq2db/issues/1649))
 Added the following extension methods for `FTS3/4` and `FTS5` full-text extensions:
