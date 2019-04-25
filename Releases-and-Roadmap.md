@@ -8,6 +8,7 @@ Below is the list of some features on our radar for upcoming releases. Also chec
 
 # Release Notes
 
+- [Release 2.7.0](#release-270)
 - [Release 2.6.4](#release-264)
 - [Release 2.6.3](#release-263)
 - [Release 2.6.2](#release-262)
@@ -49,7 +50,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 ***
 
-### Release 2.7.0 (Unreleased)
+### Release 2.7.0
 
 #### Breaking changes
 - behavior of `DatabaseName`/`SchemaName`/`TableName` `ITable` extensions changed to return new instance instead of mutating current one. For more details check this issue: [#1274](https://github.com/linq2db/linq2db/issues/1274)
