@@ -50,6 +50,10 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 ***
 
+### Release 2.8.0 (Unreleased)
+
+***
+
 ### Release 2.7.0
 
 #### Breaking changes
