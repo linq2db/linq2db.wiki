@@ -8,6 +8,7 @@ Below is the list of some features on our radar for upcoming releases. Also chec
 
 # Release Notes
 
+- [Release 2.7.1](#release-271)
 - [Release 2.7.0](#release-270)
 - [Release 2.6.4](#release-264)
 - [Release 2.6.3](#release-263)
@@ -51,6 +52,16 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 ***
 
 ### Release 2.8.0 (Unreleased)
+
+***
+
+### Release 2.7.1
+
+Small bugfix release:
+- fixed regression in handling of ternary expressions in select projections ([#1717](https://github.com/linq2db/linq2db/issues/1717))
+- fixed error when CTE clause could be missing in generated SQL ([#1709](https://github.com/linq2db/linq2db/issues/1709))
+- fixed incorrect optimization of left join to subquery with nested joins ([#1718](https://github.com/linq2db/linq2db/issues/1718))
+- fixed handling of column with `DATETIME2` type with precision in CreateTable APIs ([#1721](https://github.com/linq2db/linq2db/issues/1721))
 
 ***
 
