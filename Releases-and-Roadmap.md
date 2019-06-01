@@ -62,6 +62,8 @@ Bugfix release:
 - fixed `v2.7.0` regression in `linq2db` nuget dependencies to reference wrong versions of some packages ([#1704](https://github.com/linq2db/linq2db/issues/1704))
 - fixed edge cases in SQL generation for ternary operation ([#1734](https://github.com/linq2db/linq2db/issues/1734))
 - fixed exceptions during UNION query generation ([#1712](https://github.com/linq2db/linq2db/issues/1712), [#1736](https://github.com/linq2db/linq2db/issues/1736))
+- [Firebird] added detection for some missing reserved words ([#1741](https://github.com/linq2db/linq2db/issues/1741))
+- [PostgreSQL] reverted force mapping of `DateTime` with `Kind = UTC` to `timestamptz`, introduced in `v2.6.4`. Use `DbType` or `DataType` mapping properties to map `DateTime` to `date` or `timestamptz` types ([#1742](https://github.com/linq2db/linq2db/issues/1742))
 
 ***
 
