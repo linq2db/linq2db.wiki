@@ -8,6 +8,7 @@ Below is the list of some features on our radar for upcoming releases. Also chec
 
 # Release Notes
 
+- [Release 2.7.3](#release-273)
 - [Release 2.7.2](#release-272)
 - [Release 2.7.1](#release-271)
 - [Release 2.7.0](#release-270)
@@ -53,6 +54,14 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 ***
 
 ### Release 2.8.0 (Unreleased)
+
+***
+
+### Release 2.7.3
+
+Bugfix release:
+- fixed regression in conditions optimization ([#1750](https://github.com/linq2db/linq2db/issues/1750))
+- fixed incorrect comparison generation for complex nullable expressions ([#1758](https://github.com/linq2db/linq2db/issues/1758))
 
 ***
 
