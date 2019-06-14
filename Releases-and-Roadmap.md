@@ -8,6 +8,7 @@ Below is the list of some features on our radar for upcoming releases. Also chec
 
 # Release Notes
 
+- [Release 2.7.4](#release-274)
 - [Release 2.7.3](#release-273)
 - [Release 2.7.2](#release-272)
 - [Release 2.7.1](#release-271)
@@ -54,6 +55,13 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 ***
 
 ### Release 2.8.0 (Unreleased)
+
+***
+
+### Release 2.7.4
+
+Bugfix release:
+- fixed issue when you can get `Table not found for '<column>` error ([#1761](https://github.com/linq2db/linq2db/issues/1761))
 
 ***
 
