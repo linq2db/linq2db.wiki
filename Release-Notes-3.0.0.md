@@ -19,4 +19,10 @@ Also we finally removing pre-1.9.0 legacy Merge API, which wasn't receiving much
 Before version 3, call to merge API with empty client-side (enumerable) source for Oracle resulted in no-op operation (no query were sent to server) with 0 records affected result returned. Version 3 will throw exception, telling that empty enumerable source is not supported for Oracle provider. Tell us if it creates issues for you, so we can try to find solution or restore old behavior.
 
 #### Various changes to API surface
+
 - fixed typo in `MappingSchema` and `MappingSchemaInfo` classes method `GetEntites` name -> `GetEntities` ([#1275](https://github.com/linq2db/linq2db/issues/1275))
+
+#### Provider-specific changes
+
+##### DB2
+- re-enable parameters use in generated SQL
