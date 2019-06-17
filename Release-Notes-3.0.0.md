@@ -26,3 +26,6 @@ Before version 3, call to merge API with empty client-side (enumerable) source f
 
 ##### DB2
 - re-enable parameters use in generated SQL
+
+##### Oracle
+- re-enable parameters use in generated SQL
