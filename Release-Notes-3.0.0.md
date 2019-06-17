@@ -21,6 +21,7 @@ Before version 3, call to merge API with empty client-side (enumerable) source f
 #### Remote Context
 - now you can use Merge API over remote context ([#1512](https://github.com/linq2db/linq2db/pull/1512))
 - fixed old standing issue with missing support for provider-specific data read logic ([#730](https://github.com/linq2db/linq2db/pull/730))
+- fixed issue where concurrent calls to same queries over remote context could result in parameters corruption
 
 #### Various changes to API surface
 
