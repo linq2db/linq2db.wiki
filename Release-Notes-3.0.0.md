@@ -13,7 +13,7 @@ This release resolves all those issues by integrating Merge API into existing li
 - generate better SQL for MERGE in some cases (especially for MERGE SOURCE clauses)
 - use MERGE over remote contexts
 
-Also we finally removing pre-1.9.0 legacy Merge API, which wasn't receiving much fixes for a long time. If you still have code, that use it - it is time to migrate from it. This [article](https://linq2db.github.io/articles/sql/merge/Merge-API-Migration.html) provides all information you need to convert your calls to new API.
+Also we replacing pre-1.9.0 legacy Merge API implementation to just forward calls to new API. This will give you better MERGE SQL generation for free and remove duplicate implementation of same functionality. Note that we don't plan to extend this API in any way, so if it doesn't provide some functionality - you should use main Merge API. Also don't forget that we have [article](https://linq2db.github.io/articles/sql/merge/Merge-API-Migration.html) with all information you need to convert your legacy Merge API calls to new API.
 
 ##### Known issues/regressions
 Before version 3, call to merge API with empty client-side (enumerable) source for Oracle resulted in no-op operation (no query were sent to server) with 0 records affected result returned. Version 3 will throw exception, telling that empty enumerable source is not supported for Oracle provider. Tell us if it creates issues for you, so we can try to find solution or restore old behavior.
