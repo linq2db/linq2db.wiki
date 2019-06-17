@@ -21,6 +21,7 @@ Before version 3, call to merge API with empty client-side (enumerable) source f
 #### Various changes to API surface
 
 - fixed typo in `MappingSchema` and `MappingSchemaInfo` classes method `GetEntites` name -> `GetEntities` ([#1275](https://github.com/linq2db/linq2db/issues/1275))
+- removed `SqlServerTools.SetIdentityInsert` method (it wasn't working anyway, so hardly anyone will miss it)
 
 #### Provider-specific changes
 
