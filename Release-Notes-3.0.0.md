@@ -23,6 +23,13 @@ Before version 3, call to merge API with empty client-side (enumerable) source f
 - fixed old standing issue with missing support for provider-specific data read logic ([#730](https://github.com/linq2db/linq2db/pull/730))
 - fixed issue where concurrent calls to same queries over remote context could result in parameters corruption
 
+##### Serialization
+Serialization of values, sent over remote context, was improved to use conversions to/from string, defined in mapping schema. By default, remote context already supports propert roundtrip serialization for following types:
+- `bool`, `byte`, `sbyte`, `short`, `ushort`, `int`, `uint`, `long`, `ulong`, `decimal`, `float`, `double`, `char`, `DateTime`, `DateTimeOffset`, `TimeSpan`, `Guid` types (including nullable types)
+- `Binary` and `byte[]` binary types
+
+for other types, it will ask mapping schema to provide conversion between value and string. Don't forget that you need to configure mapping schema on both client and server sides. For this we added additional constructor to `LinqService` that accepts `MappingSchema` object (or you can set it using `LinqService.MappingSchema` property) to specify mapping schema for server-side.
+
 #### Various changes to API surface
 
 - fixed typo in `MappingSchema` and `MappingSchemaInfo` classes method `GetEntites` name -> `GetEntities` ([#1275](https://github.com/linq2db/linq2db/issues/1275))
