@@ -3,7 +3,7 @@ NOTE: This document will be updated with more details after each new new feature
 
 Also check corresponding [milestone](https://github.com/linq2db/linq2db/milestone/11) and [roadmap](https://github.com/linq2db/linq2db/issues/1764).
 
-#### MERGE support 
+#### SQL: MERGE Statement
 
 [PR](https://github.com/linq2db/linq2db/pull/1512)
 
@@ -17,6 +17,10 @@ Also we replacing pre-1.9.0 legacy Merge API implementation to just forward call
 
 ##### Known issues/regressions
 Before version 3, call to merge API with empty client-side (enumerable) source for Oracle resulted in no-op operation (no query were sent to server) with 0 records affected result returned. Version 3 will throw exception, telling that empty enumerable source is not supported for Oracle provider. Tell us if it creates issues for you, so we can try to find solution or restore old behavior.
+
+#### Remote Context
+- now you can use Merge API over remote context ([#1512](https://github.com/linq2db/linq2db/pull/1512))
+- fixed old standing issue with missing support for provider-specific data read logic ([#730](https://github.com/linq2db/linq2db/pull/730))
 
 #### Various changes to API surface
 
