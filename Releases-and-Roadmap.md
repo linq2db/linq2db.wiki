@@ -101,7 +101,7 @@ This feature allows you to configure custom setter and getter methods instead of
 
 
 To configure setters/getters you can use new mapping capabilities:
-- `DynamicColumnAccessorAttribute` attribute, applied to entity class, that accepts setter/getter method name or name of method, that defines getter/setter expression
+- `DynamicColumnAccessorAttribute` attribute, applied to entity class, that accepts setter/getter method name or name of method/property, that defines getter/setter expression
 - fluent mapping method `DynamicPropertyAccessors` to configure storage accessors
 - fluent mapping method `DynamicColumnsStore` to configure dictionary-based storage using fluent mapping instead of attribute in entity class
 
