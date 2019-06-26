@@ -120,16 +120,21 @@ public Entity
     [PrimaryKey]
     public int Id { get; set; }
 
-    public static Dictionary<string, Dictionary<int, object>> StaticStorage { get; set; } = new Dictionary<string, Dictionary<int, object>>();
+    public static Dictionary<string, Dictionary<int, object>>
+        StaticStorage { get; set; }
+            = new Dictionary<string, Dictionary<int, object>>();
 
-    // instance method - takes name and default value (default(TProperty) if not set in mapping schema)
+    // instance method - takes name and default value (default(TProperty)
+    // if not set in mapping schema)
     private object GetProperty(string name, object defaultValue)
     {
         return GetPropertyStatic(this, name, defaultValue);
     }
 
     // static method - takes entity object additionally
-    private static object GetPropertyStatic(Entity entity, string name, object defaultValue)
+    private static object GetPropertyStatic(Entity entity,
+                                            string name,
+                                            object defaultValue)
     {
         if (!StaticStorage.TryGetValue(name, out object values))
             StaticStorage[name] = values = new Dictionary<int, object>;
@@ -141,11 +146,16 @@ public Entity
     }
 
     // getter using expression property
-    public static Expression<Func<InstanceGetterSetterExpressionMethods, string, object, object>> GetPropertyExpression
+    public static Expression<Func<
+                                InstanceGetterSetterExpressionMethods,
+                                string,
+                                object,
+                                object>> GetPropertyExpression
     {
         get
         {
-            return (instance, name, defaultValue) => instance.GetProperty(name, defaultValue);
+            return (instance, name, defaultValue)
+                => instance.GetProperty(name, defaultValue);
         }
     }
 
@@ -156,7 +166,10 @@ public Entity
     }
 
     // static setter
-    private static void SetPropertyStatic(Entity instance, string name, object value)
+    private static void SetPropertyStatic(
+                                        Entity instance,
+                                        string name,
+                                        object value)
     {
         if (!StaticStorage.ContainsKey(name))
             StaticStorage.Add(name, new Dictionary<int, object>());
@@ -165,7 +178,10 @@ public Entity
     }
 
     // setter using expression method
-    public static Expression<Action<InstanceGetterSetterExpressionMethods, string, object>> SetPropertyExpression()
+    public static Expression<Action<
+                                InstanceGetterSetterExpressionMethods,
+                                string,
+                                object>> SetPropertyExpression()
     {
         return (instance, name, value) => instance.SetProperty(name, value);
     }
