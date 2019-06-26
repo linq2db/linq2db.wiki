@@ -108,7 +108,8 @@ To configure setters/getters you can use new mapping capabilities:
 ```cs
 // configure storage accessors on entity using attribute
 // demonstrates both plain instance/static methods and expression properties/methods
-// note that while example below contains several variants of setter and getter methods
+// note that while example below contains several variants of setter
+// and getter methods
 // you must map exactly one setter and getter
 [Table]
 [DynamicColumnAccessor(
