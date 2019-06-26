@@ -48,6 +48,41 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 ### Release 2.8.0 (Unreleased)
 
+#### Mapping
+- added new set of `Expressions.MapBinary(...)` methods to define mappings of binary operators to SQL ([#1725](https://github.com/linq2db/linq2db/issues/1725), [#1723](https://github.com/linq2db/linq2db/issues/1723))
+```cs
+// plain extension function, that could be used as-is in query
+[Sql.Expression("{0} << {1}", Precedence = Precedence.Primary)]
+public static long Shl(long v, int s) => v << s;
+
+
+// define mapping for << operator to our extension
+// to use more fancy syntax in linq query
+Expressions.MapBinary((long v, int s) => v << s, (v, s) => Shl(v, s));
+
+// generate << sqlite operator through function
+from p in db.Parent
+    where Shl(p.ParentID, 1) > 0
+    select p;
+
+// generate << sqlite operator using binary opration syntax
+from p in db.Parent
+    where p.ParentID >> 1 > 0
+    select p;
+
+// available overloads:
+
+// specify mapping in verbose way and bind it to specific configuration (SQLite)
+Expressions.MapBinary(ProviderNames.SQLite, ExpressionType.LeftShift, typeof(long), typeof(int), (v, s) => Shl(v, s));
+
+// specify mapping in verbose way and bind it to default configuration
+Expressions.MapBinary(ProviderNames.SQLite, ExpressionType.LeftShift, typeof(long), typeof(int), (v, s) => Shl(v, s));
+
+// shorthand variants of previous overloads
+Expressions.MapBinary(ProviderNames.SQLite, (long v, int s) => v << s, (v, s) => Shl(v, s));
+Expressions.MapBinary((long v, int s) => v << s, (v, s) => Shl(v, s));
+```
+
 #### T4 Templates
 - added new T4 option `GenerateDatabaseInfo` (default: `true`) to manage generation of comment with database details (db name, db version, etc.) on generated data manager class ([#1632](https://github.com/linq2db/linq2db/issues/1632))
 
