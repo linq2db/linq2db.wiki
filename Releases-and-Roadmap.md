@@ -73,14 +73,26 @@ from p in db.Parent
 // available overloads:
 
 // specify mapping in verbose way and bind it to specific configuration (SQLite)
-Expressions.MapBinary(ProviderNames.SQLite, ExpressionType.LeftShift, typeof(long), typeof(int), (v, s) => Shl(v, s));
+Expressions.MapBinary(
+                    ProviderNames.SQLite,
+                    ExpressionType.LeftShift,
+                    typeof(long), typeof(int),
+                    (v, s) => Shl(v, s));
 
 // specify mapping in verbose way and bind it to default configuration
-Expressions.MapBinary(ProviderNames.SQLite, ExpressionType.LeftShift, typeof(long), typeof(int), (v, s) => Shl(v, s));
+Expressions.MapBinary(
+                    ExpressionType.LeftShift,
+                    typeof(long), typeof(int),
+                    (v, s) => Shl(v, s));
 
 // shorthand variants of previous overloads
-Expressions.MapBinary(ProviderNames.SQLite, (long v, int s) => v << s, (v, s) => Shl(v, s));
-Expressions.MapBinary((long v, int s) => v << s, (v, s) => Shl(v, s));
+Expressions.MapBinary(
+                    ProviderNames.SQLite,
+                    (long v, int s) => v << s,
+                    (v, s) => Shl(v, s));
+Expressions.MapBinary(
+                    (long v, int s) => v << s,
+                    (v, s) => Shl(v, s));
 ```
 
 #### T4 Templates
