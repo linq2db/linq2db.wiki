@@ -3,6 +3,38 @@ NOTE: This document will be updated with more details after each new new feature
 
 Also check corresponding [milestone](https://github.com/linq2db/linq2db/milestone/11) and [roadmap](https://github.com/linq2db/linq2db/issues/1764).
 
+---
+
+#### Linked Server Support
+
+[Issue](https://github.com/linq2db/linq2db/issues/1125), [PR](https://github.com/linq2db/linq2db/pull/1357)
+
+This feature adds support for server name component in fully-qualified name of database object (e.g. table). In all APIs, that accepted name, schema/owner name or database name, we added additional member (parameter, property or method) to accept server name. Full list of changes could be found in first message in this [PR](https://github.com/linq2db/linq2db/pull/1357).
+
+Feature supported for following databases:
+- Microsoft SQL Server
+- IBM Informix
+- Oracle Database
+- SAP HANA2
+
+##### Breaking changes
+While we tried to avoid breaking changes with this feature, there are two cases, where it could require you to change your code:
+- for asynchronous API methods server name parameter was added before `CanncelationToken` parameter, which could lead to compilation error against 3.0 version if you explicitly passed token to those methods using positional parameter. To fix it, you will need to add new `null` parameter before token or convert positional token parameter to named parameter.
+
+```cs
+// old code (broken)
+return await db.InsertAsync(record, /*tableName*/ null, /*databaseName*/ null, /*schemaName*/ null, token);
+
+// fix variant 1
+return await db.InsertAsync(record, /*tableName*/ null, /*databaseName*/ null, /*schemaName*/ null, null, token);
+
+// fix variant 2
+return await db.InsertAsync(record, token: token);
+```
+- second breaking change affects only provider implementors. Two methods of `ISqlBuilder` interface (`ConvertTableName` and `BuildTableName`) now have one more parameter (server name), placed right after first parameter.
+
+---
+
 #### SQL: MERGE Statement
 
 [PR](https://github.com/linq2db/linq2db/pull/1512)
@@ -17,6 +49,8 @@ Also we replacing pre-1.9.0 legacy Merge API implementation to just forward call
 
 ##### Known issues/regressions
 Before version 3, call to merge API with empty client-side (enumerable) source for Oracle resulted in no-op operation (no query were sent to server) with 0 records affected result returned. Version 3 will throw exception, telling that empty enumerable source is not supported for Oracle provider. Tell us if it creates issues for you, so we can try to find solution or restore old behavior.
+
+---
 
 #### Remote Context
 - now you can use Merge API over remote context ([#1512](https://github.com/linq2db/linq2db/pull/1512))
@@ -34,11 +68,15 @@ Serialization of values, sent over remote context, was improved to use conversio
 
 for other types, it will ask mapping schema to provide conversion between value and string. Don't forget that you need to configure mapping schema on both client and server sides. For this we added additional constructor to `LinqService` that accepts `MappingSchema` object (or you can set it using `LinqService.MappingSchema` property) to specify mapping schema for server-side.
 
+---
+
 #### Various changes to API surface
 
 - fixed typo in `MappingSchema` and `MappingSchemaInfo` classes method `GetEntites` name -> `GetEntities` ([#1275](https://github.com/linq2db/linq2db/issues/1275))
 - removed `SqlServerTools.SetIdentityInsert` method (it wasn't working anyway, so hardly anyone will miss it)
 - `MappingSchema.GetUnderlyingDataType` second parameter changed from `ref` to `out` to better reflect behavior of this method
+
+---
 
 #### Provider-specific changes
 
