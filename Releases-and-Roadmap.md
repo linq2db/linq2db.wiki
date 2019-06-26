@@ -95,6 +95,91 @@ Expressions.MapBinary(
                     (v, s) => Shl(v, s));
 ```
 
+##### Dynamic Columns
+###### Configurable dynamic column store ([#1477](https://github.com/linq2db/linq2db/issues/1477), [#1695](https://github.com/linq2db/linq2db/issues/1695))
+This feature allows you to configure custom setter and getter methods instead of having dictionary on target entity. Using it you can store column values any way you want, e.g. in external collection.
+
+
+To configure setters/getters you can use new mapping capabilities:
+- `DynamicColumnAccessorAttribute` attribute, applied to entity class, that accepts setter/getter method name or name of method, that defines getter/setter expression
+- fluent mapping method `DynamicPropertyAccessors` to configure storage accessors
+- fluent mapping method `DynamicColumnsStore` to configure dictionary-based storage using fluent mapping instead of attribute in entity class
+
+```cs
+// configure storage accessors on entity using attribute
+// demonstrates both plain instance/static methods and expression properties/methods
+// note that while example below contains several variants of setter and getter methods
+// you must map exactly one setter and getter
+[Table]
+[DynamicColumnAccessor(
+    Configuration = ProviderName.SqlServer,
+    GetterMethod = nameof(GetProperty),
+    SetterExpressionMethod = nameof(SetPropertyExpression))]
+public Entity
+{
+    [PrimaryKey]
+    public int Id { get; set; }
+
+    public static Dictionary<string, Dictionary<int, object>> StaticStorage { get; set; } = new Dictionary<string, Dictionary<int, object>>();
+
+    // instance method - takes name and default value (default(TProperty) if not set in mapping schema)
+    private object GetProperty(string name, object defaultValue)
+    {
+        return GetPropertyStatic(this, name, defaultValue);
+    }
+
+    // static method - takes entity object additionally
+    private static object GetPropertyStatic(Entity entity, string name, object defaultValue)
+    {
+        if (!StaticStorage.TryGetValue(name, out object values))
+            StaticStorage[name] = values = new Dictionary<int, object>;
+
+        if (!values.TryGetValue(entity.Id, out object value))
+            value = defaultValue;
+
+        return value;
+    }
+
+    // getter using expression property
+    public static Expression<Func<InstanceGetterSetterExpressionMethods, string, object, object>> GetPropertyExpression
+    {
+        get
+        {
+            return (instance, name, defaultValue) => instance.GetProperty(name, defaultValue);
+        }
+    }
+
+    // instance setter
+    public void SetProperty(string name, object value)
+    {
+        SetPropertyStatic(this, name, value);
+    }
+
+    // static setter
+    private static void SetPropertyStatic(Entity instance, string name, object value)
+    {
+        if (!StaticStorage.ContainsKey(name))
+            StaticStorage.Add(name, new Dictionary<int, object>());
+
+        InstanceValues[name][instance.Id] = value;
+    }
+
+    // setter using expression method
+    public static Expression<Action<InstanceGetterSetterExpressionMethods, string, object>> SetPropertyExpression()
+    {
+        return (instance, name, value) => instance.SetProperty(name, value);
+    }
+}
+
+```
+
+For more examples you can check [tests](https://github.com/linq2db/linq2db/pull/1695/files#diff-49e18ae5b7a7da8e19085db50ef202c1)
+
+###### Configuration-specific dynamic column store ([#1521](https://github.com/linq2db/linq2db/issues/1521), [#1695](https://github.com/linq2db/linq2db/issues/1695))
+
+This fix adds support for `Configuration` property for `DynamicStoreAttribute` and `DynamicColumnAccessorAtribute`, including their fluent-mapping companions.
+
+
 #### T4 Templates
 - added new T4 option `GenerateDatabaseInfo` (default: `true`) to manage generation of comment with database details (db name, db version, etc.) on generated data manager class ([#1632](https://github.com/linq2db/linq2db/issues/1632))
 
