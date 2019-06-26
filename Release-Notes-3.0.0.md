@@ -23,10 +23,12 @@ While we tried to avoid breaking changes with this feature, there are two cases,
 
 ```cs
 // old code (broken)
-return await db.InsertAsync(record, /*tableName*/ null, /*databaseName*/ null, /*schemaName*/ null, token);
+return await db.InsertAsync(record, /*tableName*/ null, /*databaseName*/ null,
+                                    /*schemaName*/ null, token);
 
 // fix variant 1
-return await db.InsertAsync(record, /*tableName*/ null, /*databaseName*/ null, /*schemaName*/ null, null, token);
+return await db.InsertAsync(record, /*tableName*/ null, /*databaseName*/ null,
+                                    /*schemaName*/ null, null, token);
 
 // fix variant 2
 return await db.InsertAsync(record, token: token);
