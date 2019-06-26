@@ -77,8 +77,8 @@ bool EnforceModelNullability = true;
 
 // this delegate allows you to tell linq2db if provided type
 // (as type name string parameter) is a value or reference type
-// so linq2db can generate nullable annotations properly for this type
-// by default unknown to linq2db type is treatened as reference type
+// so linq2db can generate nullable annotations properly for this type.
+// By default unknown to linq2db type treatened as reference type
 // except case, when type name ends with '?'
 Func<string, boolean> IsValueType;
 ```
