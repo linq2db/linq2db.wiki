@@ -234,9 +234,14 @@ Func<string, boolean> IsValueType;
 
 #### Provider-specific changes
 
+##### MS SQL
+- fixed incorrect type used for separator for `STRING_AGG` function, called over `varchar` data ([#1765](https://github.com/linq2db/linq2db/issues/1765))
+
 ##### Oracle
 - changed behavior of linq2db for native provider to set `BindByName` property only for commands with parameters. Fixes `CreateTable` calls for tables with identity generation triggers ([#1693](https://github.com/linq2db/linq2db/issues/1693))
 
+##### SAP HANA
+- fixed issue with parameter used for separator for `STRING_AGG` function ([#1775](https://github.com/linq2db/linq2db/issues/1775))
 
 ***
 
