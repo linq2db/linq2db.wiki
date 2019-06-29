@@ -17,6 +17,9 @@ Feature supported for following databases:
 - Oracle Database
 - SAP HANA2
 
+##### T4 Support
+New T4 option `string ServerName` added to generate server name property in mappings. To enable generation, assign desired server name to this property.
+
 ##### Breaking changes
 While we tried to avoid breaking changes with this feature, there are two cases, where it could require you to change your code:
 - for asynchronous API methods server name parameter was added before `CanncelationToken` parameter, which could lead to compilation error against 3.0 version if you explicitly passed token to those methods using positional parameter. To fix it, you will need to add new `null` parameter before token or convert positional token parameter to named parameter.
