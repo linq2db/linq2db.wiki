@@ -232,6 +232,11 @@ bool EnforceModelNullability = true;
 Func<string, boolean> IsValueType;
 ```
 
+#### Provider-specific changes
+
+##### Oracle
+- changed behavior of linq2db for native provider to set `BindByName` property only for commands with parameters. Fixes `CreateTable` calls for tables with identity generation triggers ([#1693](https://github.com/linq2db/linq2db/issues/1693))
+
 
 ***
 
