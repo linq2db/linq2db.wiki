@@ -232,6 +232,9 @@ bool EnforceModelNullability = true;
 Func<string, boolean> IsValueType;
 ```
 
+#### LINQ
+- fixed another case of `NullReferenceException` from complex select expressions ([#1202](https://github.com/linq2db/linq2db/issues/1202))
+
 #### Provider-specific changes
 
 ##### MS SQL
