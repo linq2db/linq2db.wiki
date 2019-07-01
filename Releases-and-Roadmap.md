@@ -199,6 +199,8 @@ This fix adds support for `Configuration` property for `DynamicStoreAttribute` a
 
 #### T4 Templates
 - added new T4 option `GenerateDatabaseInfo` (default: `true`) to manage generation of comment with database details (db name, db version, etc.) on generated data manager class ([#1632](https://github.com/linq2db/linq2db/issues/1632))
+- fixed tools folder conent for T4 packages `linq2db.MySql`, `linq2db.MySqlConnector` to work with SSL connection strings ([#1772](https://github.com/linq2db/linq2db/issues/1772))
+- added tools folder for `linq2db.Sybase.DataAction` T4 package to work with netcore projects ([#1780](https://github.com/linq2db/linq2db/issues/1780))
 
 ##### Nullable reference types support ([#1632](https://github.com/linq2db/linq2db/issues/1632))
 
@@ -239,6 +241,9 @@ Func<string, boolean> IsValueType;
 
 ##### MS SQL
 - fixed incorrect type used for separator for `STRING_AGG` function, called over `varchar` data ([#1765](https://github.com/linq2db/linq2db/issues/1765))
+
+##### MySQL
+- migrated `ISchemaProvider.GetSchema` API to use `INFORMATION_SCHEMA` views instead of ADO.NET GetSchema API. This change enables `ISchemaProvider.GetSchema` API for `MySqlConnector` provider, because it is lacking ADO.NET GetSchema API support ([#1780](https://github.com/linq2db/linq2db/issues/1780))
 
 ##### Oracle
 - changed behavior of linq2db for native provider to set `BindByName` property only for commands with parameters. Fixes `CreateTable` calls for tables with identity generation triggers ([#1693](https://github.com/linq2db/linq2db/issues/1693))
