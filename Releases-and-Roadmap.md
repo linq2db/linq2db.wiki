@@ -236,6 +236,8 @@ Func<string, boolean> IsValueType;
 
 #### LINQ
 - fixed another case of `NullReferenceException` from complex select expressions ([#1202](https://github.com/linq2db/linq2db/issues/1202))
+- fixed issues, where `Nullable<T>.HasValue` property treated differently compared to `val != null` ([#1755](https://github.com/linq2db/linq2db/issues/1755), [#1776](https://github.com/linq2db/linq2db/issues/1776), [#1777](https://github.com/linq2db/linq2db/issues/1777))
+- fixed issue, when nullability change functions, e.g. `Sql.ToNullable()`, used as part of select field expression, had no effect ([#1788](https://github.com/linq2db/linq2db/issues/1788))
 
 #### Provider-specific changes
 
