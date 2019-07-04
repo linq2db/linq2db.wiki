@@ -95,6 +95,9 @@ Expressions.MapBinary(
                     (v, s) => Shl(v, s));
 ```
 
+##### ConfigureAwait management
+This feature adds new option `bool Configuration.ContinueOnCapturedContext = true` to change default behavior of async calls inside of linq2db using `ConfigureAwait(Configuration.ContinueOnCapturedContext)` calls ([#1366](https://github.com/linq2db/linq2db/issues/1366), [#1754](https://github.com/linq2db/linq2db/issues/1754))
+
 ##### Dynamic Columns
 ###### Configurable dynamic column store ([#1477](https://github.com/linq2db/linq2db/issues/1477), [#1695](https://github.com/linq2db/linq2db/issues/1695))
 This feature allows you to configure custom setter and getter methods instead of having dictionary on target entity. Using it you can store column values any way you want, e.g. in external collection.
