@@ -250,6 +250,10 @@ Func<string, boolean> IsValueType;
 ##### Oracle
 - changed behavior of linq2db for native provider to set `BindByName` property only for commands with parameters. Fixes `CreateTable` calls for tables with identity generation triggers ([#1693](https://github.com/linq2db/linq2db/issues/1693))
 
+##### SAP/Sybase ASE
+- fixed issue, when `DateTime` value with date part `1900/1/1` were converted to value with date `0001/1/1`. With this fix it will be done only for `time` database values as expected ([#1707](https://github.com/linq2db/linq2db/issues/1707))
+- fixed incorrect time literal generation in SQL command when negative `TimeSpan` passed not as parameter, but as literal to database. E.g. prior to fix negative interval with time part (days part always ignored, as Sybase support only 0:00-24:00 intervals) `-1:00` were sent to server as `1:00`. After fix it will be sent as `23:00` ([#1792](https://github.com/linq2db/linq2db/issues/1792))
+
 ##### SAP HANA
 - fixed issue with parameter used for separator for `STRING_AGG` function ([#1775](https://github.com/linq2db/linq2db/issues/1775))
 
