@@ -243,6 +243,7 @@ Func<string, boolean> IsValueType;
 - fixed issue, when nullability change functions, e.g. `Sql.ToNullable()`, used as part of select field expression, had no effect ([#1788](https://github.com/linq2db/linq2db/issues/1788))
 - fixed selection of empty record as entity through outer join (left, right or full) using `Join()/LeftJoin()/RightJoin()/FullJoin()` methods as `null` instead of uninitialized instance ([#1773](https://github.com/linq2db/linq2db/issues/1773))
 - fixed joins optimization ignored for left part of full join statement ([#1785](https://github.com/linq2db/linq2db/issues/1785))
+- fixed several cases when enum mapping could fail due to type casts ([#1554](https://github.com/linq2db/linq2db/issues/1554))
 
 #### Provider-specific changes
 
