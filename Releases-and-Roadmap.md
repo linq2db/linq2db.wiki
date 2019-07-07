@@ -253,6 +253,9 @@ Func<string, boolean> IsValueType;
 ##### Firebird
 - enabled `SchemaName` property population in GetSchema API. Could lead to `Schema` mapping property generation in T4 templates, so if you don't want them, set `IncludeDefaultSchema = false` option in your template ([#1798](https://github.com/linq2db/linq2db/issues/1798))
 
+##### Azure SQL
+- fixed long-standing issue with GetSchema API throwing collation exception when database collation is not `SQL_Latin1_General_CP1_CI_AS` ([#1733](https://github.com/linq2db/linq2db/issues/1733))
+
 ##### MS SQL
 - fixed incorrect type used for separator for `STRING_AGG` function, called over `varchar` data ([#1765](https://github.com/linq2db/linq2db/issues/1765))
 
