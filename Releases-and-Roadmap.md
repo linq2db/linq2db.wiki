@@ -248,6 +248,9 @@ Func<string, boolean> IsValueType;
 - fixed several cases when enum mapping could fail due to type casts ([#1554](https://github.com/linq2db/linq2db/issues/1554))
 - fixed issue, when weak join could be removed, if it is used only in join conditions for other joins ([#1614](https://github.com/linq2db/linq2db/issues/1614))
 
+#### SQL
+- don't generate `RESPECT NULLS` token for `LAG`, `LEAD`, `FIRST_VALUE`, `LAST_VALUE`, `NTH_VALUE` window functions as it is default behavior and token not supported by most databases ([#1732](https://github.com/linq2db/linq2db/issues/1732))
+
 #### Provider-specific changes
 
 ##### Firebird
