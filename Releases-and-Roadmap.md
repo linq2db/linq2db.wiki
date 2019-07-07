@@ -49,6 +49,8 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 ### Release 2.8.0 (Unreleased)
 
 #### Mapping
+- fixed issue, when setting enum to sql mapping will override mapping for underlying enum type ([#1622](https://github.com/linq2db/linq2db/issues/1622))
+- improved value to sql converters support ([#1797](https://github.com/linq2db/linq2db/issues/1797))
 - added new set of `Expressions.MapBinary(...)` methods to define mappings of binary operators to SQL ([#1725](https://github.com/linq2db/linq2db/issues/1725), [#1723](https://github.com/linq2db/linq2db/issues/1723))
 ```cs
 // plain extension function, that could be used as-is in query
@@ -199,11 +201,11 @@ For more examples you can check [tests](https://github.com/linq2db/linq2db/pull/
 
 This fix adds support for `Configuration` property for `DynamicStoreAttribute` and `DynamicColumnAccessorAtribute`, including their fluent-mapping companions.
 
-
 #### T4 Templates
 - added new T4 option `GenerateDatabaseInfo` (default: `true`) to manage generation of comment with database details (db name, db version, etc.) on generated data manager class ([#1632](https://github.com/linq2db/linq2db/issues/1632))
 - fixed tools folder conent for T4 packages `linq2db.MySql`, `linq2db.MySqlConnector` to work with SSL connection strings ([#1772](https://github.com/linq2db/linq2db/issues/1772))
 - added tools folder for `linq2db.Sybase.DataAction` T4 package to work with netcore projects ([#1780](https://github.com/linq2db/linq2db/issues/1780))
+- added new option `bool PrefixTableMappingForDefaultSchema = false` to enable schema-named prefix for generated table mapping classes for default schema. Option works only with following condition also true: `IncludeDefaultSchema = true && GenerateSchemaAsType = false && PrefixTableMappingWithSchema = true` ([#1656](https://github.com/linq2db/linq2db/issues/1656))
 
 ##### Nullable reference types support ([#1632](https://github.com/linq2db/linq2db/issues/1632))
 
@@ -244,8 +246,12 @@ Func<string, boolean> IsValueType;
 - fixed selection of empty record as entity through outer join (left, right or full) using `Join()/LeftJoin()/RightJoin()/FullJoin()` methods as `null` instead of uninitialized instance ([#1773](https://github.com/linq2db/linq2db/issues/1773))
 - fixed joins optimization ignored for left part of full join statement ([#1785](https://github.com/linq2db/linq2db/issues/1785))
 - fixed several cases when enum mapping could fail due to type casts ([#1554](https://github.com/linq2db/linq2db/issues/1554))
+- fixed issue, when weak join could be removed, if it is used only in join conditions for other joins ([#1614](https://github.com/linq2db/linq2db/issues/1614))
 
 #### Provider-specific changes
+
+##### Firebird
+- enabled `SchemaName` property population in GetSchema API. Could lead to `Schema` mapping property generation in T4 templates, so if you don't want them, set `IncludeDefaultSchema = false` option in your template ([#1798](https://github.com/linq2db/linq2db/issues/1798))
 
 ##### MS SQL
 - fixed incorrect type used for separator for `STRING_AGG` function, called over `varchar` data ([#1765](https://github.com/linq2db/linq2db/issues/1765))
