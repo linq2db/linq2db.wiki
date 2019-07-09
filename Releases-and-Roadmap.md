@@ -208,6 +208,15 @@ This fix adds support for `Configuration` property for `DynamicStoreAttribute` a
 - added tools folder for `linq2db.Sybase.DataAction` T4 package to work with netcore projects ([#1780](https://github.com/linq2db/linq2db/issues/1780))
 - added new option `bool PrefixTableMappingForDefaultSchema = false` to enable schema-named prefix for generated table mapping classes for default schema. Option works only with following condition also true: `IncludeDefaultSchema = true && GenerateSchemaAsType = false && PrefixTableMappingWithSchema = true` ([#1656](https://github.com/linq2db/linq2db/issues/1656))
 
+##### `IEquatable<T>` inteface implementation generation support
+Thanks to [@jossik](https://github.com/jossik), now we have new T4 template `Equatable.ttinclude` to generate implementation of `IEquatable<T>` in generated classes.
+
+To enable `IEquatable<T>` generation, just include `Equatable.ttinclude` to your template.
+
+You can use following options to configure generation:
+- `string EqualityComparerFieldName = "_comparer"` - specify name of static field, which will store generated comparer implementation
+- `Func<Class, Property, bool> EqualityPropertiesFilter` - filter function to select types and properties of those types, used for comparison. To generate equality functionality, class should have at least one not filtered out property. Default filter implementation allows only table mapping classes and use primary key properties for comparison.
+
 ##### Nullable reference types support ([#1632](https://github.com/linq2db/linq2db/issues/1632))
 
 This feature adds support for C# 8.0 nullable reference types feature. It adds:
