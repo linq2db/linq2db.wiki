@@ -216,6 +216,7 @@ To enable `IEquatable<T>` generation, just include `Equatable.ttinclude` to your
 You can use following options to configure generation:
 - `string EqualityComparerFieldName = "_comparer"` - specify name of static field, which will store generated comparer implementation
 - `Func<Class, Property, bool> EqualityPropertiesFilter` - filter function to select types and properties of those types, used for comparison. To generate equality functionality, class should have at least one not filtered out property. Default filter implementation allows only table mapping classes and use primary key properties for comparison.
+- `bool DefaultEquatable = true` - option to disable `IEquatable<T>` generation by default for all classes. In this case you should enable generation for specific class by setting it's `bool IsEquatable` property to true
 
 ##### Nullable reference types support ([#1632](https://github.com/linq2db/linq2db/issues/1632))
 
