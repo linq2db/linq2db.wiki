@@ -201,7 +201,8 @@ For more examples you can check [tests](https://github.com/linq2db/linq2db/pull/
 
 This fix adds support for `Configuration` property for `DynamicStoreAttribute` and `DynamicColumnAccessorAtribute`, including their fluent-mapping companions.
 
-#### T4 Templates
+#### GetSchema and T4 Templates
+- added new `GetSchemaOptions` option `Func<LoadTableData, bool> LoadTable` to filter loaded tables. In T4 templates available as `GetSchemaOptions.LoadTable` ([#1640](https://github.com/linq2db/linq2db/issues/1640), [#1667](https://github.com/linq2db/linq2db/issues/1667))
 - added new T4 option `GenerateDatabaseInfo` (default: `true`) to manage generation of comment with database details (db name, db version, etc.) on generated data manager class ([#1632](https://github.com/linq2db/linq2db/issues/1632))
 - fixed tools folder conent for T4 packages `linq2db.MySql`, `linq2db.MySqlConnector` to work with SSL connection strings ([#1772](https://github.com/linq2db/linq2db/issues/1772))
 - added tools folder for `linq2db.Sybase.DataAction` T4 package to work with netcore projects ([#1780](https://github.com/linq2db/linq2db/issues/1780))
