@@ -207,6 +207,7 @@ This fix adds support for `Configuration` property for `DynamicStoreAttribute` a
 - fixed tools folder conent for T4 packages `linq2db.MySql`, `linq2db.MySqlConnector` to work with SSL connection strings ([#1772](https://github.com/linq2db/linq2db/issues/1772))
 - added tools folder for `linq2db.Sybase.DataAction` T4 package to work with netcore projects ([#1780](https://github.com/linq2db/linq2db/issues/1780))
 - added new option `bool PrefixTableMappingForDefaultSchema = false` to enable schema-named prefix for generated table mapping classes for default schema. Option works only with following condition also true: `IncludeDefaultSchema = true && GenerateSchemaAsType = false && PrefixTableMappingWithSchema = true` ([#1656](https://github.com/linq2db/linq2db/issues/1656))
+- added new option `bool GenerateProceduresOnTypedContext = true`, to control type of `DataConnection` parameter of generated store procedure mappings. When set to `true`, will use generated context type, otherwise will use `DataConnection` ([#1805](https://github.com/linq2db/linq2db/issues/1805))
 
 ##### `IEquatable<T>` inteface implementation generation support
 Thanks to [@jossik](https://github.com/jossik), now we have new T4 template `Equatable.ttinclude` to generate implementation of `IEquatable<T>` in generated classes.
@@ -258,6 +259,7 @@ Func<string, boolean> IsValueType;
 - fixed joins optimization ignored for left part of full join statement ([#1785](https://github.com/linq2db/linq2db/issues/1785))
 - fixed several cases when enum mapping could fail due to type casts ([#1554](https://github.com/linq2db/linq2db/issues/1554))
 - fixed issue, when weak join could be removed, if it is used only in join conditions for other joins ([#1614](https://github.com/linq2db/linq2db/issues/1614))
+- fixed issue, when subquery with window function could be converted to direct query to table, if it doesn't have filter expression ([#1799](https://github.com/linq2db/linq2db/issues/1799))
 
 #### SQL
 - don't generate `RESPECT NULLS` token for `LAG`, `LEAD`, `FIRST_VALUE`, `LAST_VALUE`, `NTH_VALUE` window functions as it is default behavior and token not supported by most databases ([#1732](https://github.com/linq2db/linq2db/issues/1732))
