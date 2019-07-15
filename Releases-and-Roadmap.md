@@ -274,12 +274,14 @@ Func<string, boolean> IsValueType;
 
 ##### MS SQL
 - fixed incorrect type used for separator for `STRING_AGG` function, called over `varchar` data ([#1765](https://github.com/linq2db/linq2db/issues/1765))
+- added support for `DateTimeOffset` members conversion to SQL ([#1666](https://github.com/linq2db/linq2db/issues/1666))
 
 ##### MySQL
 - migrated `ISchemaProvider.GetSchema` API to use `INFORMATION_SCHEMA` views instead of ADO.NET GetSchema API. This change enables `ISchemaProvider.GetSchema` API for `MySqlConnector` provider, because it is lacking ADO.NET GetSchema API support ([#1780](https://github.com/linq2db/linq2db/issues/1780))
 
 ##### Oracle
 - changed behavior of linq2db for native provider to set `BindByName` property only for commands with parameters. Fixes `CreateTable` calls for tables with identity generation triggers ([#1693](https://github.com/linq2db/linq2db/issues/1693))
+- changed generated SQL for adding intervals to use interval literals ([#1810](https://github.com/linq2db/linq2db/issues/1810))
 
 ##### SAP/Sybase ASE
 - fixed issue, when `DateTime` value with date part `1900/1/1` were converted to value with date `0001/1/1`. With this fix it will be done only for `time` database values as expected ([#1707](https://github.com/linq2db/linq2db/issues/1707))
