@@ -85,8 +85,17 @@ for other types, it will ask mapping schema to provide conversion between value 
 
 #### Provider-specific changes
 
+##### MS Access
+- switched command parameters generation to use positional parameters ([#1687](https://github.com/linq2db/linq2db/issues/1687))
+
 ##### DB2
 - re-enable parameters use in generated SQL
 
+##### Informix
+- fixed issue, when generated command could contain wrong number of parameters or in wrong order ([#1685](https://github.com/linq2db/linq2db/issues/1685))
+
 ##### Oracle
 - re-enable parameters use in generated SQL
+
+##### SAP HANA
+- fixed issue, when generated command could contain wrong number of parameters or in wrong order ([#1685](https://github.com/linq2db/linq2db/issues/1685))
