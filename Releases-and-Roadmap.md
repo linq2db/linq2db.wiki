@@ -258,7 +258,7 @@ Func<string, boolean> IsValueType;
 - fixed selection of empty record as entity through outer join (left, right or full) using `Join()/LeftJoin()/RightJoin()/FullJoin()` methods as `null` instead of uninitialized instance ([#1773](https://github.com/linq2db/linq2db/issues/1773))
 - fixed joins optimization ignored for left part of full join statement ([#1785](https://github.com/linq2db/linq2db/issues/1785))
 - fixed several cases when enum mapping could fail due to type casts ([#1554](https://github.com/linq2db/linq2db/issues/1554))
-- fixed issue, when weak join could be removed, if it is used only in join conditions for other joins ([#1614](https://github.com/linq2db/linq2db/issues/1614))
+- fixed issue, when weak join could be removed, if it is used only in join conditions for other joins ([#1614](https://github.com/linq2db/linq2db/issues/1614), [#1816](https://github.com/linq2db/linq2db/issues/1816))
 - fixed issue, when subquery with window function could be converted to direct query to table, if it doesn't have filter expression ([#1799](https://github.com/linq2db/linq2db/issues/1799))
 
 #### SQL
