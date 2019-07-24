@@ -292,7 +292,8 @@ public static IQueryable<TSource> AsSubQuery<TSource>(this IQueryable<TSource> s
 
 // example
 var query = from t1 in table1.Where(v => v.Key1 != 1).AsSubQuery()
-            from t2 in table2.LeftJoin(f => t2.Key1 == t1.Key1 && t2.Key2 == t1.Key2)
+            from t2 in table2
+                .LeftJoin(f => t2.Key1 == t1.Key1 && t2.Key2 == t1.Key2)
             select new { t1 , t2 };
 ```
 
