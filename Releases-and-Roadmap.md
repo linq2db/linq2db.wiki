@@ -280,6 +280,7 @@ Func<string, boolean> IsValueType;
 - fixed issue, when weak join could be removed, if it is used only in join conditions for other joins ([#1614](https://github.com/linq2db/linq2db/issues/1614), [#1816](https://github.com/linq2db/linq2db/issues/1816))
 - fixed issue, when subquery with window function could be converted to direct query to table, if it doesn't have filter expression ([#1799](https://github.com/linq2db/linq2db/issues/1799))
 - fixed issue when union subquery with aggregates in main query could fail with `ArgumentOutOfRangeException` ([#1774](https://github.com/linq2db/linq2db/issues/1774))
+- imporved custom aggregates support ([#1564](https://github.com/linq2db/linq2db/issues/1564))
 
 #### SQL
 - don't generate `RESPECT NULLS` token for `LAG`, `LEAD`, `FIRST_VALUE`, `LAST_VALUE`, `NTH_VALUE` window functions as it is default behavior and token not supported by most databases ([#1732](https://github.com/linq2db/linq2db/issues/1732))
