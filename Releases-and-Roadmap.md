@@ -300,14 +300,16 @@ with AsSubQuery() call you will have subquery joined with table
 ```sql
 SELECT <fields>
     FROM (SELECT <fields> FROM [table1] [v] WHERE [v].[Key1] <> 1 ) [t1]
-        LEFT JOIN [table2] [t2] ON [t2].[Key1] = [t1].[Key1] AND [t2].[Key2] = [t1].[Key2]
+        LEFT JOIN [table2] [t2] ON [t2].[Key1] = [t1].[Key1]
+                                AND [t2].[Key2] = [t1].[Key2]
 ```
 
 without AsSubquery() call, linq2db will remove unnecessary subquery
 ```sql
 SELECT <fields>
     FROM [table1] [t1]
-        LEFT JOIN [table2] [t2] ON [t2].[Key1] = [t1].[Key1] AND [t2].[Key2] = [t1].[Key2]
+        LEFT JOIN [table2] [t2] ON [t2].[Key1] = [t1].[Key1]
+                                AND [t2].[Key2] = [t1].[Key2]
     WHERE [t1].[Key1] <> 1
 ```
 
