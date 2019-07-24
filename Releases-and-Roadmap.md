@@ -209,6 +209,25 @@ This fix adds support for `Configuration` property for `DynamicStoreAttribute` a
 - added new option `bool PrefixTableMappingForDefaultSchema = false` to enable schema-named prefix for generated table mapping classes for default schema. Option works only with following condition also true: `IncludeDefaultSchema = true && GenerateSchemaAsType = false && PrefixTableMappingWithSchema = true` ([#1656](https://github.com/linq2db/linq2db/issues/1656))
 - added new option `bool GenerateProceduresOnTypedContext = true`, to control type of `DataConnection` parameter of generated store procedure mappings. When set to `true`, will use generated context type, otherwise will use `DataConnection` ([#1805](https://github.com/linq2db/linq2db/issues/1805))
 
+##### Support generation of interfaces ([#1824](https://github.com/linq2db/linq2db/issues/1824))
+Now you can generate interfaces by changing type keyword for type model by setting new property:
+```cs
+public abstract partial class TypeBase : IClassMember
+{
+    ...
+    // assign "interface" to this field to generate this type as interface
+    public string ClassKeyword = "class";
+    ...
+}
+
+public enum AccessModifier
+{
+    ....
+    // new enum value to disable access modifier generation for type member
+    None
+}
+```
+
 ##### `IEquatable<T>` inteface implementation generation support
 Thanks to [@jossik](https://github.com/jossik), now we have new T4 template `Equatable.ttinclude` to generate implementation of `IEquatable<T>` in generated classes.
 
