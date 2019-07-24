@@ -282,6 +282,82 @@ Func<string, boolean> IsValueType;
 - fixed issue when union subquery with aggregates in main query could fail with `ArgumentOutOfRangeException` ([#1774](https://github.com/linq2db/linq2db/issues/1774))
 - imporved custom aggregates support ([#1564](https://github.com/linq2db/linq2db/issues/1564))
 
+##### Subqueries management ([#1360](https://github.com/linq2db/linq2db/issues/1360))
+This feature adds two `IQuertyable<T>` extension methods to help you control how linq2db treats your subqueries and optimize joins.
+
+###### AsSubQuery() extension
+```cs
+// tells linq2db that it cannot optimize source by removing subquery, when it sees that is it possible
+public static IQueryable<TSource> AsSubQuery<TSource>(this IQueryable<TSource> source) {...}
+
+// example
+var query = from t1 in table1.Where(v => v.Key1 != 1).AsSubQuery()
+            from t2 in table2.LeftJoin(f => t2.Key1 == t1.Key1 && t2.Key2 == t1.Key2)
+            select new { t1 , t2 };
+```
+
+with AsSubQuery() call you will have subquery joined with table
+```sql
+SELECT <fields>
+    FROM (SELECT <fields> FROM [table1] [v] WHERE [v].[Key1] <> 1 ) [t1]
+        LEFT JOIN [table2] [t2] ON [t2].[Key1] = [t1].[Key1] AND [t2].[Key2] = [t1].[Key2]
+```
+
+without AsSubquery() call, linq2db will remove unnecessary subquery
+```sql
+SELECT <fields>
+    FROM [table1] [t1]
+        LEFT JOIN [table2] [t2] ON [t2].[Key1] = [t1].[Key1] AND [t2].[Key2] = [t1].[Key2]
+    WHERE [t1].[Key1] <> 1
+```
+
+###### HasUniqueKey() extension
+```cs
+// tells linq2db which columns from source (e.g. subquery or table) form unique key
+// e.g. could be usefull if you want to tell linq2db, that left join to
+// subquery will produce 1 result record per joined source record
+// so linq2db could apply subquery removal optimizations when it applicable
+public static IQueryable<TSource> HasUniqueKey<TSource, TKey>(
+    this IQueryable<TSource>             source,
+    Expression<Func<TSource, TKey>> keySelector)
+
+// example
+// define keys on subquery
+// could have multiple HasUniqueKey() calls
+// if it reused in joins with different sets of keys
+var subqueryWithKeyDefined = table1
+    .Select(f => new { First = f })
+    .HasUniqueKey(f => new {f.First.Key1})
+    .Select(f => f.First);
+
+// left join it with table
+var query = from t2 in table2
+    from a in subqueryWithKeyDefined.LeftJoin(a => a.Key1 == s.Key1)
+        select new
+        {
+            Second = t2,
+            First  = t1
+        };
+
+// select only table
+// because linq2db knows that left join will not produce multiple records
+// it can freely remove join, as joined subquery columns are not used
+query.Select(p => p.Second).ToList();
+```
+
+query with HasUniqueKey() call
+```sql
+SELECT <table2_columns>
+    FROM table2 t2
+```
+
+query without HasUniqueKey() call
+```sql
+SELECT <table2_columns>
+    FROM table2 t2
+        LEFT JOIN table1 t1 ON t1.Key1 = t2.Key1
+```
+
 #### SQL
 - don't generate `RESPECT NULLS` token for `LAG`, `LEAD`, `FIRST_VALUE`, `LAST_VALUE`, `NTH_VALUE` window functions as it is default behavior and token not supported by most databases ([#1732](https://github.com/linq2db/linq2db/issues/1732))
 - fixed `'CTE_NAME' has fewer columns than were specified in the column lis` error due to generation of SQL with incorrect number of CTE columns ([#1584](https://github.com/linq2db/linq2db/issues/1584), [#1817](https://github.com/linq2db/linq2db/issues/1817))
