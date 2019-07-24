@@ -289,7 +289,8 @@ This feature adds two `IQuertyable<T>` extension methods to help you control how
 ```cs
 // tells linq2db that it cannot optimize source by removing subquery
 // when it sees that is it possible
-public static IQueryable<TSource> AsSubQuery<TSource>(this IQueryable<TSource> source);
+public static IQueryable<TSource> AsSubQuery<TSource>(
+                                     this IQueryable<TSource> source);
 
 // example
 var query = from t1 in table1.Where(v => v.Key1 != 1).AsSubQuery()
