@@ -367,6 +367,24 @@ SELECT <table2_columns>
 - don't generate `RESPECT NULLS` token for `LAG`, `LEAD`, `FIRST_VALUE`, `LAST_VALUE`, `NTH_VALUE` window functions as it is default behavior and token not supported by most databases ([#1732](https://github.com/linq2db/linq2db/issues/1732))
 - fixed `'CTE_NAME' has fewer columns than were specified in the column lis` error due to generation of SQL with incorrect number of CTE columns ([#1584](https://github.com/linq2db/linq2db/issues/1584), [#1817](https://github.com/linq2db/linq2db/issues/1817))
 
+#### Other changes
+##### New overridable methods on `DataConnection`
+Three new overridable methods added to `DataConnection` to allow you override command execution logic for async operations:
+```cs
+protected virtual Task<int> ExecuteNonQueryAsync(
+                                 IDbCommand command,
+                                 CancellationToken cancellationToken);
+
+protected virtual Task<object> ExecuteScalarAsync(
+                                 IDbCommand command,
+                                 CancellationToken cancellationToken);
+
+protected virtual Task<DbDataReader> ExecuteReaderAsync(
+                                 IDbCommand        command,
+                                 CommandBehavior   commandBehavior,
+                                 CancellationToken cancellationToken);
+```
+
 #### Provider-specific changes
 
 ##### Firebird
