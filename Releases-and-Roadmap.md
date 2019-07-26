@@ -49,9 +49,9 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 ### Release 2.8.0
 
 #### Mapping
-- fixed issue, when setting enum to sql mapping will override mapping for underlying enum type ([#1622](https://github.com/linq2db/linq2db/issues/1622))
-- improved value to sql converters support ([#1797](https://github.com/linq2db/linq2db/issues/1797))
-- added new set of `Expressions.MapBinary(...)` methods to define mappings of binary operators to SQL ([#1725](https://github.com/linq2db/linq2db/issues/1725), [#1723](https://github.com/linq2db/linq2db/issues/1723))
+- Fixed Issue, where when setting an enum to sql mapping would override mapping for underlying enum type ([#1622](https://github.com/linq2db/linq2db/issues/1622))
+- Improved `MappingSchema.ValueToSqlConverter` support and usage ([#1797](https://github.com/linq2db/linq2db/issues/1797))
+- Added new set of `Expressions.MapBinary(...)` methods to define mappings of binary operators to SQL ([#1725](https://github.com/linq2db/linq2db/issues/1725), [#1723](https://github.com/linq2db/linq2db/issues/1723))
 ```cs
 // plain extension function, that could be used as-is in query
 [Sql.Expression("{0} << {1}", Precedence = Precedence.Primary)]
@@ -282,10 +282,10 @@ Func<string, boolean> IsValueType;
 - fixed issue when union subquery with aggregates in main query could fail with `ArgumentOutOfRangeException` ([#1774](https://github.com/linq2db/linq2db/issues/1774))
 - imporved custom aggregates support ([#1564](https://github.com/linq2db/linq2db/issues/1564))
 
-##### Subqueries management ([#1360](https://github.com/linq2db/linq2db/issues/1360))
-This feature adds two `IQuertyable<T>` extension methods to help you control how linq2db treats your subqueries and optimize joins.
+##### Subquery optimization management ([#1360](https://github.com/linq2db/linq2db/issues/1360))
+This feature adds two `IQueryable<T>` extension methods to help you control how linq2db treats your subqueries and optimize joins.
 
-###### AsSubQuery() extension
+###### `AsSubQuery()` extension
 ```cs
 // tells linq2db that it cannot optimize source by removing subquery
 // when it sees that is it possible
@@ -299,7 +299,7 @@ var query = from t1 in table1.Where(v => v.Key1 != 1).AsSubQuery()
             select new { t1 , t2 };
 ```
 
-with AsSubQuery() call you will have subquery joined with table
+with `AsSubQuery()` call you will have subquery joined with table
 ```sql
 SELECT <fields>
     FROM (SELECT <fields> FROM [table1] [v] WHERE [v].[Key1] <> 1 ) [t1]
@@ -307,7 +307,7 @@ SELECT <fields>
                                 AND [t2].[Key2] = [t1].[Key2]
 ```
 
-without AsSubquery() call, linq2db will remove unnecessary subquery
+without `AsSubQuery()` call, linq2db will remove unnecessary subquery
 ```sql
 SELECT <fields>
     FROM [table1] [t1]
