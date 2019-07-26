@@ -48,7 +48,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 ### Release 2.8.0
 
-[API Diff](https://www.fuget.org/packages/linq2db/2.8.0/lib/netstandard2.0/diff/2.7.4/) since v2.7.4
+[API diff](https://www.fuget.org/packages/linq2db/2.8.0/lib/netstandard2.0/diff/2.7.4/) since v2.7.4
 
 #### Mapping
 - Fixed Issue, where when setting an enum to sql mapping would override mapping for underlying enum type ([#1622](https://github.com/linq2db/linq2db/issues/1622))
