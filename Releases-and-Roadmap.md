@@ -6,6 +6,7 @@
 # Release Notes
 
 - [Release 3.0.0](https://github.com/linq2db/linq2db/wiki/Release-Notes-3.0.0) (Unreleased)
+- [Release 2.8.1](#release-281)
 - [Release 2.8.0](#release-280)
 - [Release 2.7.4](#release-274)
 - [Release 2.7.3](#release-273)
@@ -43,6 +44,12 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 [![MyGet](https://img.shields.io/myget/linq2db/vpre/linq2db.svg)](https://www.myget.org/gallery/linq2db)
 
+
+***
+
+### Release 2.8.1
+- revert fix for [#1554](https://github.com/linq2db/linq2db/issues/1554) as it introduced major regression in `Set`/`Value` functions at least for `Guid?` values
+- fixed incorrect SQL generation for some joins with subqueries ([#1760](https://github.com/linq2db/linq2db/issues/1760))
 
 ***
 
