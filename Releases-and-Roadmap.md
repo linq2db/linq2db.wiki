@@ -47,6 +47,14 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 ***
 
+### Release 2.9.0 (Unreleased)
+
+#### LINQ
+- fixed regression in handling some ternary expressions in queries, introduced in v2.7 ([#1838](https://github.com/linq2db/linq2db/issues/1838), [#1840](https://github.com/linq2db/linq2db/issues/1840))
+
+
+***
+
 ### Release 2.8.1
 - revert fix for [#1554](https://github.com/linq2db/linq2db/issues/1554) as it introduced major regression in `Set`/`Value` functions at least for `Guid?` values
 - fixed incorrect SQL generation for some joins with subqueries ([#1760](https://github.com/linq2db/linq2db/issues/1760))
