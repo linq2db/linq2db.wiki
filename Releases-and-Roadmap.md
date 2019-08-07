@@ -49,6 +49,81 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 ### Release 2.9.0 (Unreleased)
 
+#### Multiple query result sets support
+[@sami016](https://github.com/sami016) added support for multiple query result sets handling by using following API:
+```cs
+// methods to execute arbitrary sql
+T QueryMultiple<T>(
+                    this DataConnection connection,
+                    string sql,
+                    params DataParameter[] parameters);
+Task<T> QueryMultipleAsync<T>(
+                    this DataConnection connection,
+                    string sql,
+                    params DataParameter[] parameters);
+Task<T> QueryMultipleAsync<T>(
+                    this DataConnection connection,
+                    string sql,
+                    CancellationToken cancellationToken,
+                    params DataParameter[] parameters);
+
+// methods to execute stored procedure
+T QueryProcMultiple<T>(
+                    this DataConnection connection,
+                    string sql,
+                    params DataParameter[] parameters);
+Task<T> QueryProcMultipleAsync<T>(
+                    this DataConnection connection,
+                    string sql,
+                    CancellationToken cancellationToken,
+                    params DataParameter[] parameters);
+Task<T> QueryProcMultipleAsync<T>(
+                    this DataConnection connection,
+                    string sql,
+                    params DataParameter[] parameters)
+T QueryProcMultiple<T>(
+                    this DataConnection connection,
+                    string sql,
+                    params DataParameter[] parameters);
+```
+
+To call this new API, you need to provide class (`T`), which will contain writeable properties to store each required resultset.
+```cs
+// no mapping attributes provided, so each recordset will be mapped to
+// corresponding property in declaration order
+class QueryResult1
+{
+    // first recordset mapped to array collection property
+    public RecordSet1Record[]            Recordset1 { get;set; }
+    // second recordset mapped to list collection property
+    public IList<RecordSet2Record>       Recordset2 { get;set; }
+    // third recordset mapped to array collection property
+    public IEnumerable<RecordSet3Record> Recordset3 { get;set; }
+    // fourth recordset mapped to single record
+    // using FirstOrDefault() logic
+    public RecordSet4Record              Recordset4 { get;set; }
+    // fifth recordset mapped to list of scalars
+    public int[]                         Recordset5 { get;set; }
+    // sixth recordset mapped to single scalar
+    // using FirstOrDefault() logic
+    public int?                          Recordset6 { get;set; }
+}
+
+// using ResultSetIndexAttribute you can map only recordsets
+// you need by specifying index of mapped resultset
+class QueryResult2
+{
+    // third recordset mapped to array collection property
+    [ResultSetIndex(2)]
+    public IEnumerable<RecordSet3Record> Recordset3 { get;set; }
+    // sixth recordset mapped to single scalar
+    // using FirstOrDefault() logic
+    [ResultSetIndex(5)]
+    public int?                          Recordset6 { get;set; }
+}
+```
+
+
 #### LINQ
 - fixed regression in handling some ternary expressions in queries, introduced in v2.7 ([#1838](https://github.com/linq2db/linq2db/issues/1838), [#1840](https://github.com/linq2db/linq2db/issues/1840))
 - reintroduced proper fix for cases when enum mapping could fail due to type casts ([#1554](https://github.com/linq2db/linq2db/issues/1554))
