@@ -51,6 +51,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 #### LINQ
 - fixed regression in handling some ternary expressions in queries, introduced in v2.7 ([#1838](https://github.com/linq2db/linq2db/issues/1838), [#1840](https://github.com/linq2db/linq2db/issues/1840))
+- reintroduced proper fix for cases when enum mapping could fail due to type casts ([#1554](https://github.com/linq2db/linq2db/issues/1554))
 
 #### SQL
 ##### Set operators ([#1835](https://github.com/linq2db/linq2db/issues/1835))
