@@ -6,6 +6,7 @@
 # Release Notes
 
 - [Release 3.0.0](https://github.com/linq2db/linq2db/wiki/Release-Notes-3.0.0) (Unreleased)
+- [Release 2.9.0](#release-290) (Unreleased)
 - [Release 2.8.1](#release-281)
 - [Release 2.8.0](#release-280)
 - [Release 2.7.4](#release-274)
@@ -47,7 +48,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 ***
 
-### Release 2.9.0 (Unreleased)
+### Release 2.9.0
 
 #### Multiple query result sets support ([#1844](https://github.com/linq2db/linq2db/issues/1844))
 [@sami016](https://github.com/sami016) added support for multiple query result sets handling by using following API:
@@ -161,9 +162,21 @@ If specific operator is not supported by database, emulation using other SQL sta
 
 #### Provider-specific changes
 
+#### DB2
+- fixed incorrect precedence of operations in date add opeations, when interval is a composite expression ([#1850](https://github.com/linq2db/linq2db/issues/1850))
+
 ##### MS SQL
 - imroved support for spatial types for .net core applications [#1843](https://github.com/linq2db/linq2db/issues/1843)
 - added [FAQ article](https://linq2db.github.io/articles/FAQ.html#how-can-i-use-sql-server-spatial-types) with information how to configure spatial types support
+
+#### Oracle
+- fixed incorrect precedence of operations in date add opeations, when interval is a composite expression ([#1850](https://github.com/linq2db/linq2db/issues/1850))
+
+#### PostgreSQL
+- fixed incorrect precedence of operations in date add opeations, when interval is a composite expression ([#1850](https://github.com/linq2db/linq2db/issues/1850))
+
+#### SQLite
+- fixed incorrect precedence of operations in date add opeations, when interval is a composite expression ([#1850](https://github.com/linq2db/linq2db/issues/1850))
 
 ***
 
