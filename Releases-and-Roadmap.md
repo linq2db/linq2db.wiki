@@ -49,7 +49,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 ### Release 2.9.0 (Unreleased)
 
-#### Multiple query result sets support
+#### Multiple query result sets support ([#1844](https://github.com/linq2db/linq2db/issues/1844))
 [@sami016](https://github.com/sami016) added support for multiple query result sets handling by using following API:
 ```cs
 // methods to execute arbitrary sql
@@ -123,6 +123,18 @@ class QueryResult2
 }
 ```
 
+#### Table-less single-record queries support ([#1847](https://github.com/linq2db/linq2db/issues/1847))
+Linq To DB already have `DataConnection.Select()` API to execute table-less single-record query against database, which could be usefull e.g. to query database properties or to evaluate some expression on server side.
+
+Because not all databases support `SELECT` statements without `FROM <table>` statement, this API uses db-specific approaches to execute such queries. E.g. using `FROM dual` for Oracle.
+
+In addtion to it, this feature adds new method
+```cs
+IQueryable<TEntity> SelectQuery<TEntity>(
+                        this IDataContext         dataContext,
+                        Expression<Func<TEntity>> selector)
+```
+which returns IQueryable<T> result. This allows you to use such queries in query composition as subquery or call it not only for `DataConnection` but also for other types of contexts like remote context.
 
 #### LINQ
 - fixed regression in handling some ternary expressions in queries, introduced in v2.7 ([#1838](https://github.com/linq2db/linq2db/issues/1838), [#1840](https://github.com/linq2db/linq2db/issues/1840))
