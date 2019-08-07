@@ -52,6 +52,24 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 #### LINQ
 - fixed regression in handling some ternary expressions in queries, introduced in v2.7 ([#1838](https://github.com/linq2db/linq2db/issues/1838), [#1840](https://github.com/linq2db/linq2db/issues/1840))
 
+#### SQL
+##### Set operators ([#1835](https://github.com/linq2db/linq2db/issues/1835))
+In addition to already supported `UNION` and `UNION ALL` set operators, this feature also adds support for remaining operators:
+- `EXCEPT` (old implementation allways used emulation)
+- `EXCEPT ALL`
+- `INTERSECT` (old implementation allways used emulation)
+- `INTERSECT ALL`
+
+Following list shows which methods should be used for each set operator:
+- `UNION`: `IQueryable<T>.Union()`
+- `UNION ALL`: `IQueryable<T>.UnionAll()` or `IQueryable<T>.Concat()`
+- `EXCEPT`: `IQueryable<T>.Except()`
+- `EXCEPT ALL`: `IQueryable<T>.ExceptAll()`
+- `INSERSECT`: `IQueryable<T>.Intersect()`
+- `INSERSECT ALL`: `IQueryable<T>.IntersectAll()`
+
+If specific operator is not supported by database, emulation using other SQL statements will be used.
+
 #### Provider-specific changes
 
 ##### MS SQL
