@@ -52,6 +52,11 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 #### LINQ
 - fixed regression in handling some ternary expressions in queries, introduced in v2.7 ([#1838](https://github.com/linq2db/linq2db/issues/1838), [#1840](https://github.com/linq2db/linq2db/issues/1840))
 
+#### Provider-specific changes
+
+##### MS SQL
+- imroved support for spatial types for .net core applications [#1843](https://github.com/linq2db/linq2db/issues/1843)
+- added [FAQ article](https://linq2db.github.io/articles/FAQ.html#how-can-i-use-sql-server-spatial-types) with information how to configure spatial types support
 
 ***
 
