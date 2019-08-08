@@ -50,7 +50,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 ### Release 2.9.0
 
-[API diff](https://www.fuget.org/packages/linq2db/2.9.0/lib/netstandard2.0/diff/2.8.0/) since v2.8.0
+[API diff](https://www.fuget.org/packages/linq2db/2.9.0/lib/netstandard2.0/diff/2.8.1/) since v2.8.1
 
 #### Multiple query result sets support ([#1844](https://github.com/linq2db/linq2db/issues/1844))
 [@sami016](https://github.com/sami016) added support for multiple query result sets handling by using following API:
