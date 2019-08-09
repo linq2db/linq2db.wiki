@@ -4,6 +4,9 @@ NOTE: This document will be updated with more details after each new new feature
 Also check corresponding [milestone](https://github.com/linq2db/linq2db/milestone/11) and [roadmap](https://github.com/linq2db/linq2db/issues/1764).
 
 ---
+#### General Changes
+- Linq To DB doesn't support `netstandard1.6` and `netcoreapp1.0` targets anymore
+- Nightly builds [MyGet feeds](https://www.myget.org/gallery/linq2db) replaced with [AzureDevOps feeds](https://dev.azure.com/linq2db/linq2db/_packaging?_a=feed&feed=linq2db)
 
 #### Linked Server Support
 
