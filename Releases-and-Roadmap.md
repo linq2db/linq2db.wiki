@@ -6,6 +6,7 @@
 # Release Notes
 
 - [Release 3.0.0](https://github.com/linq2db/linq2db/wiki/Release-Notes-3.0.0) (Unreleased)
+- [Release 2.9.1](#release-291)
 - [Release 2.9.0](#release-290)
 - [Release 2.8.1](#release-281)
 - [Release 2.8.0](#release-280)
@@ -45,6 +46,12 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 [![MyGet](https://img.shields.io/myget/linq2db/vpre/linq2db.svg)](https://www.myget.org/gallery/linq2db)
 
+
+***
+
+### Release 2.9.1 (Unreleased)
+
+- fixed issue with dynamic properties use in `ExpressionMethod`'s ([#1900](https://github.com/linq2db/linq2db/issues/1900))
 
 ***
 
