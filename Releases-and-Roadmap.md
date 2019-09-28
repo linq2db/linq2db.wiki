@@ -55,7 +55,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 - improve joins optimization in queries with CTE ([#1881](https://github.com/linq2db/linq2db/issues/1881))
 - fix association queries with `FromSql` sources ([#1885](https://github.com/linq2db/linq2db/issues/1885))
 - fix issues with left-joined data nullability and SQL generation ([#1869](https://github.com/linq2db/linq2db/issues/1869))
-- fixed aliases generation for `ExpressionMethod` properties and add possibility to set aliases explicitly ([#1892](https://github.com/linq2db/linq2db/issues/1892))
+- fixed aliases generation for `ExpressionMethod` properties and added possibility to set aliases explicitly ([#1892](https://github.com/linq2db/linq2db/issues/1892))
 
 ***
 
