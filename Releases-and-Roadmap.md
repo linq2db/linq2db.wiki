@@ -54,6 +54,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 - fixed issue with dynamic properties use in `ExpressionMethod`'s ([#1900](https://github.com/linq2db/linq2db/issues/1900))
 - improve joins optimization in queries with CTE ([#1881](https://github.com/linq2db/linq2db/issues/1881))
 - fix association queries with `FromSql` sources ([#1885](https://github.com/linq2db/linq2db/issues/1885))
+- fix issues with left-joined data nullability and SQL generation ([#1869](https://github.com/linq2db/linq2db/issues/1869))
 
 ***
 
