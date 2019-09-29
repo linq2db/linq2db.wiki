@@ -57,6 +57,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 - fix issues with left-joined data nullability and SQL generation ([#1869](https://github.com/linq2db/linq2db/issues/1869))
 - fixed aliases generation for `ExpressionMethod` properties and added possibility to set aliases explicitly ([#1892](https://github.com/linq2db/linq2db/issues/1892))
 - fix database connection leak in `DataContext` when connection was released only on context disposal ([#1891](https://github.com/linq2db/linq2db/issues/1891))
+- [T4] added generation of `ReturnValue` parameters for stored procedures ([#1897](https://github.com/linq2db/linq2db/issues/1897)). To enable parameter generation for SQL Server procedure, it should be enabled for specific procedure using new helper method `AddReturnParameter(string procName, string paramName = "@return")` in T4 template. Call to method should be added between `LoadSqlServerMetadata(...)` and `GenerateModel()` calls.
 
 ***
 
