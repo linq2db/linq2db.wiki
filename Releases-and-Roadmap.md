@@ -51,6 +51,9 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 ### Release 2.9.1
 
+[API diff](https://www.fuget.org/packages/linq2db/2.9.1/lib/netstandard2.0/diff/2.9.0/) since v2.9.0
+
+
 - fixed issue with dynamic properties use in `ExpressionMethod`'s ([#1900](https://github.com/linq2db/linq2db/issues/1900))
 - improve joins optimization in queries with CTE ([#1881](https://github.com/linq2db/linq2db/issues/1881))
 - fix association queries with `FromSql` sources ([#1885](https://github.com/linq2db/linq2db/issues/1885))
