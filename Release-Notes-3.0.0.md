@@ -95,9 +95,12 @@ for other types, it will ask mapping schema to provide conversion between value 
 
 ##### DB2
 - re-enable parameters use in generated SQL
+- added new T4 package `linq2db.DB2.Core` to use `IBM.Data.DB2.Core` with DB2 database ([#1872](https://github.com/linq2db/linq2db/issues/1872))
 
 ##### Informix
 - fixed issue, when generated command could contain wrong number of parameters or in wrong order ([#1685](https://github.com/linq2db/linq2db/issues/1685))
+- added support for `IBM.Data.DB2.Core` provider ([#1872](https://github.com/linq2db/linq2db/issues/1872))
+- added new T4 package `linq2db.Informix.Core` to use `IBM.Data.DB2.Core` with Informix database ([#1872](https://github.com/linq2db/linq2db/issues/1872))
 
 ##### Oracle
 - re-enable parameters use in generated SQL
