@@ -5,7 +5,8 @@ Also check corresponding [milestone](https://github.com/linq2db/linq2db/mileston
 
 ---
 #### General Changes
-- Linq To DB doesn't support `netstandard1.6` and `netcoreapp1.0` targets anymore
+- Linq To DB doesn't support `netstandard1.6`, `netcoreapp1.0` and `netcoreapp2.0` targets anymore
+- new target `netcoreapp2.1` added instead of remvoed `netcoreapp2.0`
 - Nightly builds [MyGet feeds](https://www.myget.org/gallery/linq2db) replaced with [AzureDevOps feeds](https://dev.azure.com/linq2db/linq2db/_packaging?_a=feed&feed=linq2db)
 
 #### Linked Server Support
@@ -90,6 +91,7 @@ for other types, it will ask mapping schema to provide conversion between value 
 
 ##### MS Access
 - switched command parameters generation to use positional parameters ([#1687](https://github.com/linq2db/linq2db/issues/1687))
+- provider support enabled for `netcoreapp2.0` and `netstandard2.0` targets ([#1914](https://github.com/linq2db/linq2db/issues/1914)). Windows-only, as it requires JET or ACE OLE DB provider installed.
 
 ##### DB2
 - re-enable parameters use in generated SQL
@@ -102,3 +104,8 @@ for other types, it will ask mapping schema to provide conversion between value 
 
 ##### SAP HANA
 - fixed issue, when generated command could contain wrong number of parameters or in wrong order ([#1685](https://github.com/linq2db/linq2db/issues/1685))
+- added support for .NET Core native provider for `netcoreapp2.1` targets (released by SAP as part of HANA SPS04 release) ([#1917](https://github.com/linq2db/linq2db/issues/1917)). Windows-only.
+- updated existing ODBC provider to work for all targets (including .net CORE) ([#1917](https://github.com/linq2db/linq2db/issues/1917)). To enable this provider, use `SapHana.Odbc` provider name in your connection configuration.
+
+##### SQL CE
+- provider support updated for `netcoreapp2.0` and `netstandard2.0` to support `DbProviderFactories` class ([#1914](https://github.com/linq2db/linq2db/issues/1914)). Windows-only.
