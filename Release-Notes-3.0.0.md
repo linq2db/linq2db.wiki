@@ -6,6 +6,9 @@ Also check corresponding [milestone](https://github.com/linq2db/linq2db/mileston
 ---
 #### General Changes
 - Nightly builds [MyGet feeds](https://www.myget.org/gallery/linq2db) replaced with [AzureDevOps feeds](https://dev.azure.com/linq2db/linq2db/_packaging?_a=feed&feed=linq2db)
+- Project codebase migrated to C# 8 with initial nullable reference types support, which will be improved in next releases
+- Testing and deployment pipeline migrated from Travis+Appveyor to [Azure DevOps](https://dev.azure.com/linq2db/linq2db) with huge improvement in test coverage across databases, providers and environments, which makes testing process much more easier as you don't need to setup local test environments in most of cases
+- added several new providers support for existing databases and improved .net core support for existing providers. See corresponding database section for more details
 
 ---
 
@@ -112,19 +115,42 @@ for other types, it will ask mapping schema to provide conversion between value 
 ##### DB2
 - re-enable parameters use in generated SQL
 - added new T4 package `linq2db.DB2.Core` to use `IBM.Data.DB2.Core` with DB2 database ([#1872](https://github.com/linq2db/linq2db/issues/1872))
+- added `UPDATE FROM` queries emulation [1278](https://github.com/linq2db/linq2db/pull/1278)
+
+##### Firebird
+- added `UPDATE FROM` queries emulation [1278](https://github.com/linq2db/linq2db/pull/1278)
 
 ##### Informix
 - fixed issue, when generated command could contain wrong number of parameters or in wrong order ([#1685](https://github.com/linq2db/linq2db/issues/1685))
 - added support for `IBM.Data.DB2.Core` provider ([#1872](https://github.com/linq2db/linq2db/issues/1872))
 - added new T4 package `linq2db.Informix.Core` to use `IBM.Data.DB2.Core` with Informix database ([#1872](https://github.com/linq2db/linq2db/issues/1872))
+- added `UPDATE FROM` queries emulation [1278](https://github.com/linq2db/linq2db/pull/1278)
+
+##### MySQL/MariaDB
+- added `UPDATE FROM` queries emulation [1278](https://github.com/linq2db/linq2db/pull/1278)
 
 ##### Oracle
 - re-enable parameters use in generated SQL
+- added `UPDATE FROM` queries emulation [1278](https://github.com/linq2db/linq2db/pull/1278)
+
+##### PostgreSQL
+- added `UPDATE FROM` queries support [1278](https://github.com/linq2db/linq2db/pull/1278)
 
 ##### SAP HANA
 - fixed issue, when generated command could contain wrong number of parameters or in wrong order ([#1685](https://github.com/linq2db/linq2db/issues/1685))
 - added support for .NET Core native provider for `netcoreapp2.1` targets (released by SAP as part of HANA SPS04 release) ([#1917](https://github.com/linq2db/linq2db/issues/1917)). Windows-only.
 - updated existing ODBC provider to work for all targets (including .net CORE) ([#1917](https://github.com/linq2db/linq2db/issues/1917)). To enable this provider, use `SapHana.Odbc` provider name in your connection configuration.
+- added `UPDATE FROM` queries emulation [1278](https://github.com/linq2db/linq2db/pull/1278)
+
+##### SAP/Sybase
+- added `UPDATE FROM` queries support [1278](https://github.com/linq2db/linq2db/pull/1278)
+
+##### SQLite
+- added `UPDATE FROM` queries emulation [1278](https://github.com/linq2db/linq2db/pull/1278)
 
 ##### SQL CE
 - provider support updated for `netcoreapp2.0` and `netstandard2.0` to support `DbProviderFactories` class ([#1914](https://github.com/linq2db/linq2db/issues/1914)). Windows-only.
+- added `UPDATE FROM` queries emulation [1278](https://github.com/linq2db/linq2db/pull/1278)
+
+##### SQL Server
+- improved `UPDATE FROM` queries support [1278](https://github.com/linq2db/linq2db/pull/1278)
