@@ -15,7 +15,7 @@ Also check corresponding [milestone](https://github.com/linq2db/linq2db/mileston
 
 #### Breaking Changes
 - Linq To DB doesn't support `netstandard1.6`, `netcoreapp1.0` and `netcoreapp2.0` targets anymore. New target `netcoreapp2.1` added instead of removed `netcoreapp2.0`
-- Added some missing use-after-dispose guards to `DataConnection` and `DataContext` classes, which could result in `ObjectDisposedException`'s in some scenarios that worked before
+- Added some missing use-after-dispose guards to `DataConnection` and `DataContext` classes, which could result in `ObjectDisposedException`'s in some scenarios that worked before [1877](https://github.com/linq2db/linq2db/issue/1877)
 
 Also check linked server breaking changes section below. 
 
