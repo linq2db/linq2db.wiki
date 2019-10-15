@@ -154,3 +154,10 @@ for other types, it will ask mapping schema to provide conversion between value 
 
 ##### SQL Server
 - improved `UPDATE FROM` queries support [1278](https://github.com/linq2db/linq2db/pull/1278)
+
+###### `Microsoft.Data.SqlClient` support
+We have added [support](https://github.com/linq2db/linq2db/pull/1278) for new SQL Server provider [Microsoft.Data.SqlClient](https://www.nuget.org/packages/Microsoft.Data.SqlClient). To use this provider, specify `"Microsoft.Data.SqlClient"` as provider name in your connection settings.
+
+For now this provider doesn't add anything new in terms of linq2db support, but we expect it to support new async APIs from `netstandard2.1` in future releases.
+
+There is one functional regression you should be aware before migrating to this provider from `System.Data.SqlClient`. If you use UDT types like `Microsoft.SqlServer.Types` or `dotMorten.Microsoft.SqlServer.Types` (or maybe some other UDT type), they will not work with new provider. Check this [message](https://github.com/linq2db/linq2db/pull/1929#issuecomment-541396922) for more details. Probably it could be workarounded by custom build of `dotMorten.Microsoft.SqlServer.Types` against new provider, but this scenario wasn't tested by us.
