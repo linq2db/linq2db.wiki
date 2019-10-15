@@ -9,6 +9,7 @@ Also check corresponding [milestone](https://github.com/linq2db/linq2db/mileston
 - new target `netcoreapp2.1` added instead of remvoed `netcoreapp2.0`
 - Nightly builds [MyGet feeds](https://www.myget.org/gallery/linq2db) replaced with [AzureDevOps feeds](https://dev.azure.com/linq2db/linq2db/_packaging?_a=feed&feed=linq2db)
 
+---
 #### Linked Server Support
 
 [Issue](https://github.com/linq2db/linq2db/issues/1125), [PR](https://github.com/linq2db/linq2db/pull/1357)
@@ -20,9 +21,6 @@ Feature supported for following databases:
 - IBM Informix
 - Oracle Database
 - SAP HANA2
-
-##### T4 Support
-New T4 option `string ServerName` added to generate server name property in mappings. To enable generation, assign desired server name to this property.
 
 ##### Breaking changes
 While we tried to avoid breaking changes with this feature, there are two cases, where it could require you to change your code:
@@ -41,6 +39,9 @@ return await db.InsertAsync(record, /*tableName*/ null, /*databaseName*/ null,
 return await db.InsertAsync(record, token: token);
 ```
 - second breaking change affects only provider implementors. Two methods of `ISqlBuilder` interface (`ConvertTableName` and `BuildTableName`) now have one more parameter (server name), placed right after first parameter.
+
+##### T4 Support
+New T4 option `string ServerName` added to generate server name property in mappings. To enable generation, assign desired server name to this property.
 
 ---
 
