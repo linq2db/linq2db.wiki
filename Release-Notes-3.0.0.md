@@ -5,9 +5,15 @@ Also check corresponding [milestone](https://github.com/linq2db/linq2db/mileston
 
 ---
 #### General Changes
-- Linq To DB doesn't support `netstandard1.6`, `netcoreapp1.0` and `netcoreapp2.0` targets anymore
-- new target `netcoreapp2.1` added instead of remvoed `netcoreapp2.0`
 - Nightly builds [MyGet feeds](https://www.myget.org/gallery/linq2db) replaced with [AzureDevOps feeds](https://dev.azure.com/linq2db/linq2db/_packaging?_a=feed&feed=linq2db)
+
+---
+
+#### Breaking Changes
+- Linq To DB doesn't support `netstandard1.6`, `netcoreapp1.0` and `netcoreapp2.0` targets anymore. New target `netcoreapp2.1` added instead of removed `netcoreapp2.0`
+- Added some missing use-after-dispose guards to `DataConnection` and `DataContext` classes, which could result in `ObjectDisposedException`'s in some scenarios that worked before
+
+Also check linked server breaking changes section below. 
 
 ---
 #### Linked Server Support
@@ -42,6 +48,14 @@ return await db.InsertAsync(record, token: token);
 
 ##### T4 Support
 New T4 option `string ServerName` added to generate server name property in mappings. To enable generation, assign desired server name to this property.
+
+---
+
+#### SQL: Better `UPDATE FROM` queries support
+
+[PR](https://github.com/linq2db/linq2db/pull/1278)
+
+This change greatly improves support for `UPDATE FROM` queries across providers including emulation for databases, that doesn't support `UPDATE FROM` or similar statements. Check this [message](https://github.com/linq2db/linq2db/pull/1278) for sample SQL for different databases.
 
 ---
 
@@ -93,6 +107,7 @@ for other types, it will ask mapping schema to provide conversion between value 
 ##### MS Access
 - switched command parameters generation to use positional parameters ([#1687](https://github.com/linq2db/linq2db/issues/1687))
 - provider support enabled for `netcoreapp2.0` and `netstandard2.0` targets ([#1914](https://github.com/linq2db/linq2db/issues/1914)). Windows-only, as it requires JET or ACE OLE DB provider installed.
+- added `UPDATE FROM` queries emulation [1278](https://github.com/linq2db/linq2db/pull/1278)
 
 ##### DB2
 - re-enable parameters use in generated SQL
