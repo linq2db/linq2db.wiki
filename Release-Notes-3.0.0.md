@@ -9,6 +9,7 @@ Also check corresponding [milestone](https://github.com/linq2db/linq2db/mileston
 - Project codebase migrated to C# 8 with initial nullable reference types support, which will be improved in next releases
 - Testing and deployment pipeline migrated from Travis+Appveyor to [Azure DevOps](https://dev.azure.com/linq2db/linq2db) with huge improvement in test coverage across databases, providers and environments, which makes testing process much more easier as you don't need to setup local test environments in most of cases
 - added several new providers support for existing databases and improved .net core support for existing providers. See corresponding database section for more details
+- removed direct dependency on `System.Data.SqlClient` nuget, which was causing issues in some scenarios where users don't have it installed: [1487](https://github.com/linq2db/linq2db/issue/1487), [1704](https://github.com/linq2db/linq2db/issue/1704), [1715](https://github.com/linq2db/linq2db/issue/1715)
 
 ---
 
@@ -94,6 +95,11 @@ Serialization of values, sent over remote context, was improved to use conversio
 - `Binary` and `byte[]` binary types
 
 for other types, it will ask mapping schema to provide conversion between value and string. Don't forget that you need to configure mapping schema on both client and server sides. For this we added additional constructor to `LinqService` that accepts `MappingSchema` object (or you can set it using `LinqService.MappingSchema` property) to specify mapping schema for server-side.
+
+---
+
+#### T4 Templates
+- added placeholder comments to sample `.tt.txt` files to make it more clear where in template user should put custom schema and model configuration options ([#1919](https://github.com/linq2db/linq2db/issues/1919))
 
 ---
 
