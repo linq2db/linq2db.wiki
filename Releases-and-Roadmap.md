@@ -50,6 +50,12 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 ***
 
+### Release 3.0.0 Preview1
+
+[Release Notes](https://github.com/linq2db/linq2db/wiki/Release-Notes-3.0.0)
+
+***
+
 ### Release 2.9.2
 
 [API diff](https://www.fuget.org/packages/linq2db/2.9.2/lib/netstandard2.0/diff/2.9.1/) since v2.9.1
