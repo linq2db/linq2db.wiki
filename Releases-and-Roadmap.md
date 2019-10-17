@@ -55,7 +55,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 [API diff](https://www.fuget.org/packages/linq2db/2.9.2/lib/netstandard2.0/diff/2.9.1/) since v2.9.1
 
 - fix issue, where custom `DataContext.MappingSchema` could be ignored ([#1922](https://github.com/linq2db/linq2db/issues/1922))
-- [Oracle] improved support for `LONG`/`LONG RAW` data types and enabled fetching of LOB-types data ([#1899](https://github.com/linq2db/linq2db/issues/1899), [#1927](https://github.com/linq2db/linq2db/issues/1927))
+- [Oracle] improved support for `LONG`/`LONG RAW` data types and enabled fetching of LONG-types data ([#1899](https://github.com/linq2db/linq2db/issues/1899), [#1927](https://github.com/linq2db/linq2db/issues/1927))
 - fixed query parameters caching issue for `SqlQueryDependentAttribute` parameters ([#1928](https://github.com/linq2db/linq2db/issues/1928))
 
 ***
