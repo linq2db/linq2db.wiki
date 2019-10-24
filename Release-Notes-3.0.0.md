@@ -3,6 +3,36 @@ NOTE: This document will be updated with more details after each new new feature
 
 Also check corresponding [milestone](https://github.com/linq2db/linq2db/milestone/11) and [roadmap](https://github.com/linq2db/linq2db/issues/1764).
 
+- [Changes in Preview 2](#preview-2-changes)
+- [Changes in Preview 1](#preview-1-changes)
+
+---
+## Preview 2 Changes
+
+#### T4 / Schema
+- improved support for generic types. Before it was possible to get ``TypeName`X`` instead of proper C# type name in some cases
+- added new option `GetSchemaOptions.PreferProviderSpecificTypes = false;` to specify what types should be used in schema when dual mappings supported. Currently used only for `npgsql` to select between some `Npgsql*Type` types and non-npgsql types.
+
+#### Providers support
+Preview 2 was tested against recent versions of all providers and following changes/fixes were implemented:
+- [Microsoft.Data.Sqlite] `Microsoft.Data.Sqlite` 3.0.0: implemented workaround for this [issue](https://github.com/aspnet/EntityFrameworkCore/issues/17521)
+- [Microsoft.Data.Sqlite] `Microsoft.Data.Sqlite` 3.0.0: implemented workaround for [breaking change](https://github.com/aspnet/EntityFrameworkCore/issues/15078) to avoid compatibility issues. linq2db will continue use binary type for Guid by default.
+- [Microsoft.Data.Sqlite] `Microsoft.Data.Sqlite` 3.0.0: we would recommend to explicitly reference SQLitePCLRaw.bundle_e_sqlite3 v2.0.1 as it contains fix for this [issue](https://github.com/aspnet/EntityFrameworkCore/issues/17494)
+- [MySqlConnector] added workaround for [issue](https://github.com/mysql-net/MySqlConnector/issues/722) in `MySqlConnector` 0.57 to 0.60 where incorrect stored procedure schema could be returned by schema API. Issue could affect only linq2db users that use linq2db schema API directly
+- [Npgsql] dropped support for npgsql 2.x by removing handling of old `npgsql` types, existed prior to npgsql3
+- [Npgsql] improved support for `interval` type mapping to `TimeSpan` by adding new `DataType.Interval` enumeration field. Fixes [#1429](https://github.com/linq2db/linq2db/issue/1429)
+
+###### Async support
+Improved ([PR](https://github.com/linq2db/linq2db/issue/1942)) handling of connection and transaction async API by recognizing more signatures of async methods and supporting more methods. New methods are:
+- `DisposeAsync` for transactions and connections
+- `OpenAsync` for connections
+
+Note that there is still lack of real async support by providers, so you will be able to benefit from it only with recent `MySqlConnector` and `npgsql` providers.
+
+---
+
+## Preview 1 Changes
+
 ---
 #### General Changes
 - Nightly builds [MyGet feeds](https://www.myget.org/gallery/linq2db) replaced with [AzureDevOps feeds](https://dev.azure.com/linq2db/linq2db/_packaging?_a=feed&feed=linq2db)
