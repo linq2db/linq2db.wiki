@@ -6,6 +6,7 @@
 # Release Notes
 
 - [Release 3.0.0](https://github.com/linq2db/linq2db/wiki/Release-Notes-3.0.0) (Unreleased)
+- [Release 2.9.3](#release-293) (unreleased)
 - [Release 2.9.2](#release-292)
 - [Release 2.9.1](#release-291)
 - [Release 2.9.0](#release-290)
@@ -53,6 +54,13 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 ### Release 3.0.0 Preview1
 
 [Release Notes](https://github.com/linq2db/linq2db/wiki/Release-Notes-3.0.0)
+
+***
+
+### Release 2.9.2
+- [SQLite] add type name trailing whitespaces trimming in schema reader ([#1930](https://github.com/linq2db/linq2db/issues/1930))
+- avoid generation of table alias with same name as table ([#1939](https://github.com/linq2db/linq2db/issues/1939))
+- fix issue with incorrect operands order for non-equality binary operations with enums ([#1946](https://github.com/linq2db/linq2db/issues/1946))
 
 ***
 
