@@ -9,6 +9,30 @@ Also check corresponding [milestone](https://github.com/linq2db/linq2db/mileston
 ---
 ## Preview 2 Changes
 
+#### SQL : `FromSql` improvements
+
+###### Scalar queries
+
+It is possible now to create scalar queries using `FromSql<SCALAR_TYPE>()` without wrapper class to contain scalar value:
+```cs
+// before
+class IntValue
+{
+    public int x { get; set; }
+}
+var result = db.FromSql<IntValue>($"select 1 as x").ToArray();
+// after
+var result = db.FromSql<int>($"select 1 as x").ToArray();
+```
+
+###### Alias placeholder helper
+
+New helper `Sql.AliasExpr()` allows to explicitly specify where query alias should be placed. Could be useful for cases, when alias should be generated not at the end of query. In example below, query alias located in the middle of query:
+```cs
+// "unnest (...) with ordinality <alias>(...)" postgresql clause
+db.FromSql<UnnestEnvelope<TValue>>($"unnest({member}) with ordinality {Sql.AliasExpr()} (value, index)");
+```
+
 #### T4 / Schema
 - improved support for generic types. Before it was possible to get ``TypeName`X`` instead of proper C# type name in some cases
 - added new option `GetSchemaOptions.PreferProviderSpecificTypes = false;` to specify what types should be used in schema when dual mappings supported. Currently used only for `npgsql` to select between some `Npgsql*Type` types and non-npgsql types.
@@ -21,6 +45,7 @@ Preview 2 was tested against recent versions of all providers and following chan
 - [MySqlConnector] added workaround for [issue](https://github.com/mysql-net/MySqlConnector/issues/722) in `MySqlConnector` 0.57 to 0.60 where incorrect stored procedure schema could be returned by schema API. Issue could affect only linq2db users that use linq2db schema API directly
 - [Npgsql] dropped support for npgsql 2.x by removing handling of old `npgsql` types, existed prior to npgsql3
 - [Npgsql] improved support for `interval` type mapping to `TimeSpan` by adding new `DataType.Interval` enumeration field. Fixes [#1429](https://github.com/linq2db/linq2db/issue/1429)
+- 
 
 ###### Async support
 Improved ([PR](https://github.com/linq2db/linq2db/issue/1942)) handling of connection and transaction async API by recognizing more signatures of async methods and supporting more methods. New methods are:
