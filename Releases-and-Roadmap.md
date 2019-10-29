@@ -63,6 +63,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 - fix issue with incorrect operands order for non-equality binary operations with enums ([#1946](https://github.com/linq2db/linq2db/issues/1946))
 - [Oracle][T4] fixed `DataType` hint for LONG and LONG RAW types ([#1940](https://github.com/linq2db/linq2db/issues/1940))
 - [MSSQL][Schema] fixed table function result set metadata load for compatibility level 140+ ([#1921](https://github.com/linq2db/linq2db/issues/1921))
+- fixed issue with `Sql.ExpressionAttribute` querying from method in wrong type, causing [exception](https://github.com/linq2db/linq2db.EntityFrameworkCore/issues/20) in `linq2db.EntityFrameworkCore`
 
 ***
 
