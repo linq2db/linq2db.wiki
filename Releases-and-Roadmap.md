@@ -65,6 +65,16 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 - [MSSQL][Schema] fixed table function result set metadata load for compatibility level 140+ ([#1921](https://github.com/linq2db/linq2db/issues/1921))
 - fixed issue with `Sql.ExpressionAttribute` querying from method in wrong type, causing [exception](https://github.com/linq2db/linq2db.EntityFrameworkCore/issues/20) in `linq2db.EntityFrameworkCore`
 
+##### Custom types support
+This [PR](https://github.com/linq2db/linq2db/pull/1954) adds support for creation of custom objects in queries using constructor or static fabric method.
+Important notes:
+- names of constructor/method parameters should match names of fields/properties (case-insensitive)
+- logic in constructor/method body is not executed - it is only used to change shape of data in query
+
+With this feature it is possible to use `Tuple` in queries through constructor or `Tuple.Create` fabric method.
+
+Fixes issues: [#266](https://github.com/linq2db/linq2db/issues/266), [#420](https://github.com/linq2db/linq2db/issues/420) and partially [#1084](https://github.com/linq2db/linq2db/issues/1084)
+
 ***
 
 ### Release 2.9.2
