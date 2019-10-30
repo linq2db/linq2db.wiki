@@ -73,7 +73,7 @@ Important notes:
 
 With this feature it is possible to use `Tuple` in queries through constructor or `Tuple.Create` fabric method.
 
-Fixes issues: [#266](https://github.com/linq2db/linq2db/issues/266), [#420](https://github.com/linq2db/linq2db/issues/420) and [#1084](https://github.com/linq2db/linq2db/issues/1084)
+Fixes issues: [#266](https://github.com/linq2db/linq2db/issues/266), [#420](https://github.com/linq2db/linq2db/issues/420), [#1084](https://github.com/linq2db/linq2db/issues/1084) and [#1953](https://github.com/linq2db/linq2db/issues/1953)
 
 ***
 
