@@ -45,14 +45,16 @@ Task<TTarget> InsertWithOutputAsync<TTarget>(
     Expression<Func<TTarget,TOutput>> outputExpression,
     CancellationToken                 token);
 
-// inserts multiple records (from query with set expression) into specified table and returns inserted records
+// inserts multiple records (from query with set expression) into specified table
+// and returns inserted records
 IEnumerable<TTarget> InsertWithOutput<TSource,TTarget>(
     this IQueryable<TSource>          source,
     ITable<TTarget>                   target,
     Expression<Func<TSource,TTarget>> setter);
 // TODO: add async version signature
 
-// inserts multiple records (from query with set expression) into specified table and returns customized inserted records
+// inserts multiple records (from query with set expression) into specified table
+// and returns customized inserted records
 IEnumerable<TOutput> InsertWithOutput<TSource,TTarget,TOutput>(
     this IQueryable<TSource>          source,
     ITable<TTarget>                   target,
@@ -87,7 +89,8 @@ Task<int> InsertWithOutputIntoAsync<TTarget>(
     ITable<TTarget>           outputTable,
     CancellationToken         token);
 
-// inserts record (using expression) into table and inserts customized output record into another table
+// inserts record (using expression) into table
+// and inserts customized output record into another table
 int InsertWithOutputInto<TTarget>(
     this ITable<TTarget>              target,
     Expression<Func<TTarget>>         setter,
@@ -100,7 +103,8 @@ Task<int> InsertWithOutputIntoAsync<TTarget>(
     Expression<Func<TTarget,TOutput>> outputExpression,
     CancellationToken                 token);
 
-// inserts multiple records (from query with set expression) into specified table and outputs inserted records into another table
+// inserts multiple records (from query with set expression) into specified table
+// and outputs inserted records into another table
 int InsertWithOutputInto<TSource,TTarget>(
     this IQueryable<TSource>          source,
     ITable<TTarget>                   target,
@@ -113,7 +117,8 @@ Task<int> InsertWithOutputIntoAsync<TSource,TTarget>(
     ITable<TTarget>                   outputTable,
     CancellationToken                 token);
 
-// inserts multiple records (from query with set expression) into specified table and outputs customized inserted into another table
+// inserts multiple records (from query with set expression) into specified table
+// and outputs customized inserted into another table
 int InsertWithOutputInto<TSource,TTarget,TOutput>(
     this IQueryable<TSource>          source,
     ITable<TTarget>                   target,
