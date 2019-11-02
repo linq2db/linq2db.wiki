@@ -10,7 +10,7 @@ Also check corresponding [milestone](https://github.com/linq2db/linq2db/mileston
 ## Preview 2 Changes
 
 #### SQL : `OUTPUT` clause support
-[#1703](https://github.com/linq2db/linq2db/issue/1703) adding initial support for OUTPUT queries. Initial version supports only SQL Server `INSERT .. OUTPUT` and `INSERT .. OUTPUT INTO` queries, and later will be extended with more query types and databases.
+[#1703](https://github.com/linq2db/linq2db/issue/1703) adds initial support for OUTPUT queries. Initial version supports only SQL Server `INSERT .. OUTPUT` and `INSERT .. OUTPUT INTO` queries, and later will be extended with more query types and databases.
 
 This new query types available throught two new API: `InsertWithOutput/InsertWithOutputAsync` and `InsertWithOutputInto/InsertWithOutputIntoAsync` with various overloads.
 
