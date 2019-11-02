@@ -78,7 +78,8 @@ Task<int> InsertWithOutputIntoAsync<TSource,TTarget>(
 
 `InsertWithOutputInto` executes `INSERT` query and inserts output into specified table
 ```cs
-// inserts record (using expression) into table and inserts inserted record into another table
+// inserts record (using expression) into table
+// and inserts inserted record into another table
 int InsertWithOutputInto<TTarget>(
     this ITable<TTarget>      target,
     Expression<Func<TTarget>> setter,
