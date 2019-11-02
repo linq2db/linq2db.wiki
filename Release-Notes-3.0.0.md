@@ -9,6 +9,135 @@ Also check corresponding [milestone](https://github.com/linq2db/linq2db/mileston
 ---
 ## Preview 2 Changes
 
+#### SQL : `OUTPUT` clause support
+[#1703](https://github.com/linq2db/linq2db/issue/1703) adding initial support for OUTPUT queries. Initial version supports only SQL Server `INSERT .. OUTPUT` and `INSERT .. OUTPUT INTO` queries, and later will be extended with more query types and databases.
+
+This new query types available throught two new API: `InsertWithOutput/InsertWithOutputAsync` and `InsertWithOutputInto/InsertWithOutputIntoAsync` with various overloads.
+
+`InsertWithOutput` executes `INSERT` query and returns output record
+```cs
+// inserts single record (using xpression) and returns it
+TTarget InsertWithOutput<TTarget>(
+    this ITable<TTarget>      target,
+    Expression<Func<TTarget>> setter);
+Task<TTarget> InsertWithOutputAsync<TTarget>(
+    this ITable<TTarget>      target,
+    Expression<Func<TTarget>> setter,
+    CancellationToken         token);
+
+// inserts single record (using object) and returns it
+TTarget InsertWithOutput<TTarget>(
+    this ITable<TTarget> target,
+    TTarget              obj);
+Task<TTarget> InsertWithOutputAsync<TTarget>(
+    this ITable<TTarget> target,
+    TTarget              obj,
+    CancellationToken    token);
+
+// inserts single record (using expression) and returns customized output record
+TTarget InsertWithOutput<TTarget>(
+    this ITable<TTarget>              target,
+    Expression<Func<TTarget>>         setter,
+    Expression<Func<TTarget,TOutput>> outputExpression);
+Task<TTarget> InsertWithOutputAsync<TTarget>(
+    this ITable<TTarget>              target,
+    Expression<Func<TTarget>>         setter,
+    Expression<Func<TTarget,TOutput>> outputExpression,
+    CancellationToken                 token);
+
+// inserts multiple records (from query with set expression) into specified table and returns inserted records
+IEnumerable<TTarget> InsertWithOutput<TSource,TTarget>(
+    this IQueryable<TSource>          source,
+    ITable<TTarget>                   target,
+    Expression<Func<TSource,TTarget>> setter);
+// TODO: add async version signature
+
+// inserts multiple records (from query with set expression) into specified table and returns customized inserted records
+IEnumerable<TOutput> InsertWithOutput<TSource,TTarget,TOutput>(
+    this IQueryable<TSource>          source,
+    ITable<TTarget>                   target,
+    Expression<Func<TSource,TTarget>> setter,
+    Expression<Func<TTarget,TOutput>> outputExpression);
+Task<TOutput[]> InsertWithOutputAsync<TSource,TTarget,TOutput>(
+    this IQueryable<TSource>          source,
+    ITable<TTarget>                   target,
+    Expression<Func<TSource,TTarget>> setter,
+    Expression<Func<TTarget,TOutput>> outputExpression,
+    CancellationToken                 token);
+
+// inserts record into specified table and returns inserted record
+TTarget InsertWithOutput<TSource,TTarget>(
+    this ISelectInsertable<TSource,TTarget> source);
+Task<int> InsertWithOutputIntoAsync<TSource,TTarget>(
+    this ISelectInsertable<TSource,TTarget> source,
+    ITable<TTarget>                         outputTable,
+    CancellationToken                       token);
+```
+
+`InsertWithOutputInto` executes `INSERT` query and inserts output into specified table
+```cs
+// inserts record (using expression) into table and inserts inserted record into another table
+int InsertWithOutputInto<TTarget>(
+    this ITable<TTarget>      target,
+    Expression<Func<TTarget>> setter,
+    ITable<TTarget>           outputTable);
+Task<int> InsertWithOutputIntoAsync<TTarget>(
+    this ITable<TTarget>      target,
+    Expression<Func<TTarget>> setter,
+    ITable<TTarget>           outputTable,
+    CancellationToken         token);
+
+// inserts record (using expression) into table and inserts customized output record into another table
+int InsertWithOutputInto<TTarget>(
+    this ITable<TTarget>              target,
+    Expression<Func<TTarget>>         setter,
+    ITable<TOutput>                   outputTable,
+    Expression<Func<TTarget,TOutput>> outputExpression);
+Task<int> InsertWithOutputIntoAsync<TTarget>(
+    this ITable<TTarget>              target,
+    Expression<Func<TTarget>>         setter,
+    ITable<TOutput>                   outputTable,
+    Expression<Func<TTarget,TOutput>> outputExpression,
+    CancellationToken                 token);
+
+// inserts multiple records (from query with set expression) into specified table and outputs inserted records into another table
+int InsertWithOutputInto<TSource,TTarget>(
+    this IQueryable<TSource>          source,
+    ITable<TTarget>                   target,
+    Expression<Func<TSource,TTarget>> setter,
+    ITable<TTarget>                   outputTable);
+Task<int> InsertWithOutputIntoAsync<TSource,TTarget>(
+    this IQueryable<TSource>          source,
+    ITable<TTarget>                   target,
+    Expression<Func<TSource,TTarget>> setter,
+    ITable<TTarget>                   outputTable,
+    CancellationToken                 token);
+
+// inserts multiple records (from query with set expression) into specified table and outputs customized inserted into another table
+int InsertWithOutputInto<TSource,TTarget,TOutput>(
+    this IQueryable<TSource>          source,
+    ITable<TTarget>                   target,
+    Expression<Func<TSource,TTarget>> setter,
+    ITable<TOutput>                   outputTable,
+    Expression<Func<TTarget,TOutput>> outputExpression);
+Task<int> InsertWithOutputIntoAsync<TSource,TTarget,TOutput>(
+    this IQueryable<TSource>          source,
+    ITable<TTarget>                   target,
+    Expression<Func<TSource,TTarget>> setter,
+    ITable<TOutput>                   outputTable,
+    Expression<Func<TTarget,TOutput>> outputExpression,
+    CancellationToken                 token);
+
+// inserts record into table and inserts output record into another table
+int InsertWithOutputInto<TSource,TTarget>(
+    this ISelectInsertable<TSource,TTarget> source,
+    ITable<TTarget>                         outputTable);
+Task<int> InsertWithOutputIntoAsync<TSource,TTarget>(
+    this ISelectInsertable<TSource,TTarget> source,
+    ITable<TTarget>                         outputTable,
+    CancellationToken                       token);
+```
+
 #### SQL : `FromSql` improvements
 
 ###### Scalar queries
