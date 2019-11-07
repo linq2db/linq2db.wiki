@@ -6,6 +6,7 @@
 # Release Notes
 
 - [Release 3.0.0](https://github.com/linq2db/linq2db/wiki/Release-Notes-3.0.0) (Unreleased)
+- [Release 2.9.4](#release-294) (unreleased)
 - [Release 2.9.3](#release-293)
 - [Release 2.9.2](#release-292)
 - [Release 2.9.1](#release-291)
@@ -54,6 +55,11 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 ### Release 3.0.0 Preview1
 
 [Release Notes](https://github.com/linq2db/linq2db/wiki/Release-Notes-3.0.0)
+
+***
+
+### Release 2.9.4
+- improve support for query-based associations ([#1965](https://github.com/linq2db/linq2db/issues/1965))
 
 ***
 
