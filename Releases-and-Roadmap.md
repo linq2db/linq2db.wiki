@@ -6,7 +6,7 @@
 # Release Notes
 
 - [Release 3.0.0](https://github.com/linq2db/linq2db/wiki/Release-Notes-3.0.0) (Unreleased)
-- [Release 2.9.4](#release-294) (unreleased)
+- [Release 2.9.4](#release-294)
 - [Release 2.9.3](#release-293)
 - [Release 2.9.2](#release-292)
 - [Release 2.9.1](#release-291)
