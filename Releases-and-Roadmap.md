@@ -63,6 +63,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 - improved `ExpressionMethod` support in subqueries ([#1969](https://github.com/linq2db/linq2db/issues/1969))
 - fixed bad SQL generation for joined subqueries ([#1964](https://github.com/linq2db/linq2db/issues/1964))
 - fixed bad SQL generation for `INSERT FROM` queries ([#1962](https://github.com/linq2db/linq2db/issues/1962))
+- RetryingDbConnection.BeginTransaction() ignored isolation level, specified by caller ([#1973](https://github.com/linq2db/linq2db/issues/1973))
 
 ***
 
