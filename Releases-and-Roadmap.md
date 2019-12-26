@@ -6,6 +6,7 @@
 # Release Notes
 
 - [Release 3.0.0](https://github.com/linq2db/linq2db/wiki/Release-Notes-3.0.0) (Unreleased)
+- [Release 2.9.5](#release-295)
 - [Release 2.9.4](#release-294)
 - [Release 2.9.3](#release-293)
 - [Release 2.9.2](#release-292)
@@ -55,6 +56,15 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 ### Release 3.0.0 Preview1
 
 [Release Notes](https://github.com/linq2db/linq2db/wiki/Release-Notes-3.0.0)
+
+***
+
+### Release 2.9.5
+
+- fix `StackOverflowException` on query AST processing ([#2008](https://github.com/linq2db/linq2db/issues/2008))
+- fix regression with interface mappings ([#2000](https://github.com/linq2db/linq2db/issues/2000))
+- fix `IndexOutOfRangeException` in queries with `ExpressionMethod` extensions ([#1983](https://github.com/linq2db/linq2db/issues/1983))
+- fix `Sql.ConcatStrings` implementation for SQL Server 2016 and older ([#1977](https://github.com/linq2db/linq2db/issues/1977))
 
 ***
 
