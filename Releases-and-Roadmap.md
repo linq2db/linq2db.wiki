@@ -66,7 +66,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 - fix `IndexOutOfRangeException` in queries with `ExpressionMethod` extensions ([#1983](https://github.com/linq2db/linq2db/issues/1983))
 - fix `Sql.ConcatStrings` implementation for SQL Server 2016 and older ([#1977](https://github.com/linq2db/linq2db/issues/1977))
 - fixed long-standing issue with escaping applied to `Sql.Like` template ([#776](https://github.com/linq2db/linq2db/issues/776), [#1925](https://github.com/linq2db/linq2db/issues/1925))
-- fix `DateTime.Time` component typing in MS SQL 2008+ from `datetime` to `time` type ([#1982](https://github.com/linq2db/linq2db/issues/1982))
+- fix `DateTime.Time` component typing in MS SQL 2008+ to use `time` type instead of `datetime` ([#1982](https://github.com/linq2db/linq2db/issues/1982))
 ***
 
 ### Release 2.9.4
