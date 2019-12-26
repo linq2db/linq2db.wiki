@@ -65,7 +65,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 - fix regression with interface mappings ([#2000](https://github.com/linq2db/linq2db/issues/2000))
 - fix `IndexOutOfRangeException` in queries with `ExpressionMethod` extensions ([#1983](https://github.com/linq2db/linq2db/issues/1983))
 - fix `Sql.ConcatStrings` implementation for SQL Server 2016 and older ([#1977](https://github.com/linq2db/linq2db/issues/1977))
-
+- fixed long-standing issue with escaping applied to `Sql.Like` template ([#776](https://github.com/linq2db/linq2db/issues/776), [#1925](https://github.com/linq2db/linq2db/issues/1925))
 ***
 
 ### Release 2.9.4
