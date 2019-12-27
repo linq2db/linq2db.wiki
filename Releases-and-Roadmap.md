@@ -71,6 +71,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 - updated T4 [documentation](https://linq2db.github.io/articles/T4.html) with information how to fix `error : Failed to resolve include text for file:` error when running template ([#2002](https://github.com/linq2db/linq2db/issues/2002))
 - changed suffix, added to generated column properties in T4 when property name matches type name from `_Column` to `Column` ([#2004](https://github.com/linq2db/linq2db/issues/2004))
 - added T4 configuration property `NormalizeNamesWithoutUnderscores = false` to enable normalization for names without underscores ([#2003](https://github.com/linq2db/linq2db/issues/2003))
+- fixed `LinqException: Sequence ... cannot be converted to SQL` for client-side method calls with nested lambdas ([#2017](https://github.com/linq2db/linq2db/issues/2017))
 
 ***
 
