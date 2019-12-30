@@ -72,6 +72,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 - changed suffix, added to generated column properties in T4 when property name matches type name from `_Column` to `Column` ([#2004](https://github.com/linq2db/linq2db/issues/2004))
 - added T4 configuration property `NormalizeNamesWithoutUnderscores = false` to enable normalization for names without underscores ([#2003](https://github.com/linq2db/linq2db/issues/2003))
 - fixed `LinqException: Sequence ... cannot be converted to SQL` for client-side method calls with nested lambdas ([#2017](https://github.com/linq2db/linq2db/issues/2017))
+- [@alexey-tyulkin](https://github.com/alexey-tyulkin) fixed table name parsing by `SystemDataLinqAttributeReader`, used to work with linq2sql mappings ([#2019](https://github.com/linq2db/linq2db/issues/2019))
 
 ***
 
