@@ -6,6 +6,7 @@
 # Release Notes
 
 - [Release 3.0.0](https://github.com/linq2db/linq2db/wiki/Release-Notes-3.0.0) (Unreleased)
+- [Release 2.9.6](#release-296)
 - [Release 2.9.5](#release-295)
 - [Release 2.9.4](#release-294)
 - [Release 2.9.3](#release-293)
@@ -56,6 +57,15 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 ### Release 3.0.0 Preview1
 
 [Release Notes](https://github.com/linq2db/linq2db/wiki/Release-Notes-3.0.0)
+
+***
+
+### Release 2.9.6
+- fix `NullReferenceException` for queries with sub-query ([#2031](https://github.com/linq2db/linq2db/issues/2031))
+- [Oracle] fix `NotSupportedException` when reading decimal values for Oracle ([#2032](https://github.com/linq2db/linq2db/issues/2032))
+- fix exception thrown for mapping classes that expose members of reference type ([#2052](https://github.com/linq2db/linq2db/issues/2052))
+- add `DataContext.CommandTimeout` property to support configurable command timeout for `DataContext` queries ([#2047](https://github.com/linq2db/linq2db/issues/2047))
+- [PostgreSQL] add support for materialized views to database schema reader (now materialized views are visible to `T4` templates) ([#2023](https://github.com/linq2db/linq2db/issues/2023))
 
 ***
 
