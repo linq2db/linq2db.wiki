@@ -69,7 +69,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 - [MySQL] fix `DateTimeOffset` values read for `TIMESPAN` values using `MySqlConnector` provider with proper offset. Note that `MySql.Data` provider is still broken here and will be fixed if anybody will request it ([#2044](https://github.com/linq2db/linq2db/issues/2044))
 
 ##### MySQL CreateTable API improvements
-*IMPORTANT*: this brings some breaking changes to `CreateTable` API for MySQL provider, so review list of changes if you use this API.
+**IMPORTANT**: this brings some breaking changes to `CreateTable` API for MySQL provider, so review list of changes if you use this API.
 
 Reviewed and fixed most of MySQL types support for CreateTable API. Related issues: [#1206](https://github.com/linq2db/linq2db/issues/1206), [#2020](https://github.com/linq2db/linq2db/issues/2020).
 
