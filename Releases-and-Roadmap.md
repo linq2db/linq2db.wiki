@@ -67,7 +67,9 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 - add `DataContext.CommandTimeout` property to support configurable command timeout for `DataContext` queries ([#2047](https://github.com/linq2db/linq2db/issues/2047))
 - [PostgreSQL] add support for materialized views to database schema reader (now materialized views are visible to `T4` templates) ([#2023](https://github.com/linq2db/linq2db/issues/2023))
 - [MySQL] fix `DateTimeOffset` values read for `TIMESPAN` values using `MySqlConnector` provider with proper offset. Note that `MySql.Data` provider is still broken here and will be fixed if anybody will request it ([#2044](https://github.com/linq2db/linq2db/issues/2044))
-- fix invalid SQL generation in CTE ([#2061](https://github.com/linq2db/linq2db/issues/2061))
+- fix multiple cases of invalid SQL generation in CTE ([#2061](https://github.com/linq2db/linq2db/issues/2061), [#2033](https://github.com/linq2db/linq2db/issues/2033))
+- get rid of usings of `ConcurrentBag<T>`, as it doesn't play well with debugger  ([#1795](https://github.com/linq2db/linq2db/issues/1795), [#2064](https://github.com/linq2db/linq2db/issues/2064))
+- [T4] disable generation of `InitDataContext`/`InitMappingSchema` partial methods if `GenerateConstructors=false` ([#2049](https://github.com/linq2db/linq2db/issues/2049))
 
 ##### MySQL CreateTable API improvements
 **IMPORTANT**: this brings some breaking changes to `CreateTable` API for MySQL provider, so review list of changes if you use this API.
