@@ -6,6 +6,7 @@
 # Release Notes
 
 - [Release 3.0.0](https://github.com/linq2db/linq2db/wiki/Release-Notes-3.0.0) (Unreleased)
+- [Release 2.9.7](#release-297) (Unreleased)
 - [Release 2.9.6](#release-296)
 - [Release 2.9.5](#release-295)
 - [Release 2.9.4](#release-294)
@@ -57,6 +58,11 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 ### Release 3.0.0 Preview1
 
 [Release Notes](https://github.com/linq2db/linq2db/wiki/Release-Notes-3.0.0)
+
+***
+
+### Release 2.9.6
+- fix `NullReferenceException` regression in CTE queries ([#2076](https://github.com/linq2db/linq2db/issues/2076))
 
 ***
 
