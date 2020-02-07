@@ -63,6 +63,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 ### Release 2.9.6
 - fix `NullReferenceException` regression in CTE queries ([#2076](https://github.com/linq2db/linq2db/issues/2076))
+- disable caching of sql query text for `expression.ToString` calls ([#2073](https://github.com/linq2db/linq2db/issues/2073))
 
 ***
 
