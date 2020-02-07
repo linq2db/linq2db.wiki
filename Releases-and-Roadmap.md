@@ -65,6 +65,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 - fix `NullReferenceException` regression in CTE queries ([#2076](https://github.com/linq2db/linq2db/issues/2076))
 - disable caching of sql query text for `expression.ToString` calls ([#2073](https://github.com/linq2db/linq2db/issues/2073))
 - fix potential `KeyNotFoundException` in complex CTEs ([#2072](https://github.com/linq2db/linq2db/issues/2072))
+- fix issues with `Microsoft.AspNet.OData` support ([#2070](https://github.com/linq2db/linq2db/issues/2070))
 
 ***
 
