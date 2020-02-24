@@ -230,7 +230,8 @@ Major changes:
 - logic of integration with underlying ADO.NET provider was moved from `*DatabaseProvider` to separate `*ProviderAdapter` class wich provides typed access to ADO.NET provider functionality
 
 #### Other changes
-- added more nullable reference types annotations. Completely annotated data providers.
+- added more nullable reference types annotations. Completely annotated data providers
+- removed silverlight support from some T4 templates
 
 ---
 
