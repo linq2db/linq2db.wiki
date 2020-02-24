@@ -171,6 +171,7 @@ db.FromSql<UnnestEnvelope<TValue>>($"unnest({member}) with ordinality {Sql.Alias
 #### T4 / Schema
 - improved support for generic types. Before it was possible to get ``TypeName`X`` instead of proper C# type name in some cases
 - added new option `GetSchemaOptions.PreferProviderSpecificTypes = false;` to specify what types should be used in schema when dual mappings supported. Currently used only for `npgsql` to select between some `Npgsql*Type` types and non-npgsql types.
+- [PostgreSQL] PostgreSQL T4 template will now use more `npgsql` types if `GetSchemaOptions.PreferProviderSpecificTypes = true` option specified
 
 #### Changes to Database Providers
 
