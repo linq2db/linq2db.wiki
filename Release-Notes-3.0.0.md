@@ -172,7 +172,10 @@ db.FromSql<UnnestEnvelope<TValue>>($"unnest({member}) with ordinality {Sql.Alias
 - improved support for generic types. Before it was possible to get ``TypeName`X`` instead of proper C# type name in some cases
 - added new option `GetSchemaOptions.PreferProviderSpecificTypes = false;` to specify what types should be used in schema when dual mappings supported. Currently used only for `npgsql` to select between some `Npgsql*Type` types and non-npgsql types.
 
-#### Providers support
+#### Changes to Database Providers
+
+##### Providers support changes
+
 Preview 2 was tested against recent versions of all providers and following changes/fixes were implemented:
 - [Microsoft.Data.Sqlite] `Microsoft.Data.Sqlite` 3.0.0: implemented workaround for this [issue](https://github.com/aspnet/EntityFrameworkCore/issues/17521)
 - [Microsoft.Data.Sqlite] `Microsoft.Data.Sqlite` 3.0.0: implemented workaround for [breaking change](https://github.com/aspnet/EntityFrameworkCore/issues/15078) to avoid compatibility issues. linq2db will continue use binary type for Guid by default.
@@ -180,14 +183,54 @@ Preview 2 was tested against recent versions of all providers and following chan
 - [MySqlConnector] added workaround for [issue](https://github.com/mysql-net/MySqlConnector/issues/722) in `MySqlConnector` 0.57 to 0.60 where incorrect stored procedure schema could be returned by schema API. Issue could affect only linq2db users that use linq2db schema API directly
 - [Npgsql] dropped support for npgsql 2.x by removing handling of old `npgsql` types, existed prior to npgsql3
 - [Npgsql] improved support for `interval` type mapping to `TimeSpan` by adding new `DataType.Interval` enumeration field. Fixes [#1429](https://github.com/linq2db/linq2db/issue/1429)
-- 
+- [Access, SAP HANA] removed explicit dependencies on `System.Data.OleDb` and `System.Data.ODBC`, introduced in preview1. To use Access and ODBC SAP Hana providers with .net core, users must manually add required dependency
 
-###### Async support
+###### Informix
+
+Preview1 introduced basic support for IBM.Data.DB2(.Core) IDS provider for Informix. Preview2 greatly improved it by:
+- adding support for IDS version of IMB.Data.Informix provider
+- adding support for native bulk copy for both DB2 and Informix IDS providers
+
+##### Async support
 Improved ([PR](https://github.com/linq2db/linq2db/issue/1942)) handling of connection and transaction async API by recognizing more signatures of async methods and supporting more methods. New methods are:
 - `DisposeAsync` for transactions and connections
 - `OpenAsync` for connections
 
 Note that there is still lack of real async support by providers, so you will be able to benefit from it only with recent `MySqlConnector` and `npgsql` providers.
+
+##### MiniProfiler and other custom ADO.NET wrappers support
+
+Previous versions of `linq2db` exposed `Configuration.AvoidSpecificDataProviderAPI` option to disable use of provider-specific API to made linq2db work with custom ADO.NET wrappers (usually [MiniProfiler](https://miniprofiler.com/)). That approach had two most important downfalls:
+- configuration option wasn't consistently supported over linq2db codebase, which resulted in errors and regressions due to attempted calls of provider-specific APIs from wrappers
+- disabling provider-specific API resulted in functionality degradation or even impossibility to use some functionality
+
+With this release we remove that option completely as now linq2db:
+- could automatically detect if it works with custom wrapper and will not invoke unavailable APIs
+- of wrapper provides access to underlying wrapped instance, it is possible to tell linq2db how to access it
+
+E.g. for `MiniProvider` you should register following unwrap conversions in mapping schema to allow linq2db to use provider-specific API even with `MiniProfiler` enabled:
+```cs
+ms.SetConvertExpression<ProfiledDbConnection,  IDbConnection> (db => db.WrappedConnection);
+ms.SetConvertExpression<ProfiledDbDataReader,  IDataReader>   (db => db.WrappedReader);
+ms.SetConvertExpression<ProfiledDbTransaction, IDbTransaction>(db => db.WrappedTransaction);
+ms.SetConvertExpression<ProfiledDbCommand,     IDbCommand>    (db => db.InternalCommand);
+// also if needed, you can register unwrap conversion for IDbDataParameter
+// (MiniProfiler doesn't wrap parameters)
+```
+
+Also see refactoring section below.
+
+##### Providers refactoring
+
+PR: [#1961](https://github.com/linq2db/linq2db/pull/1961)
+
+With this PR we performed big overhaul of our database providers implementation, which will be a breaking change for anyone imlementing custom providers or subclassing existing providers.
+
+Major changes:
+- logic of integration with underlying ADO.NET provider was moved from `*DatabaseProvider` to separate `*ProviderAdapter` class wich provides typed access to ADO.NET provider functionality
+
+#### Other changes
+- added more nullable reference types annotations. Completely annotated data providers.
 
 ---
 
