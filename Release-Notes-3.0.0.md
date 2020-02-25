@@ -192,6 +192,9 @@ Preview1 introduced basic support for IBM.Data.DB2(.Core) IDS provider for Infor
 - adding support for IDS version of IMB.Data.Informix provider
 - adding support for native bulk copy for both DB2 and Informix IDS providers
 
+###### SQL CE
+- string literals doesn't use N prefix anymore
+
 ##### Async support
 Improved ([PR](https://github.com/linq2db/linq2db/issue/1942)) handling of connection and transaction async API by recognizing more signatures of async methods and supporting more methods. New methods are:
 - `DisposeAsync` for transactions and connections
