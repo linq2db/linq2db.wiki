@@ -192,6 +192,15 @@ Preview1 introduced basic support for IBM.Data.DB2(.Core) IDS provider for Infor
 - adding support for IDS version of IMB.Data.Informix provider
 - adding support for native bulk copy for both DB2 and Informix IDS providers
 
+###### Oracle
+
+####### Oracle 12 dialect support
+
+Preview 2 introduce initial support for Oracle 12 dialect features:
+- default dialect set to 12, if you still need to use v11 dialect, specify it in your connection settings
+- `FETCH NEXT n ROWS` / `OFFSET n ROWS` support added
+- `APPLY JOIN` support added
+
 ###### SQL CE
 - string literals doesn't use N prefix anymore
 
