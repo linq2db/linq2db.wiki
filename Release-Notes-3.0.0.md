@@ -232,10 +232,12 @@ With this PR we performed big overhaul of our database providers implementation,
 
 Major changes:
 - logic of integration with underlying ADO.NET provider was moved from `*DatabaseProvider` to separate `*ProviderAdapter` class wich provides typed access to ADO.NET provider functionality
+- linq2db doesn't pre-create all supported provider instances anymore which has two consequences: 1. there should be no more issues when linq2db fails due to exception during [unrequested provider initialization](https://github.com/linq2db/linq2db/issues/1715), 2. `DataConnection.GetRegisteredProviders()` API will return only actually used providers
 
 #### Other changes
 - added more nullable reference types annotations. Completely annotated data providers
 - removed silverlight support from some T4 templates
+
 
 ---
 
