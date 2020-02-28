@@ -201,6 +201,9 @@ Preview 2 introduce initial support for Oracle 12 dialect features:
 - `FETCH NEXT n ROWS` / `OFFSET n ROWS` support added
 - `APPLY JOIN` support added
 
+###### SAP/Sybase ASE
+- added support for provider-specific bulk copy for native provider
+
 ###### SQL CE
 - string literals doesn't use N prefix anymore
 
