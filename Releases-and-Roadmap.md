@@ -66,6 +66,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 - disable caching of sql query text for `expression.ToString` calls ([#2073](https://github.com/linq2db/linq2db/issues/2073))
 - fix potential `KeyNotFoundException` in complex CTEs ([#2072](https://github.com/linq2db/linq2db/issues/2072))
 - fix issues with `Microsoft.AspNet.OData` support ([#2070](https://github.com/linq2db/linq2db/issues/2070), [#2092](https://github.com/linq2db/linq2db/issues/2092))
+- fixed `ArgumentException` exception when query performed against interface ([#2048](https://github.com/linq2db/linq2db/issues/2048))
 
 ***
 
