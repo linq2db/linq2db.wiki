@@ -68,6 +68,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 - fix issues with `Microsoft.AspNet.OData` support ([#2070](https://github.com/linq2db/linq2db/issues/2070), [#2092](https://github.com/linq2db/linq2db/issues/2092))
 - fixed `ArgumentException` exception when query performed against interface ([#2048](https://github.com/linq2db/linq2db/issues/2048))
 - fixed issue with `DataContextTransaction.BeginTransactionAsync` not passing cancellation token to underlying calls  ([#2096](https://github.com/linq2db/linq2db/issues/2096))
+- improved handling of non-mapped members ([#2097](https://github.com/linq2db/linq2db/issues/2097))
 
 ***
 
