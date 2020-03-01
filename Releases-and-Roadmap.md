@@ -71,6 +71,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 - improved handling of non-mapped members ([#2097](https://github.com/linq2db/linq2db/issues/2097))
 - [MSSQL] fixed case-sensitivity in column mapping for stored procedures ([#2088](https://github.com/linq2db/linq2db/issues/2088))
 - added missing overloads to `QueryProc*` / `ExecuteProc*` API with object as parameters source ([#2089](https://github.com/linq2db/linq2db/issues/2089), [#2090](https://github.com/linq2db/linq2db/issues/2090))
+- improved support for custom implicit/explicit conversion operators with nullable parameters ([#1998](https://github.com/linq2db/linq2db/issues/1998))
 
 ***
 
