@@ -73,6 +73,7 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 - added missing overloads to `QueryProc*` / `ExecuteProc*` API with object as parameters source ([#2089](https://github.com/linq2db/linq2db/issues/2089), [#2090](https://github.com/linq2db/linq2db/issues/2090))
 - improved support for custom implicit/explicit conversion operators with nullable parameters ([#1998](https://github.com/linq2db/linq2db/issues/1998))
 - fixed several issues, caused by unwanted expression optimizations by C# compiler ([#2039](https://github.com/linq2db/linq2db/issues/2039), [#2041](https://github.com/linq2db/linq2db/issues/2041))
+- [Oracle] fixed handing of `bool` mapping to `smallint` column with recent native provider versions in `BulkCopy`
 
 ***
 
