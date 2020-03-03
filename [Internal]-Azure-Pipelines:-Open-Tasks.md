@@ -10,3 +10,4 @@ Azure pipelines TODO list
 - "container is not running" error. Need to detect and restart docker run. Observer: pgsql 12
 - docker for mack install failed. Detect and restart brew command
 - modern versions of docker for mac doesn't work. probably just wait for fix from docker and use old version
+- rewrite docker startup scripts to powershell. bash is bad, mkay?
