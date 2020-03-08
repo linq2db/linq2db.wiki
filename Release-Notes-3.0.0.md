@@ -199,7 +199,7 @@ Preview1 introduced basic support for IBM.Data.DB2(.Core) IDS provider for Infor
 
 - [T4, Schema] add support for `IDENTITY` columns in schema API ([#2034](https://github.com/linq2db/linq2db/issue/2034))
 
-####### Oracle 12 dialect support
+###### Oracle 12 dialect support
 
 Preview 2 introduce initial support for Oracle 12 dialect features:
 - default dialect set to 12, if you still need to use v11 dialect, specify it in your connection settings
