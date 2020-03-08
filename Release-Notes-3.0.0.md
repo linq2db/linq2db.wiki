@@ -8,7 +8,7 @@ Also check corresponding [milestone](https://github.com/linq2db/linq2db/mileston
 
 ---
 ## Known Issues
-- hile we enabled support for Access in .net core targets, there is no way to use it with transactions due to this [issue](https://github.com/dotnet/runtime/pull/32573)
+- while we enabled support for Access in .net core targets, there is no way to use it with transactions due to this [issue](https://github.com/dotnet/runtime/pull/32573)
 
 ## Preview 2 Changes
 
