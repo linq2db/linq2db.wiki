@@ -7,6 +7,9 @@ Also check corresponding [milestone](https://github.com/linq2db/linq2db/mileston
 - [Changes in Preview 1](#preview-1-changes)
 
 ---
+## Known Issues
+- hile we enabled support for Access in .net core targets, there is no way to use it with transactions due to this [issue](https://github.com/dotnet/runtime/pull/32573)
+
 ## Preview 2 Changes
 
 #### SQL : `OUTPUT` clause support
