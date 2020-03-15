@@ -199,6 +199,16 @@ Preview1 introduced basic support for IBM.Data.DB2(.Core) IDS provider for Infor
 
 - [T4, Schema] add support for `IDENTITY` columns in schema API ([#2034](https://github.com/linq2db/linq2db/issue/2034))
 
+###### Date/Time types refactoring
+As part of work on issue [#431](https://github.com/linq2db/linq2db/issue/431) ([pr](https://github.com/linq2db/linq2db/issue/2058)), we improved support for date/time-related oracle types.
+With this change following mappings used:
+- `DateTime` with `DateTime.Date` type is mapped to `date` type without time component
+- `DateTime` with `DateTime.DateTime` (default) type is mapped to `date` type with time component
+- `DateTime` with `DateTime.DateTime2` type is mapped to `timespan` type. Precision specification supported and default precision matches Oracle defaults (6)
+- `DateTimeOffset` with `DateTime.DateTimeOffset` (default) type is mapped to `timespan with time zone` type. Precision specification supported and default precision matches Oracle defaults (6)
+
+All 4 types generare properly types literals, when parameters inlining enabled and trim parameter value precision to configured precision.
+
 ###### Oracle 12 dialect support
 
 Preview 2 introduce initial support for Oracle 12 dialect features:
