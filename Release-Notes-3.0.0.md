@@ -120,7 +120,12 @@ IEnumerable<TTarget> InsertWithOutput<TSource,TTarget>(
     this IQueryable<TSource>          source,
     ITable<TTarget>                   target,
     Expression<Func<TSource,TTarget>> setter);
-// TODO: add async version signature
+
+Task<TTarget[]> InsertWithOutputAsync<TSource,TTarget>(
+    this IQueryable<TSource>          source,
+    ITable<TTarget>                   target,
+    Expression<Func<TSource,TTarget>> setter,
+    CancellationToken                 token);
 
 // inserts multiple records (from query with set expression) into specified table
 // and returns customized inserted records
