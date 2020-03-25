@@ -19,7 +19,7 @@ Previous versions of linq2db had naive implementation of eager load and wasn't r
 
 New implementation address those issues and introduce additional APIs for more flexibility.
 In general new API is similar to old one - using LoadWith method and selector expression user specify relations he want to load by query with following improvements:
-- now it it possible to split load selector into chain of calls using `ThenLoad` method
+- now it is possible to split load selector into chain of calls using `ThenLoad` method
 - it is possible to add additional constrains (e.g. filters or even more `LoadWith` calls) to relation using `loadFunc` parameter.
 ```cs
 public static ILoadWithQueryable<TEntity, TProperty> LoadWith<TEntity, TProperty>(
