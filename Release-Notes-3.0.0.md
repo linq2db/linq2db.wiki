@@ -86,6 +86,7 @@ This new query types available throught two new API: `InsertWithOutput/InsertWit
 TTarget InsertWithOutput<TTarget>(
     this ITable<TTarget>      target,
     Expression<Func<TTarget>> setter);
+
 Task<TTarget> InsertWithOutputAsync<TTarget>(
     this ITable<TTarget>      target,
     Expression<Func<TTarget>> setter,
@@ -95,6 +96,7 @@ Task<TTarget> InsertWithOutputAsync<TTarget>(
 TTarget InsertWithOutput<TTarget>(
     this ITable<TTarget> target,
     TTarget              obj);
+
 Task<TTarget> InsertWithOutputAsync<TTarget>(
     this ITable<TTarget> target,
     TTarget              obj,
@@ -105,6 +107,7 @@ TTarget InsertWithOutput<TTarget>(
     this ITable<TTarget>              target,
     Expression<Func<TTarget>>         setter,
     Expression<Func<TTarget,TOutput>> outputExpression);
+
 Task<TTarget> InsertWithOutputAsync<TTarget>(
     this ITable<TTarget>              target,
     Expression<Func<TTarget>>         setter,
@@ -126,6 +129,7 @@ IEnumerable<TOutput> InsertWithOutput<TSource,TTarget,TOutput>(
     ITable<TTarget>                   target,
     Expression<Func<TSource,TTarget>> setter,
     Expression<Func<TTarget,TOutput>> outputExpression);
+
 Task<TOutput[]> InsertWithOutputAsync<TSource,TTarget,TOutput>(
     this IQueryable<TSource>          source,
     ITable<TTarget>                   target,
@@ -136,6 +140,7 @@ Task<TOutput[]> InsertWithOutputAsync<TSource,TTarget,TOutput>(
 // inserts record into specified table and returns inserted record
 TTarget InsertWithOutput<TSource,TTarget>(
     this ISelectInsertable<TSource,TTarget> source);
+
 Task<int> InsertWithOutputIntoAsync<TSource,TTarget>(
     this ISelectInsertable<TSource,TTarget> source,
     ITable<TTarget>                         outputTable,
@@ -150,6 +155,7 @@ int InsertWithOutputInto<TTarget>(
     this ITable<TTarget>      target,
     Expression<Func<TTarget>> setter,
     ITable<TTarget>           outputTable);
+
 Task<int> InsertWithOutputIntoAsync<TTarget>(
     this ITable<TTarget>      target,
     Expression<Func<TTarget>> setter,
@@ -163,6 +169,7 @@ int InsertWithOutputInto<TTarget>(
     Expression<Func<TTarget>>         setter,
     ITable<TOutput>                   outputTable,
     Expression<Func<TTarget,TOutput>> outputExpression);
+
 Task<int> InsertWithOutputIntoAsync<TTarget>(
     this ITable<TTarget>              target,
     Expression<Func<TTarget>>         setter,
@@ -177,6 +184,7 @@ int InsertWithOutputInto<TSource,TTarget>(
     ITable<TTarget>                   target,
     Expression<Func<TSource,TTarget>> setter,
     ITable<TTarget>                   outputTable);
+
 Task<int> InsertWithOutputIntoAsync<TSource,TTarget>(
     this IQueryable<TSource>          source,
     ITable<TTarget>                   target,
@@ -192,6 +200,7 @@ int InsertWithOutputInto<TSource,TTarget,TOutput>(
     Expression<Func<TSource,TTarget>> setter,
     ITable<TOutput>                   outputTable,
     Expression<Func<TTarget,TOutput>> outputExpression);
+
 Task<int> InsertWithOutputIntoAsync<TSource,TTarget,TOutput>(
     this IQueryable<TSource>          source,
     ITable<TTarget>                   target,
@@ -204,6 +213,7 @@ Task<int> InsertWithOutputIntoAsync<TSource,TTarget,TOutput>(
 int InsertWithOutputInto<TSource,TTarget>(
     this ISelectInsertable<TSource,TTarget> source,
     ITable<TTarget>                         outputTable);
+
 Task<int> InsertWithOutputIntoAsync<TSource,TTarget>(
     this ISelectInsertable<TSource,TTarget> source,
     ITable<TTarget>                         outputTable,
