@@ -52,14 +52,26 @@ public static ILoadWithQueryable<TEntity, TProperty> ThenLoad<TEntity, TPrevious
 ##### Projections support
 New implementation also used for loading of related records explicitly in projected queries:
 ```cs
-db.Table
+// query below will produce only 3 queries to load
+// - parents
+// - children
+// - grandchildren
+db.Parents
     .Where(...)
     .Select(r => new
     {
         r.Id,
         r.Name,
         // loading of related records into collection (array in this case)
-        ChildRecords = r.Children.Where(...).ToArray()
+        ChildRecords = r.Children.Where(...)
+            .Select(c => new
+            {
+                c.Id,
+                c.Name,
+                // example of nested relation load
+                GrandChildren = c.Children.ToList()
+            })
+            .ToArray()
     })
 ```
 
