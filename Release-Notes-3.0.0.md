@@ -12,6 +12,43 @@ Also check corresponding [milestone](https://github.com/linq2db/linq2db/mileston
 
 ## Preview 2 Changes
 
+#### Eager Load rewrite ([#1756](https://github.com/linq2db/linq2db/issue/1756))
+Previous versions of linq2db had naive implementation of eager load and wasn't really recommended for use:
+- related records were loaded per-parent record, which resulted in a lot of queries for big relations ([#214](https://github.com/linq2db/linq2db/issue/214))
+- load of extra records used new connection with own tranaction, which could have resulted in incorrect results ([#482](https://github.com/linq2db/linq2db/issue/482))
+
+New implementation address those issues and introduce additional APIs for more flexibility.
+In general new API is similar to old one - using LoadWith method and selector expression user specify relations he want to load by query with following improvements:
+- now it it possible to split load selector into chain of calls using `ThenLoad` method
+- it is possible to add additional constrains (e.g. filters or even more `LoadWith` calls) to relation using `loadFunc` parameter.
+```cs
+public static ILoadWithQueryable<TEntity, TProperty> LoadWith<TEntity, TProperty>(
+    this IQueryable<TEntity> source,
+    Expression<Func<TEntity, TProperty>> selector);
+
+public static ILoadWithQueryable<TEntity, TProperty> LoadWith<TEntity, TProperty>(
+    this IQueryable<TEntity> source,
+    Expression<Func<TEntity, IEnumerable<TProperty>>> selector,
+    Func<IQueryable<TProperty>, IQueryable<TProperty>> loadFunc);
+
+public static ILoadWithQueryable<TEntity, TProperty> ThenLoad<TEntity, TPreviousProperty, TProperty>(
+    this ILoadWithQueryable<TEntity, TPreviousProperty> source,
+    Expression<Func<TPreviousProperty, TProperty>> selector);
+
+public static ILoadWithQueryable<TEntity, TProperty> ThenLoad<TEntity, TPreviousProperty, TProperty>(
+    this ILoadWithQueryable<TEntity, TPreviousProperty> source,
+    Expression<Func<TPreviousProperty, IEnumerable<TProperty>>> selector);
+
+public static ILoadWithQueryable<TEntity, TProperty> ThenLoad<TEntity, TPreviousProperty, TProperty>(
+    this ILoadWithQueryable<TEntity, IEnumerable<TPreviousProperty>> source,
+    Expression<Func<TPreviousProperty, IEnumerable<TProperty>>> selector,
+    Func<IQueryable<TProperty>, IQueryable<TProperty>> loadFunc);
+
+public static ILoadWithQueryable<TEntity, TProperty> ThenLoad<TEntity, TPreviousProperty, TProperty>(
+    this ILoadWithQueryable<TEntity, IEnumerable<TPreviousProperty>> source,
+    Expression<Func<TPreviousProperty, TProperty>> selector);
+```
+
 #### SQL : `OUTPUT` clause support
 [#1703](https://github.com/linq2db/linq2db/issue/1703) adds initial support for OUTPUT queries. Initial version supports only SQL Server `INSERT .. OUTPUT` and `INSERT .. OUTPUT INTO` queries, and later will be extended with more query types and databases.
 
