@@ -49,6 +49,20 @@ public static ILoadWithQueryable<TEntity, TProperty> ThenLoad<TEntity, TPrevious
     Expression<Func<TPreviousProperty, TProperty>> selector);
 ```
 
+##### Projections support
+New implementation also used for loading of related records explicitly in projected queries:
+```cs
+db.Table
+    .Where(...)
+    .Select(r => new
+    {
+        r.Id,
+        r.Name,
+        // loading of related records into collection (array in this case)
+        ChildRecords = r.Children.Where(...).ToArray()
+    })
+```
+
 #### SQL : `OUTPUT` clause support
 [#1703](https://github.com/linq2db/linq2db/issue/1703) adds initial support for OUTPUT queries. Initial version supports only SQL Server `INSERT .. OUTPUT` and `INSERT .. OUTPUT INTO` queries, and later will be extended with more query types and databases.
 
