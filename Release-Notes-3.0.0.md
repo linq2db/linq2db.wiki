@@ -224,6 +224,17 @@ Task<int> InsertWithOutputIntoAsync<TSource,TTarget>(
     ITable<TTarget>                         outputTable,
     CancellationToken                       token);
 ```
+#### SQL : Custom SET expressions
+This feature adds API to define custom SET clause for UPDATE statements instead of standard `column = expr`:
+```cs
+// update using custom set operators, supported by SQL Server
+db.Table
+    .Where(r => r.Id == 1)
+    .Set(r => $"{r.Field} += {value}")
+    .Set(r => $"{r.LOBField}.WRITE({data}, {offset}, {size})")
+    .Update()
+```
+This is especially useful for Sql Server, as it allows to use `.WRITE` operator to effectively modify LOB fields.
 
 #### SQL : `FromSql` improvements
 
