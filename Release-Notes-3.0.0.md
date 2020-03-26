@@ -224,7 +224,13 @@ Task<int> InsertWithOutputIntoAsync<TSource,TTarget>(
     ITable<TTarget>                         outputTable,
     CancellationToken                       token);
 ```
+
+#### SQL : Use parameters for pagination clauses (TOP/TAKE/FETCH/etc)
+
+This (feature)[https://github.com/linq2db/linq2db/issues/2118] enables use of parameters in pagination clauses instead of literals, which could improve query plans caching for some databases.
+
 #### SQL : Custom SET expressions
+
 This feature adds API to define custom SET clause for UPDATE statements instead of standard `column = expr`:
 ```cs
 // update using custom set operators, supported by SQL Server
