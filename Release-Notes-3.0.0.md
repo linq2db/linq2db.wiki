@@ -227,7 +227,7 @@ Task<int> InsertWithOutputIntoAsync<TSource,TTarget>(
 
 #### SQL : Use parameters for pagination clauses (TOP/TAKE/FETCH/etc)
 
-This (feature)[https://github.com/linq2db/linq2db/issues/2118] enables use of parameters in pagination clauses instead of literals, which could improve query plans caching for some databases.
+This [feature](https://github.com/linq2db/linq2db/issues/2118) enables use of parameters in pagination clauses instead of literals, which could improve query plans caching for some databases.
 
 #### SQL : Custom SET expressions
 
