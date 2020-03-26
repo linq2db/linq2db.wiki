@@ -232,7 +232,7 @@ db.Table
     .Where(r => r.Id == 1)
     .Set(r => $"{r.Field} += {value}")
     .Set(r => $"{r.LOBField}.WRITE({data}, {offset}, {size})")
-    .Update()
+    .Update();
 ```
 This is especially useful for Sql Server, as it allows to use `.WRITE` operator to effectively modify LOB fields.
 
