@@ -284,6 +284,9 @@ Preview 2 was tested against recent versions of all providers and following chan
 - [Npgsql] improved support for `interval` type mapping to `TimeSpan` by adding new `DataType.Interval` enumeration field. Fixes [#1429](https://github.com/linq2db/linq2db/issue/1429)
 - [Access, SAP HANA] removed explicit dependencies on `System.Data.OleDb` and `System.Data.ODBC`, introduced in preview1. To use Access and ODBC SAP Hana providers with .net core, users must manually add required dependency
 
+###### DB2
+- enabled `time` literals and implemented literals generation for `date`, `time` and `timestamp` (wich precision) types ([#1663](https://github.com/linq2db/linq2db/issue/1663))
+
 ###### Informix
 
 Preview1 introduced basic support for IBM.Data.DB2(.Core) IDS provider for Informix. Preview2 greatly improved it by:
