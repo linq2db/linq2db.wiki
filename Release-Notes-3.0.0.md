@@ -3,12 +3,33 @@ NOTE: This document will be updated with more details after each new new feature
 
 Also check corresponding [milestone](https://github.com/linq2db/linq2db/milestone/11) and [roadmap](https://github.com/linq2db/linq2db/issues/1764).
 
+- [Changes in Preview 3](#preview-3-changes)
 - [Changes in Preview 2](#preview-2-changes)
 - [Changes in Preview 1](#preview-1-changes)
 
 ---
 ## Known Issues
 - while we enabled support for Access in .net core targets, there is no way to use it with transactions due to this [issue](https://github.com/dotnet/runtime/pull/32573)
+
+## Preview 3 Changes
+
+#### Provider-specific changes
+
+##### Informix
+- removed forced passing of binary parameters as parameters when parameters inlining enabled
+
+##### Firebird
+- enabled parameters in queries ([#1624](https://github.com/linq2db/linq2db/issue/1624))
+
+##### SAP HANA
+- removed forced passing of `TimeSpan` parameters as parameters when parameters inlining enabled
+
+##### SQL CE
+- removed forced parameters inlining in selects
+
+#### Misc changes
+- completed code annotation with nullable reference types
+- added `Precision` and `Scale` properties to `DataParameter` type
 
 ## Preview 2 Changes
 
