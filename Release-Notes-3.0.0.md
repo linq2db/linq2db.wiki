@@ -13,6 +13,9 @@ Also check corresponding [milestone](https://github.com/linq2db/linq2db/mileston
 
 ## Preview 3 Changes
 
+#### Eager load
+- fixed generation of unnecessary joins ([#2161](https://github.com/linq2db/linq2db/issue/2161))
+
 #### Provider-specific changes
 
 ##### Informix
