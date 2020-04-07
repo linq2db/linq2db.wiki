@@ -13,8 +13,19 @@ Also check corresponding [milestone](https://github.com/linq2db/linq2db/mileston
 
 ## Preview 3 Changes
 
+#### Important Changes
+
+##### `Configuration.Linq.GuardGrouping` setting default value change
+`Configuration.Linq.GuardGrouping` option default value changed from `false` to `true`. This option enables generation of exception in cases, when linq query uses `GroupBy` as LINQ API to get all data for all groups. Such queries produce `1 + N` queries: 1 query to get group keys and 1 query for each group key using cloned connection (meaning in separate transaction). This is usually unwanted behavior and could lead to bad performance and unexpected results.
+
+For more details check [#365](https://github.com/linq2db/linq2db/issue/365).
+
 #### Eager load
 - fixed generation of unnecessary joins ([#2161](https://github.com/linq2db/linq2db/issue/2161))
+
+#### T4
+- [MS SQL] `GenerateSqlServerFreeText` option generates full-table search helper method using FTS API, introduced in v2.7
+- not needed `AddNullablePragma` option removed
 
 #### Provider-specific changes
 
@@ -30,9 +41,18 @@ Also check corresponding [milestone](https://github.com/linq2db/linq2db/mileston
 ##### SQL CE
 - removed forced parameters inlining in selects
 
+##### SQL Server
+
+###### Full-text API changes
+Signatures for `FreeText`/`Contains` FTS API were simplified and removed unnecessary overloads:
+- removed signatures without `params` parameter
+- remained signatures lost `TEntity` type parameter and `TEntity entity` parameter (you should remove this parameter from call)
+To migrate existing calls from removed signatures, move old `TEntity entity` parameter to the end of parameter list
+
 #### Misc changes
-- completed code annotation with nullable reference types
+- completed code annotation with nullable reference types and corrected found incorrect annotations
 - added `Precision` and `Scale` properties to `DataParameter` type
+- removed obsolete APIs, for full list and migration notes check noted here ([#2164](https://github.com/linq2db/linq2db/issue/2164))
 
 ## Preview 2 Changes
 
