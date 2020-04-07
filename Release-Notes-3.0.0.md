@@ -52,7 +52,7 @@ To migrate existing calls from removed signatures, move old `TEntity entity` par
 #### Misc changes
 - completed code annotation with nullable reference types and corrected found incorrect annotations
 - added `Precision` and `Scale` properties to `DataParameter` type
-- removed obsolete APIs, for full list and migration notes check noted here ([#2164](https://github.com/linq2db/linq2db/issue/2164))
+- removed obsolete APIs, for full list and migration notes check notes [here](https://github.com/linq2db/linq2db/issue/2164)
 
 ## Preview 2 Changes
 
