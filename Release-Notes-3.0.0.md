@@ -3,7 +3,7 @@ NOTE: This document will be updated with more details after each new new feature
 
 Also check corresponding [milestone](https://github.com/linq2db/linq2db/milestone/11) and [roadmap](https://github.com/linq2db/linq2db/issues/1764).
 
-- [Changes in Preview 3](#preview-3-changes)
+- [Changes in RC.0](#rc-3-changes)
 - [Changes in Preview 2](#preview-2-changes)
 - [Changes in Preview 1](#preview-1-changes)
 
@@ -11,7 +11,7 @@ Also check corresponding [milestone](https://github.com/linq2db/linq2db/mileston
 ## Known Issues
 - while we enabled support for Access in .net core targets, there is no way to use it with transactions due to this [issue](https://github.com/dotnet/runtime/pull/32573)
 
-## Preview 3 Changes
+## RC.0 Changes
 
 #### Important Changes
 
@@ -53,6 +53,7 @@ To migrate existing calls from removed signatures, move old `TEntity entity` par
 - completed code annotation with nullable reference types and corrected found incorrect annotations
 - added `Precision` and `Scale` properties to `DataParameter` type
 - removed obsolete APIs, for full list and migration notes check notes [here](https://github.com/linq2db/linq2db/issue/2164)
+- old Merge API (existed prior to API, introduced by v1.9.0 with limited functionality) were marked as obsolete. If you still used it, check [migration guide](https://linq2db.github.io/articles/sql/merge/Merge-API-Migration.html) or code of [Old API methods](https://github.com/linq2db/linq2db/blob/master/Source/LinqToDB/Data/DataConnectionExtensions.LegacyMerge.cs), as they are just translate call to modern API.
 
 ## Preview 2 Changes
 
