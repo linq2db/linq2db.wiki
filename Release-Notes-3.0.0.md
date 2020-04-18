@@ -53,7 +53,7 @@ To migrate existing calls from removed signatures, move old `TEntity entity` par
 - completed code annotation with nullable reference types and corrected found incorrect annotations
 - added `Precision` and `Scale` properties to `DataParameter` type
 - removed obsolete APIs, for full list and migration notes check notes [here](https://github.com/linq2db/linq2db/issue/2164)
-- old Merge API (existed prior to API, introduced by v1.9.0 with limited functionality) were marked as obsolete. If you still used it, check [migration guide](https://linq2db.github.io/articles/sql/merge/Merge-API-Migration.html) or code of [Old API methods](https://github.com/linq2db/linq2db/blob/master/Source/LinqToDB/Data/DataConnectionExtensions.LegacyMerge.cs), as they are just translate call to modern API.
+- old Merge API (existed prior to API, introduced by v1.9.0 with limited functionality) were marked as obsolete. If you still used it, check [migration guide](https://linq2db.github.io/articles/sql/merge/Merge-API-Migration.html) or code of [old API methods](https://github.com/linq2db/linq2db/blob/master/Source/LinqToDB/Data/DataConnectionExtensions.LegacyMerge.cs), as they are just translate call to modern API.
 
 ## Preview 2 Changes
 
