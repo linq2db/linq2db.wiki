@@ -29,6 +29,11 @@ For more details check [#365](https://github.com/linq2db/linq2db/issue/365).
 
 #### Provider-specific changes
 
+##### Access
+- added support for ODBC provider ([#333](https://github.com/linq2db/linq2db/issue/333))
+- fixed issue where `1899/12/30` date was replaced with `1/1/1`
+- [T4][Schema] improved types information and fixed SELECT-based procedures result schema load ([#2188](https://github.com/linq2db/linq2db/issue/2188))
+
 ##### Informix
 - removed forced passing of binary parameters as parameters when parameters inlining enabled
 
