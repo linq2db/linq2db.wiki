@@ -47,6 +47,7 @@ For more details check [#365](https://github.com/linq2db/linq2db/issue/365).
 - removed forced parameters inlining in selects
 
 ##### SQL Server
+- fixed incorrect table name generation for `INSERTED` table by `InsertWithOutput` API when target table has schema or database name specified in mapping schema ([#2208](https://github.com/linq2db/linq2db/issue/2208))
 
 ###### Full-text API changes
 Signatures for `FreeText`/`Contains` FTS API were simplified and removed unnecessary overloads:
