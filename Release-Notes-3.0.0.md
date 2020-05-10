@@ -20,6 +20,10 @@ Also check corresponding [milestone](https://github.com/linq2db/linq2db/mileston
 
 For more details check [#365](https://github.com/linq2db/linq2db/issue/365).
 
+#### ASP.NET Core support
+To improve ASP.NET Core support, we added initial support for `options` configuration pattern (for now it added only to `DataConnection` class) and released new package `linq2db.AspNet` to add configuration options support for ASP.NET Core projects.
+For more details check [documentation](https://linq2db.github.io/articles/get-started/asp-dotnet-core/index.html).
+
 #### Eager load
 - fixed generation of unnecessary joins ([#2161](https://github.com/linq2db/linq2db/issue/2161))
 
