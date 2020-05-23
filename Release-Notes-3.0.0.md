@@ -28,6 +28,51 @@ For more details check [documentation](https://linq2db.github.io/articles/get-st
 #### Eager load
 - fixed generation of unnecessary joins ([#2161](https://github.com/linq2db/linq2db/issue/2161))
 
+#### Associations refactoring
+This release brings-in big refactoring of associations, which fixes a lot of known (and even more unknown) issues with associations:
+- ([`Member is not table column` error accessing association from association](https://github.com/linq2db/linq2db/issue/860))
+([`ArgumentException` exception accessing `IQueryable` from association expression](https://github.com/linq2db/linq2db/issue/1711))
+([unknown columns referenced from select statement on complex queries with associations](https://github.com/linq2db/linq2db/issue/2199))
+
+#### Query filters
+This feature allows you to attach custom filter expression to mapped table, that will be added to all queries, that query this table.
+
+Filter could be configured using fluent mapping:
+```cs
+class MyDataConnection : DataConnnection
+{
+    public bool IsSoftDeleteFilterEnabled { get; set; } = true;
+
+    // ...
+}
+
+[Table]
+class Customer
+{
+    [Column]
+    public bool IsDeleted { get; set; }
+
+    // ...
+}
+
+// setup filter using fluent mapping
+builder.Entity<Customer>().HasQueryFilter<MyDataContext>((q, dc) => q.Where(c => !dc.IsSoftDeleteFilterEnabled || !c.IsDeleted));
+
+// disable filter for specific query using IgnoreFilters helper
+var results = ctx.Customers.IgnoreFilters().Where(c => c.Id > 1000).ToArray();
+```
+
+#### Advanced `GROUP BY` features
+We've added support for `GROUPING SET`s, `ROLLUP`, `CUBE` statements in `GROUP BY` clause and `GROUPING` function. This feature supported by SQL Server, Oracle, DB2, PostgreSQL, SAP HANA and partially by MySql (`WITH ROLLUP` and `GROUPING`) and MariaDB (`WITH ROLLUP`).
+To use this functionality, use following new extensions:
+```cs
+int Sql.Grouping(params object[] fields);
+Sql.GroupBy.Rollup<T>(Expression<Func<T>> rollupKey);
+Sql.GroupBy.Cube<T>(Expression<Func<T>> cubeKey);
+Sql.GroupBy.GroupingSets<T>(Expression<Func<T>> setsExpression);
+```
+You can find examples in [our tests](https://github.com/linq2db/linq2db/blob/master/Tests/Linq/Linq/GroupByExtensionsTests.cs).
+
 #### T4
 - [MS SQL] `GenerateSqlServerFreeText` option generates full-table search helper method using FTS API, introduced in v2.7
 - not needed `AddNullablePragma` option removed
@@ -38,12 +83,19 @@ For more details check [documentation](https://linq2db.github.io/articles/get-st
 - added support for ODBC provider ([#333](https://github.com/linq2db/linq2db/issue/333))
 - fixed issue where `1899/12/30` date was replaced with `1/1/1`
 - [T4][Schema] improved types information and fixed SELECT-based procedures result schema load ([#2188](https://github.com/linq2db/linq2db/issue/2188))
+- improved joins optimization to convert `INNER JOIN` inside of `LEFT JOIN` into query, supported by Access ([#1906](https://github.com/linq2db/linq2db/issue/1906))
 
 ##### Informix
 - removed forced passing of binary parameters as parameters when parameters inlining enabled
 
 ##### Firebird
 - enabled parameters in queries ([#1624](https://github.com/linq2db/linq2db/issue/1624))
+
+##### MySql
+- handle incorrect report of nullable column as non-nullable by data reader in `MySql.Data` provider
+
+##### Oracle
+- handle incorrect report of nullable column as non-nullable by data reader in native and managed Oracle providers
 
 ##### PostgreSQL
 - added PostgreSQL support to `Sql.DateDiff` function ([#2225](https://github.com/linq2db/linq2db/issue/2225))
