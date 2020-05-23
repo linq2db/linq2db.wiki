@@ -45,6 +45,9 @@ For more details check [documentation](https://linq2db.github.io/articles/get-st
 ##### Firebird
 - enabled parameters in queries ([#1624](https://github.com/linq2db/linq2db/issue/1624))
 
+##### PostgreSQL
+- added PostgreSQL support to `Sql.DateDiff` function ([#2225](https://github.com/linq2db/linq2db/issue/2225))
+
 ##### SAP HANA
 - removed forced passing of `TimeSpan` parameters as parameters when parameters inlining enabled
 
