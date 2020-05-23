@@ -56,7 +56,8 @@ class Customer
 }
 
 // setup filter using fluent mapping
-builder.Entity<Customer>().HasQueryFilter<MyDataContext>((q, dc) => q.Where(c => !dc.IsSoftDeleteFilterEnabled || !c.IsDeleted));
+builder.Entity<Customer>().HasQueryFilter<MyDataContext>(
+    (q, dc) => q.Where(c => !dc.IsSoftDeleteFilterEnabled || !c.IsDeleted));
 
 // disable filter for specific query using IgnoreFilters helper
 var results = ctx.Customers.IgnoreFilters().Where(c => c.Id > 1000).ToArray();
