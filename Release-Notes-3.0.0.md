@@ -97,6 +97,7 @@ You can find examples in [our tests](https://github.com/linq2db/linq2db/blob/mas
 
 ##### Oracle
 - handle incorrect report of nullable column as non-nullable by data reader in native and managed Oracle providers
+- fixed incorrect length returned for multi-byte character columns by schema provider ([#2224](https://github.com/linq2db/linq2db/issue/2224))
 
 ##### PostgreSQL
 - added PostgreSQL support to `Sql.DateDiff` function ([#2225](https://github.com/linq2db/linq2db/issue/2225))
