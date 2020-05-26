@@ -25,6 +25,7 @@ For more details check [documentation](https://linq2db.github.io/articles/get-st
 
 #### Eager load
 - fixed generation of unnecessary joins ([#2161](https://github.com/linq2db/linq2db/issue/2161))
+- fixed `ArgumentException` when loading inherited entities ([#2196](https://github.com/linq2db/linq2db/issue/2196))
 
 #### Associations refactoring
 This release brings-in big refactoring of associations, which fixes a lot of known (and even more unknown) issues with associations:
@@ -123,6 +124,7 @@ To migrate existing calls from removed signatures, move old `TEntity entity` par
 - added support for `Enum`-typed parameters mapping ([#2189](https://github.com/linq2db/linq2db/issue/2189))
 - implemented various memory/performance improvements and improved caching of direct `FromSql` calls ([#2195](https://github.com/linq2db/linq2db/issue/2195))
 - added support for properties, defined on `DataConnection`, to be used as query parameters ([#2226](https://github.com/linq2db/linq2db/issue/2226))
+- return SQL from DML query `ToString()` calls ([#2207](https://github.com/linq2db/linq2db/issue/2207))
 
 ## Preview 2 Changes
 
