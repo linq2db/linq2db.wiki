@@ -125,6 +125,7 @@ To migrate existing calls from removed signatures, move old `TEntity entity` par
 - implemented various memory/performance improvements and improved caching of direct `FromSql` calls ([#2195](https://github.com/linq2db/linq2db/issue/2195))
 - added support for properties, defined on `DataConnection`, to be used as query parameters ([#2226](https://github.com/linq2db/linq2db/issue/2226))
 - return SQL from DML query `ToString()` calls ([#2207](https://github.com/linq2db/linq2db/issue/2207))
+- fixed parameters handling in nested queries ([#2174](https://github.com/linq2db/linq2db/issue/2174))
 
 ## Preview 2 Changes
 
