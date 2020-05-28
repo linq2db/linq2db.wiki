@@ -27,11 +27,14 @@ For more details check [documentation](https://linq2db.github.io/articles/get-st
 - fixed generation of unnecessary joins ([#2161](https://github.com/linq2db/linq2db/issue/2161))
 - fixed `ArgumentException` when loading inherited entities ([#2196](https://github.com/linq2db/linq2db/issue/2196))
 
-#### Associations refactoring
+#### Associations
 This release brings-in big refactoring of associations, which fixes a lot of known (and even more unknown) issues with associations:
 - ([`Member is not table column` error accessing association from association](https://github.com/linq2db/linq2db/issue/860))
 - ([`ArgumentException` exception accessing `IQueryable` from association expression](https://github.com/linq2db/linq2db/issue/1711))
 - ([unknown columns referenced from select statement on complex queries with associations](https://github.com/linq2db/linq2db/issue/2199))
+
+##### Association parameters
+Feature [#2238](https://github.com/linq2db/linq2db/issue/2238) adds support for extra parameters to associations, defined using methods.
 
 #### Query filters
 This feature allows you to attach custom filter expression to mapped table, that will be added to all queries, that query this table.
