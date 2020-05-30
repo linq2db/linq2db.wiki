@@ -16,7 +16,7 @@ Also check corresponding [milestone](https://github.com/linq2db/linq2db/mileston
 ##### `Configuration.Linq.GuardGrouping` setting default value change
 `Configuration.Linq.GuardGrouping` option default value changed from `false` to `true`. This option enables generation of exception in cases, when linq query uses `GroupBy` as LINQ API to get all data for all groups. Such queries produce `1 + N` queries: 1 query to get group keys and 1 query for each group key using cloned connection (meaning in separate transaction). This is usually unwanted behavior and could lead to bad performance and unexpected results.
 
-For more details check [#365](https://github.com/linq2db/linq2db/issue/365).
+For more details check [#365](https://github.com/linq2db/linq2db/issues/365).
 
 #### ASP.NET Core support
 To improve ASP.NET Core support and as initial step to move from static configuration we added initial support for `options` configuration pattern (for now it added only to `DataConnection` class) and released new package `linq2db.AspNet` to add configuration options support for ASP.NET Core projects.
@@ -24,21 +24,21 @@ To improve ASP.NET Core support and as initial step to move from static configur
 For more details check [documentation](https://linq2db.github.io/articles/get-started/asp-dotnet-core/index.html).
 
 #### Eager load
-- fixed generation of unnecessary joins ([#2161](https://github.com/linq2db/linq2db/issue/2161))
-- fixed `ArgumentException` when loading inherited entities ([#2196](https://github.com/linq2db/linq2db/issue/2196))
+- fixed generation of unnecessary joins ([#2161](https://github.com/linq2db/linq2db/issues/2161))
+- fixed `ArgumentException` when loading inherited entities ([#2196](https://github.com/linq2db/linq2db/issues/2196))
 
 #### Associations
 This release brings-in big refactoring of associations, which fixes a lot of known (and even more unknown) issues with associations:
-- ([`Member is not table column` error accessing association from association](https://github.com/linq2db/linq2db/issue/860))
-- ([`ArgumentException` exception accessing `IQueryable` from association expression](https://github.com/linq2db/linq2db/issue/1711))
-- ([unknown columns referenced from select statement on complex queries with associations](https://github.com/linq2db/linq2db/issue/2199))
+- ([`Member is not table column` error accessing association from association](https://github.com/linq2db/linq2db/issues/860))
+- ([`ArgumentException` exception accessing `IQueryable` from association expression](https://github.com/linq2db/linq2db/issues/1711))
+- ([unknown columns referenced from select statement on complex queries with associations](https://github.com/linq2db/linq2db/issues/2199))
 
 ##### Insert/Update Column Filters
 
-[#2185](https://github.com/linq2db/linq2db/issue/2185) adds new overloads to `IDataContext`'s `Insert*(...)` and `Update*(...)` extensions that accept additional parameter: column filter delegate to exclude column from update or insert operation.
+[#2185](https://github.com/linq2db/linq2db/issues/2185) adds new overloads to `IDataContext`'s `Insert*(...)` and `Update*(...)` extensions that accept additional parameter: column filter delegate to exclude column from update or insert operation.
 
 ##### Association parameters
-Feature [#2238](https://github.com/linq2db/linq2db/issue/2238) adds support for extra parameters to associations, defined using methods.
+Feature [#2238](https://github.com/linq2db/linq2db/issues/2238) adds support for extra parameters to associations, defined using methods.
 
 #### Query filters
 This feature allows you to attach custom filter expression to mapped table, that will be added to all queries, that query this table.
@@ -87,26 +87,26 @@ You can find examples in [our tests](https://github.com/linq2db/linq2db/blob/mas
 #### Provider-specific changes
 
 ##### Access
-- added support for ODBC provider ([#333](https://github.com/linq2db/linq2db/issue/333))
+- added support for ODBC provider ([#333](https://github.com/linq2db/linq2db/issues/333))
 - fixed issue where `1899/12/30` date was replaced with `1/1/1`
-- [T4][Schema] improved types information and fixed SELECT-based procedures result schema load ([#2188](https://github.com/linq2db/linq2db/issue/2188))
-- improved joins optimization to convert `INNER JOIN` inside of `LEFT JOIN` into query, supported by Access ([#1906](https://github.com/linq2db/linq2db/issue/1906))
+- [T4][Schema] improved types information and fixed SELECT-based procedures result schema load ([#2188](https://github.com/linq2db/linq2db/issues/2188))
+- improved joins optimization to convert `INNER JOIN` inside of `LEFT JOIN` into query, supported by Access ([#1906](https://github.com/linq2db/linq2db/issues/1906))
 
 ##### Informix
 - removed forced passing of binary parameters as parameters when parameters inlining enabled
 
 ##### Firebird
-- enabled parameters in queries ([#1624](https://github.com/linq2db/linq2db/issue/1624))
+- enabled parameters in queries ([#1624](https://github.com/linq2db/linq2db/issues/1624))
 
 ##### MySql
 - handle incorrect report of nullable column as non-nullable by data reader in `MySql.Data` provider
 
 ##### Oracle
 - handle incorrect report of nullable column as non-nullable by data reader in native and managed Oracle providers
-- fixed incorrect length returned for multi-byte character columns by schema provider ([#2224](https://github.com/linq2db/linq2db/issue/2224))
+- fixed incorrect length returned for multi-byte character columns by schema provider ([#2224](https://github.com/linq2db/linq2db/issues/2224))
 
 ##### PostgreSQL
-- added PostgreSQL support to `Sql.DateDiff` function ([#2225](https://github.com/linq2db/linq2db/issue/2225))
+- added PostgreSQL support to `Sql.DateDiff` function ([#2225](https://github.com/linq2db/linq2db/issues/2225))
 
 ##### SAP HANA
 - removed forced passing of `TimeSpan` parameters as parameters when parameters inlining enabled
@@ -115,7 +115,7 @@ You can find examples in [our tests](https://github.com/linq2db/linq2db/blob/mas
 - removed forced parameters inlining in selects
 
 ##### SQL Server
-- fixed incorrect table name generation for `INSERTED` table by `InsertWithOutput` API when target table has schema or database name specified in mapping schema ([#2208](https://github.com/linq2db/linq2db/issue/2208))
+- fixed incorrect table name generation for `INSERTED` table by `InsertWithOutput` API when target table has schema or database name specified in mapping schema ([#2208](https://github.com/linq2db/linq2db/issues/2208))
 
 ###### Full-text API changes
 Signatures for `FreeText`/`Contains` FTS API were simplified and removed unnecessary overloads:
@@ -126,22 +126,22 @@ To migrate existing calls from removed signatures, move old `TEntity entity` par
 #### Misc changes
 - completed code annotation with nullable reference types and corrected found incorrect annotations
 - added `Precision` and `Scale` properties to `DataParameter` type
-- removed obsolete APIs, for full list and migration notes check notes [here](https://github.com/linq2db/linq2db/issue/2164)
+- removed obsolete APIs, for full list and migration notes check notes [here](https://github.com/linq2db/linq2db/issues/2164)
 - old Merge API (existed prior to API, introduced by v1.9.0 with limited functionality) were marked as obsolete. If you still used it, check [migration guide](https://linq2db.github.io/articles/sql/merge/Merge-API-Migration.html) or code of [old API methods](https://github.com/linq2db/linq2db/blob/master/Source/LinqToDB/Data/DataConnectionExtensions.LegacyMerge.cs), as they are just translate call to modern API.
-- added support for `Enum`-typed parameters mapping ([#2189](https://github.com/linq2db/linq2db/issue/2189))
-- implemented various memory/performance improvements and improved caching of direct `FromSql` calls ([#2195](https://github.com/linq2db/linq2db/issue/2195))
-- added support for properties, defined on `DataConnection`, to be used as query parameters ([#2226](https://github.com/linq2db/linq2db/issue/2226))
-- return SQL from DML query `ToString()` calls ([#2207](https://github.com/linq2db/linq2db/issue/2207))
-- fixed parameters handling in nested queries ([#2174](https://github.com/linq2db/linq2db/issue/2174))
-- fixed duplicate CTEs generation in some cases ([#2201](https://github.com/linq2db/linq2db/issue/2201))
-- fixed issue with `InsertOrReplace` API to not pass values for update-only columns for providers, that support single-command upserts ([#2243](https://github.com/linq2db/linq2db/issue/2243))
+- added support for `Enum`-typed parameters mapping ([#2189](https://github.com/linq2db/linq2db/issues/2189))
+- implemented various memory/performance improvements and improved caching of direct `FromSql` calls ([#2195](https://github.com/linq2db/linq2db/issues/2195))
+- added support for properties, defined on `DataConnection`, to be used as query parameters ([#2226](https://github.com/linq2db/linq2db/issues/2226))
+- return SQL from DML query `ToString()` calls ([#2207](https://github.com/linq2db/linq2db/issues/2207))
+- fixed parameters handling in nested queries ([#2174](https://github.com/linq2db/linq2db/issues/2174))
+- fixed duplicate CTEs generation in some cases ([#2201](https://github.com/linq2db/linq2db/issues/2201))
+- fixed issue with `InsertOrReplace` API to not pass values for update-only columns for providers, that support single-command upserts ([#2243](https://github.com/linq2db/linq2db/issues/2243))
 
 ## Preview 2 Changes
 
-#### Eager Load rewrite ([#1756](https://github.com/linq2db/linq2db/issue/1756))
+#### Eager Load rewrite ([#1756](https://github.com/linq2db/linq2db/issues/1756))
 Previous versions of linq2db had naive implementation of eager load and wasn't really recommended for use:
-- related records were loaded per-parent record, which resulted in a lot of queries for big relations ([#214](https://github.com/linq2db/linq2db/issue/214))
-- load of extra records used new connection with own tranaction, which could have resulted in incorrect results ([#482](https://github.com/linq2db/linq2db/issue/482))
+- related records were loaded per-parent record, which resulted in a lot of queries for big relations ([#214](https://github.com/linq2db/linq2db/issues/214))
+- load of extra records used new connection with own tranaction, which could have resulted in incorrect results ([#482](https://github.com/linq2db/linq2db/issues/482))
 
 New implementation address those issues and introduce additional APIs for more flexibility.
 In general new API is similar to old one - using LoadWith method and selector expression user specify relations he want to load by query with following improvements:
@@ -202,7 +202,7 @@ db.Parents
 ```
 
 #### SQL : `OUTPUT` clause support
-[#1703](https://github.com/linq2db/linq2db/issue/1703) adds initial support for OUTPUT queries. Initial version supports only SQL Server `INSERT .. OUTPUT` and `INSERT .. OUTPUT INTO` queries, and later will be extended with more query types and databases.
+[#1703](https://github.com/linq2db/linq2db/issues/1703) adds initial support for OUTPUT queries. Initial version supports only SQL Server `INSERT .. OUTPUT` and `INSERT .. OUTPUT INTO` queries, and later will be extended with more query types and databases.
 
 This new query types available throught two new API: `InsertWithOutput/InsertWithOutputAsync` and `InsertWithOutputInto/InsertWithOutputIntoAsync` with various overloads.
 
@@ -407,11 +407,11 @@ Preview 2 was tested against recent versions of all providers and following chan
 - [Microsoft.Data.Sqlite] `Microsoft.Data.Sqlite` 3.0.0: we would recommend to explicitly reference SQLitePCLRaw.bundle_e_sqlite3 v2.0.1 as it contains fix for this [issue](https://github.com/aspnet/EntityFrameworkCore/issues/17494)
 - [MySqlConnector] added workaround for [issue](https://github.com/mysql-net/MySqlConnector/issues/722) in `MySqlConnector` 0.57 to 0.60 where incorrect stored procedure schema could be returned by schema API. Issue could affect only linq2db users that use linq2db schema API directly
 - [Npgsql] dropped support for npgsql 2.x by removing handling of old `npgsql` types, existed prior to npgsql3
-- [Npgsql] improved support for `interval` type mapping to `TimeSpan` by adding new `DataType.Interval` enumeration field. Fixes [#1429](https://github.com/linq2db/linq2db/issue/1429)
+- [Npgsql] improved support for `interval` type mapping to `TimeSpan` by adding new `DataType.Interval` enumeration field. Fixes [#1429](https://github.com/linq2db/linq2db/issues/1429)
 - [Access, SAP HANA] removed explicit dependencies on `System.Data.OleDb` and `System.Data.ODBC`, introduced in preview1. To use Access and ODBC SAP Hana providers with .net core, users must manually add required dependency
 
 ###### DB2
-- enabled `time` literals and implemented literals generation for `date`, `time` and `timestamp` (wich precision) types ([#1663](https://github.com/linq2db/linq2db/issue/1663))
+- enabled `time` literals and implemented literals generation for `date`, `time` and `timestamp` (wich precision) types ([#1663](https://github.com/linq2db/linq2db/issues/1663))
 
 ###### Informix
 
@@ -421,10 +421,10 @@ Preview1 introduced basic support for IBM.Data.DB2(.Core) IDS provider for Infor
 
 ###### Oracle
 
-- [T4, Schema] add support for `IDENTITY` columns in schema API ([#2034](https://github.com/linq2db/linq2db/issue/2034))
+- [T4, Schema] add support for `IDENTITY` columns in schema API ([#2034](https://github.com/linq2db/linq2db/issues/2034))
 
 ###### Date/Time types refactoring
-As part of work on issue [#431](https://github.com/linq2db/linq2db/issue/431) ([pr](https://github.com/linq2db/linq2db/issue/2058)), we improved support for date/time-related oracle types.
+As part of work on issue [#431](https://github.com/linq2db/linq2db/issues/431) ([pr](https://github.com/linq2db/linq2db/issues/2058)), we improved support for date/time-related oracle types.
 With this change following mappings used:
 - `DateTime` with `DateTime.Date` type is mapped to `date` type without time component
 - `DateTime` with `DateTime.DateTime` (default) type is mapped to `date` type with time component
@@ -447,7 +447,7 @@ Preview 2 introduce initial support for Oracle 12 dialect features:
 - string literals doesn't use N prefix anymore
 
 ##### Async support
-Improved ([PR](https://github.com/linq2db/linq2db/issue/1942)) handling of connection and transaction async API by recognizing more signatures of async methods and supporting more methods. New methods are:
+Improved ([PR](https://github.com/linq2db/linq2db/issues/1942)) handling of connection and transaction async API by recognizing more signatures of async methods and supporting more methods. New methods are:
 - `DisposeAsync` for transactions and connections
 - `OpenAsync` for connections
 
@@ -502,13 +502,13 @@ Major changes:
 - Project codebase migrated to C# 8 with initial nullable reference types support, which will be improved in next releases
 - Testing and deployment pipeline migrated from Travis+Appveyor to [Azure DevOps](https://dev.azure.com/linq2db/linq2db) with huge improvement in test coverage across databases, providers and environments, which makes testing process much more easier as you don't need to setup local test environments in most of cases
 - added several new providers support for existing databases and improved .net core support for existing providers. See corresponding database section for more details
-- removed direct dependency on `System.Data.SqlClient` nuget, which was causing issues in some scenarios where users don't have it installed: [1487](https://github.com/linq2db/linq2db/issue/1487), [1704](https://github.com/linq2db/linq2db/issue/1704), [1715](https://github.com/linq2db/linq2db/issue/1715)
+- removed direct dependency on `System.Data.SqlClient` nuget, which was causing issues in some scenarios where users don't have it installed: [1487](https://github.com/linq2db/linq2db/issues/1487), [1704](https://github.com/linq2db/linq2db/issues/1704), [1715](https://github.com/linq2db/linq2db/issues/1715)
 
 ---
 
 #### Breaking Changes
 - Linq To DB doesn't support `netstandard1.6`, `netcoreapp1.0` and `netcoreapp2.0` targets anymore. New target `netcoreapp2.1` added instead of removed `netcoreapp2.0`
-- Added some missing use-after-dispose guards to `DataConnection` and `DataContext` classes, which could result in `ObjectDisposedException`'s in some scenarios that worked before [1877](https://github.com/linq2db/linq2db/issue/1877)
+- Added some missing use-after-dispose guards to `DataConnection` and `DataContext` classes, which could result in `ObjectDisposedException`'s in some scenarios that worked before [1877](https://github.com/linq2db/linq2db/issues/1877)
 
 Also check linked server breaking changes section below. 
 
