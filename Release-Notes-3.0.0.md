@@ -33,6 +33,10 @@ This release brings-in big refactoring of associations, which fixes a lot of kno
 - ([`ArgumentException` exception accessing `IQueryable` from association expression](https://github.com/linq2db/linq2db/issue/1711))
 - ([unknown columns referenced from select statement on complex queries with associations](https://github.com/linq2db/linq2db/issue/2199))
 
+##### Insert/Update Column Filters
+
+[#2185](https://github.com/linq2db/linq2db/issue/2185) adds new overloads to `IDataContext`'s `Insert*(...)` and `Update*(...)` extensions that accept additional parameter: column filter delegate to exclude column from update or insert operation.
+
 ##### Association parameters
 Feature [#2238](https://github.com/linq2db/linq2db/issue/2238) adds support for extra parameters to associations, defined using methods.
 
@@ -130,6 +134,7 @@ To migrate existing calls from removed signatures, move old `TEntity entity` par
 - return SQL from DML query `ToString()` calls ([#2207](https://github.com/linq2db/linq2db/issue/2207))
 - fixed parameters handling in nested queries ([#2174](https://github.com/linq2db/linq2db/issue/2174))
 - fixed duplicate CTEs generation in some cases ([#2201](https://github.com/linq2db/linq2db/issue/2201))
+- fixed issue with `InsertOrReplace` API to not pass values for update-only columns for providers, that support single-command upserts ([#2243](https://github.com/linq2db/linq2db/issue/2243))
 
 ## Preview 2 Changes
 
