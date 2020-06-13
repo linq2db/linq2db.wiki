@@ -1,5 +1,3 @@
-Also check corresponding [milestone](https://github.com/linq2db/linq2db/milestone/11) and [roadmap](https://github.com/linq2db/linq2db/issues/1764).
-
 - [Changes in RC.1](#rc1-changes)
 - [Changes in RC.0](#rc0-changes)
 - [Changes in Preview 2](#preview-2-changes)
