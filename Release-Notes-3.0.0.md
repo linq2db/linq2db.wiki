@@ -1,6 +1,3 @@
-NOTE: This document will be updated with more details after each new new feature/fix added to v3.
-
-
 Also check corresponding [milestone](https://github.com/linq2db/linq2db/milestone/11) and [roadmap](https://github.com/linq2db/linq2db/issues/1764).
 
 - [Changes in RC.1](#rc1-changes)
