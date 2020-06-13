@@ -9,6 +9,26 @@ Also check corresponding [milestone](https://github.com/linq2db/linq2db/mileston
 
 ---
 
+## RC.1 Changes
+
+Bugfix release to address issues, discovered in RC0.
+
+#### Bugfixes
+
+- fixed `ArgumentException` error in eager load functionality ([#2249](https://github.com/linq2db/linq2db/issues/2249))
+- fixed `Value does not fall within the expected range` error in eager load functionality ([#2251](https://github.com/linq2db/linq2db/issues/2251))
+- fixed incorrect SQL generated for some queries with `Distinct()` call ([#2252](https://github.com/linq2db/linq2db/issues/2252))
+- fixed parameter name collision in Window Functions that could cause incorrect parameter value used for function ([#2258](https://github.com/linq2db/linq2db/issues/2258))
+
+#### Improvements
+
+- detect and remove constant columns in ORDER BY clause to avoid SQL errors ([#2255](https://github.com/linq2db/linq2db/issues/2255))
+- add `bool IsPure` property to `Sql.ExpressionAttribute`, `Sql.ExtensionAttribute`, `SqlExpression`, `SqlFunction` attributes and classes to mark [pure](https://en.wikipedia.org/wiki/Pure_function) functions and expressions. This information could be used by linq2db to generate better SQL ([#2255](https://github.com/linq2db/linq2db/issues/2255))
+- to simplify v3 migration, we added new extension method `IQueryable<IGrouping<TKey, TElement>> DisableGuard<TKey, TElement>(this IQueryable<IGrouping<TKey, TElement>> grouping)` to allow unguarded `group by` for specific groupping statement when guarding enabled globally using `Configuration.Linq.GuardGrouping = true` ([#2257](https://github.com/linq2db/linq2db/issues/2257))
+- to simplity v3 migration added new extension `LoadWithAsTable` wich is same as `LoadWith`, but returns `ITable<T>` (as v2 eager load API) instead of `IQueryable<T>` ([#2248](https://github.com/linq2db/linq2db/issues/2248))
+
+---
+
 ## RC.0 Changes
 
 #### Important Changes
