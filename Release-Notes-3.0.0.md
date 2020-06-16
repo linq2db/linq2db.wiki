@@ -89,14 +89,17 @@ Value converter type implementation for use with `ValueConverterAttribute`
 //     LambdaExpression FromProviderExpression { get; }
 //     LambdaExpression ToProviderExpression   { get; }
 // }
-// you can implement it yourself or derive your coverter from LinqToDB.Common.ValueConverter<From, To> class
+// you can implement it yourself or derive your coverter
+// from LinqToDB.Common.ValueConverter<From, To> class
 
 class EnumValueConverter: ValueConverter<EnumValue, string?>
 {
     public EnumValueConverter()
         : base(
             v => v == EnumValue.Null ? null : v.ToString(),
-            p => p == null ? EnumValue.Null : (EnumValue)Enum.Parse(typeof(EnumValue), p),
+            p => p == null
+                ? EnumValue.Null
+                : (EnumValue)Enum.Parse(typeof(EnumValue), p),
             true)
     {
     }
