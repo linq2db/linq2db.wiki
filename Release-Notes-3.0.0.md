@@ -67,13 +67,17 @@ builder
     .Entity<Table>()
         .Property(e => e.JsonValue1)
             // specify conversion logic using expressions (prefferable)
-            .HasConversion(v => JsonConvert.SerializeObject(v), p => JsonConvert.DeserializeObject<JToken>(p))
+            .HasConversion(
+                v => JsonConvert.SerializeObject(v),
+                p => JsonConvert.DeserializeObject<JToken>(p))
         .Property(e => e.JsonValue1)
             // specify conversion logic using delegates
             // least prefferable and should be used only if you have conversion helpers
             // you want to share between mappings or your conversion logic contains
             // language constructs, not allowed in C# expressions
-            .HasConversionFunc(v => JsonConvert.SerializeObject(v), p => JsonConvert.DeserializeObject<JToken>(p)).
+            .HasConversionFunc(
+                v => JsonConvert.SerializeObject(v),
+                p => JsonConvert.DeserializeObject<JToken>(p)).
 ```
 
 Value converter type implementation for use with `ValueConverterAttribute`
