@@ -9,6 +9,15 @@
 
 Bugfix release to address issues, discovered in RC0.
 
+#### Breaking changes
+
+##### MySql database objects escaping
+
+With this release we fix escaping logic for database objects (e.g. table, schema, column, database, alias) and remove couple of quirks in escaping logic (could be a breaking change, but we don't expect it to be used by anyone as it wasn't documented):
+- [fix] backticks in db object name are now correctly escaped
+- [breaking][removal] previously we didn't escaped identifiers, if they were starting from backtick.  If you used this functionality to specify escaped identifiers, just remove escaping from your mappings
+- [breaking][removal] previously if identifier (only database, schema or table) contained dots, we were splitting identifier into parts, escape them and join back. E.g. `schema.table` identifier were converted to ``` `schema`.`table` ```. If you used this type of mapping, just move table name components to corresponging mapping properties (`Database`, `Schema`, `Table`)
+
 #### Bugfixes
 
 - fixed `ArgumentException` error in eager load functionality ([#2249](https://github.com/linq2db/linq2db/issues/2249))
@@ -22,6 +31,13 @@ Bugfix release to address issues, discovered in RC0.
 - add `bool IsPure` property to `Sql.ExpressionAttribute`, `Sql.ExtensionAttribute`, `SqlExpression`, `SqlFunction` attributes and classes to mark [pure](https://en.wikipedia.org/wiki/Pure_function) functions and expressions. This information could be used by linq2db to generate better SQL ([#2255](https://github.com/linq2db/linq2db/issues/2255))
 - to simplify v3 migration, we added new extension method `IQueryable<IGrouping<TKey, TElement>> DisableGuard<TKey, TElement>(this IQueryable<IGrouping<TKey, TElement>> grouping)` to allow unguarded `group by` for specific groupping statement when guarding enabled globally using `Configuration.Linq.GuardGrouping = true` ([#2257](https://github.com/linq2db/linq2db/issues/2257))
 - to simplity v3 migration added new extension `LoadWithAsTable` wich is same as `LoadWith`, but returns `ITable<T>` (as v2 eager load API) instead of `IQueryable<T>` ([#2248](https://github.com/linq2db/linq2db/issues/2248))
+
+#### MySqlConnector BulkCopy
+This [feature](https://github.com/linq2db/linq2db/issues/2113) adds support for `BulkCopy` functionality, provided by `MySqlConnector` provider. It's enabled if provider version is v0.67.0 or greater.
+
+To use it you should enable `LocalInFile` functionality both on [server](https://stackoverflow.com/questions/10762239) and in [client](https://mysqlconnector.net/api/mysqlconnector/mysqlbulkcopytype) and specify `BulkCopyType.ProviderSpecific` copy type when call `BulkCopy API`.
+
+Also take into account that provider-specific bulk copy operation will fail if target table contains fields of `YEAR` type.
 
 ---
 
