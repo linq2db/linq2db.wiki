@@ -7,7 +7,7 @@
 
 ## RC.1 Changes
 
-Bugfix release to address issues, discovered in RC0.
+Bugfix release to address issues, discovered in RC0 + couple of new features.
 
 #### Breaking changes
 
@@ -38,6 +38,67 @@ This [feature](https://github.com/linq2db/linq2db/issues/2113) adds support for 
 To use it you should enable `LocalInFile` functionality both on [server](https://stackoverflow.com/questions/10762239) and in [client](https://mysqlconnector.net/api/mysqlconnector/mysqlbulkcopytype) and specify `BulkCopyType.ProviderSpecific` copy type when call `BulkCopy API`.
 
 Also take into account that provider-specific bulk copy operation will fail if target table contains fields of `YEAR` type.
+
+#### Value Converters [#2273](https://github.com/linq2db/linq2db/issues/2273)
+
+This feature adds another way to specify conversion between column type, used in mapping and database type. Existed before configuration using `MappingSchema` allowed you to specify conversions for specific types using only type information using properties of [DbDataType](https://linq2db.github.io/api/LinqToDB.Common.DbDataType.html). New feature allows you to specify conversions for specific columns.
+
+Value converter contains two conversion expressions (C#->Db, Db->C#) and `HandlesNulls` boolean flag to tell linq2db if it should process `NULL` values from database or pass them to converter for processing (e.g. if you want to map database `NULL` value to some not-null value).
+
+To configure value converter for column you can use attributes or fluent mapping:
+```cs
+[Table]
+class Table
+{
+    [Column]
+    // using attribute you can provide type that implements value converter
+    [ValueConverter(ConverterType = typeof(EnumValueConverter))]
+    public EnumValue EnumColumn { get; set; }
+
+    [Column]
+    public JToken JsonValue1 {get; set; }
+
+    [Column]
+    public JToken JsonValue2 {get; set; }
+}
+
+// or using fluent mapping you can provide conversion methods or expressions for column
+builder
+    .Entity<Table>()
+        .Property(e => e.JsonValue1)
+            // specify conversion logic using expressions (prefferable)
+            .HasConversion(v => JsonConvert.SerializeObject(v), p => JsonConvert.DeserializeObject<JToken>(p))
+        .Property(e => e.JsonValue1)
+            // specify conversion logic using delegates
+            // least prefferable and should be used only if you have conversion helpers
+            // you want to share between mappings or your conversion logic contains
+            // language constructs, not allowed in C# expressions
+            .HasConversionFunc(v => JsonConvert.SerializeObject(v), p => JsonConvert.DeserializeObject<JToken>(p)).
+```
+
+Value converter type implementation for use with `ValueConverterAttribute`
+```cs
+// value converter type should implement LinqToDB.Common.IValueConverter interface
+// public interface IValueConverter
+// {
+//     bool HandlesNulls                       { get; }
+//     LambdaExpression FromProviderExpression { get; }
+//     LambdaExpression ToProviderExpression   { get; }
+// }
+// you can implement it yourself or derive your coverter from LinqToDB.Common.ValueConverter<From, To> class
+
+class EnumValueConverter: ValueConverter<EnumValue, string?>
+{
+    public EnumValueConverter()
+        : base(
+            v => v == EnumValue.Null ? null : v.ToString(),
+            p => p == null ? EnumValue.Null : (EnumValue)Enum.Parse(typeof(EnumValue), p),
+            true)
+    {
+    }
+}
+
+```
 
 ---
 
