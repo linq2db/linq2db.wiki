@@ -77,7 +77,7 @@ builder
             // language constructs, not allowed in C# expressions
             .HasConversionFunc(
                 v => JsonConvert.SerializeObject(v),
-                p => JsonConvert.DeserializeObject<JToken>(p)).
+                p => JsonConvert.DeserializeObject<JToken>(p));
 ```
 
 Value converter type implementation for use with `ValueConverterAttribute`
