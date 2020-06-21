@@ -9,6 +9,7 @@
 ## Final Release Changes
 
 - fixed SQL Server connection initialization in T4 templates ([#2286](https://github.com/linq2db/linq2db/issues/2286))
+- opened some internal APIs for provider developers ([#2290](https://github.com/linq2db/linq2db/issues/2290))
 
 ---
 
