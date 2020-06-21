@@ -10,6 +10,7 @@
 
 - fixed SQL Server connection initialization in T4 templates ([#2286](https://github.com/linq2db/linq2db/issues/2286))
 - opened some internal APIs for provider developers ([#2290](https://github.com/linq2db/linq2db/issues/2290))
+- added support for arrays and collections in select expression ([#2289](https://github.com/linq2db/linq2db/issues/2289))
 
 ---
 
