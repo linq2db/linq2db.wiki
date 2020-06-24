@@ -12,6 +12,7 @@
 - opened some internal APIs for provider developers ([#2290](https://github.com/linq2db/linq2db/issues/2290))
 - added support for arrays and collections in select expression ([#2289](https://github.com/linq2db/linq2db/issues/2289))
 - [SQL Server] added `OUTPUT` clause support for `DELETE` operations (`DeleteWithOutput(...)`, `DeleteWithOutputInto(...)` + async versions) ([#2284](https://github.com/linq2db/linq2db/issues/2284)). Thanks to [@viceroypenguin](https://github.com/viceroypenguin) for implementing it
+- [SQL Server] improve `TOP` queries generation for SQL Server 2017 and cleanup `TOP` implementation for other dialects. ([#2282](https://github.com/linq2db/linq2db/issues/2282)). Thanks to [@Shane32](https://github.com/Shane32) for implementing it
 
 ---
 
