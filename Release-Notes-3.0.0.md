@@ -14,6 +14,125 @@
 - [SQL Server] added `OUTPUT` clause support for `DELETE` operations (`DeleteWithOutput(...)`, `DeleteWithOutputInto(...)` + async versions) ([#2284](https://github.com/linq2db/linq2db/issues/2284)). Thanks to [@viceroypenguin](https://github.com/viceroypenguin) for implementing it
 - [SQL Server] improve `TOP` queries generation for SQL Server 2017 and cleanup `TOP` implementation for other dialects. ([#2282](https://github.com/linq2db/linq2db/issues/2282)). Thanks to [@Shane32](https://github.com/Shane32) for implementing it
 - [SQL Server] fixed some issues with SQL Server 2000 support (anybody still use it?): schema API, `ConcatStrings` implementation. ([#2293](https://github.com/linq2db/linq2db/issues/2293)). Thanks to [@Shane32](https://github.com/Shane32) for implementing it
+- improved generation of boolean predicates. Always use `=` instead of `<>` to improve execution plans for indexed columns ([#2288](https://github.com/linq2db/linq2db/issues/2288))
+
+##### PostgreSQL
+
+Added several exension methods for postgresql functions (schema- and array-related) :
+```cs
+// Sql.ISqlExtension/IPostgreSQLExtensions is Sql.Ext.PostgreSQL extension point
+//
+// ARRAY_AGG
+ArrayAggregate<T>(this Sql.ISqlExtension? ext, T expr);
+ArrayAggregate<T>(this Sql.ISqlExtension? ext, T expr, Sql.AggregateModifier modifier);
+ArrayAggregate<TEntity, TV>(this IEnumerable<TEntity> source, Func<TEntity, TV> expr, Sql.AggregateModifier modifier);
+ArrayAggregate<TEntity, TV>(this IQueryable<TEntity> source, Expression<Func<TEntity, TV>> expr);
+ArrayAggregate<TEntity, TV>(this IQueryable<TEntity> source, Expression<Func<TEntity, TV>> expr, Sql.AggregateModifier modifier);
+
+// UNNEST
+Unnest<T>(this IDataContext dc, T[] array);
+UnnestWithOrdinality<T>(this IDataContext dc, T[] array);
+
+// various array operators: || (concat), <, <=, >, @> (contained), && (overlap)
+ConcatArrays<T>(this IPostgreSQLExtensions? ext, params T[][] arrays);
+ConcatArrays<T>(this IPostgreSQLExtensions? ext, T[] array1, T[][] array2);
+ConcatArrays<T>(this IPostgreSQLExtensions? ext, T[][] array1, T[] array2);
+LessThan<T>(this IPostgreSQLExtensions? ext, T[] array1, T[] array2);
+LessThanOrEqual<T>(this IPostgreSQLExtensions? ext, T[] array1, T[] array2);
+GreaterThan<T>(this IPostgreSQLExtensions? ext, T[] array1, T[] array2);
+GreaterThanOrEqual<T>(this IPostgreSQLExtensions? ext, T[] array1, T[] array2);
+Contains<T>(this IPostgreSQLExtensions? ext, T[] array1, T[] array2);
+ContainedBy<T>(this IPostgreSQLExtensions? ext, T[] array1, T[] array2);
+Overlaps<T>(this IPostgreSQLExtensions? ext, T[] array1, T[] array2);
+
+// ARRAY_CAT
+ArrayCat<T>(this IPostgreSQLExtensions? ext, T[] array1, T[] array2);
+
+// ARRAY_NDIMS
+ArrayNDims<T>(this IPostgreSQLExtensions? ext, T[] array);
+
+// ARRAY_DIMS
+ArrayDims<T>(this IPostgreSQLExtensions? ext, T[] array);
+
+// ARRAY_LENGTH
+ArrayLength<T>(this IPostgreSQLExtensions? ext, T[] array, int dimension);
+
+// ARRAY_LOWER
+ArrayLower<T>(this IPostgreSQLExtensions? ext, T[] array, int dimension);
+
+// ARRAY_POSITION
+ArrayPosition<T>(this IPostgreSQLExtensions? ext, T[] array, T element);
+ArrayPosition<T>(this IPostgreSQLExtensions? ext, T[] array, T element, int start);
+
+// ARRAY_POSITIONS
+ArrayPositions<T>(this IPostgreSQLExtensions? ext, T[] array, T element);
+
+// ARRAY_PREPEND
+ArrayPrepend<T>(this IPostgreSQLExtensions? ext, T element, T[] array);
+
+// ARRAY_REMOVE
+ArrayRemove<T>(this IPostgreSQLExtensions? ext, T[] array, T element);
+
+// ARRAY_REPLACE
+ArrayReplace<T>(this IPostgreSQLExtensions? ext, T[] array, T oldElement, T newElement);
+
+// ARRAY_UPPER
+ArrayUpper<T>(this IPostgreSQLExtensions? ext, T[] array, int dimension);
+
+// CARDINALITY
+Cardinality<T>(this IPostgreSQLExtensions? ext, T[] array);
+
+// ARRAY_TO_STRING
+ArrayToString<T>(this IPostgreSQLExtensions? ext, T[] array, string delimiter);
+ArrayToString<T>(this IPostgreSQLExtensions? ext, T[] array, string delimiter, string nullString);
+
+// STRING_TO_ARRAY
+StringToArray(this IPostgreSQLExtensions? ext, string str, string delimiter);
+StringToArray(this IPostgreSQLExtensions? ext, string str, string delimiter, string nullString);
+
+// ARRAY_APPEND
+ArrayAppend<T>(this IPostgreSQLExtensions? ext, T[] array, T element)
+ArrayAppend(this IPostgreSQLExtensions? ext, string[] array, string element)
+ArrayAppend(this IPostgreSQLExtensions? ext, int[] array, int element)
+ArrayAppend(this IPostgreSQLExtensions? ext, long[] array, long element)
+ArrayAppend(this IPostgreSQLExtensions? ext, short[] array, short element)
+ArrayAppend(this IPostgreSQLExtensions? ext, double[] array, double element)
+ArrayAppend(this IPostgreSQLExtensions? ext, decimal[] array, decimal element)
+
+// GENERATE_SERIES
+GenerateSeries(this IDataContext dc, int start, int stop);
+GenerateSeries(this IDataContext dc, int start, int stop, int step);
+GenerateSeries(this IDataContext dc, DateTime start, DateTime stop, TimeSpan step);
+
+// GENERATE_SUBSCRIPTS
+GenerateSubscripts<T>(this IDataContext dc, T[] array, int dimension);
+GenerateSubscripts<T>(this IDataContext dc, T[] array, int dimension, bool reverse);
+
+// VERSION
+Version(this IPostgreSQLExtensions? ext, IDataContext dc);
+
+// CURRENT_CATALOG
+CurrentCatalog(this IPostgreSQLExtensions? ext, IDataContext dc);
+
+// CURRENT_DATABASE
+CurrentDatabase(this IPostgreSQLExtensions? ext, IDataContext dc);
+
+// CURRENT_ROLE
+CurrentRole(this IPostgreSQLExtensions? ext, IDataContext dc);
+
+// CURRENT_SCHEMA
+CurrentSchema(this IPostgreSQLExtensions? ext, IDataContext dc);
+
+// CURRENT_SCHEMAS
+CurrentSchemas(this IPostgreSQLExtensions? ext, IDataContext dc);
+CurrentSchemas(this IPostgreSQLExtensions? ext, IDataContext dc, bool includeImplicit);
+
+// CURRENT_USER
+CurrentUser(this IPostgreSQLExtensions? ext, IDataContext dc);
+
+// SESSION_USER
+SessionUser(this IPostgreSQLExtensions? ext, IDataContext dc);
+```
 
 ---
 
