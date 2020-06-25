@@ -25,9 +25,15 @@ Added several exension methods for postgresql functions (schema- and array-relat
 // ARRAY_AGG
 ArrayAggregate<T>(this Sql.ISqlExtension? ext, T expr);
 ArrayAggregate<T>(this Sql.ISqlExtension? ext, T expr, Sql.AggregateModifier modifier);
-ArrayAggregate<TEntity, TV>(this IEnumerable<TEntity> source, Func<TEntity, TV> expr, Sql.AggregateModifier modifier);
+ArrayAggregate<TEntity, TV>(
+    this IEnumerable<TEntity> source,
+    Func<TEntity, TV> expr,
+    Sql.AggregateModifier modifier);
 ArrayAggregate<TEntity, TV>(this IQueryable<TEntity> source, Expression<Func<TEntity, TV>> expr);
-ArrayAggregate<TEntity, TV>(this IQueryable<TEntity> source, Expression<Func<TEntity, TV>> expr, Sql.AggregateModifier modifier);
+ArrayAggregate<TEntity, TV>(
+    this IQueryable<TEntity> source,
+    Expression<Func<TEntity, TV>> expr,
+    Sql.AggregateModifier modifier);
 
 // UNNEST
 Unnest<T>(this IDataContext dc, T[] array);
