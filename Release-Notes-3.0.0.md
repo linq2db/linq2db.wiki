@@ -15,6 +15,9 @@
 - [SQL Server] improve `TOP` queries generation for SQL Server 2017 and cleanup `TOP` implementation for other dialects. ([#2282](https://github.com/linq2db/linq2db/issues/2282)). Thanks to [@Shane32](https://github.com/Shane32) for implementing it
 - [SQL Server] fixed some issues with SQL Server 2000 support (anybody still use it?): schema API, `ConcatStrings` implementation. ([#2293](https://github.com/linq2db/linq2db/issues/2293)). Thanks to [@Shane32](https://github.com/Shane32) for implementing it
 - improved generation of boolean predicates. Always use `=` instead of `<>` to improve execution plans for indexed columns ([#2288](https://github.com/linq2db/linq2db/issues/2288))
+- added `FromSqlScalar` API, which is similar to `FromSql`, but works only with scalar queries
+- fixed known cases when linq2db could generate top-level SELECT * queries ([#2300](https://github.com/linq2db/linq2db/issues/2300))
+- fixed query parsing exception (regression in rc1) ([#2296](https://github.com/linq2db/linq2db/issues/2296))
 
 ##### PostgreSQL
 
