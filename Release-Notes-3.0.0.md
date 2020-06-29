@@ -18,7 +18,9 @@
 
 ##### PostgreSQL
 
-Added several exension methods for postgresql functions (schema- and array-related) :
+- improved support for array types by linq2db and schema API/T4 templates ([#2294](https://github.com/linq2db/linq2db/issues/2294)).
+- default `TimeSpan` mapping changed from `time` to `interval` PostgreSQL type
+- added several exension methods for postgresql functions (schema- and array-related) :
 ```cs
 // Sql.ISqlExtension/IPostgreSQLExtensions is Sql.Ext.PostgreSQL extension point
 //
@@ -97,13 +99,7 @@ StringToArray(this IPostgreSQLExtensions? ext, string str, string delimiter);
 StringToArray(this IPostgreSQLExtensions? ext, string str, string delimiter, string nullString);
 
 // ARRAY_APPEND
-ArrayAppend<T>(this IPostgreSQLExtensions? ext, T[] array, T element)
-ArrayAppend(this IPostgreSQLExtensions? ext, string[] array, string element)
-ArrayAppend(this IPostgreSQLExtensions? ext, int[] array, int element)
-ArrayAppend(this IPostgreSQLExtensions? ext, long[] array, long element)
-ArrayAppend(this IPostgreSQLExtensions? ext, short[] array, short element)
-ArrayAppend(this IPostgreSQLExtensions? ext, double[] array, double element)
-ArrayAppend(this IPostgreSQLExtensions? ext, decimal[] array, decimal element)
+ArrayAppend<T>(this IPostgreSQLExtensions? ext, T[] array, [T element);
 
 // GENERATE_SERIES
 GenerateSeries(this IDataContext dc, int start, int stop);
