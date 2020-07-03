@@ -45,8 +45,8 @@ Thanks to [@Shane32](https://github.com/Shane32) for implementing it.
 
 - improved support for array types by linq2db and schema API/T4 templates ([#2294](https://github.com/linq2db/linq2db/issues/2294)).
 - default `TimeSpan` mapping changed from `time` to `interval` PostgreSQL type
-- added several exension methods for postgresql functions (schema- and array-related) :
 - [T4][Schema] disabled read of metadata for default PostgreSQL objects from `information_schema` and `pg_catalog` schemas
+- added several exension methods for postgresql functions (schema- and array-related) :
 
 ```cs
 // Sql.ISqlExtension/IPostgreSQLExtensions is Sql.Ext.PostgreSQL extension point
