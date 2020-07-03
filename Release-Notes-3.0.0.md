@@ -39,12 +39,15 @@ Thanks to [@Shane32](https://github.com/Shane32) for implementing it.
 - fixed query parsing exception (regression in rc1) ([#2296](https://github.com/linq2db/linq2db/issues/2296))
 - fixed support for static projection methods in `LoadWith` queries ([#2309](https://github.com/linq2db/linq2db/issues/2309))
 - improved nullable reference types annotations and fixed found incorrect annotations generation in T4 ([#2311](https://github.com/linq2db/linq2db/issues/2311))
+- [T4][Schema] added new option `string GetSchemaOptions.DefaultSchema` to explicitly specify which schema should be treated as default instead of one, used by current database connection. Will help with issues like [#2133](https://github.com/linq2db/linq2db/issues/2133)
 
 ##### PostgreSQL
 
 - improved support for array types by linq2db and schema API/T4 templates ([#2294](https://github.com/linq2db/linq2db/issues/2294)).
 - default `TimeSpan` mapping changed from `time` to `interval` PostgreSQL type
 - added several exension methods for postgresql functions (schema- and array-related) :
+- [T4][Schema] disabled read of metadata for default PostgreSQL objects from `information_schema` and `pg_catalog` schemas
+
 ```cs
 // Sql.ISqlExtension/IPostgreSQLExtensions is Sql.Ext.PostgreSQL extension point
 //
