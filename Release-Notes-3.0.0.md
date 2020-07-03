@@ -13,6 +13,20 @@
 
 ## RC.2 Changes
 
+##### New TFMs
+
+We added new target frameworks (`netstandard2.1` and `netcoreapp3.1`) to support new functionality, added there.
+
+For now following changes are implemented:
+- we updated our local definition of `LinqToDB.Async.IAsyncEnumerable` to match `netstandard2.1` definition and limited it to `net45`/`net46` targets. For `netstandard2.0`/`netcoreapp2.1` targets we switched to use `Microsoft.Bcl.AsyncInterfaces` nuget
+- added `IAsyncDisposable` interface definition in same way as it is done for `IAsyncEnumerable`
+- updated result type of `BeginTransactionAsync` method in `IAsyncDbConnection` interface to return `ValueTask` for all targets except `net45`/`net46`
+- added `IAsyncEnumerable<TSource> AsAsyncEnumerable<TSource>(this IQueryable<TSource> source)` extension method to convert query to `IAsyncEnumerable<T>`
+
+Thanks to [@Shane32](https://github.com/Shane32) for implementing it.
+
+##### Bugfixes and small improvements
+
 - fixed SQL Server connection initialization in T4 templates ([#2286](https://github.com/linq2db/linq2db/issues/2286))
 - opened some internal APIs for provider developers ([#2290](https://github.com/linq2db/linq2db/issues/2290))
 - added support for arrays and collections in select expression ([#2289](https://github.com/linq2db/linq2db/issues/2289))
@@ -24,6 +38,7 @@
 - fixed known cases when linq2db could generate top-level SELECT * queries ([#2300](https://github.com/linq2db/linq2db/issues/2300))
 - fixed query parsing exception (regression in rc1) ([#2296](https://github.com/linq2db/linq2db/issues/2296))
 - fixed support for static projection methods in `LoadWith` queries ([#2309](https://github.com/linq2db/linq2db/issues/2309))
+- improved nullable reference types annotations and fixed found incorrect annotations generation in T4 ([#2311](https://github.com/linq2db/linq2db/issues/2311))
 
 ##### PostgreSQL
 
