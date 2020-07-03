@@ -23,6 +23,7 @@
 - added `FromSqlScalar` API, which is similar to `FromSql`, but works only with scalar queries
 - fixed known cases when linq2db could generate top-level SELECT * queries ([#2300](https://github.com/linq2db/linq2db/issues/2300))
 - fixed query parsing exception (regression in rc1) ([#2296](https://github.com/linq2db/linq2db/issues/2296))
+- fixed support for static projection methods in `LoadWith` queries ([#2309](https://github.com/linq2db/linq2db/issues/2309))
 
 ##### PostgreSQL
 
