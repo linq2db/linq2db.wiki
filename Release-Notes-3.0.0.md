@@ -41,6 +41,7 @@ Thanks to [@Shane32](https://github.com/Shane32) for implementing it.
 - improved nullable reference types annotations and fixed found incorrect annotations generation in T4 ([#2311](https://github.com/linq2db/linq2db/issues/2311))
 - [T4][Schema] added new option `string GetSchemaOptions.DefaultSchema` to explicitly specify which schema should be treated as default instead of one, used by current database connection. Will help with issues like [#2133](https://github.com/linq2db/linq2db/issues/2133)
 - [T4][Schema] improved reverse engineering of mysql types ([#2313](https://github.com/linq2db/linq2db/issues/2313))
+- take into account `InlineParameters` and `Configuration.Linq.GuardGrouping` settings when caching queries ([#2306](https://github.com/linq2db/linq2db/issues/2306))
 
 ##### PostgreSQL
 
