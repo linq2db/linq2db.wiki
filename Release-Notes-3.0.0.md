@@ -9,6 +9,8 @@
 
 ## Final Release Changes
 
+- [T4][Schema] improved reverse engineering of mysql types also for stored procedures (parameters and result table) ([#2313](https://github.com/linq2db/linq2db/issues/2313))
+
 ---
 
 ## RC.2 Changes
