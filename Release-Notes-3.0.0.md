@@ -13,6 +13,8 @@
 - fixed incorrect paging values, when more than one `Take`/`Skip` call applied to (sub)query ([#2325](https://github.com/linq2db/linq2db/issues/2325))
 - fixed RC2 SQL generation regression for `EXISTS` subqueries being wrapped in unnecessary `IIF`/`CASE` ([#2329](https://github.com/linq2db/linq2db/issues/2329))
 - `ILoadWithQueryable.ToString()` now returns SQL for main query (no SQL for additional queries, that could be added by `LoadWith` calls) ([#2336](https://github.com/linq2db/linq2db/issues/2336))
+- fixed exception when selecting related records using whole record projection ([#2307](https://github.com/linq2db/linq2db/issues/2307))
+- fixed RC2 regression with OUTER APPLY queries  ([#2338](https://github.com/linq2db/linq2db/issues/2338))
 
 ---
 
