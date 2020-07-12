@@ -1,12 +1,12 @@
 # Roadmap
 
-[Release 3.0 roadmap](https://github.com/linq2db/linq2db/issues/1764)
-
+[Release 3.1 roadmap](https://github.com/linq2db/linq2db/milestone/46)
+[Release 3.X roadmap](https://github.com/linq2db/linq2db/milestone/15)
 
 # Release Notes
 
-- [Release 3.0.0](https://github.com/linq2db/linq2db/wiki/Release-Notes-3.0.0) (Unreleased)
-- [Release 2.9.8](#release-298) (Unreleased)
+- [Release 3.0.0](https://github.com/linq2db/linq2db/wiki/Release-Notes-3.0.0)
+- [Release 2.9.8](#release-298)
 - [Release 2.9.7](#release-297)
 - [Release 2.9.6](#release-296)
 - [Release 2.9.5](#release-295)
@@ -56,15 +56,13 @@ For unreleased versions you can try implemented changes and fixes using MyGet fe
 
 ***
 
-### Release 3.0.0 Preview1
+### Release 3.0.0
 
 [Release Notes](https://github.com/linq2db/linq2db/wiki/Release-Notes-3.0.0)
 
 ***
 
 ### Release 2.9.8
-
-This is the last v2 version we plan to release before final release of 3.0 (if no critical issues arise).
 
 - react to ADO.NET API [change](https://github.com/dotnet/runtime/issues/509) affecting procedure schema read for MySqlConnector 0.62.0+
 - [T4, Oracle] fixed `NullReferenceException` when loading schema with procedures ([#2132](https://github.com/linq2db/linq2db/issues/2132))
