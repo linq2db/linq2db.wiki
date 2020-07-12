@@ -49,11 +49,6 @@
 - [Release 1.0.7.4](#release-1074)
 - [Release 1.0.7.3](#release-1073)
 
-For unreleased versions you can try implemented changes and fixes using MyGet feed, which contains latest development version.
-
-[![MyGet](https://img.shields.io/myget/linq2db/vpre/linq2db.svg)](https://www.myget.org/gallery/linq2db)
-
-
 ***
 
 ### Release 3.0.0
