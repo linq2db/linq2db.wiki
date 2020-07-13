@@ -5,6 +5,7 @@
 
 # Release Notes
 
+- [Release 3.0.1](#release-301)
 - [Release 3.0.0](https://github.com/linq2db/linq2db/wiki/Release-Notes-3.0.0)
 - [Release 2.9.8](#release-298)
 - [Release 2.9.7](#release-297)
@@ -48,6 +49,12 @@
 - [Release 1.0.7.5](#release-1075)
 - [Release 1.0.7.4](#release-1074)
 - [Release 1.0.7.3](#release-1073)
+
+***
+
+### Release 3.0.1
+
+- use of `RetryPolicy` blocks access to provider-specific functionality for command and connection  ([#2342](https://github.com/linq2db/linq2db/issues/2342))
 
 ***
 
