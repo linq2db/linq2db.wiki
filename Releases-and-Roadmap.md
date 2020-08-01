@@ -54,8 +54,14 @@
 #### Async BulkCopy API
 Feature [#2314](https://github.com/linq2db/linq2db/issues/2314) adds async overloads to BulkCopy API:
 ```cs
-Task<BulkCopyRowsCopied> BulkCopyAsync<T>(ITable<T> table, BulkCopyOptions options, IEnumerable<T> source);
-Task<BulkCopyRowsCopied> BulkCopyAsync<T>(ITable<T> table, BulkCopyOptions options, IAsyncEnumerable<T> source);
+Task<BulkCopyRowsCopied> BulkCopyAsync<T>(
+    ITable<T> table,
+    BulkCopyOptions options,
+    IEnumerable<T> source);
+Task<BulkCopyRowsCopied> BulkCopyAsync<T>(
+    ITable<T> table,
+    BulkCopyOptions options,
+    IAsyncEnumerable<T> source);
 ```
 
 Note that as usual it requires support from underlying provider, as if it doesn't support required async APIs, execution will be done in synchronous mode.
@@ -75,8 +81,16 @@ Several new APIs added:
 
 ```cs
 // new QueryProc overloads to support results of anonymous type
-IEnumerable<T> QueryProc<T>(this DataConnection connection, T template, string sql, params DataParameter[] parameters);
-IEnumerable<T> QueryProc<T>(this DataConnection connection, T template, string sql, object? parameters);
+IEnumerable<T> QueryProc<T>(
+    this DataConnection connection,
+    T template,
+    string sql,
+    params DataParameter[] parameters);
+IEnumerable<T> QueryProc<T>(
+    this DataConnection connection,
+    T template,
+    string sql,
+    object? parameters);
 ```
 
 ***
