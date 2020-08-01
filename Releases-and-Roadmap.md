@@ -53,6 +53,7 @@
 - fixed issue with query caching that could potentially lead to exceptions after query rewrite ([#2367](https://github.com/linq2db/linq2db/issues/2367))
 - fixed support for multiple levels of association nesting for `LoadWithAsTable` API ([#2351](https://github.com/linq2db/linq2db/issues/2351))
 - fixed version 3 regression when `T => T` conversions was not applied to query results ([#2356](https://github.com/linq2db/linq2db/issues/2356))
+- added new option `LinqToDB.Common.Configuration.Data.BulkCopyUseConnectionCommandTimeout = false` to enable use of connection timeout from data connection for provider-specific `BulkCopy` operations ([#418](https://github.com/linq2db/linq2db/issues/418))
 
 #### Async BulkCopy API
 Feature [#2314](https://github.com/linq2db/linq2db/issues/2314) adds async overloads to BulkCopy API:
