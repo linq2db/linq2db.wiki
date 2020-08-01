@@ -53,7 +53,26 @@
 - [mysql][breaking] Minimal supported `MySqlConnector` provider version bumped to 1.0.0 ([#2270](https://github.com/linq2db/linq2db/issues/2270))
 - [sqlserver] `GetSchema` API use `sp_describe_first_result_set` procedure for stored procedure result set schema load with SQL Server 2012+ instead of `CommandBehavior.SchemaOnly`. This will improve support for procedures that were failing to load schema before. Old behavior could be enabled by `GetSchemaOptions.UseSchemaOnly = true` property or globally using `Common.Configuration.SqlServer.UseSchemaOnlyToGetSchema = true` ([#2348](https://github.com/linq2db/linq2db/issues/2348))
 
-#### New API
+#### Async BulkCopy API
+Feature [#2314](https://github.com/linq2db/linq2db/issues/2314) adds async overloads to BulkCopy API:
+```cs
+Task<BulkCopyRowsCopied> BulkCopyAsync<T>(ITable<T> table, BulkCopyOptions options, IEnumerable<T> source);
+Task<BulkCopyRowsCopied> BulkCopyAsync<T>(ITable<T> table, BulkCopyOptions options, IAsyncEnumerable<T> source);
+```
+
+Note that as usual it requires support from underlying provider, as if it doesn't support required async APIs, execution will be done in synchronous mode.
+For native bulk copy following providers provide async API:
+- [MySql] MySqlConnector
+- [PostgreSQL] Npgsql
+- [SAP HANA] SAP HANA .NET Framework native provider
+- [SQL Server] `System.Data.SqlClient` and `Microsoft.Data.SqlClient`
+
+For 3 other types of bulk copy provider should support `ExecuteNonQueryAsync` API on command.
+
+Also bulk copy methods, exposed by `<DB_NAME>Tools` classes were obsoleted, as they doesn't add anything new and just call `BulkCopy` API internally.
+
+#### New APIs
+
 Several new APIs added:
 
 ```cs
