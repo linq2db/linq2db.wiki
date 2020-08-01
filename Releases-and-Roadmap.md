@@ -1,5 +1,3 @@
-# Release Notes
-
 - [Release 3.1.0](#release-310)
 - [Release 3.0.1](#release-301)
 - [Release 3.0.0](https://github.com/linq2db/linq2db/wiki/Release-Notes-3.0.0)
