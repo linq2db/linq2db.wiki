@@ -52,6 +52,7 @@
 - [sqlserver] `GetSchema` API use `sp_describe_first_result_set` procedure for stored procedure result set schema load with SQL Server 2012+ instead of `CommandBehavior.SchemaOnly`. This will improve support for procedures that were failing to load schema before. Old behavior could be enabled by `GetSchemaOptions.UseSchemaOnly = true` property or globally using `Common.Configuration.SqlServer.UseSchemaOnlyToGetSchema = true` ([#2348](https://github.com/linq2db/linq2db/issues/2348))
 - fixed issue with query caching that could potentially lead to exceptions after query rewrite ([#2367](https://github.com/linq2db/linq2db/issues/2367))
 - fixed support for multiple levels of association nesting for `LoadWithAsTable` API ([#2351](https://github.com/linq2db/linq2db/issues/2351))
+- fixed version 3 regression when `T => T` conversions was not applied to query results ([#2356](https://github.com/linq2db/linq2db/issues/2356))
 
 #### Async BulkCopy API
 Feature [#2314](https://github.com/linq2db/linq2db/issues/2314) adds async overloads to BulkCopy API:
