@@ -1,8 +1,3 @@
-# Roadmap
-
-[Release 3.1 roadmap](https://github.com/linq2db/linq2db/milestone/46)  
-[Release 3.x roadmap](https://github.com/linq2db/linq2db/milestone/15)
-
 # Release Notes
 
 - [Release 3.1.0](#release-310)
