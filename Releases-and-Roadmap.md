@@ -5,6 +5,7 @@
 
 # Release Notes
 
+- [Release 3.1.0](#release-310)
 - [Release 3.0.1](#release-301)
 - [Release 3.0.0](https://github.com/linq2db/linq2db/wiki/Release-Notes-3.0.0)
 - [Release 2.9.8](#release-298)
@@ -52,9 +53,25 @@
 
 ***
 
+### Release 3.1.0
+
+- [mysql][breaking] Minimal supported `MySqlConnector` provider version bumped to 1.0.0 ([#2270](https://github.com/linq2db/linq2db/issues/2270))
+- [sqlserver] `GetSchema` API use `sp_describe_first_result_set` procedure for stored procedure result set schema load with SQL Server 2012+ instead of `CommandBehavior.SchemaOnly`. This will improve support for procedures that were failing to load schema before. Old behavior could be enabled by `GetSchemaOptions.UseSchemaOnly = true` property or globally using `Common.Configuration.SqlServer.UseSchemaOnlyToGetSchema = true` ([#2348](https://github.com/linq2db/linq2db/issues/2348))
+
+#### New API
+Several new APIs added:
+
+```cs
+// new QueryProc overloads to support results of anonymous type
+IEnumerable<T> QueryProc<T>(this DataConnection connection, T template, string sql, params DataParameter[] parameters);
+IEnumerable<T> QueryProc<T>(this DataConnection connection, T template, string sql, object? parameters);
+```
+
+***
+
 ### Release 3.0.1
 
-- use of `RetryPolicy` blocks access to provider-specific functionality for command and connection  ([#2342](https://github.com/linq2db/linq2db/issues/2342))
+- use of `RetryPolicy` blocks access to provider-specific functionality for command and connection ([#2342](https://github.com/linq2db/linq2db/issues/2342))
 
 ***
 
