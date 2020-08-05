@@ -54,7 +54,6 @@
 - fixed support for multiple levels of association nesting for `LoadWithAsTable` API ([#2351](https://github.com/linq2db/linq2db/issues/2351))
 - fixed version 3 regression when `T => T` conversions was not applied to query results ([#2356](https://github.com/linq2db/linq2db/issues/2356))
 - added new option `LinqToDB.Common.Configuration.Data.BulkCopyUseConnectionCommandTimeout = false` to enable use of connection timeout from data connection for provider-specific `BulkCopy` operations if it is not set explicitly in `BulkCopyOptions.BulkCopyTimeout` property ([#418](https://github.com/linq2db/linq2db/issues/418))
-- added translation for `DateTimeOffset.Now` (SQL Server, PostgreSQL, Oracle) and `int? Sql.DateDiff(DateParts part, DateTimeOffset? startDate, DateTimeOffset? endDate)` helper (SQL Server, MySql/MariaDB, DB2, SAP HANA, SQLite, PostgreSQL)  ([#2382](https://github.com/linq2db/linq2db/issues/2382))
 
 #### Async BulkCopy API
 Feature [#2314](https://github.com/linq2db/linq2db/issues/2314) adds async overloads to BulkCopy API:
