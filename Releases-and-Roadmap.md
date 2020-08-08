@@ -54,6 +54,7 @@
 - fixed support for multiple levels of association nesting for `LoadWithAsTable` API ([#2351](https://github.com/linq2db/linq2db/issues/2351))
 - fixed version 3 regression when `T => T` conversions was not applied to query results ([#2356](https://github.com/linq2db/linq2db/issues/2356))
 - added new option `LinqToDB.Common.Configuration.Data.BulkCopyUseConnectionCommandTimeout = false` to enable use of connection timeout from data connection for provider-specific `BulkCopy` operations if it is not set explicitly in `BulkCopyOptions.BulkCopyTimeout` property ([#418](https://github.com/linq2db/linq2db/issues/418))
+- fixed `ORDER BY` clause merging to specify ordered columns in proper order and remove duplicate columns ([#2378](https://github.com/linq2db/linq2db/issues/2378))
 
 #### Async BulkCopy API
 Feature [#2314](https://github.com/linq2db/linq2db/issues/2314) adds async overloads to BulkCopy API:
@@ -81,7 +82,7 @@ Also bulk copy methods, exposed by `<DB_NAME>Tools` classes were obsoleted, as t
 
 #### New APIs
 
-Several new APIs added:
+##### New QueryProc overloads
 
 ```cs
 // new QueryProc overloads to support results of anonymous type
@@ -96,6 +97,16 @@ IEnumerable<T> QueryProc<T>(
     string sql,
     object? parameters);
 ```
+
+##### SkipOnEntityFetch column mapping flag
+
+Feature [#2387](https://github.com/linq2db/linq2db/issues/2387) adds new column mapping flag `SkipOnEntityFetch` to ignore column on entity select queries without explicit column column list specified, e.g. `db.Table.ToList()`.
+
+This flag could be useful if you have columns, you want to select only explicitly, e.g. big blob-like columns.
+
+Flag could be set:
+- using `ColumnAttribute.SkipOnEntityFetch` property
+- `SkipOnEntityFetch(bool skipOnEntityFetch = true)` method of fluent mapper
 
 ***
 
