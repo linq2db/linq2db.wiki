@@ -59,6 +59,12 @@
 - fixed support for eager load queries with complex filters ([#2392](https://github.com/linq2db/linq2db/issues/2392), [#2393](https://github.com/linq2db/linq2db/issues/2393))
 - fixed duplicate records load for some eager load queries ([#2392](https://github.com/linq2db/linq2db/issues/2392))
 
+#### Query parameters improvements
+PR [#2347](https://github.com/linq2db/linq2db/issues/2347) fixes several issues related to parameters:
+- improve parameter inlining flag handling to avoid situations, when flag ignored. Fixes [#2346](https://github.com/linq2db/linq2db/issues/2346)
+- add global configuration flag `bool Configuration.Linq.ParameterizeTakeSkip = true` to allow inlining for `Take/Skip` parameters only
+- add `IQueryable<TSource> InlineParameters<TSource>(this IQueryable<TSource> source)` extension to enable parameters inlining for specific query
+
 #### Async BulkCopy API
 Feature [#2314](https://github.com/linq2db/linq2db/issues/2314) adds async overloads to BulkCopy API:
 ```cs
