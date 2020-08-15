@@ -54,7 +54,7 @@
 - fixed support for multiple levels of association nesting for `LoadWithAsTable` API ([#2351](https://github.com/linq2db/linq2db/issues/2351))
 - fixed version 3 regression when `T => T` conversions was not applied to query results ([#2356](https://github.com/linq2db/linq2db/issues/2356))
 - added new option `LinqToDB.Common.Configuration.Data.BulkCopyUseConnectionCommandTimeout = false` to enable use of connection timeout from data connection for provider-specific `BulkCopy` operations if it is not set explicitly in `BulkCopyOptions.BulkCopyTimeout` property ([#418](https://github.com/linq2db/linq2db/issues/418))
-- fixed `ORDER BY` clause merging to specify ordered columns in proper order and remove duplicate columns ([#2378](https://github.com/linq2db/linq2db/issues/2378))
+- fixed `ORDER BY` clause merging to specify ordered columns in proper order and remove duplicate columns ([#2378](https://github.com/linq2db/linq2db/issues/2378), [#2405](https://github.com/linq2db/linq2db/issues/2405))
 - fixed regression with bad optimization of ternary operations, which could lead to exceptions during query execution ([#2398](https://github.com/linq2db/linq2db/issues/2398))
 - fixed support for eager load queries with complex filters ([#2392](https://github.com/linq2db/linq2db/issues/2392), [#2393](https://github.com/linq2db/linq2db/issues/2393))
 - fixed duplicate records load for some eager load queries ([#2392](https://github.com/linq2db/linq2db/issues/2392))
