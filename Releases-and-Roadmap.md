@@ -58,6 +58,7 @@
 - fixed regression with bad optimization of ternary operations, which could lead to exceptions during query execution ([#2398](https://github.com/linq2db/linq2db/issues/2398))
 - fixed support for eager load queries with complex filters ([#2392](https://github.com/linq2db/linq2db/issues/2392), [#2393](https://github.com/linq2db/linq2db/issues/2393))
 - fixed duplicate records load for some eager load queries ([#2392](https://github.com/linq2db/linq2db/issues/2392))
+- [oracle] [@lytico](https://github.com/lytico) added support for materialized views to schema API and fixed `COMMENT` load for tables/columns ([#2404](https://github.com/linq2db/linq2db/issues/2404))
 
 #### Query parameters improvements
 PR [#2347](https://github.com/linq2db/linq2db/issues/2347) fixes several issues related to parameters:
