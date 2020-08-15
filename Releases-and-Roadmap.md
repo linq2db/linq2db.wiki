@@ -66,7 +66,70 @@ PR [#2347](https://github.com/linq2db/linq2db/issues/2347) fixes several issues 
 - add global configuration flag `bool Configuration.Linq.ParameterizeTakeSkip = true` to allow inlining for `Take/Skip` parameters only
 - add `IQueryable<TSource> InlineParameters<TSource>(this IQueryable<TSource> source)` extension to enable parameters inlining for specific query
 
-#### Async BulkCopy API
+#### New APIs
+
+##### Async CreateTempTable API
+Feature [#2408](https://github.com/linq2db/linq2db/issues/2408) adds async overloads to `CreateTempTable` API:
+```cs
+Task<TempTable<T>> CreateTempTableAsync<T>(
+    this IDataContext db,
+    string? tableName    = null,
+    string? databaseName = null,
+    string? schemaName   = null,
+    string? serverName   = null);
+Task<TempTable<T>> CreateTempTableAsync<T>(
+    this IDataContext db,
+    IEnumerable<T> items,
+    BulkCopyOptions? options = null,
+    string? tableName        = null,
+    string? databaseName     = null,
+    string? schemaName       = null,
+    string? serverName       = null);
+Task<TempTable<T>> CreateTempTableAsync<T>(
+    this IDataContext db,
+    string? tableName,
+    IEnumerable<T> items,
+    BulkCopyOptions? options = null,
+    string? databaseName     = null,
+    string? schemaName       = null,
+    string? serverName       = null);
+Task<TempTable<T>> CreateTempTableAsync<T>(
+    this IDataContext db,
+    IQueryable<T> items,
+    string? tableName             = null,
+    string? databaseName          = null,
+    string? schemaName            = null,
+    Func<ITable<T>, Task>? action = null,
+    string? serverName            = null);
+Task<TempTable<T>> CreateTempTableAsync<T>(
+    this IDataContext db,
+    IQueryable<T> items,
+    Action<EntityMappingBuilder<T>> setTable,
+    string? tableName             = null,
+    string? databaseName          = null,
+    string? schemaName            = null,
+    Func<ITable<T>, Task>? action = null,
+    string? serverName            = null);
+Task<TempTable<T>> CreateTempTableAsync<T>(
+    this IDataContext db,
+    string? tableName,
+    IQueryable<T> items,
+    string? databaseName          = null,
+    string? schemaName            = null,
+    Func<ITable<T>, Task>? action = null,
+    string? serverName            = null);
+Task<TempTable<T>> CreateTempTableAsync<T>(
+    this IDataContext db,
+    string? tableName,
+    IQueryable<T> items,
+    Action<EntityMappingBuilder<T>> setTable,
+    string? databaseName          = null,
+    string? schemaName            = null,
+    Func<ITable<T>, Task>? action = null,
+    string? serverName            = null);
+```
+
+##### Async BulkCopy API
 Feature [#2314](https://github.com/linq2db/linq2db/issues/2314) adds async overloads to BulkCopy API:
 ```cs
 Task<BulkCopyRowsCopied> BulkCopyAsync<T>(
@@ -89,8 +152,6 @@ For native bulk copy following providers provide async API:
 For 3 other types of bulk copy provider should support `ExecuteNonQueryAsync` API on command.
 
 Also bulk copy methods, exposed by `<DB_NAME>Tools` classes were obsoleted, as they doesn't add anything new and just call `BulkCopy` API internally.
-
-#### New APIs
 
 ##### New QueryProc overloads
 
