@@ -59,6 +59,8 @@
 - fixed support for eager load queries with complex filters ([#2392](https://github.com/linq2db/linq2db/issues/2392), [#2393](https://github.com/linq2db/linq2db/issues/2393))
 - fixed duplicate records load for some eager load queries ([#2392](https://github.com/linq2db/linq2db/issues/2392))
 - [oracle] [@lytico](https://github.com/lytico) added support for materialized views to schema API and fixed `COMMENT` load for tables/columns ([#2404](https://github.com/linq2db/linq2db/issues/2404))
+- added out/ref parameter values rebind for `ExecuteProc<T>` and `QueryProcMultiple` procedure execution APIs ([#2361](https://github.com/linq2db/linq2db/issues/2361))
+- added missing async versions of `QueryProcAsync` stored procedure APIs ([#1501](https://github.com/linq2db/linq2db/issues/1501))
 
 #### Query parameters improvements
 PR [#2347](https://github.com/linq2db/linq2db/issues/2347) fixes several issues related to parameters:
