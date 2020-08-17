@@ -66,6 +66,16 @@
 - fixed support for interfaces in `Merge API` ([#2388](https://github.com/linq2db/linq2db/issues/2388))
 - improved support for parameters with unsupported characters (e.g. spaces) ([#2403](https://github.com/linq2db/linq2db/issues/2403))
 - fixed caching for client-side merge source ([#2377](https://github.com/linq2db/linq2db/issues/2377))
+- [sybase] fixed incorrect type returned by schema provider for `varbinary` db type
+- fixed `Conditional` property for `NotifyPropertyChanged.tt` template to wrap all generated property code into condition
+- [firebird] `FirebirdIdentifierQuoteMode.Auto` now will quote identifiers with lowercase latin characters too
+- [firebird] added sequence name escaping for `SequenceNameAttribute`
+- [firebird][T4] removed generation of escaped identifiers in mapping attributes as now it handled by sql builder. Could require T4 model regeneration if such identifiers used
+- [access] return `char` .net type for `text(1)` db type from schema provider instead of `string`
+- [sybase] schema provider now supports external transactions for procedure schema load (for both DataAction and native providers)
+- [SAP HANA] fixed overflow exception when query returns `blob`/`clob` columns with ODBC x64 provider
+- [SAP HANA] schema provider loads database objects from current schema only (or schemas, specified in API options)
+- [SAP HANA] schema provider now maps spatial types to `byte[]` instead of `object`
 
 #### Query parameters improvements
 PR [#2347](https://github.com/linq2db/linq2db/issues/2347) fixes several issues related to parameters:
