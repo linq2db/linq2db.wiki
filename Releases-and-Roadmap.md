@@ -76,6 +76,7 @@
 - [SAP HANA] fixed overflow exception when query returns `blob`/`clob` columns with ODBC x64 provider
 - [SAP HANA] schema provider loads database objects from current schema only (or schemas, specified in API options)
 - [SAP HANA] schema provider now maps spatial types to `byte[]` instead of `object`
+- fixed `InvalidCastException` in update query when column and value types doesn't match (but conversion exists) ([#2415](https://github.com/linq2db/linq2db/issues/2415))
 
 #### Query parameters improvements
 PR [#2347](https://github.com/linq2db/linq2db/issues/2347) fixes several issues related to parameters:
