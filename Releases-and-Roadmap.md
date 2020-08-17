@@ -65,6 +65,7 @@
 - fixed regression in enum types mapping ([#2372](https://github.com/linq2db/linq2db/issues/2372))
 - fixed support for interfaces in `Merge API` ([#2388](https://github.com/linq2db/linq2db/issues/2388))
 - improved support for parameters with unsupported characters (e.g. spaces) ([#2403](https://github.com/linq2db/linq2db/issues/2403))
+- fixed caching for client-side merge source ([#2377](https://github.com/linq2db/linq2db/issues/2377))
 
 #### Query parameters improvements
 PR [#2347](https://github.com/linq2db/linq2db/issues/2347) fixes several issues related to parameters:
