@@ -63,6 +63,7 @@
 - added missing async versions of `QueryProc` stored procedure APIs ([#1501](https://github.com/linq2db/linq2db/issues/1501))
 - fixed issue with non-provider-specific `BulkCopy` API using wrong table name if passed target table object and source data use different table names ([#2408](https://github.com/linq2db/linq2db/issues/2408))
 - fixed regression in enum types mapping ([#2372](https://github.com/linq2db/linq2db/issues/2372))
+- fixed support for interfaces in `Merge API` ([#2388](https://github.com/linq2db/linq2db/issues/2388))
 
 #### Query parameters improvements
 PR [#2347](https://github.com/linq2db/linq2db/issues/2347) fixes several issues related to parameters:
