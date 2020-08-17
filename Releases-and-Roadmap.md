@@ -59,7 +59,7 @@
 - fixed support for eager load queries with complex filters ([#2392](https://github.com/linq2db/linq2db/issues/2392), [#2393](https://github.com/linq2db/linq2db/issues/2393))
 - fixed duplicate records load for some eager load queries ([#2392](https://github.com/linq2db/linq2db/issues/2392))
 - [oracle] [@lytico](https://github.com/lytico) added support for materialized views to schema API and fixed `COMMENT` load for tables/columns ([#2404](https://github.com/linq2db/linq2db/issues/2404))
-- added out/ref parameter values rebind for `ExecuteProc<T>` and `QueryProcMultiple` procedure execution APIs ([#2361](https://github.com/linq2db/linq2db/issues/2361))
+- added out/ref parameter values rebind for `ExecuteProc<T>`, `QueryProc` and `QueryProcMultiple` procedure execution APIs ([#2361](https://github.com/linq2db/linq2db/issues/2361))
 - added missing async versions of `QueryProc` stored procedure APIs ([#1501](https://github.com/linq2db/linq2db/issues/1501))
 - fixed issue with non-provider-specific `BulkCopy` API using wrong table name if passed target table object and source data use different table names ([#2408](https://github.com/linq2db/linq2db/issues/2408))
 - fixed regression in enum types mapping ([#2372](https://github.com/linq2db/linq2db/issues/2372))
