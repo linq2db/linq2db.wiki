@@ -79,7 +79,7 @@
 - fixed `InvalidCastException` in update query when column and value types doesn't match (but conversion exists) ([#2415](https://github.com/linq2db/linq2db/issues/2415))
 - fixed issues with parameters in groupped queries ([#2375](https://github.com/linq2db/linq2db/issues/2375))
 - fixed extension methods chaining ([#2418](https://github.com/linq2db/linq2db/issues/2418))
-- fix sql generation for inverted string comparison with `<=` or `>=` operator (e.g. `0 <= table.str.CompareTo(otherStr)`) ([#2424](https://github.com/linq2db/linq2db/issues/2424))
+- fixed sql generation for inverted string comparison with `<=` or `>=` operator (e.g. `0 <= table.str.CompareTo(otherStr)`) ([#2424](https://github.com/linq2db/linq2db/issues/2424))
 
 #### Query parameters improvements
 PR [#2347](https://github.com/linq2db/linq2db/issues/2347) fixes several issues related to parameters:
