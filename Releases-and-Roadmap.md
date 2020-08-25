@@ -1,3 +1,4 @@
+- [Release 3.1.1](#release-311)
 - [Release 3.1.0](#release-310)
 - [Release 3.0.1](#release-301)
 - [Release 3.0.0](https://github.com/linq2db/linq2db/wiki/Release-Notes-3.0.0)
@@ -43,6 +44,17 @@
 - [Release 1.0.7.5](#release-1075)
 - [Release 1.0.7.4](#release-1074)
 - [Release 1.0.7.3](#release-1073)
+
+***
+
+### Release 3.1.1
+
+- [Firebird] fix escaping of table aliases ([#2445](https://github.com/linq2db/linq2db/issues/2445))
+- fix `IAsyncEnumerable` support for eager load queries ([#2442](https://github.com/linq2db/linq2db/issues/2442))
+- fix `IAsyncEnumerable<T>.GetAsyncEnumerator` signature for netfx builds to support `async foreach` ([#2444](https://github.com/linq2db/linq2db/issues/2444))
+- convert some sync code in async eager load queries to async ([#2444](https://github.com/linq2db/linq2db/issues/2444))
+- [PostgreSQL] fix enum mapping regression in provider-specific bulk copy ([#2433](https://github.com/linq2db/linq2db/issues/2433))
+- fix regression in parameter-less `Sql.Expression` throwing exception when used inside `CASE` clause and expression text contains `{}` characters ([#2431](https://github.com/linq2db/linq2db/issues/2431))
 
 ***
 
