@@ -1,3 +1,4 @@
+- [Release 3.1.2](#release-312)
 - [Release 3.1.1](#release-311)
 - [Release 3.1.0](#release-310)
 - [Release 3.0.1](#release-301)
@@ -44,6 +45,14 @@
 - [Release 1.0.7.5](#release-1075)
 - [Release 1.0.7.4](#release-1074)
 - [Release 1.0.7.3](#release-1073)
+
+***
+
+### Release 3.1.2
+
+- restored support for MySqlConnector 0.x provider ([#61](https://github.com/linq2db/linq2db.EntityFrameworkCore/issues/61))
+- added support for string interpolation in expressions ([#2434](https://github.com/linq2db/linq2db/issues/2434))
+- fixed issue with column order when `SkipOnEntityFetch=true` mapping used ([#2456](https://github.com/linq2db/linq2db/issues/2456))
 
 ***
 
