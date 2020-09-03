@@ -57,6 +57,7 @@
 - performance improvements ([#2453](https://github.com/linq2db/linq2db/issues/2453))
 - improve handling of `ExpressionMethodAttribute` applied to overriden member ([#2429](https://github.com/linq2db/linq2db/issues/2429))
 - added guard exception for unsupported use of associations with set operations ([#2464](https://github.com/linq2db/linq2db/issues/2464))
+- fixed issues in `Expressions.MapMember` ([#2468](https://github.com/linq2db/linq2db/issues/2468))
 
 ***
 
