@@ -56,6 +56,7 @@
 - fixed issue with `Nullable<T>` null values handling `object`-typed context ([#2465](https://github.com/linq2db/linq2db/issues/2465))
 - performance improvements ([#2453](https://github.com/linq2db/linq2db/issues/2453))
 - improve handling of `ExpressionMethodAttribute` applied to overriden member ([#2429](https://github.com/linq2db/linq2db/issues/2429))
+- added guard exception for unsupported use of associations with set operations ([#2464](https://github.com/linq2db/linq2db/issues/2464))
 
 ***
 
