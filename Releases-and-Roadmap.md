@@ -1,3 +1,4 @@
+- [Release 3.1.3](#release-313)
 - [Release 3.1.2](#release-312)
 - [Release 3.1.1](#release-311)
 - [Release 3.1.0](#release-310)
@@ -45,6 +46,14 @@
 - [Release 1.0.7.5](#release-1075)
 - [Release 1.0.7.4](#release-1074)
 - [Release 1.0.7.3](#release-1073)
+
+***
+
+### Release 3.1.3
+
+- fixed `StackOverflowException` in `LoadWith` queries ([#2474](https://github.com/linq2db/linq2db/issues/2474))
+- support `TransactionScope` with `LoadWith` queries ([#2471](https://github.com/linq2db/linq2db/issues/2471))
+- fixed incorrect order of schema/database/server name parameters in some `Update`, `UpdateAsync`, `Insert`, `InsertAsync`, `InsertOrReplace`, `InsertOrReplaceAsync`, `InsertWith?Identity`, `InsertWithIdentity?Async` overloads ([#2479](https://github.com/linq2db/linq2db/issues/2479))
 
 ***
 
