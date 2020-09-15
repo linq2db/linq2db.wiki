@@ -56,6 +56,7 @@
 - fixed incorrect order of schema/database/server name parameters in some `Update`, `UpdateAsync`, `Insert`, `InsertAsync`, `InsertOrReplace`, `InsertOrReplaceAsync`, `InsertWith?Identity`, `InsertWithIdentity?Async` overloads ([#2479](https://github.com/linq2db/linq2db/issues/2479))
 - fixed return value for `SqlDataType.SystemType` property ([#2476](https://github.com/linq2db/linq2db/issues/2476))
 - [MSSQL][T4][Schema] added support for `MS_Description` property on procedures, functions and parameters ([#2256](https://github.com/linq2db/linq2db/issues/2256))
+- fixed incorrect query simplification when only aggregated values selected ([#2478](https://github.com/linq2db/linq2db/issues/2478))
 
 ***
 
