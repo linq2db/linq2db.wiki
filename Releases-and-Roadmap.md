@@ -57,6 +57,7 @@
 - fixed return value for `SqlDataType.SystemType` property ([#2476](https://github.com/linq2db/linq2db/issues/2476))
 - [MSSQL][T4][Schema] added support for `MS_Description` property on procedures, functions and parameters ([#2256](https://github.com/linq2db/linq2db/issues/2256))
 - fixed incorrect query simplification in cases when only aggregated values selected ([#2478](https://github.com/linq2db/linq2db/issues/2478))
+- [MSSQL] added support for `DateTimeOffset.Now` and `Sql.DateDiff(DateTimeOffset)` ([#2382](https://github.com/linq2db/linq2db/issues/2382))
 
 ***
 
