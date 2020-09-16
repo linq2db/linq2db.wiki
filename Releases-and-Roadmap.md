@@ -68,9 +68,11 @@ enum TableOptions
 
     // these flags require database support, see list below
 
-    // temporary locally-scoped table
+    // temporary locally-scoped table:
+    // table visible only to current session
     IsTemporary,
-    // temporary globally-scoped table
+    // temporary globally-scoped table:
+    // table is visible to all sessions, data visibility depends on database
     IsGlobalTemporary,
     // perform table existense check for CREATE TABLE statement
     CreateIfNotExists,
@@ -88,15 +90,20 @@ Changes to existing API surface:
 
 
 Supported databases:
-- DB2: `DropIfExists` support, `CreateIfNotExists` support, `IsTemporary` support (`DECLARE GLOBAL TEMPORARY TABLE`), `IsGlobalTemporary` support (`CREATE GLOBAL TEMPORARY TABLE`)
-- Firebird: `DropIfExists` support, `CreateIfNotExists` support, `IsGlobalTemporary` support (`CREATE GLOBAL TEMPORARY TABLE`)
-- Informix: `CreateIfNotExists` support, `IsTemporary` support (`CREATE TEMP TABLE`)
-- MySql/MariaDB: `CreateIfNotExists` support, `IsTemporary` support (`CREATE TEMPORARY TABLE`)
-- Oracle: `DropIfExists` support, `CreateIfNotExists` support, `IsTemporary` support (`CREATE GLOBAL TEMPORARY TABLE`)
-- PostgreSQL: `CreateIfNotExists` support, `IsTemporary` support (`CREATE TEMPORARY TABLE`)
-- SQLite: `CreateIfNotExists` support, `IsTemporary` support (`CREATE TEMPORARY TABLE`)
-- SQL Server: `DropIfExists` support, `CreateIfNotExists` support, `IsTemporary` support (`#<table_name>`), `IsGlobalTemporary` support 
-- SAP/Sybase ASE: `DropIfExists` support, `CreateIfNotExists` support, `IsTemporary` support (`#<table_name>`), `IsGlobalTemporary` support (`##<table_name>`)
+|Database      |DropIfExists|CreateIfNotExists|IsTemporary|IsGlobalTemporary|
+|-------------:|:----------:|:---------------:|:----------|-----------------|
+|Access        |            |                 |           |                 |
+|DB2           |     √      |        √        |     √     |        √        |
+|Firebird      |     √      |        √        |           |        √        |
+|Informix      |     √      |        √        |     √     |                 |
+|MySQL/MariaDB |     √      |        √        |     √     |                 |
+|Oracle        |     √      |        √        |     √     |                 |
+|PostgreSQL    |     √      |        √        |     √     |                 |
+|SAP HANA      |            |                 |           |                 |
+|SQL CE        |            |                 |           |                 |
+|SQLite        |     √      |        √        |     √     |                 |
+|SQL Server    |     √      |        √        |     √     |        √        |
+|SAP/Sybase ASE|     √      |        √        |     √     |        √        |
 
 ***
 
