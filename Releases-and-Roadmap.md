@@ -1,3 +1,4 @@
+- [Release 3.2.0](#release-320)
 - [Release 3.1.3](#release-313)
 - [Release 3.1.2](#release-312)
 - [Release 3.1.1](#release-311)
@@ -46,6 +47,56 @@
 - [Release 1.0.7.5](#release-1075)
 - [Release 1.0.7.4](#release-1074)
 - [Release 1.0.7.3](#release-1073)
+
+***
+
+### Release 3.2.0
+
+#### Temporary Tables
+Linq2db has `CreateTempTable` API that actually creates regular table, which is dropped on table disposal.
+
+This [PR](https://github.com/linq2db/linq2db/issues/2391) (fixes [#1609](https://github.com/linq2db/linq2db/issues/1609), [#2368](https://github.com/linq2db/linq2db/issues/2368)) adds support for real temporary tables for databases with temporary table concept. Additionally it adds support for `TABLE EXISTS` checks for `CREATE/DROP TABLE` statements.
+
+With this feature we introduce table flags, which could be used to mark table as temporary table, which will allow linq2db to generate proper SQL and table name for such tables and corresponding create/drop SQL:
+```cs
+enum TableOptions
+{
+    // options not set
+    NotSet,
+    // default options for regular table
+    None,
+
+    // these flags require database support, see list below
+
+    // temporary locally-scoped table
+    IsTemporary,
+    // temporary globally-scoped table
+    IsGlobalTemporary,
+    // perform table existense check for CREATE TABLE statement
+    CreateIfNotExists,
+    // perform table existense check for DROP TABLE statement
+    DropIfExists
+}
+```
+
+Changes to existing API surface:
+- all APIs that accept table name components now also accept `TableOptions tableOptions` enum parameter
+- for `ITable<T>` instance table options could be set using `IsTemporary()` and `TableOptions(options)` extensions
+- `HasIsTemporary(bool temporary)` and `HasTableOptions(TableOptions options)` methods added to fluent mapping API to configur entity table options
+- `bool IsTemporary` and `TableOptions TableOptions` properties added to `TableAttribute` mapping attribute
+- `IntoTable\IntoTempTable\IntoTableAsync\IntoTempTableAsync` `IQueryable<T>` and `IEnumerable<T>` extensions added to create table and save query results/collection into it
+
+
+Supported databases:
+- DB2: `DropIfExists` support, `CreateIfNotExists` support, `IsTemporary` support (`DECLARE GLOBAL TEMPORARY TABLE`), `IsGlobalTemporary` support (`CREATE GLOBAL TEMPORARY TABLE`)
+- Firebird: `DropIfExists` support, `CreateIfNotExists` support, `IsGlobalTemporary` support (`CREATE GLOBAL TEMPORARY TABLE`)
+- Informix: `CreateIfNotExists` support, `IsTemporary` support (`CREATE TEMP TABLE`)
+- MySql/MariaDB: `CreateIfNotExists` support, `IsTemporary` support (`CREATE TEMPORARY TABLE`)
+- Oracle: `DropIfExists` support, `CreateIfNotExists` support, `IsTemporary` support (`CREATE GLOBAL TEMPORARY TABLE`)
+- PostgreSQL: `CreateIfNotExists` support, `IsTemporary` support (`CREATE TEMPORARY TABLE`)
+- SQLite: `CreateIfNotExists` support, `IsTemporary` support (`CREATE TEMPORARY TABLE`)
+- SQL Server: `DropIfExists` support, `CreateIfNotExists` support, `IsTemporary` support (`#<table_name>`), `IsGlobalTemporary` support 
+- SAP/Sybase ASE: `DropIfExists` support, `CreateIfNotExists` support, `IsTemporary` support (`#<table_name>`), `IsGlobalTemporary` support (`##<table_name>`)
 
 ***
 
