@@ -115,6 +115,7 @@ Supported databases:
 - disabled `DateTimeOffset.Now` mapping to SQL, introduced by previous release as it could break code, that worked before ([#2512](https://github.com/linq2db/linq2db/issues/2512)). Functionality will be returned later with proper implementation.
 - added date operations support for `DateTimeOffset` for `postgresql` ([#2508](https://github.com/linq2db/linq2db/issues/2508))
 - [breaking] `DataConnection` now will reuse `MappingSchema` between connections when same nested mapping schemas used to improve memory footprint. If your code depended on old behavior with each `DataConnection` having own mapping schema instance, let us now ([#2466](https://github.com/linq2db/linq2db/issues/2466))
+- fixed rare issue, when sql logging could create new command instance on when command execution failed ([#2523](https://github.com/linq2db/linq2db/issues/2523))
 
 ***
 
