@@ -112,6 +112,8 @@ Supported databases:
 
 - fixed compatibility issues with DB2 iSeries provider ([#2516](https://github.com/linq2db/linq2db/issues/2516), [#2517](https://github.com/linq2db/linq2db/issues/2517))
 - fixed `Table 'LinqToDB.SqlQuery.SqlMergeSourceTable' not found` error in Merge queries with queryable source (e.g. when nullable parameters used) ([#2522](https://github.com/linq2db/linq2db/issues/2522))
+- disabled `DateTimeOffset.Now` mapping to SQL, introduced by previous release as it could break code, that worked before ([#2512](https://github.com/linq2db/linq2db/issues/2512)). Functionality will be returned later with proper implementation.
+- added date operations support for `DateTimeOffset` for `postgresql` ([#2508](https://github.com/linq2db/linq2db/issues/2508))
 
 ***
 
