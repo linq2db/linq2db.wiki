@@ -1,4 +1,5 @@
 - [Release 3.2.0](#release-320)
+- [Release 3.1.4](#release-314)
 - [Release 3.1.3](#release-313)
 - [Release 3.1.2](#release-312)
 - [Release 3.1.1](#release-311)
@@ -104,6 +105,13 @@ Supported databases:
 |SQLite        |     √      |        √        |     √     |                 |
 |SQL Server    |     √      |        √        |     √     |        √        |
 |SAP/Sybase ASE|     √      |        √        |     √     |        √        |
+
+***
+
+### Release 3.1.4
+
+- fixed compatibility issues with DB2 iSeries provider ([#2516](https://github.com/linq2db/linq2db/issues/2516), [#2517](https://github.com/linq2db/linq2db/issues/2517))
+- fixed `Table 'LinqToDB.SqlQuery.SqlMergeSourceTable' not found` error in Merge queries with queryable source (e.g. when nullable parameters used) ([#2522](https://github.com/linq2db/linq2db/issues/2522))
 
 ***
 
