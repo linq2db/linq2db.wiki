@@ -1,4 +1,4 @@
-- [Release 3.2.0](#release-320)
+- [Release 3.2.0](#release-320) (not yet released)
 - [Release 3.1.4](#release-314)
 - [Release 3.1.3](#release-313)
 - [Release 3.1.2](#release-312)
