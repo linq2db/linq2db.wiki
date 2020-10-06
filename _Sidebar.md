@@ -4,12 +4,12 @@
 - [Report Issue](Issue-reporting)
 - [Contribution](How-can-I-help)
 
-# Help
+## Help
 - [FAQ](FAQ)
 - [Connection Management](Managing-data-connection)
 
 
-##Features
+## Features
 
 - [Bulk Copy](Bulk-Copy)
 - [CTE](CTE)
