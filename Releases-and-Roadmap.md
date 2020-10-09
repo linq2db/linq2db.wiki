@@ -57,9 +57,9 @@ Supported databases:
 |Firebird      |     √      |        √        |           |        √        |
 |Informix      |     √      |        √        |     √     |                 |
 |MySQL/MariaDB |     √      |        √        |     √     |                 |
-|Oracle        |     √      |        √        |     √     |                 |
+|Oracle        |     √      |        √        |           |        √        |
 |PostgreSQL    |     √      |        √        |     √     |                 |
-|SAP HANA      |            |                 |           |                 |
+|SAP HANA      |            |                 |     √     |        √        |
 |SQL CE        |            |                 |           |                 |
 |SQLite        |     √      |        √        |     √     |                 |
 |SQL Server    |     √      |        √        |     √     |        √        |
