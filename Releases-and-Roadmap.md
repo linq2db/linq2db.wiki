@@ -1,4 +1,5 @@
 - [Release 3.2.0](#release-320) (not yet released)
+- [Release 3.1.5](#release-315) (not yet released)
 - [Release 3.1.4](#release-314)
 - [Release 3.1.3](#release-313)
 - [Release 3.1.2](#release-312)
@@ -64,6 +65,12 @@ Supported databases:
 |SQLite        |     √      |        √        |     √     |                 |
 |SQL Server    |     √      |        √        |     √     |        √        |
 |SAP/Sybase ASE|     √      |        √        |     √     |        √        |
+
+***
+
+### Release 3.1.5
+- fixed compatibility issues with DB2 iSeries OleDb provider ([#2536](https://github.com/linq2db/linq2db/issues/2536))
+- fixed 3.1.4 regression in parameters caching for `LoadWith` queries ([#2532](https://github.com/linq2db/linq2db/issues/2532))
 
 ***
 
