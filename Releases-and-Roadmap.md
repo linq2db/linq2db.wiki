@@ -71,6 +71,7 @@ Supported databases:
 ### Release 3.1.5
 - fixed compatibility issues with DB2 iSeries OleDb provider ([#2536](https://github.com/linq2db/linq2db/issues/2536))
 - fixed 3.1.4 regression in parameters caching for `LoadWith` queries ([#2532](https://github.com/linq2db/linq2db/issues/2532))
+- remove potential `InvalidOperationException` from Access schema provider ([#2534](https://github.com/linq2db/linq2db/issues/2534))
 
 ***
 
