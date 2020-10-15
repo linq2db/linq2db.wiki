@@ -1,5 +1,5 @@
 - [Release 3.2.0](#release-320) (not yet released)
-- [Release 3.1.5](#release-315) (not yet released)
+- [Release 3.1.5](#release-315)
 - [Release 3.1.4](#release-314)
 - [Release 3.1.3](#release-313)
 - [Release 3.1.2](#release-312)
@@ -73,6 +73,7 @@ Supported databases:
 - fixed 3.1.4 regression in parameters caching for `LoadWith` queries ([#2532](https://github.com/linq2db/linq2db/issues/2532))
 - remove potential `InvalidOperationException` from Access schema provider ([#2534](https://github.com/linq2db/linq2db/issues/2534))
 - fixed regression in handling multiple mappings to same column ([#2530](https://github.com/linq2db/linq2db/issues/2530))
+- fixed `InvalidOperationException` when use mapped properties as parameters ([#2546](https://github.com/linq2db/linq2db/issues/2546))
 
 ***
 
