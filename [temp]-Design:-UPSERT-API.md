@@ -1,3 +1,6 @@
+#### Changelog
+- replaced `Insert*With` API with `Insert*(Iqueryable<cte>)`
+
 #### UPSERT (Firebird + SAP HANA) API
 ```cs
 // upsert all target columns from object using match by PK
