@@ -4,6 +4,8 @@
 - [pgsql] added `string conflictConstraint` parameter overload for `ON CONFLICT` clause
 - [pgsql] added `RETURNING` APIs (both materialized and as subquery)
 
+https://github.com/linq2db/linq2db/wiki/%5Btemp%5D-Design:-UPSERT-API/_history
+
 #### UPSERT (Firebird + SAP HANA) API
 ```cs
 // upsert all target columns from object using match by PK
