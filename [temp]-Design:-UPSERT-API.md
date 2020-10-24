@@ -71,9 +71,9 @@ enum ConflictAction
     Ignore,
 }
 
-// extends Insert API with direct CTE support
-// SUPPORT: SQLite
-int InsertWith<T, TCte>(this ITable<T> target, IQueryable<TCte> cte, Expression<Func<TCte, T>> setter);
+// THIS IS EXISTING API. WE JUST NEED TO IMPROVE CTE AS SOURCE SUPPORT
+// FIX CTE SUPPORT: SQLite
+int Insert<TSource, TTarget>(this IQueryable<TSource> sourceOrCte,  this ITable<TTarget> target, Expression<Func<TSource, TTarget>> setter);
 
 // (sqlite-only?) execute insert operation with specific conflict resolution action
 // SUPPORT: SQLite
@@ -81,7 +81,7 @@ int InsertOrAction<T>(this ITable<T> target, ConflictAction action, Expression<F
 
 // (sqlite-only?) execute insert operation with CTE with specific conflict resolution action
 // SUPPORT: SQLite
-int InsertWithOrAction<T, TCte>(this ITable<T> target, IQueryable<TCte> cte, ConflictAction action, Expression<Func<TCte, T>> setter);
+int InsertOrAction<TTarget, TCte>(this IQueryable<TCte> cteSource, this ITable<TTarget> target, ConflictAction action, Expression<Func<TCte, TTarget>> setter);
 
 // execute insert operation with no-op on conflict
 // SUPPORT: SQLite
@@ -95,13 +95,13 @@ int InsertOrNothing<T>(this ITable<T> target, Expression<Func<T>> setter, Expres
 
 // execute insert operation with CTE with no-op on conflict
 // SUPPORT: SQLite
-int InsertOrNothingWith<T, TCte>(this ITable<T> target, IQueryable<TCte> cte, Expression<Func<T>> setter);
+int InsertOrNothing<T, TCte>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter);
 // execute insert operation with CTE with no-op on conflict with specific columns used for conflict detection
 // SUPPORT: SQLite
-int InsertOrNothingWith<T, TCte>(this ITable<T> target, IQueryable<TCte> cte, Expression<Func<T>> setter, Expression<Func<T>> indexColumns);
+int InsertOrNothing<T, TCte>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns);
 // execute insert operation with CTE with no-op on conflict with specific columns used for conflict detection and additional conflict condition
 // SUPPORT: SQLite
-int InsertOrNothingWith<T, TCte>(this ITable<T> target, IQueryable<TCte> cte, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T, bool>> conflictCondition);
+int InsertOrNothing<T, TCte>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T, bool>> conflictCondition);
 
 // TODO: InsertOrUpdate name conflicts with existing API?
 // execute insert operation with update on conflict
@@ -125,21 +125,21 @@ int InsertOrUpdate<T>(this ITable<T> target, Expression<Func<T>> setter, Express
 
 // execute insert operation with CTE with update on conflict
 // SUPPORT: SQLite
-int InsertOrUpdateWith<T, TCte>(this ITable<T> target, IQueryable<TCte> cte, Expression<Func<T>> setter, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update);
+int InsertOrUpdate<T, TCte>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update);
 // execute insert operation with CTE with update on conflict with update condition
 // SUPPORT: SQLite
-int InsertOrUpdateWith<T, TCte>(this ITable<T> target, IQueryable<TCte> cte, Expression<Func<T>> setter, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TCte, T/*old*/, T/*new*/, bool>> updateCondition);
+int InsertOrUpdate<T, TCte>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TCte, T/*old*/, T/*new*/, bool>> updateCondition);
 // execute insert operation with CTE with update on conflict with specific columns used for conflict detection
 // SUPPORT: SQLite
-int InsertOrUpdateWith<T, TCte>(this ITable<T> target, IQueryable<TCte> cte, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update);
+int InsertOrUpdate<T, TCte>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update);
 // execute insert operation with CTE with update on conflict with specific columns used for conflict detection with update condition
 // SUPPORT: SQLite
-int InsertOrUpdateWith<T, TCte>(this ITable<T> target, IQueryable<TCte> cte, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TCte, T/*old*/, T/*new*/, bool>> updateCondition);
+int InsertOrUpdate<T, TCte>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TCte, T/*old*/, T/*new*/, bool>> updateCondition);
 // execute insert operation with CTE with update on conflict with specific columns used for conflict detection and additional conflict condition
 // SUPPORT: SQLite
-int InsertOrUpdateWith<T, TCte>(this ITable<T> target, IQueryable<TCte> cte, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T, bool>> conflictCondition, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update);
+int InsertOrUpdate<T, TCte>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T, bool>> conflictCondition, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update);
 // execute insert operation with CTE with update on conflict with specific columns used for conflict detection and additional conflict condition with update condition
 // SUPPORT: SQLite
-int InsertOrUpdateWith<T, TCte>(this ITable<T> target, IQueryable<TCte> cte, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T, bool>> conflictCondition, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TCte, T/*old*/, T/*new*/, bool>> updateCondition);
+int InsertOrUpdate<T, TCte>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T, bool>> conflictCondition, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TCte, T/*old*/, T/*new*/, bool>> updateCondition);
 
 ```
