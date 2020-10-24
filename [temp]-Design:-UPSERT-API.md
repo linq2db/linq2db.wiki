@@ -2,6 +2,7 @@
 - replaced `Insert*With` API with `Insert*(Iqueryable<cte>)`
 - [pgsql] specificed pgsql support for designer APIs
 - [pgsql] added `string conflictConstraint` parameter overload for `ON CONFLICT` clause
+- [pgsql] added `RETURNING` APIs (both materialized and as subquery)
 
 #### UPSERT (Firebird + SAP HANA) API
 ```cs
@@ -79,6 +80,12 @@ enum ConflictAction
 // THIS IS EXISTING API. WE JUST NEED TO IMPROVE CTE AS SOURCE SUPPORT
 // FIX CTE SUPPORT: SQLite, postgresql
 int Insert<TSource, TTarget>(this IQueryable<TSource> sourceOrCte,  this ITable<TTarget> target, Expression<Func<TSource, TTarget>> setter);
+// SUPPORT: postgresql
+int InsertWithOutput<TSource, TTarget, TOutput>(this IQueryable<TSource> sourceOrCte,  this ITable<TTarget> target, Expression<Func<TSource, TTarget>> setter, Expression<Func<TTarget, TOutput>> outputSelector);
+// should we use AsOutput as queryable output suffix?
+// SUPPORT: postgresql
+IQueryable<TOutput> InsertAsOutput<TSource, TTarget, TOutput>(this IQueryable<TSource> sourceOrCte,  this ITable<TTarget> target, Expression<Func<TSource, TTarget>> setter, Expression<Func<TTarget, TOutput>> outputSelector);
+
 
 // (sqlite-only?) execute insert operation with specific conflict resolution action
 // SUPPORT: SQLite
@@ -106,62 +113,157 @@ int InsertOrNothing<T, TCte>(this IQueryable<TCte> cte, ITable<T> target, Expres
 // execute insert operation with CTE with no-op on conflict with specific columns used for conflict detection
 // SUPPORT: SQLite, postgresql
 int InsertOrNothing<T, TCte>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns);
+// SUPPORT: postgresql
+int InsertOrNothingWithOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<TTarget, TOutput>> outputSelector);
+// SUPPORT: postgresql
+IQueryable<TOutput> InsertOrNothingAsOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<TTarget, TOutput>> outputSelector);
+
 // execute insert operation with CTE with no-op on conflict by constraint name used for conflict detection
 // SUPPORT: postgresql
 int InsertOrNothing<T, TCte>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, string conflictConstraint);
+// SUPPORT: postgresql
+int InsertOrNothingWithOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, string conflictConstraint, Expression<Func<TTarget, TOutput>> outputSelector);
+// SUPPORT: postgresql
+IQueryable<TOutput> InsertOrNothingAsOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, string conflictConstraint, Expression<Func<TTarget, TOutput>> outputSelector);
+
 // execute insert operation with CTE with no-op on conflict with specific columns used for conflict detection and additional conflict condition
 // SUPPORT: SQLite, postgresql
 int InsertOrNothing<T, TCte>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T, bool>> conflictCondition);
+// SUPPORT: postgresql
+int InsertOrNothingWithOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T, bool>> conflictCondition, Expression<Func<TTarget, TOutput>> outputSelector);
+// SUPPORT: postgresql
+IQueryable<TOutput> InsertOrNothingAsOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T, bool>> conflictCondition, Expression<Func<TTarget, TOutput>> outputSelector);
 
 // TODO: InsertOrUpdate name conflicts with existing API?
 // execute insert operation with update on conflict
 // SUPPORT: SQLite, postgresql
 int InsertOrUpdate<T>(this ITable<T> target, Expression<Func<T>> setter, Expression<Func<T/*old*/, T/*new*/, T>> update);
+// SUPPORT: postgresql
+int InsertOrUpdateWithOutput<T, TOutput>(this ITable<T> target, Expression<Func<T>> setter, Expression<Func<T/*old*/, T/*new*/, T>> update, Expression<Func<TTarget, TOutput>> outputSelector);
+// SUPPORT: postgresql
+IQueryable<TOutput> InsertOrUpdateAsOutput<T, TOutput>(this ITable<T> target, Expression<Func<T>> setter, Expression<Func<T/*old*/, T/*new*/, T>> update, Expression<Func<TTarget, TOutput>> outputSelector);
+
 // execute insert operation with update on conflict with update condition
 // SUPPORT: SQLite, postgresql
 int InsertOrUpdate<T>(this ITable<T> target, Expression<Func<T>> setter, Expression<Func<T/*old*/, T/*new*/, T>> update, Expression<Func<T/*old*/, T/*new*/, bool>> updateCondition);
+// SUPPORT: postgresql
+int InsertOrUpdateWithOutput<T, TOutput>(this ITable<T> target, Expression<Func<T>> setter, Expression<Func<T/*old*/, T/*new*/, T>> update, Expression<Func<T/*old*/, T/*new*/, bool>> updateCondition, Expression<Func<TTarget, TOutput>> outputSelector);
+// SUPPORT: postgresql
+IQueryable<TOutput> InsertOrUpdateAsOutput<T, TOutput>(this ITable<T> target, Expression<Func<T>> setter, Expression<Func<T/*old*/, T/*new*/, T>> update, Expression<Func<T/*old*/, T/*new*/, bool>> updateCondition, Expression<Func<TTarget, TOutput>> outputSelector);
+
 // execute insert operation with update on conflict with specific columns used for conflict detection
 // SUPPORT: SQLite, postgresql
 int InsertOrUpdate<T>(this ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T/*old*/, T/*new*/, T>> update);
+// SUPPORT: postgresql
+int InsertOrUpdateWithOutput<T, TOutput>(this ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T/*old*/, T/*new*/, T>> update, Expression<Func<TTarget, TOutput>> outputSelector);
+// SUPPORT: postgresql
+IQueryable<TOutput> InsertOrUpdateAsOutputT, TOutput>(this ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T/*old*/, T/*new*/, T>> update, Expression<Func<TTarget, TOutput>> outputSelector);
+
 // execute insert operation with update on conflict by constraint name used for conflict detection
 // SUPPORT: postgresql
 int InsertOrUpdate<T>(this ITable<T> target, Expression<Func<T>> setter, string conflictConstraint, Expression<Func<T/*old*/, T/*new*/, T>> update);
+// SUPPORT: postgresql
+int InsertOrUpdateWithOutput<T, TOutput>(this ITable<T> target, Expression<Func<T>> setter, string conflictConstraint, Expression<Func<T/*old*/, T/*new*/, T>> update, Expression<Func<TTarget, TOutput>> outputSelector);
+// SUPPORT: postgresql
+IQueryable<TOutput> InsertOrUpdateAsOutput<T, TOutput>(this ITable<T> target, Expression<Func<T>> setter, string conflictConstraint, Expression<Func<T/*old*/, T/*new*/, T>> update, Expression<Func<TTarget, TOutput>> outputSelector);
+
 // execute insert operation with update on conflict with specific columns used for conflict detection with update condition
 // SUPPORT: SQLite, postgresql
 int InsertOrUpdate<T>(this ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T/*old*/, T/*new*/, T>> update, Expression<Func<T/*old*/, T/*new*/, bool>> updateCondition);
+// SUPPORT: postgresql
+int InsertOrUpdateWithOutput<T, TOutput>(this ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T/*old*/, T/*new*/, T>> update, Expression<Func<T/*old*/, T/*new*/, bool>> updateCondition, Expression<Func<TTarget, TOutput>> outputSelector);
+// SUPPORT: postgresql
+IQueryable<TOutput> InsertOrUpdateAsOutput<T, TOutput>(this ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T/*old*/, T/*new*/, T>> update, Expression<Func<T/*old*/, T/*new*/, bool>> updateCondition, Expression<Func<TTarget, TOutput>> outputSelector);
+
 // execute insert operation with update on conflict by constraint name used for conflict detection with update condition
 // SUPPORT: postgresql
 int InsertOrUpdate<T>(this ITable<T> target, Expression<Func<T>> setter, string conflictConstraint, Expression<Func<T/*old*/, T/*new*/, T>> update, Expression<Func<T/*old*/, T/*new*/, bool>> updateCondition);
+// SUPPORT: postgresql
+int InsertOrUpdateWithOutput<T, TOutput>(this ITable<T> target, Expression<Func<T>> setter, string conflictConstraint, Expression<Func<T/*old*/, T/*new*/, T>> update, Expression<Func<T/*old*/, T/*new*/, bool>> updateCondition, Expression<Func<TTarget, TOutput>> outputSelector);
+// SUPPORT: postgresql
+IQueryable<TOutput> InsertOrUpdateAsOutput<T, TOutput>(this ITable<T> target, Expression<Func<T>> setter, string conflictConstraint, Expression<Func<T/*old*/, T/*new*/, T>> update, Expression<Func<T/*old*/, T/*new*/, bool>> updateCondition, Expression<Func<TTarget, TOutput>> outputSelector);
+
 // execute insert operation with update on conflict with specific columns used for conflict detection and additional conflict condition
 // SUPPORT: SQLite, postgresql
 int InsertOrUpdate<T>(this ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T, bool>> conflictCondition, Expression<Func<T/*old*/, T/*new*/, T>> update);
+// SUPPORT: postgresql
+int InsertOrUpdateWithOutput<T>(this ITable<T, TOutput> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T, bool>> conflictCondition, Expression<Func<T/*old*/, T/*new*/, T>> update, Expression<Func<TTarget, TOutput>> outputSelector);
+// SUPPORT: postgresql
+IQueryable<TOutput> InsertOrUpdateAsOutput<T, TOutput>(this ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T, bool>> conflictCondition, Expression<Func<T/*old*/, T/*new*/, T>> update, Expression<Func<TTarget, TOutput>> outputSelector);
+
 // execute insert operation with update on conflict with specific columns used for conflict detection and additional conflict condition with update condition
 // SUPPORT: SQLite, postgresql
 int InsertOrUpdate<T>(this ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T, bool>> conflictCondition, Expression<Func<T/*old*/, T/*new*/, T>> update, Expression<Func<T/*old*/, T/*new*/, bool>> updateCondition);
+// SUPPORT: postgresql
+int InsertOrUpdateWithOutput<T, TOutput>(this ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T, bool>> conflictCondition, Expression<Func<T/*old*/, T/*new*/, T>> update, Expression<Func<T/*old*/, T/*new*/, bool>> updateCondition, Expression<Func<TTarget, TOutput>> outputSelector);
+// SUPPORT: postgresql
+IQueryable<TOutput> InsertOrUpdateAsOutput<T, TOutput>(this ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T, bool>> conflictCondition, Expression<Func<T/*old*/, T/*new*/, T>> update, Expression<Func<T/*old*/, T/*new*/, bool>> updateCondition, Expression<Func<TTarget, TOutput>> outputSelector);
+
 
 // execute insert operation with CTE with update on conflict
 // SUPPORT: SQLite, postgresql
 int InsertOrUpdate<T, TCte>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update);
+// SUPPORT: postgresql
+int InsertOrUpdateWithOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TTarget, TOutput>> outputSelector);
+// SUPPORT: postgresql
+IQueryable<TOutput> InsertOrUpdateAsOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TTarget, TOutput>> outputSelector);
+
 // execute insert operation with CTE with update on conflict with update condition
 // SUPPORT: SQLite, postgresql
 int InsertOrUpdate<T, TCte>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TCte, T/*old*/, T/*new*/, bool>> updateCondition);
+// SUPPORT: postgresql
+int InsertOrUpdateWithOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TCte, T/*old*/, T/*new*/, bool>> updateCondition, Expression<Func<TTarget, TOutput>> outputSelector);
+// SUPPORT: postgresql
+IQueryable<TOutput> InsertOrUpdateAsOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TCte, T/*old*/, T/*new*/, bool>> updateCondition, Expression<Func<TTarget, TOutput>> outputSelector);
+
 // execute insert operation with CTE with update on conflict with specific columns used for conflict detection
 // SUPPORT: SQLite, postgresql
 int InsertOrUpdate<T, TCte>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update);
+// SUPPORT: postgresql
+int InsertOrUpdateWithOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TTarget, TOutput>> outputSelector);
+// SUPPORT: postgresql
+IQueryable<TOutput> InsertOrUpdateAsOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TTarget, TOutput>> outputSelector);
+
 // execute insert operation with CTE with update on conflict by constraint name used for conflict detection
 // SUPPORT: postgresql
 int InsertOrUpdate<T, TCte>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, string conflictConstraint, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update);
+// SUPPORT: postgresql
+int InsertOrUpdateWithOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, string conflictConstraint, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TTarget, TOutput>> outputSelector);
+// SUPPORT: postgresql
+IQueryable<TOutput> InsertOrUpdateAsOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, string conflictConstraint, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TTarget, TOutput>> outputSelector);
+
+
 // execute insert operation with CTE with update on conflict with specific columns used for conflict detection with update condition
 // SUPPORT: SQLite, postgresql
 int InsertOrUpdate<T, TCte>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TCte, T/*old*/, T/*new*/, bool>> updateCondition);
+// SUPPORT: postgresql
+int InsertOrUpdateWithOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TCte, T/*old*/, T/*new*/, bool>> updateCondition, Expression<Func<TTarget, TOutput>> outputSelector);
+// SUPPORT: postgresql
+IQueryable<TOutput> InsertOrUpdateAsOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TCte, T/*old*/, T/*new*/, bool>> updateCondition, Expression<Func<TTarget, TOutput>> outputSelector);
+
+
 // execute insert operation with CTE with update on conflict by constaint name used for conflict detection with update condition
 // SUPPORT: postgresql
 int InsertOrUpdate<T, TCte>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, string conflictConstraint, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TCte, T/*old*/, T/*new*/, bool>> updateCondition);
+// SUPPORT: postgresql
+int InsertOrUpdateWithOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, string conflictConstraint, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TCte, T/*old*/, T/*new*/, bool>> updateCondition, Expression<Func<TTarget, TOutput>> outputSelector);
+// SUPPORT: postgresql
+IQueryable<TOutput> InsertOrUpdateAsOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, string conflictConstraint, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TCte, T/*old*/, T/*new*/, bool>> updateCondition, Expression<Func<TTarget, TOutput>> outputSelector);
+
 // execute insert operation with CTE with update on conflict with specific columns used for conflict detection and additional conflict condition
 // SUPPORT: SQLite, postgresql
 int InsertOrUpdate<T, TCte>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T, bool>> conflictCondition, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update);
+// SUPPORT: postgresql
+int InsertOrUpdateWithOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T, bool>> conflictCondition, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TTarget, TOutput>> outputSelector);
+// SUPPORT: postgresql
+IQueryable<TOutput> InsertOrUpdateAsOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T, bool>> conflictCondition, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TTarget, TOutput>> outputSelector);
+
 // execute insert operation with CTE with update on conflict with specific columns used for conflict detection and additional conflict condition with update condition
 // SUPPORT: SQLite, postgresql
 int InsertOrUpdate<T, TCte>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T, bool>> conflictCondition, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TCte, T/*old*/, T/*new*/, bool>> updateCondition);
+// SUPPORT: postgresql
+int InsertOrUpdateWithOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T, bool>> conflictCondition, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TCte, T/*old*/, T/*new*/, bool>> updateCondition, Expression<Func<TTarget, TOutput>> outputSelector);
+// SUPPORT: postgresql
+IQueryable<TOutput> InsertOrUpdateAsOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T, bool>> conflictCondition, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TCte, T/*old*/, T/*new*/, bool>> updateCondition, Expression<Func<TTarget, TOutput>> outputSelector);
 
 ```
