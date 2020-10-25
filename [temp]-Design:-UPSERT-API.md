@@ -7,8 +7,23 @@
 - corrected type parameters naming
 - [pgsql] added missing `IsertOrNothing*Output` APIs
 - [mysql/mariadb] specified support by mariadb and/or mysql and added missing APIs
+- added naming conventions
 
 https://github.com/linq2db/linq2db/wiki/%5Btemp%5D-Design:-UPSERT-API/_history
+
+#### Naming conventions
+
+##### Type parameters
+- `TTarget`: type of insert target table mapping
+- `TSource`: type of insert source record (CTE, query or enumerable collection)
+- `TOutput`: type of output clause record
+
+##### Method naming components
+- `Insert`  prefix: performs `INSERT` operation
+- `InsertOrNothing` prefix: performs `INSERT ... ON CONFLICT NOTHING` operation
+- `InsertOrUpdate` prefix: performs `INSERT ... ON CONFLICT UPDATE` operation
+- `WithOutput` suffix: return data from `OUTPUT` clause
+- `AsOutput` suffix: return operation with `OUTPUT` clause as selectable subquery
 
 #### UPSERT (Firebird + SAP HANA) API
 ```cs
