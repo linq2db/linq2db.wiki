@@ -27,6 +27,7 @@ https://github.com/linq2db/linq2db/wiki/%5Btemp%5D-Design:-UPSERT-API/_history
 - `InsertOrUpdate` prefix: performs `INSERT ... ON CONFLICT UPDATE` operation
 - `WithOutput` suffix: return data from `OUTPUT` clause
 - `AsOutput` suffix: return operation with `OUTPUT` clause as selectable subquery
+- `WithOutputInto` suffix: insert data from `OUTPUT` clause directly into another table
 
 ##### CTE support
 `IQueryable` data source could be subquery or CTE and not all databases support both of them with insert. Below we document support per-database (using latest version of DB).
@@ -144,6 +145,7 @@ Variations:
 - by result: number of rows affected
 - by result: output
 - by result: output as query
+- by result: output into another table
 
 ```cs
 // SQLite
