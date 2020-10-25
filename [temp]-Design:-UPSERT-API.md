@@ -37,6 +37,7 @@ https://github.com/linq2db/linq2db/wiki/%5Btemp%5D-Design:-UPSERT-API/_history
 | MariaDBL   | :heavy_check_mark: |         :x:        |
 | MySQL      | :heavy_check_mark: |         :x:        |
 | PostgreSQL | :heavy_check_mark: | :heavy_check_mark: |
+| Oracle     | :heavy_check_mark: | :heavy_check_mark: |
 | SQLite     | :heavy_check_mark: | :heavy_check_mark: |
 | SQL Server | :heavy_check_mark: | :heavy_check_mark: |
 
@@ -152,6 +153,7 @@ Variations:
 // PostgreSQL
 // MariaDB
 // MySQL
+// Oracle
 // SQL Server
 int Insert<TTarget>(
     this ITable<TTarget> target,
@@ -161,6 +163,7 @@ int Insert<TTarget>(
 // PostgreSQL
 // MariaDB
 // MySQL
+// Oracle
 // SQL Server
 int Insert<TSource, TTarget>(
     this IQueryable<TSource> source,
@@ -171,6 +174,7 @@ int Insert<TSource, TTarget>(
 // PostgreSQL
 // MariaDB
 // MySQL
+// Oracle
 // SQL Server
 int Insert<TSource, TTarget>(
     this IEnumerable<TSource> source,
