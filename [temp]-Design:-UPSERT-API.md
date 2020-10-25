@@ -3,6 +3,7 @@
 - [pgsql] specificed pgsql support for designer APIs
 - [pgsql] added `string conflictConstraint` parameter overload for `ON CONFLICT` clause
 - [pgsql] added `RETURNING` APIs (both materialized and as subquery)
+- correct return type for `*WithOutput` APIs
 
 https://github.com/linq2db/linq2db/wiki/%5Btemp%5D-Design:-UPSERT-API/_history
 
@@ -83,7 +84,7 @@ enum ConflictAction
 // FIX CTE SUPPORT: SQLite, postgresql
 int Insert<TSource, TTarget>(this IQueryable<TSource> sourceOrCte,  this ITable<TTarget> target, Expression<Func<TSource, TTarget>> setter);
 // SUPPORT: postgresql
-int InsertWithOutput<TSource, TTarget, TOutput>(this IQueryable<TSource> sourceOrCte,  this ITable<TTarget> target, Expression<Func<TSource, TTarget>> setter, Expression<Func<TTarget, TOutput>> outputSelector);
+IEnumerable<TOutput> InsertWithOutput<TSource, TTarget, TOutput>(this IQueryable<TSource> sourceOrCte,  this ITable<TTarget> target, Expression<Func<TSource, TTarget>> setter, Expression<Func<TTarget, TOutput>> outputSelector);
 // should we use AsOutput as queryable output suffix?
 // SUPPORT: postgresql
 IQueryable<TOutput> InsertAsOutput<TSource, TTarget, TOutput>(this IQueryable<TSource> sourceOrCte,  this ITable<TTarget> target, Expression<Func<TSource, TTarget>> setter, Expression<Func<TTarget, TOutput>> outputSelector);
@@ -116,7 +117,7 @@ int InsertOrNothing<T, TCte>(this IQueryable<TCte> cte, ITable<T> target, Expres
 // SUPPORT: SQLite, postgresql
 int InsertOrNothing<T, TCte>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns);
 // SUPPORT: postgresql
-int InsertOrNothingWithOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<TTarget, TOutput>> outputSelector);
+IEnumerable<TOutput> InsertOrNothingWithOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<TTarget, TOutput>> outputSelector);
 // SUPPORT: postgresql
 IQueryable<TOutput> InsertOrNothingAsOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<TTarget, TOutput>> outputSelector);
 
@@ -124,7 +125,7 @@ IQueryable<TOutput> InsertOrNothingAsOutput<T, TCte, TOutput>(this IQueryable<TC
 // SUPPORT: postgresql
 int InsertOrNothing<T, TCte>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, string conflictConstraint);
 // SUPPORT: postgresql
-int InsertOrNothingWithOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, string conflictConstraint, Expression<Func<TTarget, TOutput>> outputSelector);
+IEnumerable<TOutput> InsertOrNothingWithOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, string conflictConstraint, Expression<Func<TTarget, TOutput>> outputSelector);
 // SUPPORT: postgresql
 IQueryable<TOutput> InsertOrNothingAsOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, string conflictConstraint, Expression<Func<TTarget, TOutput>> outputSelector);
 
@@ -132,7 +133,7 @@ IQueryable<TOutput> InsertOrNothingAsOutput<T, TCte, TOutput>(this IQueryable<TC
 // SUPPORT: SQLite, postgresql
 int InsertOrNothing<T, TCte>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T, bool>> conflictCondition);
 // SUPPORT: postgresql
-int InsertOrNothingWithOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T, bool>> conflictCondition, Expression<Func<TTarget, TOutput>> outputSelector);
+IEnumerable<TOutput> InsertOrNothingWithOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T, bool>> conflictCondition, Expression<Func<TTarget, TOutput>> outputSelector);
 // SUPPORT: postgresql
 IQueryable<TOutput> InsertOrNothingAsOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T, bool>> conflictCondition, Expression<Func<TTarget, TOutput>> outputSelector);
 
@@ -141,7 +142,7 @@ IQueryable<TOutput> InsertOrNothingAsOutput<T, TCte, TOutput>(this IQueryable<TC
 // SUPPORT: SQLite, postgresql
 int InsertOrUpdate<T>(this ITable<T> target, Expression<Func<T>> setter, Expression<Func<T/*old*/, T/*new*/, T>> update);
 // SUPPORT: postgresql
-int InsertOrUpdateWithOutput<T, TOutput>(this ITable<T> target, Expression<Func<T>> setter, Expression<Func<T/*old*/, T/*new*/, T>> update, Expression<Func<TTarget, TOutput>> outputSelector);
+TOutput? InsertOrUpdateWithOutput<T, TOutput>(this ITable<T> target, Expression<Func<T>> setter, Expression<Func<T/*old*/, T/*new*/, T>> update, Expression<Func<TTarget, TOutput>> outputSelector);
 // SUPPORT: postgresql
 IQueryable<TOutput> InsertOrUpdateAsOutput<T, TOutput>(this ITable<T> target, Expression<Func<T>> setter, Expression<Func<T/*old*/, T/*new*/, T>> update, Expression<Func<TTarget, TOutput>> outputSelector);
 
@@ -149,7 +150,7 @@ IQueryable<TOutput> InsertOrUpdateAsOutput<T, TOutput>(this ITable<T> target, Ex
 // SUPPORT: SQLite, postgresql
 int InsertOrUpdate<T>(this ITable<T> target, Expression<Func<T>> setter, Expression<Func<T/*old*/, T/*new*/, T>> update, Expression<Func<T/*old*/, T/*new*/, bool>> updateCondition);
 // SUPPORT: postgresql
-int InsertOrUpdateWithOutput<T, TOutput>(this ITable<T> target, Expression<Func<T>> setter, Expression<Func<T/*old*/, T/*new*/, T>> update, Expression<Func<T/*old*/, T/*new*/, bool>> updateCondition, Expression<Func<TTarget, TOutput>> outputSelector);
+TOutput? InsertOrUpdateWithOutput<T, TOutput>(this ITable<T> target, Expression<Func<T>> setter, Expression<Func<T/*old*/, T/*new*/, T>> update, Expression<Func<T/*old*/, T/*new*/, bool>> updateCondition, Expression<Func<TTarget, TOutput>> outputSelector);
 // SUPPORT: postgresql
 IQueryable<TOutput> InsertOrUpdateAsOutput<T, TOutput>(this ITable<T> target, Expression<Func<T>> setter, Expression<Func<T/*old*/, T/*new*/, T>> update, Expression<Func<T/*old*/, T/*new*/, bool>> updateCondition, Expression<Func<TTarget, TOutput>> outputSelector);
 
@@ -157,7 +158,7 @@ IQueryable<TOutput> InsertOrUpdateAsOutput<T, TOutput>(this ITable<T> target, Ex
 // SUPPORT: SQLite, postgresql
 int InsertOrUpdate<T>(this ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T/*old*/, T/*new*/, T>> update);
 // SUPPORT: postgresql
-int InsertOrUpdateWithOutput<T, TOutput>(this ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T/*old*/, T/*new*/, T>> update, Expression<Func<TTarget, TOutput>> outputSelector);
+TOutput? InsertOrUpdateWithOutput<T, TOutput>(this ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T/*old*/, T/*new*/, T>> update, Expression<Func<TTarget, TOutput>> outputSelector);
 // SUPPORT: postgresql
 IQueryable<TOutput> InsertOrUpdateAsOutputT, TOutput>(this ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T/*old*/, T/*new*/, T>> update, Expression<Func<TTarget, TOutput>> outputSelector);
 
@@ -165,7 +166,7 @@ IQueryable<TOutput> InsertOrUpdateAsOutputT, TOutput>(this ITable<T> target, Exp
 // SUPPORT: postgresql
 int InsertOrUpdate<T>(this ITable<T> target, Expression<Func<T>> setter, string conflictConstraint, Expression<Func<T/*old*/, T/*new*/, T>> update);
 // SUPPORT: postgresql
-int InsertOrUpdateWithOutput<T, TOutput>(this ITable<T> target, Expression<Func<T>> setter, string conflictConstraint, Expression<Func<T/*old*/, T/*new*/, T>> update, Expression<Func<TTarget, TOutput>> outputSelector);
+TOutput? InsertOrUpdateWithOutput<T, TOutput>(this ITable<T> target, Expression<Func<T>> setter, string conflictConstraint, Expression<Func<T/*old*/, T/*new*/, T>> update, Expression<Func<TTarget, TOutput>> outputSelector);
 // SUPPORT: postgresql
 IQueryable<TOutput> InsertOrUpdateAsOutput<T, TOutput>(this ITable<T> target, Expression<Func<T>> setter, string conflictConstraint, Expression<Func<T/*old*/, T/*new*/, T>> update, Expression<Func<TTarget, TOutput>> outputSelector);
 
@@ -173,7 +174,7 @@ IQueryable<TOutput> InsertOrUpdateAsOutput<T, TOutput>(this ITable<T> target, Ex
 // SUPPORT: SQLite, postgresql
 int InsertOrUpdate<T>(this ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T/*old*/, T/*new*/, T>> update, Expression<Func<T/*old*/, T/*new*/, bool>> updateCondition);
 // SUPPORT: postgresql
-int InsertOrUpdateWithOutput<T, TOutput>(this ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T/*old*/, T/*new*/, T>> update, Expression<Func<T/*old*/, T/*new*/, bool>> updateCondition, Expression<Func<TTarget, TOutput>> outputSelector);
+TOutput? InsertOrUpdateWithOutput<T, TOutput>(this ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T/*old*/, T/*new*/, T>> update, Expression<Func<T/*old*/, T/*new*/, bool>> updateCondition, Expression<Func<TTarget, TOutput>> outputSelector);
 // SUPPORT: postgresql
 IQueryable<TOutput> InsertOrUpdateAsOutput<T, TOutput>(this ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T/*old*/, T/*new*/, T>> update, Expression<Func<T/*old*/, T/*new*/, bool>> updateCondition, Expression<Func<TTarget, TOutput>> outputSelector);
 
@@ -181,7 +182,7 @@ IQueryable<TOutput> InsertOrUpdateAsOutput<T, TOutput>(this ITable<T> target, Ex
 // SUPPORT: postgresql
 int InsertOrUpdate<T>(this ITable<T> target, Expression<Func<T>> setter, string conflictConstraint, Expression<Func<T/*old*/, T/*new*/, T>> update, Expression<Func<T/*old*/, T/*new*/, bool>> updateCondition);
 // SUPPORT: postgresql
-int InsertOrUpdateWithOutput<T, TOutput>(this ITable<T> target, Expression<Func<T>> setter, string conflictConstraint, Expression<Func<T/*old*/, T/*new*/, T>> update, Expression<Func<T/*old*/, T/*new*/, bool>> updateCondition, Expression<Func<TTarget, TOutput>> outputSelector);
+TOutput? InsertOrUpdateWithOutput<T, TOutput>(this ITable<T> target, Expression<Func<T>> setter, string conflictConstraint, Expression<Func<T/*old*/, T/*new*/, T>> update, Expression<Func<T/*old*/, T/*new*/, bool>> updateCondition, Expression<Func<TTarget, TOutput>> outputSelector);
 // SUPPORT: postgresql
 IQueryable<TOutput> InsertOrUpdateAsOutput<T, TOutput>(this ITable<T> target, Expression<Func<T>> setter, string conflictConstraint, Expression<Func<T/*old*/, T/*new*/, T>> update, Expression<Func<T/*old*/, T/*new*/, bool>> updateCondition, Expression<Func<TTarget, TOutput>> outputSelector);
 
@@ -189,7 +190,7 @@ IQueryable<TOutput> InsertOrUpdateAsOutput<T, TOutput>(this ITable<T> target, Ex
 // SUPPORT: SQLite, postgresql
 int InsertOrUpdate<T>(this ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T, bool>> conflictCondition, Expression<Func<T/*old*/, T/*new*/, T>> update);
 // SUPPORT: postgresql
-int InsertOrUpdateWithOutput<T>(this ITable<T, TOutput> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T, bool>> conflictCondition, Expression<Func<T/*old*/, T/*new*/, T>> update, Expression<Func<TTarget, TOutput>> outputSelector);
+TOutput? InsertOrUpdateWithOutput<T>(this ITable<T, TOutput> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T, bool>> conflictCondition, Expression<Func<T/*old*/, T/*new*/, T>> update, Expression<Func<TTarget, TOutput>> outputSelector);
 // SUPPORT: postgresql
 IQueryable<TOutput> InsertOrUpdateAsOutput<T, TOutput>(this ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T, bool>> conflictCondition, Expression<Func<T/*old*/, T/*new*/, T>> update, Expression<Func<TTarget, TOutput>> outputSelector);
 
@@ -197,7 +198,7 @@ IQueryable<TOutput> InsertOrUpdateAsOutput<T, TOutput>(this ITable<T> target, Ex
 // SUPPORT: SQLite, postgresql
 int InsertOrUpdate<T>(this ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T, bool>> conflictCondition, Expression<Func<T/*old*/, T/*new*/, T>> update, Expression<Func<T/*old*/, T/*new*/, bool>> updateCondition);
 // SUPPORT: postgresql
-int InsertOrUpdateWithOutput<T, TOutput>(this ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T, bool>> conflictCondition, Expression<Func<T/*old*/, T/*new*/, T>> update, Expression<Func<T/*old*/, T/*new*/, bool>> updateCondition, Expression<Func<TTarget, TOutput>> outputSelector);
+TOutput? InsertOrUpdateWithOutput<T, TOutput>(this ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T, bool>> conflictCondition, Expression<Func<T/*old*/, T/*new*/, T>> update, Expression<Func<T/*old*/, T/*new*/, bool>> updateCondition, Expression<Func<TTarget, TOutput>> outputSelector);
 // SUPPORT: postgresql
 IQueryable<TOutput> InsertOrUpdateAsOutput<T, TOutput>(this ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T, bool>> conflictCondition, Expression<Func<T/*old*/, T/*new*/, T>> update, Expression<Func<T/*old*/, T/*new*/, bool>> updateCondition, Expression<Func<TTarget, TOutput>> outputSelector);
 
@@ -206,7 +207,7 @@ IQueryable<TOutput> InsertOrUpdateAsOutput<T, TOutput>(this ITable<T> target, Ex
 // SUPPORT: SQLite, postgresql
 int InsertOrUpdate<T, TCte>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update);
 // SUPPORT: postgresql
-int InsertOrUpdateWithOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TTarget, TOutput>> outputSelector);
+IEnumerable<TOutput> InsertOrUpdateWithOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TTarget, TOutput>> outputSelector);
 // SUPPORT: postgresql
 IQueryable<TOutput> InsertOrUpdateAsOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TTarget, TOutput>> outputSelector);
 
@@ -214,7 +215,7 @@ IQueryable<TOutput> InsertOrUpdateAsOutput<T, TCte, TOutput>(this IQueryable<TCt
 // SUPPORT: SQLite, postgresql
 int InsertOrUpdate<T, TCte>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TCte, T/*old*/, T/*new*/, bool>> updateCondition);
 // SUPPORT: postgresql
-int InsertOrUpdateWithOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TCte, T/*old*/, T/*new*/, bool>> updateCondition, Expression<Func<TTarget, TOutput>> outputSelector);
+IEnumerable<TOutput> InsertOrUpdateWithOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TCte, T/*old*/, T/*new*/, bool>> updateCondition, Expression<Func<TTarget, TOutput>> outputSelector);
 // SUPPORT: postgresql
 IQueryable<TOutput> InsertOrUpdateAsOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TCte, T/*old*/, T/*new*/, bool>> updateCondition, Expression<Func<TTarget, TOutput>> outputSelector);
 
@@ -222,7 +223,7 @@ IQueryable<TOutput> InsertOrUpdateAsOutput<T, TCte, TOutput>(this IQueryable<TCt
 // SUPPORT: SQLite, postgresql
 int InsertOrUpdate<T, TCte>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update);
 // SUPPORT: postgresql
-int InsertOrUpdateWithOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TTarget, TOutput>> outputSelector);
+IEnumerable<TOutput> InsertOrUpdateWithOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TTarget, TOutput>> outputSelector);
 // SUPPORT: postgresql
 IQueryable<TOutput> InsertOrUpdateAsOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TTarget, TOutput>> outputSelector);
 
@@ -230,7 +231,7 @@ IQueryable<TOutput> InsertOrUpdateAsOutput<T, TCte, TOutput>(this IQueryable<TCt
 // SUPPORT: postgresql
 int InsertOrUpdate<T, TCte>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, string conflictConstraint, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update);
 // SUPPORT: postgresql
-int InsertOrUpdateWithOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, string conflictConstraint, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TTarget, TOutput>> outputSelector);
+IEnumerable<TOutput> InsertOrUpdateWithOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, string conflictConstraint, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TTarget, TOutput>> outputSelector);
 // SUPPORT: postgresql
 IQueryable<TOutput> InsertOrUpdateAsOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, string conflictConstraint, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TTarget, TOutput>> outputSelector);
 
@@ -239,7 +240,7 @@ IQueryable<TOutput> InsertOrUpdateAsOutput<T, TCte, TOutput>(this IQueryable<TCt
 // SUPPORT: SQLite, postgresql
 int InsertOrUpdate<T, TCte>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TCte, T/*old*/, T/*new*/, bool>> updateCondition);
 // SUPPORT: postgresql
-int InsertOrUpdateWithOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TCte, T/*old*/, T/*new*/, bool>> updateCondition, Expression<Func<TTarget, TOutput>> outputSelector);
+IEnumerable<TOutput> InsertOrUpdateWithOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TCte, T/*old*/, T/*new*/, bool>> updateCondition, Expression<Func<TTarget, TOutput>> outputSelector);
 // SUPPORT: postgresql
 IQueryable<TOutput> InsertOrUpdateAsOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TCte, T/*old*/, T/*new*/, bool>> updateCondition, Expression<Func<TTarget, TOutput>> outputSelector);
 
@@ -248,7 +249,7 @@ IQueryable<TOutput> InsertOrUpdateAsOutput<T, TCte, TOutput>(this IQueryable<TCt
 // SUPPORT: postgresql
 int InsertOrUpdate<T, TCte>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, string conflictConstraint, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TCte, T/*old*/, T/*new*/, bool>> updateCondition);
 // SUPPORT: postgresql
-int InsertOrUpdateWithOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, string conflictConstraint, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TCte, T/*old*/, T/*new*/, bool>> updateCondition, Expression<Func<TTarget, TOutput>> outputSelector);
+IEnumerable<TOutput> InsertOrUpdateWithOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, string conflictConstraint, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TCte, T/*old*/, T/*new*/, bool>> updateCondition, Expression<Func<TTarget, TOutput>> outputSelector);
 // SUPPORT: postgresql
 IQueryable<TOutput> InsertOrUpdateAsOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, string conflictConstraint, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TCte, T/*old*/, T/*new*/, bool>> updateCondition, Expression<Func<TTarget, TOutput>> outputSelector);
 
@@ -256,7 +257,7 @@ IQueryable<TOutput> InsertOrUpdateAsOutput<T, TCte, TOutput>(this IQueryable<TCt
 // SUPPORT: SQLite, postgresql
 int InsertOrUpdate<T, TCte>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T, bool>> conflictCondition, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update);
 // SUPPORT: postgresql
-int InsertOrUpdateWithOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T, bool>> conflictCondition, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TTarget, TOutput>> outputSelector);
+IEnumerable<TOutput> InsertOrUpdateWithOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T, bool>> conflictCondition, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TTarget, TOutput>> outputSelector);
 // SUPPORT: postgresql
 IQueryable<TOutput> InsertOrUpdateAsOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T, bool>> conflictCondition, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TTarget, TOutput>> outputSelector);
 
@@ -264,7 +265,7 @@ IQueryable<TOutput> InsertOrUpdateAsOutput<T, TCte, TOutput>(this IQueryable<TCt
 // SUPPORT: SQLite, postgresql
 int InsertOrUpdate<T, TCte>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T, bool>> conflictCondition, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TCte, T/*old*/, T/*new*/, bool>> updateCondition);
 // SUPPORT: postgresql
-int InsertOrUpdateWithOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T, bool>> conflictCondition, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TCte, T/*old*/, T/*new*/, bool>> updateCondition, Expression<Func<TTarget, TOutput>> outputSelector);
+IEnumerable<TOutput> InsertOrUpdateWithOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T, bool>> conflictCondition, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TCte, T/*old*/, T/*new*/, bool>> updateCondition, Expression<Func<TTarget, TOutput>> outputSelector);
 // SUPPORT: postgresql
 IQueryable<TOutput> InsertOrUpdateAsOutput<T, TCte, TOutput>(this IQueryable<TCte> cte, ITable<T> target, Expression<Func<T>> setter, Expression<Func<T>> indexColumns, Expression<Func<T, bool>> conflictCondition, Expression<Func<TCte, T/*old*/, T/*new*/, T>> update, Expression<Func<TCte, T/*old*/, T/*new*/, bool>> updateCondition, Expression<Func<TTarget, TOutput>> outputSelector);
 
