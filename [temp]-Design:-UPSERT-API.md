@@ -10,6 +10,7 @@
 - added naming conventions
 - separate method groups visually and format APIs
 - [pgsql] added missing enumerable source overrides
+- [mssql] add `InsertWithOutputInto()`
 
 https://github.com/linq2db/linq2db/wiki/%5Btemp%5D-Design:-UPSERT-API/_history
 
@@ -149,6 +150,7 @@ Variations:
 // PostgreSQL
 // MariaDB
 // MySQL
+// SQL Server
 int Insert<TTarget>(
     this ITable<TTarget> target,
     Expression<Func<TTarget>> setter);
@@ -157,6 +159,7 @@ int Insert<TTarget>(
 // PostgreSQL
 // MariaDB
 // MySQL
+// SQL Server
 int Insert<TSource, TTarget>(
     this IQueryable<TSource> source,
     ITable<TTarget> target,
@@ -166,6 +169,7 @@ int Insert<TSource, TTarget>(
 // PostgreSQL
 // MariaDB
 // MySQL
+// SQL Server
 int Insert<TSource, TTarget>(
     this IEnumerable<TSource> source,
     ITable<TTarget> target,
@@ -175,6 +179,7 @@ int Insert<TSource, TTarget>(
 
 // PostgreSQL
 // MariaDB
+// SQL Server
 IEnumerable<TOutput> InsertWithOutput<TTarget, TOutput>(
     this ITable<TTarget> target,
     Expression<Func<TTarget>> setter,
@@ -182,6 +187,7 @@ IEnumerable<TOutput> InsertWithOutput<TTarget, TOutput>(
 
 // PostgreSQL
 // MariaDB
+// SQL Server
 IEnumerable<TOutput> InsertWithOutput<TSource, TTarget, TOutput>(
     this IQueryable<TSource> source,
     ITable<TTarget> target,
@@ -190,6 +196,7 @@ IEnumerable<TOutput> InsertWithOutput<TSource, TTarget, TOutput>(
 
 // PostgreSQL
 // MariaDB
+// SQL Server
 IEnumerable<TOutput> InsertWithOutput<TSource, TTarget, TOutput>(
     this IEnumerable<TSource> source,
     ITable<TTarget> target,
@@ -217,6 +224,37 @@ IQueryable<TOutput> InsertAsOutput<TSource, TTarget, TOutput>(
     ITable<TTarget> target,
     Expression<Func<TSource, TTarget>> setter,
     Expression<Func<TTarget, TOutput>> outputSelector);
+
+/** Into **/
+
+// SQL Server
+int InsertWithOutput<TTarget>(
+    this ITable<TTarget> target,
+    Expression<Func<TTarget>> setter,
+    ITable<TTarget> outputTable);
+
+// SQL Server
+int InsertWithOutput<TTarget,TOutput>(
+    this ITable<TTarget> target,
+    Expression<Func<TTarget>> setter,
+    ITable<TOutput> outputTable,
+    Expression<Func<TTarget, TOutput>> outputSelector);
+
+// SQL Server
+int InsertWithOutputInto<TSource,TTarget>(
+    this IQueryable<TSource> source,
+    ITable<TTarget> target,
+    Expression<Func<TSource,TTarget>> setter,
+    ITable<TTarget> outputTable);
+
+// SQL Server
+int InsertWithOutputInto<TSource,TTarget,TOutput>(
+    this IQueryable<TSource> source,
+    ITable<TTarget> target,
+    Expression<Func<TSource,TTarget>> setter,
+    ITable<TOutput> outputTable,
+    Expression<Func<TTarget, TOutput>> outputSelector);
+
 ```
 </p></details>
 
