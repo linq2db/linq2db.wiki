@@ -32,10 +32,11 @@ https://github.com/linq2db/linq2db/wiki/%5Btemp%5D-Design:-UPSERT-API/_history
 
 |  Database  |       Subquery     |        CTE         |
 |------------|--------------------|--------------------|
-| SQLite     | :heavy_check_mark: | :heavy_check_mark: |
-| PostgreSQL | :heavy_check_mark: | :heavy_check_mark: |
-| MySQL      | :heavy_check_mark: |         :x:        |
 | MariaDBL   | :heavy_check_mark: |         :x:        |
+| MySQL      | :heavy_check_mark: |         :x:        |
+| PostgreSQL | :heavy_check_mark: | :heavy_check_mark: |
+| SQLite     | :heavy_check_mark: | :heavy_check_mark: |
+| SQL Server | :heavy_check_mark: | :heavy_check_mark: |
 
 #### Proposed APIs
 
