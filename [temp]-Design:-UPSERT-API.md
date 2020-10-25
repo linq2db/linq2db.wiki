@@ -45,6 +45,8 @@ https://github.com/linq2db/linq2db/wiki/%5Btemp%5D-Design:-UPSERT-API/_history
 <summary>Show</summary>
 <p>
 
+UPSERT operation provided by some databases and compared to INSERT OR UPDATE has less flexibility (like lack of separate insert and update setters).
+
 ###### Upsert by PK
 
 ```cs
