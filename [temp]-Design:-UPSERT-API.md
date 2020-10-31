@@ -14,6 +14,7 @@
 - [access] add Access support info
 - [db2] add DB2 LUW support info, add `InsertInto*` API to support insert into updatable CTE/Query
 - [db2] add DB2 z/OS support info
+- [db2] add DB2 iSeries support info (to not miss required APIs)
 
 https://github.com/linq2db/linq2db/wiki/%5Btemp%5D-Design:-UPSERT-API/_history
 
@@ -21,6 +22,7 @@ https://github.com/linq2db/linq2db/wiki/%5Btemp%5D-Design:-UPSERT-API/_history
 - MS Access: [INSERT INTO](https://docs.microsoft.com/en-us/office/client-developer/access/desktop-database-reference/insert-into-statement-microsoft-access-sql)
 - DB2 LUW: [INSERT](https://www.ibm.com/support/knowledgecenter/SSEPGG_11.5.0/com.ibm.db2.luw.sql.ref.doc/doc/r0000970.html?pos=2)
 - DB2 z/OS: [INSERT](https://www.ibm.com/support/knowledgecenter/SSEPEK_12.0.0/sqlref/src/tpc/db2z_sql_insert.html)
+- DB2 iSeries: [INSERT](https://www.ibm.com/support/knowledgecenter/ssw_ibm_i_74/db2/rbafzbackup.htm)
 
 #### Naming conventions and other notes
 
@@ -41,17 +43,18 @@ https://github.com/linq2db/linq2db/wiki/%5Btemp%5D-Design:-UPSERT-API/_history
 ##### CTE support
 `IQueryable` data source could be subquery or CTE and not all databases support both of them with insert. Below we document support per-database (using latest version of DB).
 
-|  Database  |       Subquery     |        CTE         |
-|------------|--------------------|--------------------|
-| Access     | :heavy_check_mark: |         :x:        |
-| DB2 LUW    | :heavy_check_mark: | :heavy_check_mark: |
-| DB2 z/OS   | :heavy_check_mark: | :heavy_check_mark: |
-| MariaDB    | :heavy_check_mark: |         :x:        |
-| MySQL      | :heavy_check_mark: |         :x:        |
-| PostgreSQL | :heavy_check_mark: | :heavy_check_mark: |
-| Oracle     | :heavy_check_mark: | :heavy_check_mark: |
-| SQLite     | :heavy_check_mark: | :heavy_check_mark: |
-| SQL Server | :heavy_check_mark: | :heavy_check_mark: |
+|  Database   |       Subquery     |        CTE         |
+|-------------|--------------------|--------------------|
+| Access      | :heavy_check_mark: |         :x:        |
+| DB2 LUW     | :heavy_check_mark: | :heavy_check_mark: |
+| DB2 z/OS    | :heavy_check_mark: | :heavy_check_mark: |
+| DB2 iSeries | :heavy_check_mark: | :heavy_check_mark: |
+| MariaDB     | :heavy_check_mark: |         :x:        |
+| MySQL       | :heavy_check_mark: |         :x:        |
+| PostgreSQL  | :heavy_check_mark: | :heavy_check_mark: |
+| Oracle      | :heavy_check_mark: | :heavy_check_mark: |
+| SQLite      | :heavy_check_mark: | :heavy_check_mark: |
+| SQL Server  | :heavy_check_mark: | :heavy_check_mark: |
 
 #### Proposed APIs
 
@@ -164,6 +167,7 @@ Variations:
 // Access
 // DB2 LUW
 // DB2 z/OS
+// DB2 iSeries
 // SQLite
 // PostgreSQL
 // MariaDB
@@ -182,6 +186,7 @@ int InsertInto<TTarget>(
 // Access
 // DB2 LUW
 // DB2 z/OS
+// DB2 iSeries
 // SQLite
 // PostgreSQL
 // MariaDB
@@ -202,6 +207,7 @@ int InsertInto<TSource, TTarget>(
 // SQLite
 // DB2 LUW
 // DB2 z/OS
+// DB2 iSeries
 // PostgreSQL
 // MariaDB
 // MySQL
@@ -222,6 +228,7 @@ int InsertInto<TSource, TTarget>(
 
 // DB2 LUW
 // DB2 z/OS
+// DB2 iSeries
 // PostgreSQL
 // MariaDB
 // SQL Server
@@ -238,6 +245,7 @@ IEnumerable<TOutput> InsertIntoWithOutput<TTarget, TOutput>(
 
 // DB2 LUW
 // DB2 z/OS
+// DB2 iSeries
 // PostgreSQL
 // MariaDB
 // SQL Server
@@ -256,6 +264,7 @@ IEnumerable<TOutput> InsertIntoWithOutput<TSource, TTarget, TOutput>(
 
 // DB2 LUW
 // DB2 z/OS
+// DB2 iSeries
 // PostgreSQL
 // MariaDB
 // SQL Server
@@ -276,6 +285,7 @@ IEnumerable<TOutput> InsertIntoWithOutput<TSource, TTarget, TOutput>(
 
 // DB2 LUW
 // DB2 z/OS
+// DB2 iSeries
 // PostgreSQL
 IQueryable<TOutput> InsertAsOutput<TTarget, TOutput>(
     this ITable<TTarget> target,
@@ -290,6 +300,7 @@ IQueryable<TOutput> InsertIntoAsOutput<TTarget, TOutput>(
 
 // DB2 LUW
 // DB2 z/OS
+// DB2 iSeries
 // PostgreSQL
 IQueryable<TOutput> InsertAsOutput<TSource, TTarget, TOutput>(
     this IQueryable<TSource> source,
@@ -306,6 +317,7 @@ IQueryable<TOutput> InsertIntoAsOutput<TSource, TTarget, TOutput>(
 
 // DB2 LUW
 // DB2 z/OS
+// DB2 iSeries
 // PostgreSQL
 IQueryable<TOutput> InsertAsOutput<TSource, TTarget, TOutput>(
     this IEnumerable<TSource> source,
