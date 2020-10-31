@@ -1,4 +1,8 @@
 #### Changelog
+<details> 
+<summary>Show</summary>
+<p>
+
 - replaced `Insert*With` API with `Insert*(Iqueryable<cte>)`
 - [pgsql] specificed pgsql support for designer APIs
 - [pgsql] added `string conflictConstraint` parameter overload for `ON CONFLICT` clause
@@ -16,6 +20,8 @@
 - [db2] add DB2 z/OS support info
 - [db2] add DB2 iSeries support info (to not miss required APIs)
 - [firebird] add Firebird insert support info
+
+</p></details>
 
 https://github.com/linq2db/linq2db/wiki/%5Btemp%5D-Design:-UPSERT-API/_history
 
