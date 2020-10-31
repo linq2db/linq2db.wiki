@@ -11,8 +11,12 @@
 - separate method groups visually and format APIs
 - [pgsql] added missing enumerable source overrides
 - [mssql] add `InsertWithOutputInto()`
+- [access] add Access support info
 
 https://github.com/linq2db/linq2db/wiki/%5Btemp%5D-Design:-UPSERT-API/_history
+
+#### References
+- MS Access: [INSERT INTO](https://docs.microsoft.com/en-us/office/client-developer/access/desktop-database-reference/insert-into-statement-microsoft-access-sql)
 
 #### Naming conventions and other notes
 
@@ -34,7 +38,8 @@ https://github.com/linq2db/linq2db/wiki/%5Btemp%5D-Design:-UPSERT-API/_history
 
 |  Database  |       Subquery     |        CTE         |
 |------------|--------------------|--------------------|
-| MariaDBL   | :heavy_check_mark: |         :x:        |
+| Access     | :heavy_check_mark: |         :x:        |
+| MariaDB    | :heavy_check_mark: |         :x:        |
 | MySQL      | :heavy_check_mark: |         :x:        |
 | PostgreSQL | :heavy_check_mark: | :heavy_check_mark: |
 | Oracle     | :heavy_check_mark: | :heavy_check_mark: |
@@ -149,6 +154,7 @@ Variations:
 - by result: output into another table
 
 ```cs
+// Access
 // SQLite
 // PostgreSQL
 // MariaDB
@@ -159,6 +165,7 @@ int Insert<TTarget>(
     this ITable<TTarget> target,
     Expression<Func<TTarget>> setter);
 
+// Access
 // SQLite
 // PostgreSQL
 // MariaDB
