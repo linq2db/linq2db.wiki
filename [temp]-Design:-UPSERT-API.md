@@ -12,11 +12,13 @@
 - [pgsql] added missing enumerable source overrides
 - [mssql] add `InsertWithOutputInto()`
 - [access] add Access support info
+- [db2] add DB2 LUW support info, add `InsertInto*` API to support insert into updatable CTE/Query
 
 https://github.com/linq2db/linq2db/wiki/%5Btemp%5D-Design:-UPSERT-API/_history
 
 #### References
 - MS Access: [INSERT INTO](https://docs.microsoft.com/en-us/office/client-developer/access/desktop-database-reference/insert-into-statement-microsoft-access-sql)
+- DB2 LUW: [INSERT](https://www.ibm.com/support/knowledgecenter/SSEPGG_11.5.0/com.ibm.db2.luw.sql.ref.doc/doc/r0000970.html?pos=2)
 
 #### Naming conventions and other notes
 
@@ -26,7 +28,8 @@ https://github.com/linq2db/linq2db/wiki/%5Btemp%5D-Design:-UPSERT-API/_history
 - `TOutput`: type of output clause record
 
 ##### Method naming components
-- `Insert`  prefix: performs `INSERT` operation
+- `Insert`  prefix: performs `INSERT` operation into table or view (`ITable<T>`)
+- `InsertInto`  prefix: performs `INSERT` operation into select query or CTE (name?) (`IQueryable<T>`)
 - `InsertOrNothing` prefix: performs `INSERT ... ON CONFLICT NOTHING` operation
 - `InsertOrUpdate` prefix: performs `INSERT ... ON CONFLICT UPDATE` operation
 - `WithOutput` suffix: return data from `OUTPUT` clause
@@ -39,6 +42,7 @@ https://github.com/linq2db/linq2db/wiki/%5Btemp%5D-Design:-UPSERT-API/_history
 |  Database  |       Subquery     |        CTE         |
 |------------|--------------------|--------------------|
 | Access     | :heavy_check_mark: |         :x:        |
+| DB2 LUW    | :heavy_check_mark: | :heavy_check_mark: |
 | MariaDB    | :heavy_check_mark: |         :x:        |
 | MySQL      | :heavy_check_mark: |         :x:        |
 | PostgreSQL | :heavy_check_mark: | :heavy_check_mark: |
@@ -155,6 +159,7 @@ Variations:
 
 ```cs
 // Access
+// DB2 LUW
 // SQLite
 // PostgreSQL
 // MariaDB
@@ -165,7 +170,13 @@ int Insert<TTarget>(
     this ITable<TTarget> target,
     Expression<Func<TTarget>> setter);
 
+// DB2 LUW
+int InsertInto<TTarget>(
+    this IQueryable<TTarget> target,
+    Expression<Func<TTarget>> setter);
+
 // Access
+// DB2 LUW
 // SQLite
 // PostgreSQL
 // MariaDB
@@ -177,7 +188,14 @@ int Insert<TSource, TTarget>(
     ITable<TTarget> target,
     Expression<Func<TSource, TTarget>> setter);
 
+// DB2 LUW
+int InsertInto<TSource, TTarget>(
+    this IQueryable<TSource> source,
+    IQueryable<TTarget> target,
+    Expression<Func<TSource, TTarget>> setter);
+
 // SQLite
+// DB2 LUW
 // PostgreSQL
 // MariaDB
 // MySQL
@@ -188,8 +206,15 @@ int Insert<TSource, TTarget>(
     ITable<TTarget> target,
     Expression<Func<TSource, TTarget>> setter);
 
+// DB2 LUW
+int InsertInto<TSource, TTarget>(
+    this IEnumerable<TSource> source,
+    IQueryable<TTarget> target,
+    Expression<Func<TSource, TTarget>> setter);
+
 /** WithOutput **/
 
+// DB2 LUW
 // PostgreSQL
 // MariaDB
 // SQL Server
@@ -198,6 +223,13 @@ IEnumerable<TOutput> InsertWithOutput<TTarget, TOutput>(
     Expression<Func<TTarget>> setter,
     Expression<Func<TTarget, TOutput>> outputSelector);
 
+// DB2 LUW
+IEnumerable<TOutput> InsertIntoWithOutput<TTarget, TOutput>(
+    this IQueryable<TTarget> target,
+    Expression<Func<TTarget>> setter,
+    Expression<Func<TTarget, TOutput>> outputSelector);
+
+// DB2 LUW
 // PostgreSQL
 // MariaDB
 // SQL Server
@@ -207,6 +239,14 @@ IEnumerable<TOutput> InsertWithOutput<TSource, TTarget, TOutput>(
     Expression<Func<TSource, TTarget>> setter,
     Expression<Func<TTarget, TOutput>> outputSelector);
 
+// DB2 LUW
+IEnumerable<TOutput> InsertIntoWithOutput<TSource, TTarget, TOutput>(
+    this IQueryable<TSource> source,
+    IQueryable<TTarget> target,
+    Expression<Func<TSource, TTarget>> setter,
+    Expression<Func<TTarget, TOutput>> outputSelector);
+
+// DB2 LUW
 // PostgreSQL
 // MariaDB
 // SQL Server
@@ -216,14 +256,29 @@ IEnumerable<TOutput> InsertWithOutput<TSource, TTarget, TOutput>(
     Expression<Func<TSource, TTarget>> setter,
     Expression<Func<TTarget, TOutput>> outputSelector);
 
+// DB2 LUW
+IEnumerable<TOutput> InsertIntoWithOutput<TSource, TTarget, TOutput>(
+    this IEnumerable<TSource> source,
+    IQueryable<TTarget> target,
+    Expression<Func<TSource, TTarget>> setter,
+    Expression<Func<TTarget, TOutput>> outputSelector);
+
 /** AsOutput **/
 
+// DB2 LUW
 // PostgreSQL
 IQueryable<TOutput> InsertAsOutput<TTarget, TOutput>(
     this ITable<TTarget> target,
     Expression<Func<TTarget>> setter,
     Expression<Func<TTarget, TOutput>> outputSelector);
 
+// DB2 LUW
+IQueryable<TOutput> InsertIntoAsOutput<TTarget, TOutput>(
+    this IQueryable<TTarget> target,
+    Expression<Func<TTarget>> setter,
+    Expression<Func<TTarget, TOutput>> outputSelector);
+
+// DB2 LUW
 // PostgreSQL
 IQueryable<TOutput> InsertAsOutput<TSource, TTarget, TOutput>(
     this IQueryable<TSource> source,
@@ -231,10 +286,25 @@ IQueryable<TOutput> InsertAsOutput<TSource, TTarget, TOutput>(
     Expression<Func<TSource, TTarget>> setter,
     Expression<Func<TTarget, TOutput>> outputSelector);
 
+// DB2 LUW
+IQueryable<TOutput> InsertIntoAsOutput<TSource, TTarget, TOutput>(
+    this IQueryable<TSource> source,
+    IQueryable<TTarget> target,
+    Expression<Func<TSource, TTarget>> setter,
+    Expression<Func<TTarget, TOutput>> outputSelector);
+
+// DB2 LUW
 // PostgreSQL
 IQueryable<TOutput> InsertAsOutput<TSource, TTarget, TOutput>(
     this IEnumerable<TSource> source,
     ITable<TTarget> target,
+    Expression<Func<TSource, TTarget>> setter,
+    Expression<Func<TTarget, TOutput>> outputSelector);
+
+// DB2 LUW
+IQueryable<TOutput> InsertIntoAsOutput<TSource, TTarget, TOutput>(
+    this IEnumerable<TSource> source,
+    IQueryable<TTarget> target,
     Expression<Func<TSource, TTarget>> setter,
     Expression<Func<TTarget, TOutput>> outputSelector);
 
