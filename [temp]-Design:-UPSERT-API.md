@@ -15,6 +15,7 @@
 - [db2] add DB2 LUW support info, add `InsertInto*` API to support insert into updatable CTE/Query
 - [db2] add DB2 z/OS support info
 - [db2] add DB2 iSeries support info (to not miss required APIs)
+- [firebird] add Firebird insert support info
 
 https://github.com/linq2db/linq2db/wiki/%5Btemp%5D-Design:-UPSERT-API/_history
 
@@ -23,6 +24,7 @@ https://github.com/linq2db/linq2db/wiki/%5Btemp%5D-Design:-UPSERT-API/_history
 - DB2 LUW: [INSERT](https://www.ibm.com/support/knowledgecenter/SSEPGG_11.5.0/com.ibm.db2.luw.sql.ref.doc/doc/r0000970.html?pos=2)
 - DB2 z/OS: [INSERT](https://www.ibm.com/support/knowledgecenter/SSEPEK_12.0.0/sqlref/src/tpc/db2z_sql_insert.html)
 - DB2 iSeries: [INSERT](https://www.ibm.com/support/knowledgecenter/ssw_ibm_i_74/db2/rbafzbackup.htm)
+- Firebird: [INSERT + UPDATE OR INSERT](https://firebirdsql.org/en/reference-manuals/) (see 3.0 russian pdf for latest docs)
 
 #### Naming conventions and other notes
 
@@ -49,6 +51,7 @@ https://github.com/linq2db/linq2db/wiki/%5Btemp%5D-Design:-UPSERT-API/_history
 | DB2 LUW     | :heavy_check_mark: | :heavy_check_mark: |
 | DB2 z/OS    | :heavy_check_mark: | :heavy_check_mark: |
 | DB2 iSeries | :heavy_check_mark: | :heavy_check_mark: |
+| Firebird    | :heavy_check_mark: | :heavy_check_mark: |
 | MariaDB     | :heavy_check_mark: |         :x:        |
 | MySQL       | :heavy_check_mark: |         :x:        |
 | PostgreSQL  | :heavy_check_mark: | :heavy_check_mark: |
@@ -168,6 +171,7 @@ Variations:
 // DB2 LUW
 // DB2 z/OS
 // DB2 iSeries
+// Firebird
 // SQLite
 // PostgreSQL
 // MariaDB
@@ -187,6 +191,7 @@ int InsertInto<TTarget>(
 // DB2 LUW
 // DB2 z/OS
 // DB2 iSeries
+// Firebird
 // SQLite
 // PostgreSQL
 // MariaDB
@@ -229,6 +234,7 @@ int InsertInto<TSource, TTarget>(
 // DB2 LUW
 // DB2 z/OS
 // DB2 iSeries
+// Firebird
 // PostgreSQL
 // MariaDB
 // SQL Server
@@ -246,6 +252,7 @@ IEnumerable<TOutput> InsertIntoWithOutput<TTarget, TOutput>(
 // DB2 LUW
 // DB2 z/OS
 // DB2 iSeries
+// Firebird
 // PostgreSQL
 // MariaDB
 // SQL Server
