@@ -1221,15 +1221,19 @@ enum ConflictAction
     Fail,
 
     // Do nothing (ignores changes request) to current record and continue statement execution
+    // similar to Ignore and we use two fields because:
+    // - sqlite has two actions with different functionality and logic
+    // - different dbs use different naming: NOTHING vs IGNORE and it could became confusing
     //
     // SQLite (ON CONFLICT DO NOTHING)
+    // PostgreSQL (ON CONFLICT DO NOTHING)
     Nothing,
 
     // Do nothing (ignores changes request) to current record and continue statement execution
-    // This is sqlite-specific action as sqlite supports two ways to implement skip with different
-    // implementation:
-    // - ON CONFLICT DO NOTHING supports conflict columns and condition
-    // - ON CONFLICT DO NOTHING not triggered for NULL constraint violation
+    // Also see Nothing
+    //
+    // MariaDB (INSERT IGNORE)
+    // MySQL (INSERT IGNORE)
     //
     // SQLite (INSERT OR IGNORE)
     Ignore,
