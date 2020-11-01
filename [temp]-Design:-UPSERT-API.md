@@ -20,6 +20,7 @@
 - [db2] add DB2 z/OS support info
 - [db2] add DB2 iSeries support info (to not miss required APIs)
 - [firebird] add Firebird insert support info
+- [informix] add Informix insert support info
 
 </p></details>
 
@@ -31,6 +32,7 @@ https://github.com/linq2db/linq2db/wiki/%5Btemp%5D-Design:-UPSERT-API/_history
 - DB2 z/OS: [INSERT](https://www.ibm.com/support/knowledgecenter/SSEPEK_12.0.0/sqlref/src/tpc/db2z_sql_insert.html)
 - DB2 iSeries: [INSERT](https://www.ibm.com/support/knowledgecenter/ssw_ibm_i_74/db2/rbafzbackup.htm)
 - Firebird: [INSERT + UPDATE OR INSERT](https://firebirdsql.org/en/reference-manuals/) (see 3.0 russian pdf for latest docs)
+- Informix: [INSERT](https://www.ibm.com/support/knowledgecenter/SSGU8G_14.1.0/com.ibm.sqls.doc/ids_sqs_0861.htm)
 
 #### Naming conventions and other notes
 
@@ -58,6 +60,7 @@ https://github.com/linq2db/linq2db/wiki/%5Btemp%5D-Design:-UPSERT-API/_history
 | DB2 z/OS    | :heavy_check_mark: | :heavy_check_mark: |
 | DB2 iSeries | :heavy_check_mark: | :heavy_check_mark: |
 | Firebird    | :heavy_check_mark: | :heavy_check_mark: |
+| Informix    | :heavy_check_mark: |         :x:        |
 | MariaDB     | :heavy_check_mark: |         :x:        |
 | MySQL       | :heavy_check_mark: |         :x:        |
 | PostgreSQL  | :heavy_check_mark: | :heavy_check_mark: |
@@ -178,6 +181,7 @@ Variations:
 // DB2 z/OS
 // DB2 iSeries
 // Firebird
+// Informix
 // SQLite
 // PostgreSQL
 // MariaDB
@@ -198,6 +202,7 @@ int InsertInto<TTarget>(
 // DB2 z/OS
 // DB2 iSeries
 // Firebird
+// Informix
 // SQLite
 // PostgreSQL
 // MariaDB
@@ -214,6 +219,19 @@ int InsertInto<TSource, TTarget>(
     this IQueryable<TSource> source,
     IQueryable<TTarget> target,
     Expression<Func<TSource, TTarget>> setter);
+
+// informix-only. Probably doesn't make sense to implement without request
+// Informix
+int Insert<TSource, TTarget>(
+    this IQueryable<TSource> source,
+    ITable<TTarget> target,
+    string procedureOrFunctionName,
+    bool procedure, // or function. it's matter
+    ?[] parameters, // we use various types for parameters, not important for this document
+    // note: would be nice to isolate this junk already in some custom struct (ObjectName)
+    string? schema = null,
+    string? database = null,
+    string? server = null);
 
 // SQLite
 // DB2 LUW
