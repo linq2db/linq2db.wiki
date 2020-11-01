@@ -141,6 +141,7 @@ int Insert<TSource, TTarget>(
     Expression<Func<TSource, TTarget>> setter);
 
 // DB2 LUW
+// SQL Server
 int InsertInto<TSource, TTarget>(
     this IQueryable<TSource> source,
     IQueryable<TTarget> target,
@@ -175,6 +176,7 @@ int Insert<TSource, TTarget>(
     Expression<Func<TSource, TTarget>> setter);
 
 // DB2 LUW
+// SQL Server
 int InsertInto<TSource, TTarget>(
     this IEnumerable<TSource> source,
     IQueryable<TTarget> target,
@@ -196,6 +198,7 @@ IEnumerable<TOutput> InsertWithOutput<TTarget, TOutput>(
     Expression<Func<TTarget, TOutput>> outputSelector);
 
 // DB2 LUW
+// SQL Server
 IEnumerable<TOutput> InsertIntoWithOutput<TTarget, TOutput>(
     this IQueryable<TTarget> target,
     Expression<Func<TTarget>> setter,
@@ -216,6 +219,7 @@ IEnumerable<TOutput> InsertWithOutput<TSource, TTarget, TOutput>(
     Expression<Func<TTarget, TOutput>> outputSelector);
 
 // DB2 LUW
+// SQL Server
 IEnumerable<TOutput> InsertIntoWithOutput<TSource, TTarget, TOutput>(
     this IQueryable<TSource> source,
     IQueryable<TTarget> target,
@@ -236,6 +240,7 @@ IEnumerable<TOutput> InsertWithOutput<TSource, TTarget, TOutput>(
     Expression<Func<TTarget, TOutput>> outputSelector);
 
 // DB2 LUW
+// SQL Server
 IEnumerable<TOutput> InsertIntoWithOutput<TSource, TTarget, TOutput>(
     this IEnumerable<TSource> source,
     IQueryable<TTarget> target,
@@ -322,6 +327,21 @@ int InsertWithOutputInto<TSource,TTarget>(
 int InsertWithOutputInto<TSource,TTarget,TOutput>(
     this IQueryable<TSource> source,
     ITable<TTarget> target,
+    Expression<Func<TSource,TTarget>> setter,
+    ITable<TOutput> outputTable,
+    Expression<Func<TTarget, TOutput>> outputSelector);
+
+// SQL Server
+int InsertIntoWithOutputInto<TSource,TTarget>(
+    this IQueryable<TSource> source,
+    IQueryable<TTarget> target,
+    Expression<Func<TSource,TTarget>> setter,
+    ITable<TTarget> outputTable);
+
+// SQL Server
+int InsertIntoWithOutputInto<TSource,TTarget,TOutput>(
+    this IQueryable<TSource> source,
+    IQueryable<TTarget> target,
     Expression<Func<TSource,TTarget>> setter,
     ITable<TOutput> outputTable,
     Expression<Func<TTarget, TOutput>> outputSelector);
