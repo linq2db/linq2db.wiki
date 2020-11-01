@@ -45,6 +45,8 @@ Note that some of mentioned APIs already exist and we just need to improve gener
 - Informix: [INSERT](https://www.ibm.com/support/knowledgecenter/SSGU8G_14.1.0/com.ibm.sqls.doc/ids_sqs_0861.htm)
 - MariaDB: [INSERT](https://mariadb.com/kb/en/insert/), [REPLACE](https://mariadb.com/kb/en/replace/)
 - MySQL: [INSERT](https://dev.mysql.com/doc/refman/8.0/en/insert.html), [REPLACE](https://dev.mysql.com/doc/refman/8.0/en/replace.html)
+- MS SQL: [INSERT](https://docs.microsoft.com/en-us/sql/t-sql/statements/insert-transact-sql?view=sql-server-ver15) [OUTPUT](https://docs.microsoft.com/en-us/sql/t-sql/queries/output-clause-transact-sql?view=sql-server-ver15)
+- Oracle: [INSERT](https://docs.oracle.com/cd/B14117_01/server.101/b10759/statements_9014.htm#i2111652)
 
 #### Naming conventions and other notes
 
