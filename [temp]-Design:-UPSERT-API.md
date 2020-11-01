@@ -21,10 +21,20 @@
 - [db2] add DB2 iSeries support info (to not miss required APIs)
 - [firebird] add Firebird insert support info
 - [informix] add Informix insert support info
+- [mysql/mariadb] add MySql/MariaDB `REPLACE` statement support
+- refactor document structure
+- merge InsertOrNothing APIs into InsertOrAction
+- merge UPSERT APIs into InsertOrAction
 
 </p></details>
 
 https://github.com/linq2db/linq2db/wiki/%5Btemp%5D-Design:-UPSERT-API/_history
+
+Here we review API only for `INSERT`, `INSERT OR UPDATE`, `INSERT ON CONFLICT`-like statements. Following statements are not covered by this design:
+- `SELECT INTO <new_table>` statements
+- data output to/from file
+
+Note that some of mentioned APIs already exist and we just need to improve generated SQL.
 
 #### References
 - MS Access: [INSERT INTO](https://docs.microsoft.com/en-us/office/client-developer/access/desktop-database-reference/insert-into-statement-microsoft-access-sql)
@@ -33,6 +43,8 @@ https://github.com/linq2db/linq2db/wiki/%5Btemp%5D-Design:-UPSERT-API/_history
 - DB2 iSeries: [INSERT](https://www.ibm.com/support/knowledgecenter/ssw_ibm_i_74/db2/rbafzbackup.htm)
 - Firebird: [INSERT + UPDATE OR INSERT](https://firebirdsql.org/en/reference-manuals/) (see 3.0 russian pdf for latest docs)
 - Informix: [INSERT](https://www.ibm.com/support/knowledgecenter/SSGU8G_14.1.0/com.ibm.sqls.doc/ids_sqs_0861.htm)
+- MariaDB: [INSERT](https://mariadb.com/kb/en/insert/), [REPLACE](https://mariadb.com/kb/en/replace/)
+- MySQL: [INSERT](https://dev.mysql.com/doc/refman/8.0/en/insert.html), [REPLACE](https://dev.mysql.com/doc/refman/8.0/en/replace.html)
 
 #### Naming conventions and other notes
 
@@ -42,13 +54,13 @@ https://github.com/linq2db/linq2db/wiki/%5Btemp%5D-Design:-UPSERT-API/_history
 - `TOutput`: type of output clause record
 
 ##### Method naming components
-- `Insert`  prefix: performs `INSERT` operation into table or view (`ITable<T>`)
-- `InsertInto`  prefix: performs `INSERT` operation into select query or CTE (name?) (`IQueryable<T>`)
-- `InsertOrNothing` prefix: performs `INSERT ... ON CONFLICT NOTHING` operation
-- `InsertOrUpdate` prefix: performs `INSERT ... ON CONFLICT UPDATE` operation
-- `WithOutput` suffix: return data from `OUTPUT` clause
-- `AsOutput` suffix: return operation with `OUTPUT` clause as selectable subquery
-- `WithOutputInto` suffix: insert data from `OUTPUT` clause directly into another table
+- `Insert*`  prefix: performs `INSERT` operation into table or view (`ITable<T>`)
+- `InsertInto*`  prefix: performs `INSERT` operation into select query or CTE (name?) (`IQueryable<T>`)
+- `InsertOrAction*` prefix: performs `INSERT ... ON CONFLICT <CONFLICT_BEHAVIOR>` operation
+- `InsertOrUpdate*` prefix: performs `INSERT ... ON CONFLICT UPDATE` operation
+- `*WithOutput` suffix: return data from `OUTPUT` clause
+- `*AsOutput` suffix: return operation with `OUTPUT` clause as selectable subquery
+- `*WithOutputInto` suffix: insert data from `OUTPUT` clause directly into another table
 
 ##### CTE support
 `IQueryable` data source could be subquery or CTE and not all databases support both of them with insert. Below we document support per-database (using latest version of DB).
@@ -61,108 +73,20 @@ https://github.com/linq2db/linq2db/wiki/%5Btemp%5D-Design:-UPSERT-API/_history
 | DB2 iSeries | :heavy_check_mark: | :heavy_check_mark: |
 | Firebird    | :heavy_check_mark: | :heavy_check_mark: |
 | Informix    | :heavy_check_mark: |         :x:        |
-| MariaDB     | :heavy_check_mark: |         :x:        |
-| MySQL       | :heavy_check_mark: |         :x:        |
+| MariaDB     | :heavy_check_mark: | :heavy_check_mark: |
+| MySQL       | :heavy_check_mark: | :heavy_check_mark: |
 | PostgreSQL  | :heavy_check_mark: | :heavy_check_mark: |
 | Oracle      | :heavy_check_mark: | :heavy_check_mark: |
 | SQLite      | :heavy_check_mark: | :heavy_check_mark: |
 | SQL Server  | :heavy_check_mark: | :heavy_check_mark: |
 
-#### Proposed APIs
+## Proposed APIs
 
-##### Upsert operation
+### INSERT operation
 
-<details> 
-<summary>Show</summary>
-<p>
+We already have some APIs in this section implemented, so we need to add new methods and improve SQL generation for existing
 
-UPSERT operation provided by some databases and compared to INSERT OR UPDATE has less flexibility (like lack of separate insert and update setters).
-
-###### Upsert by PK
-
-```cs
-// Firebird
-// SAP HANA
-int Upsert<TTarget>(
-    this ITable<TTarget> table,
-    TTarget obj);
-
-// Firebird
-// SAP HANA
-int Upsert<TTarget>(
-    this ITable<TTarget> table,
-    Expression<Func<TTarget>> selector);
-
-// SAP HANA
-int Upsert<TTarget>(
-    this IQueryable<TTarget> source,
-    ITable<TTarget> table);
-
-// Firebird
-TOutput UpsertWithOutput<TTarget, TOutput>(
-    this ITable<TTarget> table,
-    TTarget obj,
-    Expression<Func<TTarget/*old*/, TTarget/*new*/, TOutput>> outputSelector);
-
-// Firebird
-TOutput UpsertWithOutput<TTarget, TOutput>(
-    this ITable<TTarget> table,
-    Expression<Func<TTarget>> sourceSelector,
-    Expression<Func<TTarget/*old*/, TTarget/*new*/, TOutput>> outputSelector);
-```
-
-###### Upsert by match condition
-
-```cs
-// SAP HANA
-int Upsert<TTarget>(
-    this ITable<TTarget> table,
-    TTarget obj,
-    Expression<Func<TTarget, bool>> matchCondition);
-
-// SAP HANA
-int Upsert<TTarget>(
-    this ITable<TTarget> table,
-    Expression<Func<TTarget>> sourceSelector,
-    Expression<Func<TTarget, bool>> matchCondition);
-```
-
-###### Upsert by match columns
-
-```cs
-// Firebird
-int Upsert<TTarget, TMatch>(
-    this ITable<TTarget> table,
-    TTarget obj,
-    Expression<Func<TTarget, TMatch>> matchSelector);
-
-// Firebird
-int Upsert<TTarget, TMatch>(
-    this ITable<TTarget> table,
-    Expression<Func<TTarget>> sourceSelector,
-    Expression<Func<TTarget, TMatch>> matchSelector);
-
-// Firebird
-TOutput UpsertWithOutput<TTarget, TMatch, TOutput>(
-    this ITable<TTarget> table,
-    TTarget obj,
-    Expression<Func<TTarget, TMatch>> matchSelector,
-    Expression<Func<TTarget/*old*/, TTarget/*new*/, TOutput>> outputSelector);
-
-// Firebird
-TOutput UpsertWithOutput<TTarget, TMatch, TOutput>(
-    this ITable<TTarget> table,
-    Expression<Func<TTarget>> sourceSelector,
-    Expression<Func<TTarget, TMatch>> matchSelector,
-    Expression<Func<TTarget/*old*/, TTarget/*new*/, TOutput>> outputSelector);
-```
-</p></details>
-
-Note that some of mentioned APIs already exist and we just need to improve generated SQL.
-
-##### Insert operation
-
-<details> 
+<details>
 <summary>Show</summary>
 <p>
 
@@ -182,10 +106,11 @@ Variations:
 // DB2 iSeries
 // Firebird
 // Informix
-// SQLite
-// PostgreSQL
 // MariaDB
 // MySQL
+//
+// SQLite
+// PostgreSQL
 // Oracle
 // SQL Server
 int Insert<TTarget>(
@@ -203,10 +128,11 @@ int InsertInto<TTarget>(
 // DB2 iSeries
 // Firebird
 // Informix
-// SQLite
-// PostgreSQL
 // MariaDB
 // MySQL
+//
+// SQLite
+// PostgreSQL
 // Oracle
 // SQL Server
 int Insert<TSource, TTarget>(
@@ -233,13 +159,14 @@ int Insert<TSource, TTarget>(
     string? database = null,
     string? server = null);
 
-// SQLite
 // DB2 LUW
 // DB2 z/OS
 // DB2 iSeries
-// PostgreSQL
 // MariaDB
 // MySQL
+//
+// SQLite
+// PostgreSQL
 // Oracle
 // SQL Server
 int Insert<TSource, TTarget>(
@@ -259,8 +186,9 @@ int InsertInto<TSource, TTarget>(
 // DB2 z/OS
 // DB2 iSeries
 // Firebird
-// PostgreSQL
 // MariaDB
+//
+// PostgreSQL
 // SQL Server
 IEnumerable<TOutput> InsertWithOutput<TTarget, TOutput>(
     this ITable<TTarget> target,
@@ -277,8 +205,9 @@ IEnumerable<TOutput> InsertIntoWithOutput<TTarget, TOutput>(
 // DB2 z/OS
 // DB2 iSeries
 // Firebird
-// PostgreSQL
 // MariaDB
+//
+// PostgreSQL
 // SQL Server
 IEnumerable<TOutput> InsertWithOutput<TSource, TTarget, TOutput>(
     this IQueryable<TSource> source,
@@ -296,8 +225,9 @@ IEnumerable<TOutput> InsertIntoWithOutput<TSource, TTarget, TOutput>(
 // DB2 LUW
 // DB2 z/OS
 // DB2 iSeries
-// PostgreSQL
 // MariaDB
+//
+// PostgreSQL
 // SQL Server
 IEnumerable<TOutput> InsertWithOutput<TSource, TTarget, TOutput>(
     this IEnumerable<TSource> source,
@@ -317,6 +247,7 @@ IEnumerable<TOutput> InsertIntoWithOutput<TSource, TTarget, TOutput>(
 // DB2 LUW
 // DB2 z/OS
 // DB2 iSeries
+//
 // PostgreSQL
 IQueryable<TOutput> InsertAsOutput<TTarget, TOutput>(
     this ITable<TTarget> target,
@@ -332,6 +263,7 @@ IQueryable<TOutput> InsertIntoAsOutput<TTarget, TOutput>(
 // DB2 LUW
 // DB2 z/OS
 // DB2 iSeries
+//
 // PostgreSQL
 IQueryable<TOutput> InsertAsOutput<TSource, TTarget, TOutput>(
     this IQueryable<TSource> source,
@@ -349,6 +281,7 @@ IQueryable<TOutput> InsertIntoAsOutput<TSource, TTarget, TOutput>(
 // DB2 LUW
 // DB2 z/OS
 // DB2 iSeries
+//
 // PostgreSQL
 IQueryable<TOutput> InsertAsOutput<TSource, TTarget, TOutput>(
     this IEnumerable<TSource> source,
@@ -396,228 +329,11 @@ int InsertWithOutputInto<TSource,TTarget,TOutput>(
 ```
 </p></details>
 
-##### Insert or conflict action (SQLite only)
+### INSERT OR UPDATE operation
 
-<details> 
-<summary>Show</summary>
-<p>
+This operation defines insert or update operation with separate setters for insert and update.
 
-```cs
-// defines insert conflict action
-enum ConflictAction
-{
-    // DB-specific replace strategy used (remove conflicting record and insert new)
-    Replace,
-    // Rollback current statement/transaction
-    Rollback,
-    // Aborts current statement and rollback statement changes
-    Abort,
-    // Aborts current statement but don't rollback changes, already made by current statement
-    Fail,
-    // Do nothing (ignores changes request) to current record and continue statement execution
-    Ignore,
-}
-
-int InsertOrAction<TTarget>(
-    this ITable<TTarget> target,
-    ConflictAction action,
-    Expression<Func<TTarget>> setter);
-
-int InsertOrAction<TTarget, TSource>(
-    this IQueryable<TSource> source,
-    ITable<TTarget> target,
-    ConflictAction action,
-    Expression<Func<TSource, TTarget>> setter);
-
-int InsertOrAction<TTarget, TSource>(
-    this IEnumerable<TSource> source,
-    ITable<TTarget> target,
-    ConflictAction action,
-    Expression<Func<TSource, TTarget>> setter);
-```
-</p></details>
-
-##### Insert or nothing operation
-
-<details>
-<summary>Show</summary>
-<p>
-
-Variations:
-- by source: single record source
-- by source: cte/query data source
-- by source: enumerable source
-- by result: number of rows affected
-- by result: output
-- by result: output as query
-
-```cs
-// SQLite
-// PostgreSQL
-// MariaDB
-// MySQL
-int InsertOrNothing<TTarget>(
-    this ITable<TTarget> target,
-    Expression<Func<TTarget>> setter);
-
-// SQLite
-// PostgreSQL
-// MariaDB
-// MySQL
-int InsertOrNothing<TTarget, TSource>(
-    this IQueryable<TSource> source,
-    ITable<TTarget> target,
-    Expression<Func<TTarget>> setter);
-
-// SQLite
-// PostgreSQL
-// MariaDB
-// MySQL
-int InsertOrNothing<TTarget, TSource>(
-    this IEnumerable<TSource> source,
-    ITable<TTarget> target,
-    Expression<Func<TTarget>> setter);
-
-/** WithOutput **/
-
-// PostgreSQL
-// MariaDB
-TOutput? InsertOrNothingWithOutput<TTarget, TOutput>(
-    this ITable<TTarget> target,
-    Expression<Func<TTarget>> setter,
-    Expression<Func<TTarget, TOutput>> outputSelector);
-
-// PostgreSQL
-// MariaDB
-IEnumerable<TOutput> InsertOrNothingWithOutput<TTarget, TSource, TOutput>(
-    this IQueryable<TSource> source,
-    ITable<TTarget> target,
-    Expression<Func<TTarget>> setter,
-    Expression<Func<TTarget, TOutput>> outputSelector);
-
-// PostgreSQL
-// MariaDB
-IEnumerable<TOutput> InsertOrNothingWithOutput<TTarget, TSource, TOutput>(
-    this IEnumerable<TSource> source,
-    ITable<TTarget> target,
-    Expression<Func<TTarget>> setter,
-    Expression<Func<TTarget, TOutput>> outputSelector);
-
-/** AsOutput **/
-
-// PostgreSQL
-IQueryable<TOutput> InsertOrNothingAsOutput<TTarget, TOutput>(
-    this ITable<TTarget> target,
-    Expression<Func<TTarget>> setter,
-    Expression<Func<TTarget, TOutput>> outputSelector);
-
-// PostgreSQL
-IQueryable<TOutput> InsertOrNothingAsOutput<TTarget, TSource, TOutput>(
-    this IQueryable<TSource> source,
-    ITable<TTarget> target,
-    Expression<Func<TTarget>> setter,
-    Expression<Func<TTarget, TOutput>> outputSelector);
-
-// PostgreSQL
-IQueryable<TOutput> InsertOrNothingAsOutput<TTarget, TSource, TOutput>(
-    this IEnumerable<TSource> source,
-    ITable<TTarget> target,
-    Expression<Func<TTarget>> setter,
-    Expression<Func<TTarget, TOutput>> outputSelector);
-```
-</p></details>
-
-##### Insert or nothing operation with explicit conflict columns
-
-<details>
-<summary>Show</summary>
-<p>
-
-Variations:
-- by source: single record source
-- by source: cte/query data source
-- by source: enumerable source
-- by result: number of rows affected
-- by result: output
-- by result: output as query
-
-```cs
-// SQLite
-// PostgreSQL
-int InsertOrNothing<TTarget>(
-    this ITable<TTarget> target,
-    Expression<Func<TTarget>> setter,
-    Expression<Func<TTarget>> indexColumns);
-
-// SQLite
-// PostgreSQL
-int InsertOrNothing<TTarget, TSource>(
-    this IQueryable<TSource> source,
-    ITable<TTarget> target,
-    Expression<Func<TTarget>> setter,
-    Expression<Func<TTarget>> indexColumns);
-
-// SQLite
-// PostgreSQL
-int InsertOrNothing<TTarget, TSource>(
-    this IEnumerable<TSource> source,
-    ITable<TTarget> target,
-    Expression<Func<TTarget>> setter,
-    Expression<Func<TTarget>> indexColumns);
-
-/** WithOutput **/
-
-// PostgreSQL
-TOutput? InsertOrNothingWithOutput<TTarget, TOutput>(
-    this ITable<TTarget> target,
-    Expression<Func<TTarget>> setter,
-    Expression<Func<TTarget>> indexColumns,
-    Expression<Func<TTarget, TOutput>> outputSelector);
-
-// PostgreSQL
-TOutput? InsertOrNothingWithOutput<TTarget, TSource, TOutput>(
-    this IQueryable<TSource> source,
-    ITable<TTarget> target,
-    Expression<Func<TTarget>> setter,
-    Expression<Func<TTarget>> indexColumns,
-    Expression<Func<TTarget, TOutput>> outputSelector);
-
-// PostgreSQL
-TOutput? InsertOrNothingWithOutput<TTarget, TSource, TOutput>(
-    this IEnumerable<TSource> source,
-    ITable<TTarget> target,
-    Expression<Func<TTarget>> setter,
-    Expression<Func<TTarget>> indexColumns,
-    Expression<Func<TTarget, TOutput>> outputSelector);
-
-/** AsOutput **/
-
-// PostgreSQL
-IQueryable<TOutput> InsertOrNothingAsOutput<TTarget, TOutput>(
-    this ITable<TTarget> target,
-    Expression<Func<TTarget>> setter,
-    Expression<Func<TTarget>> indexColumns,
-    Expression<Func<TTarget, TOutput>> outputSelector);
-
-// PostgreSQL
-IQueryable<TOutput> InsertOrNothingAsOutput<TTarget, TSource, TOutput>(
-    this IQueryable<TSource> source,
-    ITable<TTarget> target,
-    Expression<Func<TTarget>> setter,
-    Expression<Func<TTarget>> indexColumns,
-    Expression<Func<TTarget, TOutput>> outputSelector);
-
-// PostgreSQL
-IQueryable<TOutput> InsertOrNothingAsOutput<TTarget, TSource, TOutput>(
-    this IEnumerable<TSource> source,
-    ITable<TTarget> target,
-    Expression<Func<TTarget>> setter,
-    Expression<Func<TTarget>> indexColumns,
-    Expression<Func<TTarget, TOutput>> outputSelector);
-```
-</p></details>
-
-##### Insert or nothing operation with conflict constraint
+##### INSERT OR UPDATE: basic
 
 <details> 
 <summary>Show</summary>
@@ -632,216 +348,32 @@ Variations:
 - by result: output as query
 
 ```cs
-// PostgreSQL
-int InsertOrNothing<TTarget>(
-    this ITable<TTarget> target,
-    Expression<Func<TTarget>> setter,
-    string conflictConstraint);
-
-// PostgreSQL
-int InsertOrNothing<TTarget, TSource>(
-    this IQueryable<TSource> source,
-    ITable<TTarget> target,
-    Expression<Func<TTarget>> setter,
-    string conflictConstraint);
-
-// PostgreSQL
-int InsertOrNothing<TTarget, TSource>(
-    this IEnumerable<TSource> source,
-    ITable<TTarget> target,
-    Expression<Func<TTarget>> setter,
-    string conflictConstraint);
-
-/** WithOutput **/
-
-// PostgreSQL
-TOutput? InsertOrNothingWithOutput<TTarget, TOutput>(
-    this ITable<TTarget> target,
-    Expression<Func<TTarget>> setter,
-    string conflictConstraint,
-    Expression<Func<TTarget, TOutput>> outputSelector);
-
-// PostgreSQL
-IEnumerable<TOutput> InsertOrNothingWithOutput<TTarget, TSource, TOutput>(
-    this IQueryable<TSource> source,
-    ITable<TTarget> target,
-    Expression<Func<TTarget>> setter,
-    string conflictConstraint,
-    Expression<Func<TTarget, TOutput>> outputSelector);
-
-// PostgreSQL
-IEnumerable<TOutput> InsertOrNothingWithOutput<TTarget, TSource, TOutput>(
-    this IEnumerable<TSource> source,
-    ITable<TTarget> target,
-    Expression<Func<TTarget>> setter,
-    string conflictConstraint,
-    Expression<Func<TTarget, TOutput>> outputSelector);
-
-/** AsOutput **/
-
-// PostgreSQL
-IQueryable<TOutput> InsertOrNothingAsOutput<TTarget, TOutput>(
-    this ITable<TTarget> target,
-    Expression<Func<TTarget>> setter,
-    string conflictConstraint,
-    Expression<Func<TTarget, TOutput>> outputSelector);
-
-// PostgreSQL
-IQueryable<TOutput> InsertOrNothingAsOutput<TTarget, TSource, TOutput>(
-    this IQueryable<TSource> source,
-    ITable<TTarget> target,
-    Expression<Func<TTarget>> setter,
-    string conflictConstraint,
-    Expression<Func<TTarget, TOutput>> outputSelector);
-
-// PostgreSQL
-IQueryable<TOutput> InsertOrNothingAsOutput<TTarget, TSource, TOutput>(
-    this IEnumerable<TSource> source,
-    ITable<TTarget> target,
-    Expression<Func<TTarget>> setter,
-    string conflictConstraint,
-    Expression<Func<TTarget, TOutput>> outputSelector);
-```
-</p></details>
-
-##### Insert or nothing operation with explicit conflict columns with condition
-
-<details> 
-<summary>Show</summary>
-<p>
-
-Variations:
-- by source: single record source
-- by source: cte/query data source
-- by source: enumerable source
-- by result: number of rows affected
-- by result: output
-- by result: output as query
-
-```cs
-// SQLite
-// PostgreSQL
-int InsertOrNothing<TTarget>(
-    this ITable<TTarget> target,
-    Expression<Func<TTarget>> setter,
-    Expression<Func<TTarget>> indexColumns,
-    Expression<Func<TTarget, bool>> conflictCondition);
-
-// SQLite
-// PostgreSQL
-int InsertOrNothing<TTarget, TSource>(
-    this IQueryable<TSource> source,
-    ITable<TTarget> target,
-    Expression<Func<TTarget>> setter,
-    Expression<Func<TTarget>> indexColumns,
-    Expression<Func<TTarget, bool>> conflictCondition);
-
-// SQLite
-// PostgreSQL
-int InsertOrNothing<TTarget, TSource>(
-    this IEnumerable<TSource> source,
-    ITable<TTarget> target,
-    Expression<Func<TTarget>> setter,
-    Expression<Func<TTarget>> indexColumns,
-    Expression<Func<TTarget, bool>> conflictCondition);
-
-/** WithOutput **/
-
-// PostgreSQL
-TOutput? InsertOrNothingWithOutput<TTarget, TOutput>(
-    this ITable<TTarget> target,
-    Expression<Func<TTarget>> setter,
-    Expression<Func<TTarget>> indexColumns,
-    Expression<Func<TTarget, bool>> conflictCondition,
-    Expression<Func<TTarget, TOutput>> outputSelector);
-
-// PostgreSQL
-IEnumerable<TOutput> InsertOrNothingWithOutput<TTarget, TSource, TOutput>(
-    this IQueryable<TSource> source,
-    ITable<TTarget> target,
-    Expression<Func<TTarget>> setter,
-    Expression<Func<TTarget>> indexColumns,
-    Expression<Func<TTarget, bool>> conflictCondition,
-    Expression<Func<TTarget, TOutput>> outputSelector);
-
-// PostgreSQL
-IEnumerable<TOutput> InsertOrNothingWithOutput<TTarget, TSource, TOutput>(
-    this IEnumerable<TSource> source,
-    ITable<TTarget> target,
-    Expression<Func<TTarget>> setter,
-    Expression<Func<TTarget>> indexColumns,
-    Expression<Func<TTarget, bool>> conflictCondition,
-    Expression<Func<TTarget, TOutput>> outputSelector);
-
-/** AsOutput **/
-
-// PostgreSQL
-IQueryable<TOutput> InsertOrNothingAsOutput<TTarget, TOutput>(
-    this ITable<TTarget> target,
-    Expression<Func<TTarget>> setter,
-    Expression<Func<TTarget>> indexColumns,
-    Expression<Func<TTarget, bool>> conflictCondition,
-    Expression<Func<TTarget, TOutput>> outputSelector);
-
-// PostgreSQL
-IQueryable<TOutput> InsertOrNothingAsOutput<TTarget, TSource, TOutput>(
-    this IQueryable<TSource> source,
-    ITable<TTarget> target,
-    Expression<Func<TTarget>> setter,
-    Expression<Func<TTarget>> indexColumns,
-    Expression<Func<TTarget, bool>> conflictCondition,
-    Expression<Func<TTarget, TOutput>> outputSelector);
-
-// PostgreSQL
-IQueryable<TOutput> InsertOrNothingAsOutput<TTarget, TSource, TOutput>(
-    this IEnumerable<TSource> source,
-    ITable<TTarget> target,
-    Expression<Func<TTarget>> setter,
-    Expression<Func<TTarget>> indexColumns,
-    Expression<Func<TTarget, bool>> conflictCondition,
-    Expression<Func<TTarget, TOutput>> outputSelector);
-```
-</p></details>
-
-
-##### Insert or update operation
-
-<details> 
-<summary>Show</summary>
-<p>
-
-Variations:
-- by source: single record source
-- by source: cte/query data source
-- by source: enumerable source
-- by result: number of rows affected
-- by result: output
-- by result: output as query
-
-```cs
-// SQLite
-// PostgreSQL
 // MariaDB
 // MySQL
+//
+// SQLite
+// PostgreSQL
 int InsertOrUpdate<TTarget>(
     this ITable<TTarget> target,
     Expression<Func<TTarget>> setter,
     Expression<Func<TTarget/*old*/, TTarget/*new*/, TTarget>> update);
 
-// SQLite
-// PostgreSQL
 // MariaDB
 // MySQL
+//
+// SQLite
+// PostgreSQL
 int InsertOrUpdate<TTarget, TSource>(
     this IQueryable<TSource> source,
     ITable<TTarget> target,
     Expression<Func<TTarget>> setter,
     Expression<Func<TSource, TTarget/*old*/, TTarget/*new*/, TTarget>> update);
 
-// SQLite
-// PostgreSQL
 // MariaDB
 // MySQL
+//
+// SQLite
+// PostgreSQL
 int InsertOrUpdate<TTarget, TSource>(
     this IEnumerable<TSource> source,
     ITable<TTarget> target,
@@ -850,16 +382,18 @@ int InsertOrUpdate<TTarget, TSource>(
 
 /** WithOutput **/
 
-// PostgreSQL
 // MariaDB
+//
+// PostgreSQL
 TOutput? InsertOrUpdateWithOutput<TTarget, TOutput>(
     this ITable<TTarget> target,
     Expression<Func<TTarget>> setter,
     Expression<Func<TTarget/*old*/, TTarget/*new*/, TTarget>> update,
     Expression<Func<TTarget, TOutput>> outputSelector);
 
-// PostgreSQL
 // MariaDB
+//
+// PostgreSQL
 IEnumerable<TOutput> InsertOrUpdateWithOutput<TTarget, TSource, TOutput>(
     this IQueryable<TSource> source,
     ITable<TTarget> target,
@@ -867,8 +401,9 @@ IEnumerable<TOutput> InsertOrUpdateWithOutput<TTarget, TSource, TOutput>(
     Expression<Func<TSource, TTarget/*old*/, TTarget/*new*/, TTarget>> update,
     Expression<Func<TTarget, TOutput>> outputSelector);
 
-// PostgreSQL
 // MariaDB
+//
+// PostgreSQL
 IEnumerable<TOutput> InsertOrUpdateWithOutput<TTarget, TSource, TOutput>(
     this IEnumerable<TSource> source,
     ITable<TTarget> target,
@@ -904,7 +439,7 @@ IQueryable<TOutput> InsertOrUpdateAsOutput<TTarget, TSource, TOutput>(
 </p>
 </details>
 
-##### Insert or update operation with update condition
+##### INSERT OR UPDATE: with extra condition on update
 
 <details> 
 <summary>Show</summary>
@@ -1004,7 +539,7 @@ IQueryable<TOutput> InsertOrUpdateAsOutput<TTarget, TSource, TOutput>(
 </p>
 </details>
 
-##### Insert or update operation with explicit conflict columns
+##### INSERT OR UPDATE: with explicit conflict columns
 
 <details> 
 <summary>Show</summary>
@@ -1104,7 +639,7 @@ IQueryable<TOutput> InsertOrUpdateAsOutput<TTarget, TSource, TOutput>(
 </p>
 </details>
 
-##### Insert or update operation with conflict constraint
+##### INSERT OR UPDATE: with conflict on constraint
 
 <details> 
 <summary>Show</summary>
@@ -1201,7 +736,7 @@ IQueryable<TOutput> InsertOrUpdateAsOutput<TTarget, TSource, TOutput>(
 </p>
 </details>
 
-##### Insert or update operation with explicit conflict columns and update condition
+##### INSERT ON UPDATE: with explicit conflict columns and extra condition for update
 
 <details> 
 <summary>Show</summary>
@@ -1310,7 +845,7 @@ IQueryable<TOutput> InsertOrUpdateAsOutput<TTarget, TSource, TOutput>(
 </p>
 </details>
 
-##### Insert or update operation with explicit conflict constraint and update condition
+##### INSERT OR UPDATE: with conflict on constraint and extra condition on update
 
 <details> 
 <summary>Show</summary>
@@ -1414,7 +949,7 @@ IQueryable<TOutput> InsertOrUpdateAsOutput<TTarget, TSource, TOutput>(
 </p>
 </details>
 
-##### Insert or update operation with explicit conflict columns with condition
+##### INSERT OR UPDATE: with explicit conflict columns and conflict condition
 
 <details> 
 <summary>Show</summary>
@@ -1522,7 +1057,7 @@ IQueryable<TOutput> InsertOrUpdateAsOutput<TTarget, TSource, TOutput>(
 </p>
 </details>
 
-##### Insert or update operation with explicit conflict columns with condition and update condition
+##### INSERT OR UPDATE: with explicit conflict columns and conflict condition and extra condition on update
 
 <details> 
 <summary>Show</summary>
@@ -1639,3 +1174,511 @@ IQueryable<TOutput> InsertOrUpdateAsOutput<TTarget, TSource, TOutput>(
 ```
 </p>
 </details>
+
+### INSERT WITH CONFLICT ACTION
+
+This operation defines how insert conflicts should be handled (except update, covered above).
+
+I've included UPSERT and InsertOrNothing API as InsertOrAction with corresponding action for now instead of separate APIs.
+
+<details> 
+<summary>Conflict Actions</summary>
+<p>
+
+```cs
+// defines insert conflict action
+enum ConflictAction
+{
+    // DB-specific replace strategy used (remove conflicting record(s) and insert new)
+    //
+    // MariaDB (REPLACE statement)
+    // MySQL (REPLACE statement)
+    //
+    // SQLite
+    Replace,
+
+    // Performs update on conflict (UPSERT)
+    // compared to InsertOrUpdate API, it doesn't have separate UPDATE setters
+    //
+    // Firebird
+    //
+    // SAP HANA
+    Update,
+
+    // Rollback current statement/transaction
+    //
+    // SQLite
+    Rollback,
+
+    // Aborts current statement and rollback statement changes
+    //
+    // SQLite
+    Abort,
+
+    // Aborts current statement but don't rollback changes, already made by current statement
+    //
+    // SQLite
+    Fail,
+
+    // Do nothing (ignores changes request) to current record and continue statement execution
+    //
+    // SQLite (ON CONFLICT DO NOTHING)
+    Nothing,
+
+    // Do nothing (ignores changes request) to current record and continue statement execution
+    // This is sqlite-specific action as sqlite supports two ways to implement skip with different
+    // implementation:
+    // - ON CONFLICT DO NOTHING supports conflict columns and condition
+    // - ON CONFLICT DO NOTHING not triggered for NULL constraint violation
+    //
+    // SQLite (INSERT OR IGNORE)
+    Ignore,
+}
+```
+
+</p></details>
+
+##### INSERT WITH CONFLICT ACTION: basic (by primary key and/or other db-specific default conflict conditions)
+
+<details> 
+<summary>Show</summary>
+<p>
+
+Variations:
+- by source: single record source
+- by source: cte/query data source
+- by source: enumerable source
+- by result: number of rows affected
+- by result: output
+- by result: output as query
+
+```cs
+// Firebird
+// MariaDB
+// MySQL
+//
+// SAP HANA
+// SQLite
+// PostgreSQL
+int InsertOrAction<TTarget>(
+    this ITable<TTarget> target,
+    ConflictAction action,
+    Expression<Func<TTarget>> setter);
+
+// MariaDB
+// MySQL
+//
+// SAP HANA
+// SQLite
+// PostgreSQL
+int InsertOrAction<TTarget, TSource>(
+    this IQueryable<TSource> source,
+    ITable<TTarget> target,
+    ConflictAction action,
+    Expression<Func<TSource, TTarget>> setter);
+
+// MariaDB
+// MySQL
+//
+// SQLite
+// PostgreSQL
+int InsertOrAction<TTarget, TSource>(
+    this IEnumerable<TSource> source,
+    ITable<TTarget> target,
+    ConflictAction action,
+    Expression<Func<TSource, TTarget>> setter);
+
+/** WithOutput **/
+
+// MariaDB
+//
+// PostgreSQL
+TOutput? InsertOrActionWithOutput<TTarget, TOutput>(
+    this ITable<TTarget> target,
+    ConflictAction action,
+    Expression<Func<TTarget>> setter,
+    Expression<Func<TTarget, TOutput>> outputSelector);
+
+// Firebird
+TOutput? InsertOrActionWithOutput<TTarget, TOutput>(
+    this ITable<TTarget> target,
+    ConflictAction action,
+    Expression<Func<TTarget>> setter,
+    Expression<Func<TTarget /* old */, TTarget /* new */, TOutput>> outputSelector);
+
+// MariaDB
+//
+// PostgreSQL
+IEnumerable<TOutput> InsertOrActionWithOutput<TTarget, TSource, TOutput>(
+    this IQueryable<TSource> source,
+    ITable<TTarget> target,
+    ConflictAction action,
+    Expression<Func<TTarget>> setter,
+    Expression<Func<TTarget, TOutput>> outputSelector);
+
+// MariaDB
+//
+// PostgreSQL
+IEnumerable<TOutput> InsertOrActionWithOutput<TTarget, TSource, TOutput>(
+    this IEnumerable<TSource> source,
+    ITable<TTarget> target,
+    ConflictAction action,
+    Expression<Func<TTarget>> setter,
+    Expression<Func<TTarget, TOutput>> outputSelector);
+
+/** AsOutput **/
+
+// PostgreSQL
+IQueryable<TOutput> InsertOrActionAsOutput<TTarget, TOutput>(
+    this ITable<TTarget> target,
+    ConflictAction action,
+    Expression<Func<TTarget>> setter,
+    Expression<Func<TTarget, TOutput>> outputSelector);
+
+// PostgreSQL
+IQueryable<TOutput> InsertOrActionAsOutput<TTarget, TSource, TOutput>(
+    this IQueryable<TSource> source,
+    ITable<TTarget> target,
+    ConflictAction action,
+    Expression<Func<TTarget>> setter,
+    Expression<Func<TTarget, TOutput>> outputSelector);
+
+// PostgreSQL
+IQueryable<TOutput> InsertOrActionAsOutput<TTarget, TSource, TOutput>(
+    this IEnumerable<TSource> source,
+    ITable<TTarget> target,
+    ConflictAction action,
+    Expression<Func<TTarget>> setter,
+    Expression<Func<TTarget, TOutput>> outputSelector);
+```
+</p></details>
+
+##### INSERT WITH CONFLICT ACTION: with explicit conflict columns
+
+<details>
+<summary>Show</summary>
+<p>
+
+Variations:
+- by source: single record source
+- by source: cte/query data source
+- by source: enumerable source
+- by result: number of rows affected
+- by result: output
+- by result: output as query
+
+```cs
+// Firebird
+//
+// SQLite
+// PostgreSQL
+int InsertOrAction<TTarget>(
+    this ITable<TTarget> target,
+    ConflictAction action,
+    Expression<Func<TTarget>> setter,
+    Expression<Func<TTarget>> indexColumns);
+
+// SQLite
+// PostgreSQL
+int InsertOrAction<TTarget, TSource>(
+    this IQueryable<TSource> source,
+    ITable<TTarget> target,
+    ConflictAction action,
+    Expression<Func<TTarget>> setter,
+    Expression<Func<TTarget>> indexColumns);
+
+// SQLite
+// PostgreSQL
+int InsertOrAction<TTarget, TSource>(
+    this IEnumerable<TSource> source,
+    ITable<TTarget> target,
+    ConflictAction action,
+    Expression<Func<TTarget>> setter,
+    Expression<Func<TTarget>> indexColumns);
+
+/** WithOutput **/
+
+// PostgreSQL
+TOutput? InsertOrActionWithOutput<TTarget, TOutput>(
+    this ITable<TTarget> target,
+    ConflictAction action,
+    Expression<Func<TTarget>> setter,
+    Expression<Func<TTarget>> indexColumns,
+    Expression<Func<TTarget, TOutput>> outputSelector);
+
+// Firebird
+TOutput? InsertOrActionWithOutput<TTarget, TOutput>(
+    this ITable<TTarget> target,
+    ConflictAction action,
+    Expression<Func<TTarget>> setter,
+    Expression<Func<TTarget>> indexColumns,
+    Expression<Func<TTarget /* old */, TTarget /* new */, TOutput>> outputSelector);
+
+// PostgreSQL
+TOutput? InsertOrActionWithOutput<TTarget, TSource, TOutput>(
+    this IQueryable<TSource> source,
+    ITable<TTarget> target,
+    ConflictAction action,
+    Expression<Func<TTarget>> setter,
+    Expression<Func<TTarget>> indexColumns,
+    Expression<Func<TTarget, TOutput>> outputSelector);
+
+// PostgreSQL
+TOutput? InsertOrActionWithOutput<TTarget, TSource, TOutput>(
+    this IEnumerable<TSource> source,
+    ITable<TTarget> target,
+    ConflictAction action,
+    Expression<Func<TTarget>> setter,
+    Expression<Func<TTarget>> indexColumns,
+    Expression<Func<TTarget, TOutput>> outputSelector);
+
+/** AsOutput **/
+
+// PostgreSQL
+IQueryable<TOutput> InsertOrActionAsOutput<TTarget, TOutput>(
+    this ITable<TTarget> target,
+    ConflictAction action,
+    Expression<Func<TTarget>> setter,
+    Expression<Func<TTarget>> indexColumns,
+    Expression<Func<TTarget, TOutput>> outputSelector);
+
+// PostgreSQL
+IQueryable<TOutput> InsertOrActionAsOutput<TTarget, TSource, TOutput>(
+    this IQueryable<TSource> source,
+    ITable<TTarget> target,
+    ConflictAction action,
+    Expression<Func<TTarget>> setter,
+    Expression<Func<TTarget>> indexColumns,
+    Expression<Func<TTarget, TOutput>> outputSelector);
+
+// PostgreSQL
+IQueryable<TOutput> InsertOrActionAsOutput<TTarget, TSource, TOutput>(
+    this IEnumerable<TSource> source,
+    ITable<TTarget> target,
+    ConflictAction action,
+    Expression<Func<TTarget>> setter,
+    Expression<Func<TTarget>> indexColumns,
+    Expression<Func<TTarget, TOutput>> outputSelector);
+```
+</p></details>
+
+##### INSERT WITH CONFLICT ACTION: with conflict constraint
+
+<details> 
+<summary>Show</summary>
+<p>
+
+Variations:
+- by source: single record source
+- by source: cte/query data source
+- by source: enumerable source
+- by result: number of rows affected
+- by result: output
+- by result: output as query
+
+```cs
+// PostgreSQL
+int InsertOrAction<TTarget>(
+    this ITable<TTarget> target,
+    ConflictAction action,
+    Expression<Func<TTarget>> setter,
+    string conflictConstraint);
+
+// PostgreSQL
+int InsertOrAction<TTarget, TSource>(
+    this IQueryable<TSource> source,
+    ITable<TTarget> target,
+    ConflictAction action,
+    Expression<Func<TTarget>> setter,
+    string conflictConstraint);
+
+// PostgreSQL
+int InsertOrAction<TTarget, TSource>(
+    this IEnumerable<TSource> source,
+    ITable<TTarget> target,
+    ConflictAction action,
+    Expression<Func<TTarget>> setter,
+    string conflictConstraint);
+
+/** WithOutput **/
+
+// PostgreSQL
+TOutput? InsertOrActionWithOutput<TTarget, TOutput>(
+    this ITable<TTarget> target,
+    ConflictAction action,
+    Expression<Func<TTarget>> setter,
+    string conflictConstraint,
+    Expression<Func<TTarget, TOutput>> outputSelector);
+
+// PostgreSQL
+IEnumerable<TOutput> InsertOrActionWithOutput<TTarget, TSource, TOutput>(
+    this IQueryable<TSource> source,
+    ITable<TTarget> target,
+    ConflictAction action,
+    Expression<Func<TTarget>> setter,
+    string conflictConstraint,
+    Expression<Func<TTarget, TOutput>> outputSelector);
+
+// PostgreSQL
+IEnumerable<TOutput> InsertOrActionWithOutput<TTarget, TSource, TOutput>(
+    this IEnumerable<TSource> source,
+    ITable<TTarget> target,
+    ConflictAction action,
+    Expression<Func<TTarget>> setter,
+    string conflictConstraint,
+    Expression<Func<TTarget, TOutput>> outputSelector);
+
+/** AsOutput **/
+
+// PostgreSQL
+IQueryable<TOutput> InsertOrActionAsOutput<TTarget, TOutput>(
+    this ITable<TTarget> target,
+    ConflictAction action,
+    Expression<Func<TTarget>> setter,
+    string conflictConstraint,
+    Expression<Func<TTarget, TOutput>> outputSelector);
+
+// PostgreSQL
+IQueryable<TOutput> InsertOrActionAsOutput<TTarget, TSource, TOutput>(
+    this IQueryable<TSource> source,
+    ITable<TTarget> target,
+    ConflictAction action,
+    Expression<Func<TTarget>> setter,
+    string conflictConstraint,
+    Expression<Func<TTarget, TOutput>> outputSelector);
+
+// PostgreSQL
+IQueryable<TOutput> InsertOrActionAsOutput<TTarget, TSource, TOutput>(
+    this IEnumerable<TSource> source,
+    ITable<TTarget> target,
+    ConflictAction action,
+    Expression<Func<TTarget>> setter,
+    string conflictConstraint,
+    Expression<Func<TTarget, TOutput>> outputSelector);
+```
+</p></details>
+
+##### INSERT WITH CONFLICT ACTION: with explicit conflict columns with conflict condition
+
+<details> 
+<summary>Show</summary>
+<p>
+
+Variations:
+- by source: single record source
+- by source: cte/query data source
+- by source: enumerable source
+- by result: number of rows affected
+- by result: output
+- by result: output as query
+
+```cs
+// SQLite
+// PostgreSQL
+int InsertOrAction<TTarget>(
+    this ITable<TTarget> target,
+    ConflictAction action,
+    Expression<Func<TTarget>> setter,
+    Expression<Func<TTarget>> indexColumns,
+    Expression<Func<TTarget, bool>> conflictCondition);
+
+// SQLite
+// PostgreSQL
+int InsertOrAction<TTarget, TSource>(
+    this IQueryable<TSource> source,
+    ITable<TTarget> target,
+    ConflictAction action,
+    Expression<Func<TTarget>> setter,
+    Expression<Func<TTarget>> indexColumns,
+    Expression<Func<TTarget, bool>> conflictCondition);
+
+// SQLite
+// PostgreSQL
+int InsertOrAction<TTarget, TSource>(
+    this IEnumerable<TSource> source,
+    ITable<TTarget> target,
+    ConflictAction action,
+    Expression<Func<TTarget>> setter,
+    Expression<Func<TTarget>> indexColumns,
+    Expression<Func<TTarget, bool>> conflictCondition);
+
+/** WithOutput **/
+
+// PostgreSQL
+TOutput? InsertOrActionWithOutput<TTarget, TOutput>(
+    this ITable<TTarget> target,
+    ConflictAction action,
+    Expression<Func<TTarget>> setter,
+    Expression<Func<TTarget>> indexColumns,
+    Expression<Func<TTarget, bool>> conflictCondition,
+    Expression<Func<TTarget, TOutput>> outputSelector);
+
+// PostgreSQL
+IEnumerable<TOutput> InsertOrActionWithOutput<TTarget, TSource, TOutput>(
+    this IQueryable<TSource> source,
+    ITable<TTarget> target,
+    ConflictAction action,
+    Expression<Func<TTarget>> setter,
+    Expression<Func<TTarget>> indexColumns,
+    Expression<Func<TTarget, bool>> conflictCondition,
+    Expression<Func<TTarget, TOutput>> outputSelector);
+
+// PostgreSQL
+IEnumerable<TOutput> InsertOrActionWithOutput<TTarget, TSource, TOutput>(
+    this IEnumerable<TSource> source,
+    ITable<TTarget> target,
+    ConflictAction action,
+    Expression<Func<TTarget>> setter,
+    Expression<Func<TTarget>> indexColumns,
+    Expression<Func<TTarget, bool>> conflictCondition,
+    Expression<Func<TTarget, TOutput>> outputSelector);
+
+/** AsOutput **/
+
+// PostgreSQL
+IQueryable<TOutput> InsertOrActionAsOutput<TTarget, TOutput>(
+    this ITable<TTarget> target,
+    ConflictAction action,
+    Expression<Func<TTarget>> setter,
+    Expression<Func<TTarget>> indexColumns,
+    Expression<Func<TTarget, bool>> conflictCondition,
+    Expression<Func<TTarget, TOutput>> outputSelector);
+
+// PostgreSQL
+IQueryable<TOutput> InsertOrActionAsOutput<TTarget, TSource, TOutput>(
+    this IQueryable<TSource> source,
+    ITable<TTarget> target,
+    ConflictAction action,
+    Expression<Func<TTarget>> setter,
+    Expression<Func<TTarget>> indexColumns,
+    Expression<Func<TTarget, bool>> conflictCondition,
+    Expression<Func<TTarget, TOutput>> outputSelector);
+
+// PostgreSQL
+IQueryable<TOutput> InsertOrActionAsOutput<TTarget, TSource, TOutput>(
+    this IEnumerable<TSource> source,
+    ITable<TTarget> target,
+    ConflictAction action,
+    Expression<Func<TTarget>> setter,
+    Expression<Func<TTarget>> indexColumns,
+    Expression<Func<TTarget, bool>> conflictCondition,
+    Expression<Func<TTarget, TOutput>> outputSelector);
+```
+</p></details>
+
+##### INSERT WITH CONFLICT ACTION: with conflict condition
+
+<details> 
+<summary>Show</summary>
+<p>
+
+```cs
+// SAP HANA
+int InsertOrAction<TTarget>(
+    this ITable<TTarget> target,
+    ConflictAction action,
+    Expression<Func<TTarget>> setter,
+    Expression<Func<TTarget, bool>> conflictCondition);
+```
+
+</p></details>
