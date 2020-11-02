@@ -14,12 +14,13 @@
 
 ### Release 3.2.0
 
-#### Temporary Tables
-Linq2db has `CreateTempTable` API that actually creates regular table, which is dropped on table disposal.
+#### Table Options and Temporary Tables
 
-This [PR](https://github.com/linq2db/linq2db/issues/2391) (fixes [#1609](https://github.com/linq2db/linq2db/issues/1609), [#2368](https://github.com/linq2db/linq2db/issues/2368)) adds support for real temporary tables for databases with temporary table concept. Additionally it adds support for `TABLE EXISTS` checks for `CREATE/DROP TABLE` statements.
+Linq2db has `CreateTempTable` API that actually creates regular table, which is dropped on table object disposal.
 
-With this feature we introduce table flags, which could be used to mark table as temporary table, which will allow linq2db to generate proper SQL and table name for such tables and corresponding create/drop SQL:
+This [PR](https://github.com/linq2db/linq2db/issues/2391) (fixes [#1609](https://github.com/linq2db/linq2db/issues/1609), [#2368](https://github.com/linq2db/linq2db/issues/2368)) adds support for real temporary tables into linq2db for databases that support temporary tables. Additionally it adds support for `TABLE EXISTS` checks for `CREATE/DROP TABLE` statements (APIs).
+
+With this feature we introduce table flags/options, which could be used to mark table as temporary table. This will allow linq2db to generate proper SQL and table name for such tables and corresponding create/drop table SQL ([TableOptions.cs](https://github.com/linq2db/linq2db/blob/master/Source/LinqToDB/TableOptions.cs)):
 ```cs
 enum TableOptions
 {
@@ -30,43 +31,78 @@ enum TableOptions
 
     // these flags require database support, see list below
 
-    // temporary locally-scoped table:
-    // table visible only to current session
+    // generates table existense check for CREATE TABLE statement
+    CreateIfNotExists,
+    // generates table existense check for DROP TABLE statement
+    DropIfExists
+
+    // temporary table flags:
+    // temporary table and table content (data) has visibility flags
+    // - local: table/data visible only from session that created them (current session)
+    // - global: table/data visible to all sessions
+    // - transaction: (for data only) data is visible only from current transaction 
+    // LinqToDB will select most suitable temp table based on specified flags when database support
+    // more than one kind of temp tables, or throw exception when incompatible flags specified
+
+    // local (not visible to other sessions) temporary table
     IsTemporary,
+
+    // table visibility flags
+    IsLocalTemporaryStructure,
+    IsGlobalTemporaryStructure,
+
+    // data visibility flags
+    IsLocalTemporaryData,
+    IsGlobalTemporaryData
+    IsTransactionTemporaryData,
+
     // temporary globally-scoped table:
     // table is visible to all sessions, data visibility depends on database
     IsGlobalTemporary,
-    // perform table existense check for CREATE TABLE statement
-    CreateIfNotExists,
-    // perform table existense check for DROP TABLE statement
-    DropIfExists
+
 }
 ```
 
 Changes to existing API surface:
 - all APIs that accept table name components now also accept `TableOptions tableOptions` enum parameter
-- for `ITable<T>` instance table options could be set using `IsTemporary()` and `TableOptions(options)` extensions
-- `HasIsTemporary(bool temporary)` and `HasTableOptions(TableOptions options)` methods added to fluent mapping API to configur entity table options
+- for `ITable<T>` instances table options could be set using `IsTemporary()` and `TableOptions(options)` extensions
+- `HasIsTemporary(bool temporary)` and `HasTableOptions(TableOptions options)` methods added to fluent mapping API to configure entity table options
 - `bool IsTemporary` and `TableOptions TableOptions` properties added to `TableAttribute` mapping attribute
-- `IntoTable\IntoTempTable\IntoTableAsync\IntoTempTableAsync` `IQueryable<T>` and `IEnumerable<T>` extensions added to create table and save query results/collection into it
+- `IntoTempTable\IntoTempTableAsync` `IQueryable<T>` and `IEnumerable<T>` extensions added to create table and save query results/collection into it
+- [**BREAKING**] `CreateTempTable\CreateTempTableAsync` APIs default behavior changed to create temporary table instead of regular disposable table
 
 
-Supported databases:
-|Database      |DropIfExists|CreateIfNotExists|IsTemporary|IsGlobalTemporary|
-|-------------:|:----------:|:---------------:|:----------|-----------------|
-|Access        |            |                 |           |                 |
-|DB2           |     √      |        √        |     √     |        √        |
-|Firebird      |     √      |        √        |           |        √        |
-|Informix      |     √      |        √        |     √     |                 |
-|MySQL/MariaDB |     √      |        √        |     √     |                 |
-|Oracle        |     √      |        √        |           |        √        |
-|PostgreSQL    |     √      |        √        |     √     |                 |
-|SAP HANA      |            |                 |     √     |        √        |
-|SQL CE        |            |                 |           |                 |
-|SQLite        |     √      |        √        |     √     |                 |
-|SQL Server    |     √      |        √        |     √     |        √        |
-|SAP/Sybase ASE|     √      |        √        |     √     |        √        |
+Table existence check support:
+|Database      | Drop Table |  Create Table  |
+|-------------:|:----------:|:--------------:|
+|Access        |            |                |
+|DB2           |     √      |        √       |
+|Firebird      |     √      |        √       |
+|Informix      |     √      |        √       |
+|MySQL/MariaDB |     √      |        √       |
+|Oracle        |     √      |        √       |
+|PostgreSQL    |     √      |        √       |
+|SAP HANA      |            |                |
+|SQL CE        |            |                |
+|SQLite        |     √      |        √       |
+|SQL Server    |     √      |        √       |
+|SAP/Sybase ASE|     √      |        √       |
 
+Temporary table support:
+|Database      |Local Structure|Global Structure|Local Data|Global Data|TransactionData |
+|-------------:|:-------------:|:--------------:|:--------:|:---------:|:--------------:|
+|Access        |               |                |          |           |                |
+|DB2           |       √       |        √       |    √     |           |                |
+|Firebird      |               |        √       |    √     |           |       √        |
+|Informix      |       √       |                |    √     |           |                |
+|MySQL/MariaDB |       √       |                |    √     |           |                |
+|Oracle        |               |        √       |    √     |           |       √        |
+|PostgreSQL    |       √       |                |    √     |           |       √        |
+|SQLite        |       √       |                |    √     |           |                |
+|SAP HANA      |       √       |        √       |    √     |           |                |
+|SQL CE        |               |                |          |           |                |
+|SQL Server    |       √       |        √       |    √     |    √      |                |
+|SAP/Sybase ASE|       √       |        √       |    √     |    √      |                |
 
 ***
 
