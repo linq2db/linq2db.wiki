@@ -25,6 +25,7 @@
 - refactor document structure
 - merge InsertOrNothing APIs into InsertOrAction
 - merge UPSERT APIs into InsertOrAction
+- [oracle] update oracle support info
 
 </p></details>
 
@@ -45,8 +46,8 @@ Note that some of mentioned APIs already exist and we just need to improve gener
 - Informix: [INSERT](https://www.ibm.com/support/knowledgecenter/SSGU8G_14.1.0/com.ibm.sqls.doc/ids_sqs_0861.htm)
 - MariaDB: [INSERT](https://mariadb.com/kb/en/insert/), [REPLACE](https://mariadb.com/kb/en/replace/)
 - MySQL: [INSERT](https://dev.mysql.com/doc/refman/8.0/en/insert.html), [REPLACE](https://dev.mysql.com/doc/refman/8.0/en/replace.html)
+- Oracle: [INSERT](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/INSERT.html#GUID-903F8043-0254-4EE9-ACC1-CB8AC0AF3423)
 - MS SQL: [INSERT](https://docs.microsoft.com/en-us/sql/t-sql/statements/insert-transact-sql?view=sql-server-ver15) [OUTPUT](https://docs.microsoft.com/en-us/sql/t-sql/queries/output-clause-transact-sql?view=sql-server-ver15)
-- Oracle: [INSERT](https://docs.oracle.com/cd/B14117_01/server.101/b10759/statements_9014.htm#i2111652)
 
 #### Naming conventions and other notes
 
@@ -110,16 +111,17 @@ Variations:
 // Informix
 // MariaDB
 // MySQL
+// Oracle
 //
 // SQLite
 // PostgreSQL
-// Oracle
 // SQL Server
 int Insert<TTarget>(
     this ITable<TTarget> target,
     Expression<Func<TTarget>> setter);
 
 // DB2 LUW
+// Oracle
 int InsertInto<TTarget>(
     this IQueryable<TTarget> target,
     Expression<Func<TTarget>> setter);
@@ -132,10 +134,10 @@ int InsertInto<TTarget>(
 // Informix
 // MariaDB
 // MySQL
+// Oracle
 //
 // SQLite
 // PostgreSQL
-// Oracle
 // SQL Server
 int Insert<TSource, TTarget>(
     this IQueryable<TSource> source,
@@ -143,6 +145,8 @@ int Insert<TSource, TTarget>(
     Expression<Func<TSource, TTarget>> setter);
 
 // DB2 LUW
+// Oracle
+//
 // SQL Server
 int InsertInto<TSource, TTarget>(
     this IQueryable<TSource> source,
@@ -167,10 +171,10 @@ int Insert<TSource, TTarget>(
 // DB2 iSeries
 // MariaDB
 // MySQL
+// Oracle (emulation through UNION ALL FROM DUAL query)
 //
 // SQLite
 // PostgreSQL
-// Oracle
 // SQL Server
 int Insert<TSource, TTarget>(
     this IEnumerable<TSource> source,
@@ -178,6 +182,8 @@ int Insert<TSource, TTarget>(
     Expression<Func<TSource, TTarget>> setter);
 
 // DB2 LUW
+// Oracle (emulation through UNION ALL FROM DUAL query)
+//
 // SQL Server
 int InsertInto<TSource, TTarget>(
     this IEnumerable<TSource> source,
