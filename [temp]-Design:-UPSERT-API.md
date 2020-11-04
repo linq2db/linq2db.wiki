@@ -47,6 +47,7 @@ Note that some of mentioned APIs already exist and we just need to improve gener
 - MariaDB: [INSERT](https://mariadb.com/kb/en/insert/), [REPLACE](https://mariadb.com/kb/en/replace/)
 - MySQL: [INSERT](https://dev.mysql.com/doc/refman/8.0/en/insert.html), [REPLACE](https://dev.mysql.com/doc/refman/8.0/en/replace.html)
 - Oracle: [INSERT](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/INSERT.html#GUID-903F8043-0254-4EE9-ACC1-CB8AC0AF3423)
+- PostgreSQL: [INSERT](https://www.postgresql.org/docs/13/sql-insert.html)
 - MS SQL: [INSERT](https://docs.microsoft.com/en-us/sql/t-sql/statements/insert-transact-sql?view=sql-server-ver15) [OUTPUT](https://docs.microsoft.com/en-us/sql/t-sql/queries/output-clause-transact-sql?view=sql-server-ver15)
 
 #### Naming conventions and other notes
@@ -112,9 +113,9 @@ Variations:
 // MariaDB
 // MySQL
 // Oracle
+// PostgreSQL
 //
 // SQLite
-// PostgreSQL
 // SQL Server
 int Insert<TTarget>(
     this ITable<TTarget> target,
@@ -135,9 +136,9 @@ int InsertInto<TTarget>(
 // MariaDB
 // MySQL
 // Oracle
+// PostgreSQL
 //
 // SQLite
-// PostgreSQL
 // SQL Server
 int Insert<TSource, TTarget>(
     this IQueryable<TSource> source,
@@ -172,9 +173,9 @@ int Insert<TSource, TTarget>(
 // MariaDB
 // MySQL
 // Oracle (emulation through UNION ALL FROM DUAL query)
+// PostgreSQL
 //
 // SQLite
-// PostgreSQL
 // SQL Server
 int Insert<TSource, TTarget>(
     this IEnumerable<TSource> source,
@@ -197,8 +198,8 @@ int InsertInto<TSource, TTarget>(
 // DB2 iSeries
 // Firebird
 // MariaDB
-//
 // PostgreSQL
+//
 // SQL Server
 IEnumerable<TOutput> InsertWithOutput<TTarget, TOutput>(
     this ITable<TTarget> target,
@@ -217,8 +218,8 @@ IEnumerable<TOutput> InsertIntoWithOutput<TTarget, TOutput>(
 // DB2 iSeries
 // Firebird
 // MariaDB
-//
 // PostgreSQL
+//
 // SQL Server
 IEnumerable<TOutput> InsertWithOutput<TSource, TTarget, TOutput>(
     this IQueryable<TSource> source,
@@ -238,8 +239,8 @@ IEnumerable<TOutput> InsertIntoWithOutput<TSource, TTarget, TOutput>(
 // DB2 z/OS
 // DB2 iSeries
 // MariaDB
-//
 // PostgreSQL
+//
 // SQL Server
 IEnumerable<TOutput> InsertWithOutput<TSource, TTarget, TOutput>(
     this IEnumerable<TSource> source,
@@ -260,7 +261,6 @@ IEnumerable<TOutput> InsertIntoWithOutput<TSource, TTarget, TOutput>(
 // DB2 LUW
 // DB2 z/OS
 // DB2 iSeries
-//
 // PostgreSQL
 IQueryable<TOutput> InsertAsOutput<TTarget, TOutput>(
     this ITable<TTarget> target,
@@ -276,7 +276,6 @@ IQueryable<TOutput> InsertIntoAsOutput<TTarget, TOutput>(
 // DB2 LUW
 // DB2 z/OS
 // DB2 iSeries
-//
 // PostgreSQL
 IQueryable<TOutput> InsertAsOutput<TSource, TTarget, TOutput>(
     this IQueryable<TSource> source,
@@ -294,7 +293,6 @@ IQueryable<TOutput> InsertIntoAsOutput<TSource, TTarget, TOutput>(
 // DB2 LUW
 // DB2 z/OS
 // DB2 iSeries
-//
 // PostgreSQL
 IQueryable<TOutput> InsertAsOutput<TSource, TTarget, TOutput>(
     this IEnumerable<TSource> source,
@@ -378,9 +376,9 @@ Variations:
 ```cs
 // MariaDB
 // MySQL
+// PostgreSQL
 //
 // SQLite
-// PostgreSQL
 int InsertOrUpdate<TTarget>(
     this ITable<TTarget> target,
     Expression<Func<TTarget>> setter,
@@ -388,9 +386,9 @@ int InsertOrUpdate<TTarget>(
 
 // MariaDB
 // MySQL
+// PostgreSQL
 //
 // SQLite
-// PostgreSQL
 int InsertOrUpdate<TTarget, TSource>(
     this IQueryable<TSource> source,
     ITable<TTarget> target,
@@ -399,9 +397,9 @@ int InsertOrUpdate<TTarget, TSource>(
 
 // MariaDB
 // MySQL
+// PostgreSQL
 //
 // SQLite
-// PostgreSQL
 int InsertOrUpdate<TTarget, TSource>(
     this IEnumerable<TSource> source,
     ITable<TTarget> target,
@@ -411,8 +409,8 @@ int InsertOrUpdate<TTarget, TSource>(
 /** WithOutput **/
 
 // MariaDB
-//
 // PostgreSQL
+//
 TOutput? InsertOrUpdateWithOutput<TTarget, TOutput>(
     this ITable<TTarget> target,
     Expression<Func<TTarget>> setter,
@@ -420,7 +418,6 @@ TOutput? InsertOrUpdateWithOutput<TTarget, TOutput>(
     Expression<Func<TTarget, TOutput>> outputSelector);
 
 // MariaDB
-//
 // PostgreSQL
 IEnumerable<TOutput> InsertOrUpdateWithOutput<TTarget, TSource, TOutput>(
     this IQueryable<TSource> source,
@@ -430,7 +427,6 @@ IEnumerable<TOutput> InsertOrUpdateWithOutput<TTarget, TSource, TOutput>(
     Expression<Func<TTarget, TOutput>> outputSelector);
 
 // MariaDB
-//
 // PostgreSQL
 IEnumerable<TOutput> InsertOrUpdateWithOutput<TTarget, TSource, TOutput>(
     this IEnumerable<TSource> source,
@@ -482,16 +478,18 @@ Variations:
 - by result: output as query
 
 ```cs
-// SQLite
 // PostgreSQL
+//
+// SQLite
 int InsertOrUpdate<TTarget>(
     this ITable<TTarget> target,
     Expression<Func<TTarget>> setter,
     Expression<Func<TTarget/*old*/, TTarget/*new*/, TTarget>> update,
     Expression<Func<TTarget/*old*/, TTarget/*new*/, bool>> updateCondition);
 
-// SQLite
 // PostgreSQL
+//
+// SQLite
 int InsertOrUpdate<TTarget, TSource>(
     this IQueryable<TSource> source,
     ITable<TTarget> target,
@@ -499,8 +497,9 @@ int InsertOrUpdate<TTarget, TSource>(
     Expression<Func<TSource, TTarget/*old*/, TTarget/*new*/, TTarget>> update,
     Expression<Func<TSource, TTarget/*old*/, TTarget/*new*/, bool>> updateCondition);
 
-// SQLite
 // PostgreSQL
+//
+// SQLite
 int InsertOrUpdate<TTarget, TSource>(
     this IEnumerable<TSource> source,
     ITable<TTarget> target,
@@ -582,16 +581,18 @@ Variations:
 - by result: output as query
 
 ```cs
-// SQLite
 // PostgreSQL
+//
+// SQLite
 int InsertOrUpdate<TTarget>(
     this ITable<TTarget> target,
     Expression<Func<TTarget>> setter,
     Expression<Func<TTarget>> indexColumns,
     Expression<Func<TTarget/*old*/, TTarget/*new*/, TTarget>> update);
 
-// SQLite
 // PostgreSQL
+//
+// SQLite
 int InsertOrUpdate<TTarget, TSource>(
     this IQueryable<TSource> source,
     ITable<TTarget> target,
@@ -599,8 +600,9 @@ int InsertOrUpdate<TTarget, TSource>(
     Expression<Func<TTarget>> indexColumns,
     Expression<Func<TSource, TTarget/*old*/, TTarget/*new*/, TTarget>> update);
 
-// SQLite
 // PostgreSQL
+//
+// SQLite
 int InsertOrUpdate<TTarget, TSource>(
     this IEnumerable<TSource> source,
     ITable<TTarget> target,
@@ -779,8 +781,9 @@ Variations:
 - by result: output as query
 
 ```cs
-// SQLite
 // PostgreSQL
+//
+// SQLite
 int InsertOrUpdate<TTarget>(
     this ITable<TTarget> target,
     Expression<Func<TTarget>> setter,
@@ -788,8 +791,9 @@ int InsertOrUpdate<TTarget>(
     Expression<Func<TTarget/*old*/, TTarget/*new*/, TTarget>> update,
     Expression<Func<TTarget/*old*/, TTarget/*new*/, bool>> updateCondition);
 
-// SQLite
 // PostgreSQL
+//
+// SQLite
 int InsertOrUpdate<TTarget, TSource>(
     this IQueryable<TSource> source,
     ITable<TTarget> target,
@@ -798,8 +802,9 @@ int InsertOrUpdate<TTarget, TSource>(
     Expression<Func<TSource, TTarget/*old*/, TTarget/*new*/, TTarget>> update,
     Expression<Func<TSource, TTarget/*old*/, TTarget/*new*/, bool>> updateCondition);
 
-// SQLite
 // PostgreSQL
+//
+// SQLite
 int InsertOrUpdate<TTarget, TSource>(
     this IEnumerable<TSource> source,
     ITable<TTarget> target,
@@ -992,8 +997,9 @@ Variations:
 - by result: output as query
 
 ```cs
-// SQLite
 // PostgreSQL
+//
+// SQLite
 int InsertOrUpdate<TTarget>(
     this ITable<TTarget> target,
     Expression<Func<TTarget>> setter,
@@ -1001,8 +1007,9 @@ int InsertOrUpdate<TTarget>(
     Expression<Func<TTarget, bool>> conflictCondition,
     Expression<Func<TTarget/*old*/, TTarget/*new*/, TTarget>> update);
 
-// SQLite
 // PostgreSQL
+//
+// SQLite
 int InsertOrUpdate<TTarget, TSource>(
     this IQueryable<TSource> source,
     ITable<TTarget> target,
@@ -1100,8 +1107,9 @@ Variations:
 - by result: output as query
 
 ```cs
-// SQLite
 // PostgreSQL
+//
+// SQLite
 int InsertOrUpdate<TTarget>(
     this ITable<TTarget> target,
     Expression<Func<TTarget>> setter,
@@ -1110,8 +1118,9 @@ int InsertOrUpdate<TTarget>(
     Expression<Func<TTarget/*old*/, TTarget/*new*/, TTarget>> update,
     Expression<Func<TTarget/*old*/, TTarget/*new*/, bool>> updateCondition);
 
-// SQLite
 // PostgreSQL
+//
+// SQLite
 int InsertOrUpdate<TTarget, TSource>(
     this IQueryable<TSource> source,
     ITable<TTarget> target,
@@ -1121,8 +1130,9 @@ int InsertOrUpdate<TTarget, TSource>(
     Expression<Func<TSource, TTarget/*old*/, TTarget/*new*/, TTarget>> update,
     Expression<Func<TSource, TTarget/*old*/, TTarget/*new*/, bool>> updateCondition);
 
-// SQLite
 // PostgreSQL
+//
+// SQLite
 int InsertOrUpdate<TTarget, TSource>(
     this IEnumerable<TSource> source,
     ITable<TTarget> target,
@@ -1288,10 +1298,10 @@ Variations:
 // Firebird
 // MariaDB
 // MySQL
+// PostgreSQL
 //
 // SAP HANA
 // SQLite
-// PostgreSQL
 int InsertOrAction<TTarget>(
     this ITable<TTarget> target,
     ConflictAction action,
@@ -1299,10 +1309,10 @@ int InsertOrAction<TTarget>(
 
 // MariaDB
 // MySQL
+// PostgreSQL
 //
 // SAP HANA
 // SQLite
-// PostgreSQL
 int InsertOrAction<TTarget, TSource>(
     this IQueryable<TSource> source,
     ITable<TTarget> target,
@@ -1311,9 +1321,9 @@ int InsertOrAction<TTarget, TSource>(
 
 // MariaDB
 // MySQL
+// PostgreSQL
 //
 // SQLite
-// PostgreSQL
 int InsertOrAction<TTarget, TSource>(
     this IEnumerable<TSource> source,
     ITable<TTarget> target,
@@ -1323,7 +1333,6 @@ int InsertOrAction<TTarget, TSource>(
 /** WithOutput **/
 
 // MariaDB
-//
 // PostgreSQL
 TOutput? InsertOrActionWithOutput<TTarget, TOutput>(
     this ITable<TTarget> target,
@@ -1339,7 +1348,6 @@ TOutput? InsertOrActionWithOutput<TTarget, TOutput>(
     Expression<Func<TTarget /* old */, TTarget /* new */, TOutput>> outputSelector);
 
 // MariaDB
-//
 // PostgreSQL
 IEnumerable<TOutput> InsertOrActionWithOutput<TTarget, TSource, TOutput>(
     this IQueryable<TSource> source,
@@ -1349,7 +1357,6 @@ IEnumerable<TOutput> InsertOrActionWithOutput<TTarget, TSource, TOutput>(
     Expression<Func<TTarget, TOutput>> outputSelector);
 
 // MariaDB
-//
 // PostgreSQL
 IEnumerable<TOutput> InsertOrActionWithOutput<TTarget, TSource, TOutput>(
     this IEnumerable<TSource> source,
@@ -1401,17 +1408,18 @@ Variations:
 
 ```cs
 // Firebird
+// PostgreSQL
 //
 // SQLite
-// PostgreSQL
 int InsertOrAction<TTarget>(
     this ITable<TTarget> target,
     ConflictAction action,
     Expression<Func<TTarget>> setter,
     Expression<Func<TTarget>> indexColumns);
 
-// SQLite
 // PostgreSQL
+//
+// SQLite
 int InsertOrAction<TTarget, TSource>(
     this IQueryable<TSource> source,
     ITable<TTarget> target,
@@ -1419,8 +1427,9 @@ int InsertOrAction<TTarget, TSource>(
     Expression<Func<TTarget>> setter,
     Expression<Func<TTarget>> indexColumns);
 
-// SQLite
 // PostgreSQL
+//
+// SQLite
 int InsertOrAction<TTarget, TSource>(
     this IEnumerable<TSource> source,
     ITable<TTarget> target,
@@ -1605,8 +1614,9 @@ Variations:
 - by result: output as query
 
 ```cs
-// SQLite
 // PostgreSQL
+//
+// SQLite
 int InsertOrAction<TTarget>(
     this ITable<TTarget> target,
     ConflictAction action,
@@ -1614,8 +1624,9 @@ int InsertOrAction<TTarget>(
     Expression<Func<TTarget>> indexColumns,
     Expression<Func<TTarget, bool>> conflictCondition);
 
-// SQLite
 // PostgreSQL
+//
+// SQLite
 int InsertOrAction<TTarget, TSource>(
     this IQueryable<TSource> source,
     ITable<TTarget> target,
@@ -1624,8 +1635,9 @@ int InsertOrAction<TTarget, TSource>(
     Expression<Func<TTarget>> indexColumns,
     Expression<Func<TTarget, bool>> conflictCondition);
 
-// SQLite
 // PostgreSQL
+//
+// SQLite
 int InsertOrAction<TTarget, TSource>(
     this IEnumerable<TSource> source,
     ITable<TTarget> target,
