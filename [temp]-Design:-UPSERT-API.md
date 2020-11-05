@@ -26,6 +26,7 @@
 - merge InsertOrNothing APIs into InsertOrAction
 - merge UPSERT APIs into InsertOrAction
 - [oracle] update oracle support info
+- [saphana] update sap hana support info
 
 </p></details>
 
@@ -48,6 +49,7 @@ Note that some of mentioned APIs already exist and we just need to improve gener
 - MySQL: [INSERT](https://dev.mysql.com/doc/refman/8.0/en/insert.html), [REPLACE](https://dev.mysql.com/doc/refman/8.0/en/replace.html)
 - Oracle: [INSERT](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/INSERT.html#GUID-903F8043-0254-4EE9-ACC1-CB8AC0AF3423)
 - PostgreSQL: [INSERT](https://www.postgresql.org/docs/13/sql-insert.html)
+- SAP HANA: [INSERT](https://help.sap.com/viewer/4fe29514fd584807ac9f2a04f6754767/2.0.03/en-US/20f7f70975191014a76da70c9181720e.html), [UPSERT](https://help.sap.com/viewer/4fe29514fd584807ac9f2a04f6754767/2.0.03/en-US/20fc06a7751910149892c0d09be21a38.html)
 - MS SQL: [INSERT](https://docs.microsoft.com/en-us/sql/t-sql/statements/insert-transact-sql?view=sql-server-ver15) [OUTPUT](https://docs.microsoft.com/en-us/sql/t-sql/queries/output-clause-transact-sql?view=sql-server-ver15)
 
 #### Naming conventions and other notes
@@ -79,8 +81,9 @@ Note that some of mentioned APIs already exist and we just need to improve gener
 | Informix    | :heavy_check_mark: |         :x:        |
 | MariaDB     | :heavy_check_mark: | :heavy_check_mark: |
 | MySQL       | :heavy_check_mark: | :heavy_check_mark: |
-| PostgreSQL  | :heavy_check_mark: | :heavy_check_mark: |
 | Oracle      | :heavy_check_mark: | :heavy_check_mark: |
+| PostgreSQL  | :heavy_check_mark: | :heavy_check_mark: |
+| SAP HANA    | :heavy_check_mark: | :heavy_check_mark: |
 | SQLite      | :heavy_check_mark: | :heavy_check_mark: |
 | SQL Server  | :heavy_check_mark: | :heavy_check_mark: |
 
@@ -114,6 +117,7 @@ Variations:
 // MySQL
 // Oracle
 // PostgreSQL
+// SAP HANA
 //
 // SQLite
 // SQL Server
@@ -137,6 +141,7 @@ int InsertInto<TTarget>(
 // MySQL
 // Oracle
 // PostgreSQL
+// SAP HANA
 //
 // SQLite
 // SQL Server
@@ -174,6 +179,7 @@ int Insert<TSource, TTarget>(
 // MySQL
 // Oracle (emulation through UNION ALL FROM DUAL query)
 // PostgreSQL
+// SAP HANA (emulation through UNION ALL FROM DUMMY)
 //
 // SQLite
 // SQL Server
