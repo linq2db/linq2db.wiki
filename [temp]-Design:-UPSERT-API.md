@@ -27,6 +27,7 @@
 - merge UPSERT APIs into InsertOrAction
 - [oracle] update oracle support info
 - [saphana] update sap hana support info
+- [sqlce] update sqlce support info
 
 </p></details>
 
@@ -51,6 +52,7 @@ Note that some of mentioned APIs already exist and we just need to improve gener
 - PostgreSQL: [INSERT](https://www.postgresql.org/docs/13/sql-insert.html)
 - SAP HANA: [INSERT](https://help.sap.com/viewer/4fe29514fd584807ac9f2a04f6754767/2.0.03/en-US/20f7f70975191014a76da70c9181720e.html), [UPSERT](https://help.sap.com/viewer/4fe29514fd584807ac9f2a04f6754767/2.0.03/en-US/20fc06a7751910149892c0d09be21a38.html)
 - MS SQL: [INSERT](https://docs.microsoft.com/en-us/sql/t-sql/statements/insert-transact-sql?view=sql-server-ver15) [OUTPUT](https://docs.microsoft.com/en-us/sql/t-sql/queries/output-clause-transact-sql?view=sql-server-ver15)
+- SQL CE: [INSERT](https://docs.microsoft.com/en-us/previous-versions/sql/sql-server-2005/ms174633(v=sql.90))
 
 #### Naming conventions and other notes
 
@@ -84,6 +86,7 @@ Note that some of mentioned APIs already exist and we just need to improve gener
 | Oracle      | :heavy_check_mark: | :heavy_check_mark: |
 | PostgreSQL  | :heavy_check_mark: | :heavy_check_mark: |
 | SAP HANA    | :heavy_check_mark: | :heavy_check_mark: |
+| SQL CE      | :heavy_check_mark: |         :x:        |
 | SQLite      | :heavy_check_mark: | :heavy_check_mark: |
 | SQL Server  | :heavy_check_mark: | :heavy_check_mark: |
 
@@ -118,6 +121,7 @@ Variations:
 // Oracle
 // PostgreSQL
 // SAP HANA
+// SQL CE
 //
 // SQLite
 // SQL Server
@@ -142,6 +146,7 @@ int InsertInto<TTarget>(
 // Oracle
 // PostgreSQL
 // SAP HANA
+// SQL CE
 //
 // SQLite
 // SQL Server
@@ -180,6 +185,7 @@ int Insert<TSource, TTarget>(
 // Oracle (emulation through UNION ALL FROM DUAL query)
 // PostgreSQL
 // SAP HANA (emulation through UNION ALL FROM DUMMY)
+// SQL CE (emulation through UNION ALL)
 //
 // SQLite
 // SQL Server
