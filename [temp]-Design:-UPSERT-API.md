@@ -29,6 +29,7 @@
 - [saphana] update sap hana support info
 - [sqlce] update sqlce support info
 - [sql server] update sql server support info
+- [sybase ase] add ASE support info
 
 </p></details>
 
@@ -55,6 +56,7 @@ Note that some of mentioned APIs already exist and we just need to improve gener
 - SQL CE: [INSERT](https://docs.microsoft.com/en-us/previous-versions/sql/sql-server-2005/ms174633(v=sql.90))
 - SQLite: [INSERT](https://sqlite.org/lang_insert.html), [UPSERT clause](https://sqlite.org/lang_upsert.html)
 - MS SQL: [INSERT](https://docs.microsoft.com/en-us/sql/t-sql/statements/insert-transact-sql?view=sql-server-ver15), [OUTPUT clause](https://docs.microsoft.com/en-us/sql/t-sql/queries/output-clause-transact-sql?view=sql-server-ver15)
+- Sybase ASE: [INSERT](https://help.sap.com/viewer/e0d4539d39c34f52ae9ef822c2060077/16.0.3.9/en-US/ab31940ebc2b1014a8dda7c8ca59cf89.html)
 
 #### Naming conventions and other notes
 
@@ -91,6 +93,7 @@ Note that some of mentioned APIs already exist and we just need to improve gener
 | SQL CE      | :heavy_check_mark: |         :x:        |
 | SQLite      | :heavy_check_mark: | :heavy_check_mark: |
 | SQL Server  | :heavy_check_mark: | :heavy_check_mark: |
+| SYBASE ASE  | :heavy_check_mark: |         :x:        |
 
 ## Proposed APIs
 
@@ -126,6 +129,7 @@ Variations:
 // SQL CE
 // SQLite
 // SQL Server
+// Sybase ASE
 int Insert<TTarget>(
     this ITable<TTarget> target,
     Expression<Func<TTarget>> setter);
@@ -151,6 +155,7 @@ int InsertInto<TTarget>(
 // SQL CE
 // SQLite
 // SQL Server
+// Sybase ASE
 int Insert<TSource, TTarget>(
     this IQueryable<TSource> source,
     ITable<TTarget> target,
