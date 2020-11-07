@@ -28,6 +28,7 @@
 - [oracle] update oracle support info
 - [saphana] update sap hana support info
 - [sqlce] update sqlce support info
+- [sql server] update sql server support info
 
 </p></details>
 
@@ -53,7 +54,7 @@ Note that some of mentioned APIs already exist and we just need to improve gener
 - SAP HANA: [INSERT](https://help.sap.com/viewer/4fe29514fd584807ac9f2a04f6754767/2.0.03/en-US/20f7f70975191014a76da70c9181720e.html), [UPSERT](https://help.sap.com/viewer/4fe29514fd584807ac9f2a04f6754767/2.0.03/en-US/20fc06a7751910149892c0d09be21a38.html)
 - SQL CE: [INSERT](https://docs.microsoft.com/en-us/previous-versions/sql/sql-server-2005/ms174633(v=sql.90))
 - SQLite: [INSERT](https://sqlite.org/lang_insert.html), [UPSERT clause](https://sqlite.org/lang_upsert.html)
-- MS SQL: [INSERT](https://docs.microsoft.com/en-us/sql/t-sql/statements/insert-transact-sql?view=sql-server-ver15) [OUTPUT](https://docs.microsoft.com/en-us/sql/t-sql/queries/output-clause-transact-sql?view=sql-server-ver15)
+- MS SQL: [INSERT](https://docs.microsoft.com/en-us/sql/t-sql/statements/insert-transact-sql?view=sql-server-ver15), [OUTPUT clause](https://docs.microsoft.com/en-us/sql/t-sql/queries/output-clause-transact-sql?view=sql-server-ver15)
 
 #### Naming conventions and other notes
 
@@ -124,7 +125,6 @@ Variations:
 // SAP HANA
 // SQL CE
 // SQLite
-//
 // SQL Server
 int Insert<TTarget>(
     this ITable<TTarget> target,
@@ -132,6 +132,7 @@ int Insert<TTarget>(
 
 // DB2 LUW
 // Oracle
+// SQL Server
 int InsertInto<TTarget>(
     this IQueryable<TTarget> target,
     Expression<Func<TTarget>> setter);
@@ -149,7 +150,6 @@ int InsertInto<TTarget>(
 // SAP HANA
 // SQL CE
 // SQLite
-//
 // SQL Server
 int Insert<TSource, TTarget>(
     this IQueryable<TSource> source,
@@ -158,20 +158,21 @@ int Insert<TSource, TTarget>(
 
 // DB2 LUW
 // Oracle
-//
 // SQL Server
 int InsertInto<TSource, TTarget>(
     this IQueryable<TSource> source,
     IQueryable<TTarget> target,
     Expression<Func<TSource, TTarget>> setter);
 
-// informix-only. Probably doesn't make sense to implement without request
-// Informix
+// this API needs additional design if we decide to implement it
+// Informix: supports procedures and functions
+// SQL Server: supports procedures, functions and rawsql
+// also for SQL Server other supported combinations of output/target APIs with EXECUTE source allowed
 int Insert<TSource, TTarget>(
     this IQueryable<TSource> source,
     ITable<TTarget> target,
-    string procedureOrFunctionName,
-    bool procedure, // or function. it's matter
+    string procedureOrFunctionName, // orSql?
+    bool procedure, // or function
     ?[] parameters, // we use various types for parameters, not important for this document
     // note: would be nice to isolate this junk already in some custom struct (ObjectName)
     string? schema = null,
@@ -188,7 +189,6 @@ int Insert<TSource, TTarget>(
 // SAP HANA (emulation through UNION ALL FROM DUMMY)
 // SQL CE (emulation through UNION ALL)
 // SQLite
-//
 // SQL Server
 int Insert<TSource, TTarget>(
     this IEnumerable<TSource> source,
@@ -197,7 +197,6 @@ int Insert<TSource, TTarget>(
 
 // DB2 LUW
 // Oracle (emulation through UNION ALL FROM DUAL query)
-//
 // SQL Server
 int InsertInto<TSource, TTarget>(
     this IEnumerable<TSource> source,
@@ -212,7 +211,6 @@ int InsertInto<TSource, TTarget>(
 // Firebird
 // MariaDB
 // PostgreSQL
-//
 // SQL Server
 IEnumerable<TOutput> InsertWithOutput<TTarget, TOutput>(
     this ITable<TTarget> target,
@@ -232,7 +230,6 @@ IEnumerable<TOutput> InsertIntoWithOutput<TTarget, TOutput>(
 // Firebird
 // MariaDB
 // PostgreSQL
-//
 // SQL Server
 IEnumerable<TOutput> InsertWithOutput<TSource, TTarget, TOutput>(
     this IQueryable<TSource> source,
@@ -253,7 +250,6 @@ IEnumerable<TOutput> InsertIntoWithOutput<TSource, TTarget, TOutput>(
 // DB2 iSeries
 // MariaDB
 // PostgreSQL
-//
 // SQL Server
 IEnumerable<TOutput> InsertWithOutput<TSource, TTarget, TOutput>(
     this IEnumerable<TSource> source,
@@ -275,12 +271,14 @@ IEnumerable<TOutput> InsertIntoWithOutput<TSource, TTarget, TOutput>(
 // DB2 z/OS
 // DB2 iSeries
 // PostgreSQL
+// SQL Server (only as source for another insert)
 IQueryable<TOutput> InsertAsOutput<TTarget, TOutput>(
     this ITable<TTarget> target,
     Expression<Func<TTarget>> setter,
     Expression<Func<TTarget, TOutput>> outputSelector);
 
 // DB2 LUW
+// SQL Server (only as source for another insert)
 IQueryable<TOutput> InsertIntoAsOutput<TTarget, TOutput>(
     this IQueryable<TTarget> target,
     Expression<Func<TTarget>> setter,
@@ -290,6 +288,7 @@ IQueryable<TOutput> InsertIntoAsOutput<TTarget, TOutput>(
 // DB2 z/OS
 // DB2 iSeries
 // PostgreSQL
+// SQL Server (only as source for another insert)
 IQueryable<TOutput> InsertAsOutput<TSource, TTarget, TOutput>(
     this IQueryable<TSource> source,
     ITable<TTarget> target,
@@ -297,6 +296,7 @@ IQueryable<TOutput> InsertAsOutput<TSource, TTarget, TOutput>(
     Expression<Func<TTarget, TOutput>> outputSelector);
 
 // DB2 LUW
+// SQL Server (only as source for another insert)
 IQueryable<TOutput> InsertIntoAsOutput<TSource, TTarget, TOutput>(
     this IQueryable<TSource> source,
     IQueryable<TTarget> target,
@@ -307,6 +307,7 @@ IQueryable<TOutput> InsertIntoAsOutput<TSource, TTarget, TOutput>(
 // DB2 z/OS
 // DB2 iSeries
 // PostgreSQL
+// SQL Server (only as source for another insert)
 IQueryable<TOutput> InsertAsOutput<TSource, TTarget, TOutput>(
     this IEnumerable<TSource> source,
     ITable<TTarget> target,
@@ -314,6 +315,7 @@ IQueryable<TOutput> InsertAsOutput<TSource, TTarget, TOutput>(
     Expression<Func<TTarget, TOutput>> outputSelector);
 
 // DB2 LUW
+// SQL Server (only as source for another insert)
 IQueryable<TOutput> InsertIntoAsOutput<TSource, TTarget, TOutput>(
     this IEnumerable<TSource> source,
     IQueryable<TTarget> target,
