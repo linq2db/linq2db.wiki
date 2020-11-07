@@ -33,8 +33,6 @@
 
 </p></details>
 
-https://github.com/linq2db/linq2db/wiki/%5Btemp%5D-Design:-UPSERT-API/_history
-
 Here we review API only for `INSERT`, `INSERT OR UPDATE`, `INSERT ON CONFLICT`-like statements. Following statements are not covered by this design:
 - `SELECT INTO <new_table>` statements
 - data output to/from file
