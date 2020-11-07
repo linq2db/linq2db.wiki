@@ -51,8 +51,9 @@ Note that some of mentioned APIs already exist and we just need to improve gener
 - Oracle: [INSERT](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/INSERT.html#GUID-903F8043-0254-4EE9-ACC1-CB8AC0AF3423)
 - PostgreSQL: [INSERT](https://www.postgresql.org/docs/13/sql-insert.html)
 - SAP HANA: [INSERT](https://help.sap.com/viewer/4fe29514fd584807ac9f2a04f6754767/2.0.03/en-US/20f7f70975191014a76da70c9181720e.html), [UPSERT](https://help.sap.com/viewer/4fe29514fd584807ac9f2a04f6754767/2.0.03/en-US/20fc06a7751910149892c0d09be21a38.html)
-- MS SQL: [INSERT](https://docs.microsoft.com/en-us/sql/t-sql/statements/insert-transact-sql?view=sql-server-ver15) [OUTPUT](https://docs.microsoft.com/en-us/sql/t-sql/queries/output-clause-transact-sql?view=sql-server-ver15)
 - SQL CE: [INSERT](https://docs.microsoft.com/en-us/previous-versions/sql/sql-server-2005/ms174633(v=sql.90))
+- SQLite: [INSERT](https://sqlite.org/lang_insert.html), [UPSERT clause](https://sqlite.org/lang_upsert.html)
+- MS SQL: [INSERT](https://docs.microsoft.com/en-us/sql/t-sql/statements/insert-transact-sql?view=sql-server-ver15) [OUTPUT](https://docs.microsoft.com/en-us/sql/t-sql/queries/output-clause-transact-sql?view=sql-server-ver15)
 
 #### Naming conventions and other notes
 
@@ -122,8 +123,8 @@ Variations:
 // PostgreSQL
 // SAP HANA
 // SQL CE
-//
 // SQLite
+//
 // SQL Server
 int Insert<TTarget>(
     this ITable<TTarget> target,
@@ -147,8 +148,8 @@ int InsertInto<TTarget>(
 // PostgreSQL
 // SAP HANA
 // SQL CE
-//
 // SQLite
+//
 // SQL Server
 int Insert<TSource, TTarget>(
     this IQueryable<TSource> source,
@@ -186,8 +187,8 @@ int Insert<TSource, TTarget>(
 // PostgreSQL
 // SAP HANA (emulation through UNION ALL FROM DUMMY)
 // SQL CE (emulation through UNION ALL)
-//
 // SQLite
+//
 // SQL Server
 int Insert<TSource, TTarget>(
     this IEnumerable<TSource> source,
@@ -389,7 +390,6 @@ Variations:
 // MariaDB
 // MySQL
 // PostgreSQL
-//
 // SQLite
 int InsertOrUpdate<TTarget>(
     this ITable<TTarget> target,
@@ -399,7 +399,6 @@ int InsertOrUpdate<TTarget>(
 // MariaDB
 // MySQL
 // PostgreSQL
-//
 // SQLite
 int InsertOrUpdate<TTarget, TSource>(
     this IQueryable<TSource> source,
@@ -410,7 +409,6 @@ int InsertOrUpdate<TTarget, TSource>(
 // MariaDB
 // MySQL
 // PostgreSQL
-//
 // SQLite
 int InsertOrUpdate<TTarget, TSource>(
     this IEnumerable<TSource> source,
@@ -491,7 +489,6 @@ Variations:
 
 ```cs
 // PostgreSQL
-//
 // SQLite
 int InsertOrUpdate<TTarget>(
     this ITable<TTarget> target,
@@ -500,7 +497,6 @@ int InsertOrUpdate<TTarget>(
     Expression<Func<TTarget/*old*/, TTarget/*new*/, bool>> updateCondition);
 
 // PostgreSQL
-//
 // SQLite
 int InsertOrUpdate<TTarget, TSource>(
     this IQueryable<TSource> source,
@@ -510,7 +506,6 @@ int InsertOrUpdate<TTarget, TSource>(
     Expression<Func<TSource, TTarget/*old*/, TTarget/*new*/, bool>> updateCondition);
 
 // PostgreSQL
-//
 // SQLite
 int InsertOrUpdate<TTarget, TSource>(
     this IEnumerable<TSource> source,
@@ -594,7 +589,6 @@ Variations:
 
 ```cs
 // PostgreSQL
-//
 // SQLite
 int InsertOrUpdate<TTarget>(
     this ITable<TTarget> target,
@@ -603,7 +597,6 @@ int InsertOrUpdate<TTarget>(
     Expression<Func<TTarget/*old*/, TTarget/*new*/, TTarget>> update);
 
 // PostgreSQL
-//
 // SQLite
 int InsertOrUpdate<TTarget, TSource>(
     this IQueryable<TSource> source,
@@ -613,7 +606,6 @@ int InsertOrUpdate<TTarget, TSource>(
     Expression<Func<TSource, TTarget/*old*/, TTarget/*new*/, TTarget>> update);
 
 // PostgreSQL
-//
 // SQLite
 int InsertOrUpdate<TTarget, TSource>(
     this IEnumerable<TSource> source,
@@ -794,7 +786,6 @@ Variations:
 
 ```cs
 // PostgreSQL
-//
 // SQLite
 int InsertOrUpdate<TTarget>(
     this ITable<TTarget> target,
@@ -804,7 +795,6 @@ int InsertOrUpdate<TTarget>(
     Expression<Func<TTarget/*old*/, TTarget/*new*/, bool>> updateCondition);
 
 // PostgreSQL
-//
 // SQLite
 int InsertOrUpdate<TTarget, TSource>(
     this IQueryable<TSource> source,
@@ -815,7 +805,6 @@ int InsertOrUpdate<TTarget, TSource>(
     Expression<Func<TSource, TTarget/*old*/, TTarget/*new*/, bool>> updateCondition);
 
 // PostgreSQL
-//
 // SQLite
 int InsertOrUpdate<TTarget, TSource>(
     this IEnumerable<TSource> source,
@@ -1010,7 +999,6 @@ Variations:
 
 ```cs
 // PostgreSQL
-//
 // SQLite
 int InsertOrUpdate<TTarget>(
     this ITable<TTarget> target,
@@ -1020,7 +1008,6 @@ int InsertOrUpdate<TTarget>(
     Expression<Func<TTarget/*old*/, TTarget/*new*/, TTarget>> update);
 
 // PostgreSQL
-//
 // SQLite
 int InsertOrUpdate<TTarget, TSource>(
     this IQueryable<TSource> source,
@@ -1120,7 +1107,6 @@ Variations:
 
 ```cs
 // PostgreSQL
-//
 // SQLite
 int InsertOrUpdate<TTarget>(
     this ITable<TTarget> target,
@@ -1131,7 +1117,6 @@ int InsertOrUpdate<TTarget>(
     Expression<Func<TTarget/*old*/, TTarget/*new*/, bool>> updateCondition);
 
 // PostgreSQL
-//
 // SQLite
 int InsertOrUpdate<TTarget, TSource>(
     this IQueryable<TSource> source,
@@ -1143,7 +1128,6 @@ int InsertOrUpdate<TTarget, TSource>(
     Expression<Func<TSource, TTarget/*old*/, TTarget/*new*/, bool>> updateCondition);
 
 // PostgreSQL
-//
 // SQLite
 int InsertOrUpdate<TTarget, TSource>(
     this IEnumerable<TSource> source,
@@ -1243,7 +1227,6 @@ enum ConflictAction
     //
     // MariaDB (REPLACE statement)
     // MySQL (REPLACE statement)
-    //
     // SQLite
     Replace,
 
@@ -1251,7 +1234,6 @@ enum ConflictAction
     // compared to InsertOrUpdate API, it doesn't have separate UPDATE setters
     //
     // Firebird
-    //
     // SAP HANA
     Update,
 
@@ -1284,7 +1266,6 @@ enum ConflictAction
     //
     // MariaDB (INSERT IGNORE)
     // MySQL (INSERT IGNORE)
-    //
     // SQLite (INSERT OR IGNORE)
     Ignore,
 }
@@ -1311,7 +1292,6 @@ Variations:
 // MariaDB
 // MySQL
 // PostgreSQL
-//
 // SAP HANA
 // SQLite
 int InsertOrAction<TTarget>(
@@ -1322,7 +1302,6 @@ int InsertOrAction<TTarget>(
 // MariaDB
 // MySQL
 // PostgreSQL
-//
 // SAP HANA
 // SQLite
 int InsertOrAction<TTarget, TSource>(
@@ -1334,7 +1313,6 @@ int InsertOrAction<TTarget, TSource>(
 // MariaDB
 // MySQL
 // PostgreSQL
-//
 // SQLite
 int InsertOrAction<TTarget, TSource>(
     this IEnumerable<TSource> source,
@@ -1421,7 +1399,6 @@ Variations:
 ```cs
 // Firebird
 // PostgreSQL
-//
 // SQLite
 int InsertOrAction<TTarget>(
     this ITable<TTarget> target,
@@ -1430,7 +1407,6 @@ int InsertOrAction<TTarget>(
     Expression<Func<TTarget>> indexColumns);
 
 // PostgreSQL
-//
 // SQLite
 int InsertOrAction<TTarget, TSource>(
     this IQueryable<TSource> source,
@@ -1440,7 +1416,6 @@ int InsertOrAction<TTarget, TSource>(
     Expression<Func<TTarget>> indexColumns);
 
 // PostgreSQL
-//
 // SQLite
 int InsertOrAction<TTarget, TSource>(
     this IEnumerable<TSource> source,
@@ -1627,7 +1602,6 @@ Variations:
 
 ```cs
 // PostgreSQL
-//
 // SQLite
 int InsertOrAction<TTarget>(
     this ITable<TTarget> target,
@@ -1637,7 +1611,6 @@ int InsertOrAction<TTarget>(
     Expression<Func<TTarget, bool>> conflictCondition);
 
 // PostgreSQL
-//
 // SQLite
 int InsertOrAction<TTarget, TSource>(
     this IQueryable<TSource> source,
@@ -1648,7 +1621,6 @@ int InsertOrAction<TTarget, TSource>(
     Expression<Func<TTarget, bool>> conflictCondition);
 
 // PostgreSQL
-//
 // SQLite
 int InsertOrAction<TTarget, TSource>(
     this IEnumerable<TSource> source,
