@@ -14,6 +14,8 @@
 
 ### Release 3.2.0
 
+- added support for temporary tables and table existence checks to create/drop table API (see below): [#2391](https://github.com/linq2db/linq2db/issues/2391)
+
 #### Table Options and Temporary Tables
 
 Linq2db has `CreateTempTable` API that actually creates regular table, which is dropped on table object disposal.
