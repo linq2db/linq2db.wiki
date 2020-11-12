@@ -16,6 +16,7 @@
 
 - [#2391](https://github.com/linq2db/linq2db/issues/2391): Added support for temporary tables and table existence checks to create/drop table API (see [below](#table-options-and-temporary-tables))
 - [#2596](https://github.com/linq2db/linq2db/issues/2596): Fixed infinite loop issue in eager load
+- [#2598](https://github.com/linq2db/linq2db/issues/2598): Implemented date add/diff for Access. Thanks to [Jarosław Kluz](https://github.com/yarecky1) for contribution
 - [#2599](https://github.com/linq2db/linq2db/issues/2391): `LinqToDB.Common.Configuration.Linq.UseBinaryAggregateExpression` setting were removed. If you used it - just remove code that changed it's value
 - [#2601](https://github.com/linq2db/linq2db/issues/2601): Fixed issue with `group by` optimization that could produce incorrect sql
 
