@@ -15,6 +15,7 @@
 ### Release 3.2.0
 
 - [#2391](https://github.com/linq2db/linq2db/issues/2391): Added support for temporary tables and table existence checks to create/drop table API (see [below](#table-options-and-temporary-tables))
+- [#2565](https://github.com/linq2db/linq2db/issues/2565): Added support for date add/diff for Oracle, added support for milliseonds add/diff for SAP HANA, fixed numeric overflow of milliseconds add/fiff for DB2 on large intervals
 - [#2596](https://github.com/linq2db/linq2db/issues/2596): Fixed infinite loop issue in eager load
 - [#2598](https://github.com/linq2db/linq2db/issues/2598): Implemented date add/diff for Access. Thanks to [Jarosław Kluz](https://github.com/yarecky1) for contribution
 - [#2599](https://github.com/linq2db/linq2db/issues/2391): `LinqToDB.Common.Configuration.Linq.UseBinaryAggregateExpression` setting were removed. If you used it - just remove code that changed it's value
