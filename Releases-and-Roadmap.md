@@ -15,10 +15,10 @@
 ### Release 3.2.0
 
 - [#2391](https://github.com/linq2db/linq2db/issues/2391): Added support for temporary tables and table existence checks to create/drop table API (see [below](#table-options-and-temporary-tables))
-- [#2545](https://github.com/linq2db/linq2db/issues/2545): **BREAKING** [Oracle] Changed default escaping options for Oracle to escape lower-cased names (see [more details](#table-options-and-temporary-tables) below). Thanks to [@edsdck](https://github.com/edsdck) for contribution
-  - + added missing escaping for identity trigger/sequence names
-  - + enabled fallback to sql-based insert for native bulk copy into table if table name requires escaping (ODP.NET bug workaround)
-  - + `OracleXmlTable` now properly escapes column names
+- [#2545](https://github.com/linq2db/linq2db/issues/2545): **BREAKING** [Oracle] Changed default escaping options for Oracle to escape lower-cased names (see [more details](#oracle-escaping-changes) below). Thanks to [@edsdck](https://github.com/edsdck) for contribution
+  - also: added missing escaping for identity trigger/sequence names
+  - also: enabled fallback to sql-based insert for native bulk copy into table if table name requires escaping (ODP.NET bug workaround)
+  - also: `OracleXmlTable` now properly escapes column names
 - [#2565](https://github.com/linq2db/linq2db/issues/2565): [Oracle][SAP HANA][DB2] Added support for date add/diff for Oracle, added support for milliseonds add/diff for SAP HANA, fixed numeric overflow of milliseconds add/fiff for DB2 on large intervals
 - [#2596](https://github.com/linq2db/linq2db/issues/2596): Fixed infinite loop issue in eager load
 - [#2598](https://github.com/linq2db/linq2db/issues/2598): [Access] Implemented date add/diff for Access. Thanks to [Jarosław Kluz](https://github.com/yarecky1) for contribution
