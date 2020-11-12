@@ -14,7 +14,7 @@
 
 ### Release 3.2.0
 
-- added support for temporary tables and table existence checks to create/drop table API (see below): [#2391](https://github.com/linq2db/linq2db/issues/2391)
+- added support for temporary tables and table existence checks to create/drop table API (see [below](#table-options-and-temporary-tables)): [#2391](https://github.com/linq2db/linq2db/issues/2391)
 
 #### Table Options and Temporary Tables
 
