@@ -15,15 +15,19 @@
 ### Release 3.2.0
 
 - [#2391](https://github.com/linq2db/linq2db/issues/2391): Added support for temporary tables and table existence checks to create/drop table API (see [below](#table-options-and-temporary-tables))
-- [#2545](https://github.com/linq2db/linq2db/issues/2545): **BREAKING** [Oracle] Changed default escaping options for Oracle to escape lower-cased names (see [more details](#oracle-escaping-changes) below). Thanks to [@edsdck](https://github.com/edsdck) for contribution
-  - also: added missing escaping for identity trigger/sequence names
-  - also: enabled fallback to sql-based insert for native bulk copy into table if table name requires escaping (ODP.NET bug workaround)
-  - also: `OracleXmlTable` now properly escapes column names
+- [#2545](https://github.com/linq2db/linq2db/issues/2545):
+  - **BREAKING** [Oracle] changed default escaping options for Oracle to escape lower-cased names (see [more details](#oracle-escaping-changes) below). Thanks to [@edsdck](https://github.com/edsdck) for contribution
+  - [Oracle] added missing escaping for identity trigger/sequence names
+  - [Oracle] enabled fallback to sql-based insert for native bulk copy into table if table name requires escaping (ODP.NET bug workaround)
+  - [Oracle] `OracleXmlTable` now properly escapes column names
 - [#2565](https://github.com/linq2db/linq2db/issues/2565): [Oracle][SAP HANA][DB2] Added support for date add/diff for Oracle, added support for milliseonds add/diff for SAP HANA, fixed numeric overflow of milliseconds add/fiff for DB2 on large intervals
 - [#2596](https://github.com/linq2db/linq2db/issues/2596): Fixed infinite loop issue in eager load
 - [#2598](https://github.com/linq2db/linq2db/issues/2598): [Access] Implemented date add/diff for Access. Thanks to [Jarosław Kluz](https://github.com/yarecky1) for contribution
 - [#2599](https://github.com/linq2db/linq2db/issues/2391): `LinqToDB.Common.Configuration.Linq.UseBinaryAggregateExpression` setting were removed. If you used it - just remove code that changed it's value
-- [#2601](https://github.com/linq2db/linq2db/issues/2601): Fixed issue with `group by` optimization that could produce incorrect sql
+- [#2601](https://github.com/linq2db/linq2db/issues/2601):
+  - fixed issue with `group by` optimization that could produce incorrect sql
+  - [Informix] fixed incorrect `group by` optimization for Informix (incorrect sql)
+  - more constant `group by` columns detected and removed (e.g. constant functions)
 - [#2602](https://github.com/linq2db/linq2db/issues/2602): Fixed regression with parameters caching in eager load queries
 - [#2605](https://github.com/linq2db/linq2db/issues/2605): Fixed client-side implementation for several string Sql functions: `Sql.Left`, `Sql.Substring`, `Sql.CharIndex`, `Sql.Right`, `Sql.Stuff`, `Sql.Space`, `Sql.PadLeft`, `Sql.PadRight`, `Sql.Replace`. Thanks to [Jarosław Kluz](https://github.com/yarecky1) for contribution
 
