@@ -21,12 +21,12 @@
   - [#2540](https://github.com/linq2db/linq2db/issues/2540): improved `string.IsNullOrEmpty` translation
   - [#2619](https://github.com/linq2db/linq2db/issues/2619): fixed exception in `UNION` queries with sort
 - [#2545](https://github.com/linq2db/linq2db/issues/2545):
-  - **BREAKING** [Oracle] changed default escaping options for Oracle to escape lower-cased names (see [more details](#oracle-escaping-changes) below) ([#2526](https://github.com/linq2db/linq2db/issues/2526)). Thanks to [@edsdck](https://github.com/edsdck) for contribution
+  - [#2526](https://github.com/linq2db/linq2db/issues/2526): **BREAKING** [Oracle] changed default escaping options for Oracle to escape lower-cased names (see [more details](#oracle-escaping-changes) below). Thanks to [@edsdck](https://github.com/edsdck) for contribution
   - [Oracle] added missing escaping for identity trigger/sequence names
   - [Oracle] enabled fallback to sql-based insert for native bulk copy into table if table name requires escaping (ODP.NET bug workaround)
   - [Oracle] `OracleXmlTable` now properly escapes column names
 - [#2565](https://github.com/linq2db/linq2db/issues/2565):
-  - [Oracle] added support for date add/diff for Oracle ([#2564](https://github.com/linq2db/linq2db/issues/2564))
+  - [#2564](https://github.com/linq2db/linq2db/issues/2564): [Oracle] added support for date add/diff for Oracle
   - [SAP HANA] added support for milliseonds add/diff for SAP HANA
   - [DB2] fixed numeric overflow of milliseconds add/fiff for DB2 on large intervals
 - [#2596](https://github.com/linq2db/linq2db/issues/2596): Fixed infinite loop issue in eager load
