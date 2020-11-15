@@ -39,6 +39,10 @@
 - [#2604](https://github.com/linq2db/linq2db/issues/2604): [Access] Implemented date add/diff for Access ([#2598](https://github.com/linq2db/linq2db/issues/2598)). Thanks to [Jarosław Kluz](https://github.com/yarecky1) for contribution
 - [#2606](https://github.com/linq2db/linq2db/issues/2606): Fixed client-side implementation for several string Sql functions: `Sql.Left`, `Sql.Substring`, `Sql.CharIndex`, `Sql.Right`, `Sql.Stuff`, `Sql.Space`, `Sql.PadLeft`, `Sql.PadRight`, `Sql.Replace` ([#2605](https://github.com/linq2db/linq2db/issues/2605)). Thanks to [Jarosław Kluz](https://github.com/yarecky1) for contribution
 - [#2620](https://github.com/linq2db/linq2db/issues/2620): Fixed issue with `Nullable<T>` columns handing in some cases
+- [#2625](https://github.com/linq2db/linq2db/issues/2625): [PostgreSQL] Added new default type to parameter mappings (previously it was giving error). Fixes [#2624](https://github.com/linq2db/linq2db/issues/2624)
+  - `UInt16` -> `int4`
+  - `UInt32` -> `int8`
+  - `UInt64` -> `numeric`
 
 #### Table Options and Temporary Tables
 
