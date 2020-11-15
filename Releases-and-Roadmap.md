@@ -43,6 +43,7 @@
   - `UInt16` -> `int4`
   - `UInt32` -> `int8`
   - `UInt64` -> `numeric`
+- [#2626](https://github.com/linq2db/linq2db/issues/2626): Support multiple `ColumnAttribute`s on property/field. Fixes complex types mapping support ([#2590](https://github.com/linq2db/linq2db/issues/2590))
 
 #### Table Options and Temporary Tables
 
