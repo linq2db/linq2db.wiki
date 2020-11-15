@@ -70,7 +70,7 @@ enum TableOptions
 
     // data visibility flags
     IsLocalTemporaryData,
-    IsGlobalTemporaryData
+    IsGlobalTemporaryData,
     IsTransactionTemporaryData,
 
     // temporary globally-scoped table:
