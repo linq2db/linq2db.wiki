@@ -51,7 +51,7 @@ enum TableOptions
     // generates table existense check for CREATE TABLE statement
     CreateIfNotExists,
     // generates table existense check for DROP TABLE statement
-    DropIfExists
+    DropIfExists,
 
     // temporary table flags:
     // temporary table and table content (data) has visibility flags
