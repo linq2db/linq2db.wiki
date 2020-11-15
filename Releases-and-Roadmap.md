@@ -14,29 +14,37 @@
 
 ### Release 3.2.0
 
-- [#2391](https://github.com/linq2db/linq2db/issues/2391): Added support for temporary tables and table existence checks to create/drop table API (see [below](#table-options-and-temporary-tables))
+- [#2391](https://github.com/linq2db/linq2db/issues/2391) ([#1609](https://github.com/linq2db/linq2db/issues/1609), [#2368](https://github.com/linq2db/linq2db/issues/2368)): Added support for temporary tables and table existence checks to create/drop table API (see [below](#table-options-and-temporary-tables))
+- [#2510](https://github.com/linq2db/linq2db/issues/2510): queries optimization/predicates refactoring
+  - [#2490](https://github.com/linq2db/linq2db/issues/2490): improved `group by` optimization
+  - [#2505](https://github.com/linq2db/linq2db/issues/2505): [Firebird] generate `[NOT ]CONTAINS`/`[NOT ]STARTING WITH` predicates instead of `LIKE` for corresponding string predicates
+  - [#2540](https://github.com/linq2db/linq2db/issues/2540): improved `string.IsNullOrEmpty` translation
+  - [#2619](https://github.com/linq2db/linq2db/issues/2619): fixed exception in `UNION` queries with sort
 - [#2545](https://github.com/linq2db/linq2db/issues/2545):
-  - **BREAKING** [Oracle] changed default escaping options for Oracle to escape lower-cased names (see [more details](#oracle-escaping-changes) below). Thanks to [@edsdck](https://github.com/edsdck) for contribution
+  - **BREAKING** [Oracle] changed default escaping options for Oracle to escape lower-cased names (see [more details](#oracle-escaping-changes) below) ([#2526](https://github.com/linq2db/linq2db/issues/2526)). Thanks to [@edsdck](https://github.com/edsdck) for contribution
   - [Oracle] added missing escaping for identity trigger/sequence names
   - [Oracle] enabled fallback to sql-based insert for native bulk copy into table if table name requires escaping (ODP.NET bug workaround)
   - [Oracle] `OracleXmlTable` now properly escapes column names
-- [#2565](https://github.com/linq2db/linq2db/issues/2565): [Oracle][SAP HANA][DB2] Added support for date add/diff for Oracle, added support for milliseonds add/diff for SAP HANA, fixed numeric overflow of milliseconds add/fiff for DB2 on large intervals
+- [#2565](https://github.com/linq2db/linq2db/issues/2565):
+  - [Oracle] added support for date add/diff for Oracle ([#2564](https://github.com/linq2db/linq2db/issues/2564))
+  - [SAP HANA] added support for milliseonds add/diff for SAP HANA
+  - [DB2] fixed numeric overflow of milliseconds add/fiff for DB2 on large intervals
 - [#2596](https://github.com/linq2db/linq2db/issues/2596): Fixed infinite loop issue in eager load
-- [#2598](https://github.com/linq2db/linq2db/issues/2598): [Access] Implemented date add/diff for Access. Thanks to [Jarosław Kluz](https://github.com/yarecky1) for contribution
-- [#2599](https://github.com/linq2db/linq2db/issues/2391): `LinqToDB.Common.Configuration.Linq.UseBinaryAggregateExpression` setting were removed. If you used it - just remove code that changed it's value
+- [#2599](https://github.com/linq2db/linq2db/issues/2599): `LinqToDB.Common.Configuration.Linq.UseBinaryAggregateExpression` setting were removed. If you used it - just remove code that changed it's value
 - [#2601](https://github.com/linq2db/linq2db/issues/2601):
   - fixed issue with `group by` optimization that could produce incorrect sql
   - [Informix] fixed incorrect `group by` optimization for Informix (incorrect sql)
   - more constant `group by` columns detected and removed (e.g. constant functions)
 - [#2602](https://github.com/linq2db/linq2db/issues/2602): Fixed regression with parameters caching in eager load queries
-- [#2605](https://github.com/linq2db/linq2db/issues/2605): Fixed client-side implementation for several string Sql functions: `Sql.Left`, `Sql.Substring`, `Sql.CharIndex`, `Sql.Right`, `Sql.Stuff`, `Sql.Space`, `Sql.PadLeft`, `Sql.PadRight`, `Sql.Replace`. Thanks to [Jarosław Kluz](https://github.com/yarecky1) for contribution
+- [#2604](https://github.com/linq2db/linq2db/issues/2604): [Access] Implemented date add/diff for Access ([#2598](https://github.com/linq2db/linq2db/issues/2598)). Thanks to [Jarosław Kluz](https://github.com/yarecky1) for contribution
+- [#2606](https://github.com/linq2db/linq2db/issues/2606): Fixed client-side implementation for several string Sql functions: `Sql.Left`, `Sql.Substring`, `Sql.CharIndex`, `Sql.Right`, `Sql.Stuff`, `Sql.Space`, `Sql.PadLeft`, `Sql.PadRight`, `Sql.Replace` ([#2605](https://github.com/linq2db/linq2db/issues/2605)). Thanks to [Jarosław Kluz](https://github.com/yarecky1) for contribution
 - [#2620](https://github.com/linq2db/linq2db/issues/2620): Fixed issue with `Nullable<T>` columns handing in some cases
 
 #### Table Options and Temporary Tables
 
 Linq2db has `CreateTempTable` API that actually creates regular table, which is dropped on table object disposal.
 
-This [PR](https://github.com/linq2db/linq2db/issues/2391) (fixes [#1609](https://github.com/linq2db/linq2db/issues/1609), [#2368](https://github.com/linq2db/linq2db/issues/2368)) adds support for real temporary tables into linq2db for databases that support temporary tables. Additionally it adds support for `TABLE EXISTS` checks for `CREATE/DROP TABLE` statements (APIs).
+This feature adds support for real temporary tables into linq2db for databases that support temporary tables. Additionally it adds support for `TABLE EXISTS` checks for `CREATE/DROP TABLE` statements (APIs).
 
 With this feature we introduce table flags/options, which could be used to mark table as temporary table. This will allow linq2db to generate proper SQL and table name for such tables and corresponding create/drop table SQL ([TableOptions.cs](https://github.com/linq2db/linq2db/blob/master/Source/LinqToDB/TableOptions.cs)):
 ```cs
