@@ -15,6 +15,7 @@
 ### Release 3.2.0
 
 - [#2391](https://github.com/linq2db/linq2db/issues/2391) ([#1609](https://github.com/linq2db/linq2db/issues/1609), [#2368](https://github.com/linq2db/linq2db/issues/2368)): Added support for temporary tables and table existence checks to create/drop table API (see [below](#table-options-and-temporary-tables))
+- [#2499](https://github.com/linq2db/linq2db/issues/2499): fixed custom data reader mapping expressions support for wrapped connection (e.g. using [MiniProfiler](https://miniprofiler.com/))
 - [#2510](https://github.com/linq2db/linq2db/issues/2510): queries optimization/predicates refactoring
   - [#2490](https://github.com/linq2db/linq2db/issues/2490): improved `group by` optimization
   - [#2505](https://github.com/linq2db/linq2db/issues/2505): [Firebird] generate `[NOT ]CONTAINS`/`[NOT ]STARTING WITH` predicates instead of `LIKE` for corresponding string predicates
