@@ -30,6 +30,7 @@
   - more constant `group by` columns detected and removed (e.g. constant functions)
 - [#2602](https://github.com/linq2db/linq2db/issues/2602): Fixed regression with parameters caching in eager load queries
 - [#2605](https://github.com/linq2db/linq2db/issues/2605): Fixed client-side implementation for several string Sql functions: `Sql.Left`, `Sql.Substring`, `Sql.CharIndex`, `Sql.Right`, `Sql.Stuff`, `Sql.Space`, `Sql.PadLeft`, `Sql.PadRight`, `Sql.Replace`. Thanks to [Jarosław Kluz](https://github.com/yarecky1) for contribution
+- [#2620](https://github.com/linq2db/linq2db/issues/2620): Fixed issue with `Nullable<T>` columns handing in some cases
 
 #### Table Options and Temporary Tables
 
