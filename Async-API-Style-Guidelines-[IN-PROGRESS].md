@@ -2,32 +2,79 @@ There are six types of API methods that interact w/ a query in some form:
 
 1. Regular query modifiers. These are identified as `IQueryable<TSource>` -> `IQueryable<TResult>` functions. Notable examples: `.Where()`, `.Select()`. We will not address these in this document, as there are no direct async concerns with these functions. 
 
-#### l2db functions of this type:
+#### example functions of this type:
 - `.Select()`
-
-(list still to be completed)
+- `.AsCte()` (x2)
+- `.AsSubQuery()` (x2)
 
 2. linq2db progression functions. These functions provide specific function chains to achieve a specific type of query modification. The most specific form of this is `.Merge()`, which begins a fluent-api chain of functions to fill in the necessary elements of the merge statement. We will not address these in this document, as there are no direct async concerns with these functions.
 
 #### function groups of this type:
 - `.Merge()`
+- `.AsUpdatable()`/`.Set()`
+- `.Into()`
+- `.Value()`
 
-(list still to be completed)
+3. Query completers that return a meaningful single value from the query itself. Notable examples: `.All()`, `.Any()`. For every function there should be a sync version and an `async` version that adds `Async` to the method name. The `async` version must match the non-`async` version in parameters except that it must also include a `CancellationToken token = default` parameter. The synchronous version will return `T`, and the asynchronous version will return `Task<T>`.
 
-3. Query completers that return a meaningful single value from the query itself. Notable examples: `.All()`, `.Any()`. 
-   For every function there should be a sync version and an `async` version that adds `Async` to the method name. The `async` version must match the non-`async` version in parameters 
-   except that it must also include a `CancellationToken token` parameter. The synchronous version will return `T`, and the asynchronous version will return `Task<T>`.
 #### functions of this type:
-| sync      | async           |
-|-----------|-----------------|
-| `.All()`  | `.AllAsync()`   |
-| `.Any()`  | `.AnyAsync()`   |
+| function | sync      | async           |
+|------|-----|-----------------|
+| `.Aggregate()` | :heavy_check_mark: |         :x:     |
+| `.All()` | :heavy_check_mark: | :heavy_check_mark: | 
+| `.Any()` | :heavy_check_mark: | :heavy_check_mark: | 
+| `.Average()` | :heavy_check_mark: | :heavy_check_mark: | 
+| `.Contains()` | :heavy_check_mark: | :heavy_check_mark: | 
+| `.Count()` | :heavy_check_mark: | :heavy_check_mark: | 
+| `.ElementAt()` | :heavy_check_mark: | :heavy_check_mark: | 
+| `.ElementAtOrDefault()` | :heavy_check_mark: | :heavy_check_mark: | 
+| `.First()` | :heavy_check_mark: | :heavy_check_mark: | 
+| `.FirstOrDefault()` | :heavy_check_mark: | :heavy_check_mark: | 
+| `.Last()` | :heavy_check_mark: |         :x:     |
+| `.LastOrDefault()` | :heavy_check_mark: |         :x:     |
+| `.LongCount()` | :heavy_check_mark: | :heavy_check_mark: | 
+| `.Max()` | :heavy_check_mark: | :heavy_check_mark: | 
+| `.Min()` | :heavy_check_mark: | :heavy_check_mark: | 
+| `.Single()` | :heavy_check_mark: | :heavy_check_mark: | 
+| `.SingleOrDefault()` | :heavy_check_mark: | :heavy_check_mark: | 
+| `.Sum()` | :heavy_check_mark: | :heavy_check_mark: | 
 
-(list still to be completed)
+4. Query completers that return a single `int` containing the number of records that were impacted by the query. Notable examples: `.Insert()`, `.Delete()`. For every function there should be a sync version and an `async` version that adds `Async` to the method name. The `async` version must match the non-`async` version in parameters except that it must also include a `CancellationToken token = default` parameter. The synchronous version will return `int`, and the asynchronous version will return `Task<int>`.
 
-4. Query completers that return a single `int` containing the number of records that were impacted by the query. Notable examples: `.Insert()`, `.Delete()`. 
-   For every function there should be a sync version and an `async` version that adds `Async` to the method name. The `async` version must match the non-`async` version in parameters 
-   except that it must also include a `CancellationToken token` parameter. The synchronous version will return `int`, and the asynchronous version will return `Task<int>`.
+#### functions of this type:
+| function | sync      | async           |
+|------|-----|-----------------|
+| `int Delete<T>(this IQueryable<T> source)` | :heavy_check_mark: | :heavy_check_mark: |
+| `int Delete<T>(this IQueryable<T> source, Expression<Func<T, bool>> predicate)` | :heavy_check_mark: | :heavy_check_mark: |
+| `int Insert<T>(this ITable<T> target, Expression<Func<T>> setter)` | :heavy_check_mark: | :heavy_check_mark: |
+| `int Insert<T>(this IValueInsertable<T> source)` | :heavy_check_mark: | :heavy_check_mark: |
+| `int Insert<TSource, TTarget>(this IQueryable<TSource> source, ITable<TTarget> target, Expression<Func<TSource, TTarget>> setter)` | :heavy_check_mark: | :heavy_check_mark: |
+| `int Insert<TSource, TTarget>(this ISelectInsertable<TSource, TTarget> source)` | :heavy_check_mark: | :heavy_check_mark: |
+| `int InsertOrUpdate<T>(this ITable<T> target, Expression<Func<T>> insertSetter, Expression<Func<T, T>> onDuplicateKeyUpdateSetter)` | :heavy_check_mark: | :heavy_check_mark: |
+| `int InsertOrUpdate<T>(this ITable<T> target, Expression<Func<T>> insertSetter, Expression<Func<T, T>> onDuplicateKeyUpdateSetter, Expression<Func<T>> keySelector)` | :heavy_check_mark: | :heavy_check_mark: |
+| `decimal InsertWithDecimalIdentity<T>(this ITable<T> target, Expression<Func<T>> setter)` | :heavy_check_mark: | :heavy_check_mark: |
+| `decimal? InsertWithDecimalIdentity<T>(this IValueInsertable<T> source)` | :heavy_check_mark: | :heavy_check_mark: |
+| `decimal? InsertWithDecimalIdentity<TSource, TTarget>(this IQueryable<TSource> source, ITable<TTarget> target, Expression<Func<TSource, TTarget>> setter)` | :heavy_check_mark: | :heavy_check_mark: |
+| `decimal? InsertWithDecimalIdentity<TSource, TTarget>(this ISelectInsertable<TSource, TTarget> source)` | :heavy_check_mark: | :heavy_check_mark: |
+| `object InsertWithIdentity<T>(this ITable<T> target, Expression<Func<T>> setter)` | :heavy_check_mark: | :heavy_check_mark: |
+| `object InsertWithIdentity<T>(this IValueInsertable<T> source)` | :heavy_check_mark: | :heavy_check_mark: |
+| `object InsertWithIdentity<TSource, TTarget>(this IQueryable<TSource> source, ITable<TTarget> target, Expression<Func<TSource, TTarget>> setter)` | :heavy_check_mark: | :heavy_check_mark: |
+| `object InsertWithIdentity<TSource, TTarget>(this ISelectInsertable<TSource, TTarget> source)` | :heavy_check_mark: | :heavy_check_mark: |
+| `int InsertWithInt32Identity<T>(this ITable<T> target, Expression<Func<T>> setter)` | :heavy_check_mark: | :heavy_check_mark: |
+| `int? InsertWithInt32Identity<T>(this IValueInsertable<T> source)` | :heavy_check_mark: | :heavy_check_mark: |
+| `int? InsertWithInt32Identity<TSource, TTarget>(this IQueryable<TSource> source, ITable<TTarget> target, Expression<Func<TSource, TTarget>> setter)` | :heavy_check_mark: | :heavy_check_mark: |
+| `int? InsertWithInt32Identity<TSource, TTarget>(this ISelectInsertable<TSource, TTarget> source)` | :heavy_check_mark: | :heavy_check_mark: |
+| `long InsertWithInt64Identity<T>(this ITable<T> target, Expression<Func<T>> setter)` | :heavy_check_mark: | :heavy_check_mark: |
+| `long? InsertWithInt64Identity<T>(this IValueInsertable<T> source)` | :heavy_check_mark: | :heavy_check_mark: |
+| `long? InsertWithInt64Identity<TSource, TTarget>(this IQueryable<TSource> source, ITable<TTarget> target, Expression<Func<TSource, TTarget>> setter)` | :heavy_check_mark: | :heavy_check_mark: |
+| `long? InsertWithInt64Identity<TSource, TTarget>(this ISelectInsertable<TSource, TTarget> source)` | :heavy_check_mark: | :heavy_check_mark: |
+| `int Merge<TTarget, TSource>(this IMergeable<TTarget, TSource> merge)` | :heavy_check_mark: | :heavy_check_mark: |
+| `int Update<TSource, TTarget>(this IQueryable<TSource> source, ITable<TTarget> target, Expression<Func<TSource, TTarget>> setter)` | :heavy_check_mark: | :heavy_check_mark: |
+| `int Update<T>(this IQueryable<T> source, Expression<Func<T, T>> setter)` | :heavy_check_mark: | :heavy_check_mark: |
+| `int Update<T>(this IQueryable<T> source, Expression<Func<T, bool>> predicate, Expression<Func<T, T>> setter)` | :heavy_check_mark: | :heavy_check_mark: |
+| `int Update<T>(this IUpdatable<T> source)` | :heavy_check_mark: | :heavy_check_mark: |
+| `int Update<TSource, TTarget>(this IQueryable<TSource> source, Expression<Func<TSource, TTarget>> target, Expression<Func<TSource, TTarget>> setter)` | :heavy_check_mark: | :heavy_check_mark: |
+
 
 5. Query completers that return a collection. There are three sub-forms of this: 
    1) functions that take an `IQueryable<T>` and complete the query into a command to the db server, execute it, and return the collection (`.ToList()`, `.ToListAsync()`, etc.); and 
