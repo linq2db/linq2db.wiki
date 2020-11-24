@@ -21,6 +21,7 @@
   - [#2505](https://github.com/linq2db/linq2db/issues/2505): [Firebird] generate `[NOT ]CONTAINS`/`[NOT ]STARTING WITH` predicates instead of `LIKE` for corresponding string predicates
   - [#2540](https://github.com/linq2db/linq2db/issues/2540): improved `string.IsNullOrEmpty` translation
   - [#2619](https://github.com/linq2db/linq2db/issues/2619): fixed exception in `UNION` queries with sort
+- [#2521](https://github.com/linq2db/linq2db/issues/2540): `LinqToDB.Common.Configuration.Linq.AllowMultipleQuery` setting was obsoleted and doesn't affect linq2db behavior anymore
 - [#2545](https://github.com/linq2db/linq2db/issues/2545):
   - [#2526](https://github.com/linq2db/linq2db/issues/2526): **BREAKING** [Oracle] changed default escaping options for Oracle to escape lower-cased names (see [more details](#oracle-escaping-changes) below). Thanks to [@edsdck](https://github.com/edsdck) for contribution
   - [Oracle] added missing escaping for identity trigger/sequence names
