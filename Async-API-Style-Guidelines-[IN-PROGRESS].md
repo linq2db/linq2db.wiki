@@ -6,6 +6,8 @@ There are six types of API methods that interact w/ a query in some form:
 - `.Select()`
 - `.AsCte()` (x2)
 - `.AsSubQuery()` (x2)
+- `.FromSql()`
+- `.GetTable()`
 
 2. linq2db progression functions. These functions provide specific function chains to achieve a specific type of query modification. The most specific form of this is `.Merge()`, which begins a fluent-api chain of functions to fill in the necessary elements of the merge statement. We will not address these in this document, as there are no direct async concerns with these functions.
 
@@ -85,21 +87,26 @@ There are six types of API methods that interact w/ a query in some form:
 Since these functions operate directly on `IQueryable<T>`, it makes sense to keep all three versions of the enumerable separate. For `IAsyncEnumerable<T>`, since there is only one form of this collection (there is no `ListAsync<T>` type or similar). As such, there is only one function: `IQueryable<T>.ToAsyncEnumerable()`. 
 For the others, these should use the same requirements as for 3: for every function there should be a sync version and an `async` version that adds `Async` to the method name. The `async` version must match the non-`async` version in parameters except that it must also include a `CancellationToken token` parameter.
 
-| sync         | async             | async enumerable      |
-|--------------|-------------------|-----------------------|
-| `.ToList()`  | `.ToListAsync()`  | `.ToAsyncEnumerable()` |
-| `.ToArray()` | `.ToArrayAsync()` |                        |
+| sync         | async             | async enumerable       |
+|--------------|-------------------|------------------------|
+| `.ToArray()` | `.ToArrayAsync()` | :x: |
+| `.ToDictionary()` | `.ToDictionaryAsync()` | :x: |
+| `.ToList()` | `.ToListAsync()`  | :x: |
+| `.ToHashSet()` | :x:  | :x: |
+| `.ToLookup()` | :x: | :x: |
+|  :x:  |  :x:  | `.ToAsyncEnumerable()` |
 
 (list still to be completed)
 
 #### functions of type ii.
-**BREAKING CHANGE** These functions should return `IQueryResult<T>`, which is defined below. This interface will provide the ability to translate the result into any of the three forms of collection: `IEnumerable<T>` (or similar), `Task<IEnumerable<T>` (or similar), or `IAsyncEnumerable<T>`.
+**BREAKING CHANGE** These functions should return `IQueryResult<T>`, which is defined below. This interface will provide the ability to translate the result into any of the three forms of collection: `IEnumerable<T>` (or similar), `Task<IEnumerable<T>` (or similar), or `IAsyncEnumerable<T>`. This would also make the existing `.QueryAsync()` an extension method that calls `.Query().ToEnumerableAsync()`.
 
 ```csharp
 interface IQueryResult<T> : IEnumerable<T>
 {
     IAsyncEnumerable<T> ToAsyncEnumerable();
 
+    Task<IEnumerable<T>> ToEnumerableAsync();
     Task<List<T>> ToListAsync();
     Task<T[]> ToArrayAsync();
     // other ToXxxAsync() methods
@@ -110,7 +117,6 @@ interface IQueryResult<T> : IEnumerable<T>
 ```
 
 functions of this type:
-- `.FromSql()`
 - `.Query()`
 - `.QueryProc()`
 
