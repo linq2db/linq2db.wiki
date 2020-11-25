@@ -48,6 +48,13 @@
   - `UInt32` -> `int8`
   - `UInt64` -> `numeric`
 - [#2626](https://github.com/linq2db/linq2db/issues/2626): Support multiple `ColumnAttribute`s on property/field. Fixes complex types mapping support ([#2590](https://github.com/linq2db/linq2db/issues/2590))
+- [#2651](https://github.com/linq2db/linq2db/issues/2651):
+  - [PostgreSQL] `npgsql` 5: support changes to provider-specific bulk copy API
+  - [Oracle] [#2632](https://github.com/linq2db/linq2db/issues/2632): support provider-specific bulk copy for managed provider (requires latest version of providers)
+  - [Oracle] support explicit schema name for target table in provider specific bulk copy
+  - [Oracle] fallback provider specific bulk copy to sql-based implementation if server name specified for target table
+  - [Oracle] allow explicit transaction use with provider-specific bulk copy
+  - fix NRT-related issues in T4 templates
 
 #### Table Options and Temporary Tables
 
