@@ -49,6 +49,7 @@
   - `UInt64` -> `numeric`
 - [#2626](https://github.com/linq2db/linq2db/issues/2626): Support multiple `ColumnAttribute`s on property/field. Fixes complex types mapping support ([#2590](https://github.com/linq2db/linq2db/issues/2590))
 - [#2642](https://github.com/linq2db/linq2db/issues/2642): fix `TargetInvocationException` in `LoadWith` queries
+- [#2647](https://github.com/linq2db/linq2db/issues/2647): fix incorrect order of `ORDER BY` columns if sorted by subquery
 - [#2651](https://github.com/linq2db/linq2db/issues/2651):
   - [PostgreSQL] `npgsql` 5: support changes to provider-specific bulk copy API
   - [Oracle] [#2632](https://github.com/linq2db/linq2db/issues/2632): support provider-specific bulk copy for managed provider (requires latest version of providers)
