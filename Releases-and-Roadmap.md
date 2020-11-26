@@ -61,6 +61,11 @@
   - [Oracle] fallback provider specific bulk copy to sql-based implementation if server name specified for target table
   - [Oracle] allow explicit transaction use with provider-specific bulk copy
   - fix NRT-related issues in T4 templates
+- [#2659](https://github.com/linq2db/linq2db/issues/2659):
+  - [T4] remove last remaining pieces of silverlight support
+  - [T4] fix validation generation for properties with `Conditional` set
+  - [T4] fix `IsValid` method of generated validator to return `true` only when all validations passed
+
 
 #### Table Options and Temporary Tables
 
