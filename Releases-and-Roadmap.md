@@ -66,6 +66,7 @@
   - [T4] remove last remaining pieces of silverlight support
   - [T4] fix validation generation for properties with `Conditional` set
   - [T4] fix `IsValid` method of generated validator to return `true` only when all validations passed
+- [#2662](https://github.com/linq2db/linq2db/issues/2662): fixed SQL generation for `group by` with `distinct` over group
 - [#2665](https://github.com/linq2db/linq2db/issues/2665): fixed invalid SQL generation for select list for `group by` subqueries in `EXISTS()` clause
 
 #### Table Options and Temporary Tables
