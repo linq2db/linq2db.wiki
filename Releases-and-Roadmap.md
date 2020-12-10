@@ -10,9 +10,10 @@
 - [Release 3.0.0](https://github.com/linq2db/linq2db/wiki/Release-Notes-3.0.0)
 - [Older Versions](https://github.com/linq2db/linq2db/wiki/Archived-Release-Notes)
 
+
 ***
 
-### Release 3.2.0
+### Release 3.2.0 (planned)
 
 - [#2391](https://github.com/linq2db/linq2db/issues/2391) ([#1609](https://github.com/linq2db/linq2db/issues/1609), [#2368](https://github.com/linq2db/linq2db/issues/2368)): Added support for temporary tables and table existence checks to create/drop table API (see [below](#table-options-and-temporary-tables))
 - [#2499](https://github.com/linq2db/linq2db/issues/2499): fixed custom data reader mapping expressions support for wrapped connection (e.g. using [MiniProfiler](https://miniprofiler.com/))
@@ -65,7 +66,7 @@
   - [T4] remove last remaining pieces of silverlight support
   - [T4] fix validation generation for properties with `Conditional` set
   - [T4] fix `IsValid` method of generated validator to return `true` only when all validations passed
-
+- [#2665](https://github.com/linq2db/linq2db/issues/2665): fixed invalid SQL generation for select list for `group by` subqueries in `EXISTS()` clause
 
 #### Table Options and Temporary Tables
 
