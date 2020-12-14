@@ -48,6 +48,7 @@
   - `UInt32` -> `int8`
   - `UInt64` -> `numeric`
 - [#2626](https://github.com/linq2db/linq2db/issues/2626): Support multiple `ColumnAttribute`s on property/field. Fixes complex types mapping support ([#2590](https://github.com/linq2db/linq2db/issues/2590))
+- [#2627](https://github.com/linq2db/linq2db/issues/2627): Fixed support for `timestamptz` columns mapping in Oracle with MiniProfiler enabled ([#2499](https://github.com/linq2db/linq2db/issues/2499))
 - [#2642](https://github.com/linq2db/linq2db/issues/2642): fix `TargetInvocationException` in `LoadWith` queries
 - [#2647](https://github.com/linq2db/linq2db/issues/2647): fix incorrect order of `ORDER BY` columns if sorted by subquery
 - [#2651](https://github.com/linq2db/linq2db/issues/2651):
