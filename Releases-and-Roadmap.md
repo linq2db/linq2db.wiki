@@ -69,6 +69,7 @@
   - [#2540](https://github.com/linq2db/linq2db/issues/2540): improved `string.IsNullOrEmpty` translation
   - [#2619](https://github.com/linq2db/linq2db/issues/2619): fixed exception in `UNION` queries with sort
   - [#2669](https://github.com/linq2db/linq2db/issues/2669): fixed generation of long parameter names for take/skip parameters
+  - overal performance improvements that should address [#2556](https://github.com/linq2db/linq2db/issues/2556), [#2677](https://github.com/linq2db/linq2db/issues/2677)
 
 #### Table Options and Temporary Tables
 
