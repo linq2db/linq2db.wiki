@@ -17,7 +17,7 @@
 
 - [#2391](https://github.com/linq2db/linq2db/issues/2391) ([#1609](https://github.com/linq2db/linq2db/issues/1609), [#2368](https://github.com/linq2db/linq2db/issues/2368)): Added support for temporary tables and table existence checks to create/drop table API (see [below](#table-options-and-temporary-tables))
 - [#2499](https://github.com/linq2db/linq2db/issues/2499): fixed custom data reader mapping expressions support for wrapped connection (e.g. using [MiniProfiler](https://miniprofiler.com/))
-- [#2521](https://github.com/linq2db/linq2db/issues/2540): `LinqToDB.Common.Configuration.Linq.AllowMultipleQuery` setting was obsoleted and doesn't affect linq2db behavior anymore
+- [#2521](https://github.com/linq2db/linq2db/issues/2521): `LinqToDB.Common.Configuration.Linq.AllowMultipleQuery` setting was obsoleted and doesn't affect linq2db behavior anymore
 - [#2545](https://github.com/linq2db/linq2db/issues/2545):
   - [#2526](https://github.com/linq2db/linq2db/issues/2526): **BREAKING** [Oracle] changed default escaping options for Oracle to escape lower-cased names (see [more details](#oracle-escaping-changes) below). Thanks to [@edsdck](https://github.com/edsdck) for contribution
   - [Oracle] added missing escaping for identity trigger/sequence names
