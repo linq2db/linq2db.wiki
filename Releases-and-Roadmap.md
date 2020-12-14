@@ -229,7 +229,7 @@ Note that:
 1. option doesn't enable `SequentialAccess` behavior for queries. You need to do it itself, e.g. by using custom command processor. See example below
 2. (1) means that option could be enabled even if you don't plan to use `SequentialAccess` behavior to generate a bit more optimal mapping, but we wouldn't expect any noticable gain from it
 3. linq2db fallbacks to slow mapping mode if data row mapping fails. This will not work with `SequentialAccess` as it doesn't allow data row re-read. Not really an issue, as valid case of mapping failure occurs only for quite strange queries and indication that there is something wrong with them
-4. if data provider doesn't support `SequentialAccess` behavior, behavior change will have no effect on it. See list of providers that are known to support `SequentialAccess`
+4. if data provider doesn't support `SequentialAccess` behavior, behavior change will have no effect on it. See list of providers that are known to support `SequentialAccess` below
 
 Example of custom command processor to enable `SequentialAccess` behavior:
 ```cs
@@ -242,12 +242,22 @@ public class SequentialAccessCommandProcessor : IDbCommandProcessor
   DbDataReader IDbCommandProcessor.ExecuteReader(DbCommand command, CommandBehavior commandBehavior)
   {
     // override only Default behavior, we don't want to break schema queries
-    return command.ExecuteReader(commandBehavior == CommandBehavior.Default ? CommandBehavior.SequentialAccess : commandBehavior);
+    return command.ExecuteReader(
+      commandBehavior == CommandBehavior.Default
+        ? CommandBehavior.SequentialAccess
+        : commandBehavior);
   }
 
-  Task<DbDataReader> IDbCommandProcessor.ExecuteReaderAsync(DbCommand command, CommandBehavior commandBehavior, CancellationToken cancellationToken)
+  Task<DbDataReader> IDbCommandProcessor.ExecuteReaderAsync(
+    DbCommand command,
+    CommandBehavior commandBehavior,
+    CancellationToken cancellationToken)
   {
-    return command.ExecuteReaderAsync(commandBehavior == CommandBehavior.Default ? CommandBehavior.SequentialAccess : commandBehavior, cancellationToken);
+    return command.ExecuteReaderAsync(
+      commandBehavior == CommandBehavior.Default
+        ? CommandBehavior.SequentialAccess
+        : commandBehavior,
+      cancellationToken);
   }
 
   int IDbCommandProcessor.ExecuteNonQuery(DbCommand command) => command.ExecuteNonQuery();
@@ -261,7 +271,7 @@ public class SequentialAccessCommandProcessor : IDbCommandProcessor
 
 List of providers that actually support `SequentialAccess`:
 - [Access]: MS Access OleDb provider
-- [MySql/MariaDB]: `MySql.Data` (but not `MySqlConnector`!)
+- [MySql/MariaDB]: `MySql.Data` (but not `MySqlConnector`)
 - [PostgreSQL]: `npgsql` (at least v4.1.0 recommended, as lower versions contain serious bug in SequentialAccess implementation)
 - [SQL Server] `System.Data.SqlClient`, `Microsoft.Data.SqlClient`
 - [SQL CE]: `SqlCe`
