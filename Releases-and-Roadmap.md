@@ -270,11 +270,11 @@ public class SequentialAccessCommandProcessor : IDbCommandProcessor
 ```
 
 List of providers that actually support `SequentialAccess`:
-- [Access]: MS Access OleDb provider
-- [MySql/MariaDB]: `MySql.Data` (but not `MySqlConnector`)
-- [PostgreSQL]: `npgsql` (at least v4.1.0 recommended, as lower versions contain serious bug in SequentialAccess implementation)
+- [Access] MS Access OleDb provider
+- [MySql / MariaDB] `MySql.Data` (but not `MySqlConnector`)
+- [PostgreSQL] `npgsql` (at least v4.1.0 recommended, as lower versions contain serious bug in SequentialAccess implementation)
 - [SQL Server] `System.Data.SqlClient`, `Microsoft.Data.SqlClient`
-- [SQL CE]: `SqlCe`
+- [SQL CE] `SqlCe`
 
 ***
 
