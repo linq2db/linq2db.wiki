@@ -27,6 +27,7 @@
   - [#2564](https://github.com/linq2db/linq2db/issues/2564): [Oracle] added support for date add/diff for Oracle
   - [SAP HANA] added support for milliseonds add/diff for SAP HANA
   - [DB2] fixed numeric overflow of milliseconds add/fiff for DB2 on large intervals
+- [#2588](https://github.com/linq2db/linq2db/issues/2588): Fixed `DefaultIfEmpty()` method support when used with aggregates
 - [#2596](https://github.com/linq2db/linq2db/issues/2596): Fixed infinite loop issue in eager load
 - [#2599](https://github.com/linq2db/linq2db/issues/2599): `LinqToDB.Common.Configuration.Linq.UseBinaryAggregateExpression` setting were removed. If you used it - just remove code that changed it's value
 - [#2601](https://github.com/linq2db/linq2db/issues/2601):
