@@ -63,7 +63,7 @@
   - [T4] fix `IsValid` method of generated validator to return `true` only when all validations passed
 - [#2662](https://github.com/linq2db/linq2db/issues/2662): fixed SQL generation for `group by` with `distinct` over group
 - [#2665](https://github.com/linq2db/linq2db/issues/2665): fixed invalid SQL generation for select list for `group by` subqueries in `EXISTS()` clause
-- [#2670](https://github.com/linq2db/linq2db/issues/2510): queries optimization/predicates refactoring
+- [#2670](https://github.com/linq2db/linq2db/issues/2670): queries optimization/predicates refactoring
   - [#2490](https://github.com/linq2db/linq2db/issues/2490): improved `group by` optimization
   - [#2505](https://github.com/linq2db/linq2db/issues/2505): [Firebird] generate `[NOT ]CONTAINS`/`[NOT ]STARTING WITH` predicates instead of `LIKE` for corresponding string predicates
   - [#2540](https://github.com/linq2db/linq2db/issues/2540): improved `string.IsNullOrEmpty` translation
