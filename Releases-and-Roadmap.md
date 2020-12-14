@@ -221,7 +221,7 @@ class MyTable
 
 [#2661](https://github.com/linq2db/linq2db/pull/2661) adds support for `CommandBehavior.SequentialAccess` behavior support in query results mapping. Fixes [#1185](https://github.com/linq2db/linq2db/pull/1185), [#2116](https://github.com/linq2db/linq2db/pull/2116).
 
-Right now mapping of row to .NET object could read row columns from provider multiple times and in arbitrary order. It works fine with `CommandBehavior.Default`, which loads whole data row from server into memory, but doesn't work with `CommandBehavior.SequentialAccess`, which requires consumer to read each column once and in order.
+Right now mapping of row to .NET object could read row columns from provider multiple times and in arbitrary order. It works fine with `CommandBehavior.Default`, which loads whole data row from server into memory, but doesn't work with `CommandBehavior.SequentialAccess`, which requires consumer to read each column once (or zero) and in order.
 
 With this release we add new option `LinqToDB.Common.Configuration.OptimizeForSequentialAccess` (`false` by default), which will enable mapping optimization to read data row columns only once and in proper order to make our mapping compatible with `SequentialAccess`.
 
