@@ -68,6 +68,7 @@
   - [#2490](https://github.com/linq2db/linq2db/issues/2490): improved `group by` optimization
   - [#2540](https://github.com/linq2db/linq2db/issues/2540): improved `string.IsNullOrEmpty` translation
   - [#2619](https://github.com/linq2db/linq2db/issues/2619): fixed exception in `UNION` queries with sort
+  - [#2669](https://github.com/linq2db/linq2db/issues/2669): fixed generation of long parameter names for take/skip parameters
 
 #### Table Options and Temporary Tables
 
