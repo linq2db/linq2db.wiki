@@ -66,7 +66,6 @@
 - [#2662](https://github.com/linq2db/linq2db/issues/2662): fixed SQL generation for `group by` with `distinct` over group
 - [#2665](https://github.com/linq2db/linq2db/issues/2665): fixed invalid SQL generation for select list for `group by` subqueries in `EXISTS()` clause
 - [#2661](https://github.com/linq2db/linq2db/issues/2661): `CommandBehavior.SequentialAccess` support. See more details [below](#sequentialaccess-support)
-- [#2688](https://github.com/linq2db/linq2db/issues/2688): fixed issue when `Nullable<T>` member could be invoked on `null` literal
 - [#2670](https://github.com/linq2db/linq2db/issues/2670): queries optimization/predicates refactoring
   - [#2005](https://github.com/linq2db/linq2db/issues/2005): [Firebird] generate `[NOT ]CONTAINS`/`[NOT ]STARTING WITH` predicates instead of `LIKE` for corresponding string predicates
   - [#2490](https://github.com/linq2db/linq2db/issues/2490): improved `group by` optimization
@@ -74,6 +73,8 @@
   - [#2619](https://github.com/linq2db/linq2db/issues/2619): fixed exception in `UNION` queries with sort
   - [#2669](https://github.com/linq2db/linq2db/issues/2669): fixed generation of long parameter names for take/skip parameters
   - overal performance improvements that should address [#2556](https://github.com/linq2db/linq2db/issues/2556), [#2677](https://github.com/linq2db/linq2db/issues/2677)
+- [#2688](https://github.com/linq2db/linq2db/issues/2688): fixed issue when `Nullable<T>` member could be invoked on `null` literal
+- [#2692](https://github.com/linq2db/linq2db/issues/2692): added support for `IsPrimaryKey`, `IsDbGenerated`, `IsDiscriminator` properties of `System.Data.Linq.Mapping.ColumnAttribute`
 
 #### Table Options and Temporary Tables
 
