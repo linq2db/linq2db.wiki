@@ -227,7 +227,7 @@ class MyTable
 
 Right now mapping of row to .NET object could read row columns from provider multiple times and in arbitrary order. It works fine with `CommandBehavior.Default`, which loads whole data row from server into memory, but doesn't work with `CommandBehavior.SequentialAccess`, which requires consumer to read each column once (or zero) and in order.
 
-With this release we add new option `LinqToDB.Common.Configuration.OptimizeForSequentialAccess` (`false` by default), which will enable mapping optimization to read data row columns only once and in proper order to make our mapping compatible with `SequentialAccess`.
+With this release we add new option `LinqToDB.Common.Configuration.OptimizeForSequentialAccess` (`false` by default), which will enable mapping optimization to read data row columns only once and in proper order to make our mapping compatible with `SequentialAccess`. In later releases we plan to enable this optimization permanently and remove option.
 
 Note that:
 1. option doesn't enable `SequentialAccess` behavior for queries. You need to do it itself, e.g. by using custom command processor. See example below
