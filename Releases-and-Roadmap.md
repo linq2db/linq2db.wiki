@@ -1,3 +1,4 @@
+- [Release 3.2.1](#release-321)
 - [Release 3.2.0](#release-320)
 - [Release 3.1.6](#release-316)
 - [Release 3.1.5](#release-315)
@@ -10,6 +11,13 @@
 - [Release 3.0.0](https://github.com/linq2db/linq2db/wiki/Release-Notes-3.0.0)
 - [Older Versions](https://github.com/linq2db/linq2db/wiki/Archived-Release-Notes)
 
+
+***
+
+### Release 3.2.1
+- [#2705](https://github.com/linq2db/linq2db/issues/2705): fix incorrect ternary expression optimization with `null !=/== null` condition
+- [#2706](https://github.com/linq2db/linq2db/issues/2706): [3.2.0 regression] `NotImplementedException` for `bool? variable == true/false` condition
+- [#2707](https://github.com/linq2db/linq2db/issues/2707): fix `SourceLink` support
 
 ***
 
