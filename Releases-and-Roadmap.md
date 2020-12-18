@@ -1,3 +1,4 @@
+- [Release 3.2.2](#release-322)
 - [Release 3.2.1](#release-321)
 - [Release 3.2.0](#release-320)
 - [Release 3.1.6](#release-316)
@@ -11,6 +12,12 @@
 - [Release 3.0.0](https://github.com/linq2db/linq2db/wiki/Release-Notes-3.0.0)
 - [Older Versions](https://github.com/linq2db/linq2db/wiki/Archived-Release-Notes)
 
+
+***
+
+### Release 3.2.2 (Planned)
+- [#2709](https://github.com/linq2db/linq2db/issues/2709): [3.2.0 regression] bad SQL generated for complex comparisons for some databases (SQL Server, SQL CE, Informix, Oracle, SAP HANA, SAP/Sybase ASE)
+- [#2710](https://github.com/linq2db/linq2db/issues/2710): build symbol packages (.snupkg) for nuget
 
 ***
 
