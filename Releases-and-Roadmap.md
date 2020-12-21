@@ -19,6 +19,7 @@
 - [#2709](https://github.com/linq2db/linq2db/issues/2709): [3.2.0 regression] bad SQL generated for complex comparisons for some databases (SQL Server, SQL CE, Informix, Oracle, SAP HANA, SAP/Sybase ASE)
 - [#2710](https://github.com/linq2db/linq2db/issues/2710): build symbol packages (.snupkg) for nuget
 - [#2713](https://github.com/linq2db/linq2db/issues/2713): [3.2.0 regression] bad SQL generated for complex comparisons for SQL Server 2012+
+- [#2722](https://github.com/linq2db/linq2db/issues/2722): add missing support for `SequenceNameAttribute.Schema` property for Oracle provider
 
 ***
 
