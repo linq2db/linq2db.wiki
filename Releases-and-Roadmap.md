@@ -21,6 +21,7 @@
 - [#2710](https://github.com/linq2db/linq2db/issues/2710): build symbol packages (.snupkg) for nuget
 - [#2713](https://github.com/linq2db/linq2db/issues/2713): [3.2.0 regression] bad SQL generated for complex comparisons for SQL Server 2012+
 - [#2722](https://github.com/linq2db/linq2db/issues/2722): add missing support for `SequenceNameAttribute.Schema` property for Oracle provider
+- [#2730](https://github.com/linq2db/linq2db/issues/2730): fix `System.TypeLoadException: Method 'DisposeAsync' in type 'Npgsql.NpgsqlBinaryImporter' from assembly 'Npgsql, Version=4.1.7.0, Culture=neutral, PublicKeyToken=5d8b90d52f46fda7' does not have an implementation` exception when running T4 templates for PostgreSQL
 
 ***
 
