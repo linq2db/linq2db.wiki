@@ -21,6 +21,7 @@
 - [#2710](https://github.com/linq2db/linq2db/issues/2710): build symbol packages (.snupkg) for nuget
 - [#2713](https://github.com/linq2db/linq2db/issues/2713): [3.2.0 regression] bad SQL generated for complex comparisons for SQL Server 2012+
 - [#2716](https://github.com/linq2db/linq2db/issues/2716): fix incorrect `GROUP BY` optimization, when grouping applied to subquery returning constant values
+- [#2719](https://github.com/linq2db/linq2db/issues/2719): fix incorrect reduction of `field == null ? null : expr` expression in condition to `expr`
 - [#2722](https://github.com/linq2db/linq2db/issues/2722): add missing support for `SequenceNameAttribute.Schema` property for Oracle provider
 - [#2727](https://github.com/linq2db/linq2db/issues/2727):
   - [SQL Server]: fix `datetime2` literal generation to not ommit microseconds, when milliseconds part is 0. Thanks to [@thechups](https://github.com/thechups) for contribution
