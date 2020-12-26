@@ -23,6 +23,7 @@
 - [#2716](https://github.com/linq2db/linq2db/issues/2716): fix incorrect `GROUP BY` optimization, when grouping applied to subquery returning constant values
 - [#2719](https://github.com/linq2db/linq2db/issues/2719): fix incorrect reduction of `field == null ? null : expr` expression in condition to `expr`
 - [#2722](https://github.com/linq2db/linq2db/issues/2722): add missing support for `SequenceNameAttribute.Schema` property for Oracle provider
+- [#2725](https://github.com/linq2db/linq2db/issues/2725): [3.2.0 regression] `No coercion operator is defined between types 'System.TimeSpan' and 'System.Nullable`1[System.DateTime]'` error generated for `DateTime?/DateTimeOffset? +/- TimeSpan` expressions
 - [#2727](https://github.com/linq2db/linq2db/issues/2727):
   - [SQL Server]: fix `datetime2` literal generation to not ommit microseconds, when milliseconds part is 0. Thanks to [@thechups](https://github.com/thechups) for contribution
   - [SQL Server]: trim `datetime2` parameter fractional seconds to precision, configured for column
