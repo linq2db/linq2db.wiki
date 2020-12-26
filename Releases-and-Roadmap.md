@@ -15,7 +15,7 @@
 
 ***
 
-### Release 3.2.2 (Planned)
+### Release 3.2.2
 - [#2672](https://github.com/linq2db/linq2db/issues/2672): fix `RetryPolicy` not applied for some `DataConnection` constructors and external connections
 - [#2709](https://github.com/linq2db/linq2db/issues/2709): [3.2.0 regression] bad SQL generated for complex comparisons for some databases (SQL Server, SQL CE, Informix, Oracle, SAP HANA, SAP/Sybase ASE)
 - [#2710](https://github.com/linq2db/linq2db/issues/2710): build symbol packages (.snupkg) for nuget
