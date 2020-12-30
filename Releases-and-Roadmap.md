@@ -1,3 +1,4 @@
+- [Release 3.2.3](#release-323)
 - [Release 3.2.2](#release-322)
 - [Release 3.2.1](#release-321)
 - [Release 3.2.0](#release-320)
@@ -15,7 +16,14 @@
 
 ***
 
+### Release 3.2.3 (Planned)
+
+- [#2742](https://github.com/linq2db/linq2db/issues/2742): [SAP HANA] fix identity value selection for `InsertWithIdentity` APIs. Thanks to [@deus348](https://github.com/deus348) for contribution
+
+***
+
 ### Release 3.2.2
+
 - [#2672](https://github.com/linq2db/linq2db/issues/2672): fix `RetryPolicy` not applied for some `DataConnection` constructors and external connections
 - [#2709](https://github.com/linq2db/linq2db/issues/2709): [3.2.0 regression] bad SQL generated for complex comparisons for some databases (SQL Server, SQL CE, Informix, Oracle, SAP HANA, SAP/Sybase ASE)
 - [#2710](https://github.com/linq2db/linq2db/issues/2710): build symbol packages (.snupkg) for nuget
