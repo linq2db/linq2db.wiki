@@ -20,6 +20,7 @@
 
 - [#2742](https://github.com/linq2db/linq2db/issues/2742): [SAP HANA] fix identity value selection for `InsertWithIdentity` APIs. Thanks to [@deus348](https://github.com/deus348) for contribution
 - [#2745](https://github.com/linq2db/linq2db/issues/2745): fixed issues in query parameters processing
+- [#2746](https://github.com/linq2db/linq2db/issues/2746): fixed regression in method-based type conversions handling
 
 ***
 
