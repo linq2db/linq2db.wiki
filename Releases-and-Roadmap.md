@@ -22,6 +22,21 @@
 - [#2745](https://github.com/linq2db/linq2db/issues/2745): fixed issues in query parameters processing
 - [#2746](https://github.com/linq2db/linq2db/issues/2746): fixed regression in method-based type conversions handling
 - [#2749](https://github.com/linq2db/linq2db/issues/2749): fixed issue with boolean SQL `CASE` expression generation for some providers
+- [#2751](https://github.com/linq2db/linq2db/issues/2751):
+  - [#2485](https://github.com/linq2db/linq2db/issues/2485): support multiple linq2db T4 nugets installed in single project
+  - [#2629](https://github.com/linq2db/linq2db/issues/2629): T4 now generates constructor that accepts `LinqToDbConnectionOptions` parameter
+  - [#2633](https://github.com/linq2db/linq2db/issues/2633): Reduce numer of errors, shown for T4 templates in JetBrains Rider
+  - [#2663](https://github.com/linq2db/linq2db/issues/2663): [SQL Server] fix schema read for databases with database collation differ from catalog collation
+  - [#2679](https://github.com/linq2db/linq2db/issues/2679): [PostgreSQL] add missing schema escaping for function with schema, that requires escaping
+  - update T4 templates code to be compatible with old T4 hosts that support only C# 6
+  - [MySql] use `MySqlConnector` provider instead of `MySql.Data` to read database schema by MySql T4 templates
+  - [Sybase ASE] use `AdoNetCore.AseClient` managed provider instead of native provider to read database schema by Sybase ASE T4 templates
+  - include `Humanizer` into T4 nugets to not require user to install it, if he wants to use pluralization templates
+  - fixed typos in T4 configuration properties names:
+    - `GetAssociationExtensionSinglularName` -> `GetAssociationExtensionSingularName`
+    - `GetAssociationExtensionSinglularNameDefault` -> `GetAssociationExtensionSingularNameDefault`
+
+
 
 ***
 
