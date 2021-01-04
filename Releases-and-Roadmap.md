@@ -22,7 +22,7 @@
 - [#2745](https://github.com/linq2db/linq2db/issues/2745): fixed issues in query parameters processing
 - [#2746](https://github.com/linq2db/linq2db/issues/2746): fixed regression in method-based type conversions handling
 - [#2749](https://github.com/linq2db/linq2db/issues/2749): fixed issue with boolean SQL `CASE` expression generation for some providers
-- [#2751](https://github.com/linq2db/linq2db/issues/2751):
+- [#2751](https://github.com/linq2db/linq2db/issues/2751): multiple T4/schema improvements/fixes
   - [#2485](https://github.com/linq2db/linq2db/issues/2485): support multiple linq2db T4 nugets installed in single project
   - [#2629](https://github.com/linq2db/linq2db/issues/2629): T4 now generates constructor that accepts `LinqToDbConnectionOptions` parameter
   - [#2633](https://github.com/linq2db/linq2db/issues/2633): Reduce numer of errors, shown for T4 templates in JetBrains Rider
