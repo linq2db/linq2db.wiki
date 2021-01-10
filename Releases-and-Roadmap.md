@@ -1,3 +1,4 @@
+- [Release 3.3.0](#release-330)
 - [Release 3.2.3](#release-323)
 - [Release 3.2.2](#release-322)
 - [Release 3.2.1](#release-321)
@@ -13,6 +14,12 @@
 - [Release 3.0.0](https://github.com/linq2db/linq2db/wiki/Release-Notes-3.0.0)
 - [Older Versions](https://github.com/linq2db/linq2db/wiki/Archived-Release-Notes)
 
+
+***
+
+### Release 3.3.0 (Planned)
+
+- [#2758](https://github.com/linq2db/linq2db/issues/2758): [SQL Server] fix schema provider and spatial types support for database with case-sensitive catalog collation
 
 ***
 
