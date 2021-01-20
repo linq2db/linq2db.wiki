@@ -21,6 +21,7 @@
 
 - [#2758](https://github.com/linq2db/linq2db/issues/2758): [SQL Server] fix schema provider and spatial types support for database with case-sensitive catalog collation
 - [#2769](https://github.com/linq2db/linq2db/issues/2769): fixed regression in anonymous classes support in queries
+- [#2776](https://github.com/linq2db/linq2db/issues/2776): fixed exception thrown for eager-load queries with multiple projections
 
 ***
 
