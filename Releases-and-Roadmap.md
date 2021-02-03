@@ -26,6 +26,7 @@
 - [#2774](https://github.com/linq2db/linq2db/issues/2774): improved memory use for binary literals generation
   - introduced limits for binary and string parameter values logging: by default we will log only first 100 bytes/200 characters of parameter to avoid full logging of huge values. This could be configured through `Configuration.MaxBinaryParameterLengthLogging` and `Configuration.MaxStringParameterLengthLogging` settings
 - [#2776](https://github.com/linq2db/linq2db/issues/2776): fixed exception thrown for eager-load queries with multiple projections
+- [#2797](https://github.com/linq2db/linq2db/issues/2797): fixed incorrect ternary expression translation to SQL
 
 ***
 
