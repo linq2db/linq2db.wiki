@@ -20,6 +20,7 @@
 ### Release 3.3.0 (Planned)
 
 - [#1591](https://github.com/linq2db/linq2db/issues/1591): support for `dynamic` as raw query result
+- [#1752](https://github.com/linq2db/linq2db/issues/1752): fixed generated code for expression test generator
 - [#2758](https://github.com/linq2db/linq2db/issues/2758): [SQL Server] fix schema provider and spatial types support for database with case-sensitive catalog collation
 - [#2769](https://github.com/linq2db/linq2db/issues/2769): fixed regression in anonymous classes support in queries
 - [#2774](https://github.com/linq2db/linq2db/issues/2774): improved memory use for binary literals generation
