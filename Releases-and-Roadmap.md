@@ -19,6 +19,7 @@
 
 ### Release 3.3.0 (Planned)
 
+- [#1277](https://github.com/linq2db/linq2db/issues/1277): added new `LinqToDB.Common.Compilation.SetExpressionCompiler(...)` extension point to use alternative expressions compilers, e.g. [FastExpressionCompiler](https://github.com/dadhi/FastExpressionCompiler)
 - [#1591](https://github.com/linq2db/linq2db/issues/1591): support for `dynamic` as raw query result
 - [#1752](https://github.com/linq2db/linq2db/issues/1752): fixed generated code for expression test generator
 - [#2758](https://github.com/linq2db/linq2db/issues/2758): [SQL Server] fix schema provider and spatial types support for database with case-sensitive catalog collation
