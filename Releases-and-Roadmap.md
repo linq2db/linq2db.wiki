@@ -22,6 +22,7 @@
 - [#1277](https://github.com/linq2db/linq2db/issues/1277): added new `LinqToDB.Common.Compilation.SetExpressionCompiler(...)` extension point to use alternative expressions compilers, e.g. [FastExpressionCompiler](https://github.com/dadhi/FastExpressionCompiler)
 - [#1591](https://github.com/linq2db/linq2db/issues/1591): support for `dynamic` as raw query result
 - [#1752](https://github.com/linq2db/linq2db/issues/1752): fixed generated code for expression test generator
+- [#2678](https://github.com/linq2db/linq2db/issues/2678): fixed mapping of F# classes
 - [#2680](https://github.com/linq2db/linq2db/issues/2680):
   - [#2819](https://github.com/linq2db/linq2db/issues/2819): added more `Use<DB_NAME>` overloads for `LinqToDbConnectionOptionsBuilder` configuration builder to cover all supported databases and providers
   - [#2820](https://github.com/linq2db/linq2db/issues/2820): handle `Type.GetInterfaceMap()` throwing `PlatformNotSupported` exception on `corert` runtime. This will allow `linq2db` being used in UWP apps built with native build toolkit. Note that you still cannot use interface-based mappings there
