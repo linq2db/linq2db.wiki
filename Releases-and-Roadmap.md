@@ -27,6 +27,7 @@
 - [#2680](https://github.com/linq2db/linq2db/issues/2680):
   - [#2819](https://github.com/linq2db/linq2db/issues/2819): added more `Use<DB_NAME>` overloads for `LinqToDbConnectionOptionsBuilder` configuration builder to cover all supported databases and providers
   - [#2820](https://github.com/linq2db/linq2db/issues/2820): handle `Type.GetInterfaceMap()` throwing `PlatformNotSupported` exception on `corert` runtime. This will allow `linq2db` being used in UWP apps built with native build toolkit. Note that you still cannot use interface-based mappings there
+- [#2691](https://github.com/linq2db/linq2db/issues/2691): add translation of `byte[].Length` to SQL
 - [#2758](https://github.com/linq2db/linq2db/issues/2758): [SQL Server] fix schema provider and spatial types support for database with case-sensitive catalog collation
 - [#2763](https://github.com/linq2db/linq2db/issues/2763): [DB2] fix table columns load for some schemas
 - [#2769](https://github.com/linq2db/linq2db/issues/2769): fixed regression in anonymous classes support in queries
