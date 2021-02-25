@@ -61,7 +61,7 @@
   - fixed typos in T4 configuration properties names:
     - `GetAssociationExtensionSinglularName` -> `GetAssociationExtensionSingularName`
     - `GetAssociationExtensionSinglularNameDefault` -> `GetAssociationExtensionSingularNameDefault`
-
+  - [**BREAKING**] due to name change for MSBUILD properties, existing T4 templates should be updated to use new names in `$(...)` directives (for proper names check `CopyMe.<DB_NAME>.tt.txt` sample file)
 
 
 ***
