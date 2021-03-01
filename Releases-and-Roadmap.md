@@ -42,6 +42,8 @@
 - [#2829](https://github.com/linq2db/linq2db/issues/2829): improve SQL generation for predicates
   - [#845](https://github.com/linq2db/linq2db/issues/845): generate better SQL for predicates
   - [#2800](https://github.com/linq2db/linq2db/issues/2800): fix incorrect predicate generation in `ExpressinoMethod`
+- [#2857](https://github.com/linq2db/linq2db/issues/2857): improve duplicate columns detection
+  - [#2856](https://github.com/linq2db/linq2db/issues/2856): fix `ArgumentOutOfRangeException` in `UNION` queries
 
 ***
 
