@@ -36,6 +36,7 @@
 - [#2774](https://github.com/linq2db/linq2db/issues/2774): improved memory use for binary literals generation
   - introduced limits for binary and string parameter values logging: by default we will log only first 100 bytes/200 characters of parameter to avoid full logging of huge values. This could be configured through `Configuration.MaxBinaryParameterLengthLogging` and `Configuration.MaxStringParameterLengthLogging` settings
 - [#2776](https://github.com/linq2db/linq2db/issues/2776): fixed exception thrown for eager-load queries with multiple projections
+- [#2785](https://github.com/linq2db/linq2db/issues/2785): [Oracle] fixed `ORA-00918` for selects with duplicate column names and `OFFSET/LIMIT` clause in Oracle 12+
 - [#2797](https://github.com/linq2db/linq2db/issues/2797): fixed incorrect ternary expression translation to SQL
 - [#2816](https://github.com/linq2db/linq2db/issues/2816): added `string.IsNullOrWhiteSpace` method translation to SQL. Note that it translates handling of all whitespace characters as .net version. If you need to handle only spaces, use `Sql.Trim` method
   - Access implementation handles only ASCII whitespace characters (due to limitations of default Access configuration)
