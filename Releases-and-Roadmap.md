@@ -43,6 +43,7 @@
 - [#2829](https://github.com/linq2db/linq2db/issues/2829): improve SQL generation for predicates
   - [#845](https://github.com/linq2db/linq2db/issues/845): generate better SQL for predicates
   - [#2800](https://github.com/linq2db/linq2db/issues/2800): fix incorrect predicate generation in `ExpressinoMethod`
+- [#2843](https://github.com/linq2db/linq2db/issues/2843): skip `Update` operation without explicit field setters for `Merge` over non-updateable entity
 - [#2853](https://github.com/linq2db/linq2db/issues/2853): allow `DataContext` override using `protected virtual void Dispose(bool disposing)` method
 - [#2857](https://github.com/linq2db/linq2db/issues/2857): improve duplicate columns detection
   - [#2856](https://github.com/linq2db/linq2db/issues/2856): fix `ArgumentOutOfRangeException` in `UNION` queries
