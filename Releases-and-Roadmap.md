@@ -29,6 +29,7 @@
   - [#2820](https://github.com/linq2db/linq2db/issues/2820): handle `Type.GetInterfaceMap()` throwing `PlatformNotSupported` exception on `corert` runtime. This will allow `linq2db` being used in UWP apps built with native build toolkit. Note that you still cannot use interface-based mappings there
 - [#2691](https://github.com/linq2db/linq2db/issues/2691): add translation of `byte[].Length` to SQL
 - [#2729](https://github.com/linq2db/linq2db/issues/2729): add `Sql.Collation` method to generate `COLLATE` operator
+- [#2752](https://github.com/linq2db/linq2db/issues/2752): [T4] fixed model generation exception when multiple foreign keys with same name referencing same table
 - [#2758](https://github.com/linq2db/linq2db/issues/2758): [SQL Server] fix schema provider and spatial types support for database with case-sensitive catalog collation
 - [#2760](https://github.com/linq2db/linq2db/issues/2760): improve and fix joins optimization
 - [#2763](https://github.com/linq2db/linq2db/issues/2763): [DB2] fix table columns load for some schemas
