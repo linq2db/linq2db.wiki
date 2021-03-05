@@ -48,6 +48,7 @@
 - [#2853](https://github.com/linq2db/linq2db/issues/2853): allow `DataContext` override using `protected virtual void Dispose(bool disposing)` method
 - [#2857](https://github.com/linq2db/linq2db/issues/2857): improve duplicate columns detection
   - [#2856](https://github.com/linq2db/linq2db/issues/2856): fix `ArgumentOutOfRangeException` in `UNION` queries
+- [#2871](https://github.com/linq2db/linq2db/issues/2871): [PostgreSQL] Add set of `Sql.Ext.PostgreSQL().Any*(...)` extensions to support operations with [`ANY`](https://www.postgresql.org/docs/current/functions-comparisons.html) array operator
 
 ***
 
