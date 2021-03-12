@@ -54,6 +54,8 @@
 - [#2875](https://github.com/linq2db/linq2db/issues/2875): [PostgreSQL, Sybase] improve `UPDATE FROM subquery` SQL generation
 - [#2877](https://github.com/linq2db/linq2db/issues/2877): Downgraded version of `System.ComponentModel.Annotations` dependency for `netcoreapp3.1` to 4.7.0 from 5.0.0 to fix compatibility [issue](https://github.com/linq2db/linq2db/issues/2868) with Azure Functions runtime
 - [#2884](https://github.com/linq2db/linq2db/issues/2884): [SQL Server] use `DROP IF EXISTS` for `DropTable` for SQL Server 2017+
+- [#2887](https://github.com/linq2db/linq2db/issues/2887): fix issue with `Sql.SqlFunctionAttribute` not respecting `IsPure` property
+  - [#2886](https://github.com/linq2db/linq2db/issues/2886): `Sql.NewGuid()` function marked as non-pure function so it could be used in sorting and groupping
 
 ***
 
