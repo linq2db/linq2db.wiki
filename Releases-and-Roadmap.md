@@ -60,6 +60,8 @@
   - [#2885](https://github.com/linq2db/linq2db/issues/2885): Add SQL Server 2016 dialect support
 - [#2887](https://github.com/linq2db/linq2db/issues/2887): fix issue with `Sql.SqlFunctionAttribute` not respecting `IsPure` property
   - [#2886](https://github.com/linq2db/linq2db/issues/2886): `Sql.NewGuid()` function marked as non-pure function so it could be used in sorting and groupping
+- [#2890](https://github.com/linq2db/linq2db/issues/2890): add .net framework 4.7.2 TFM with native support for `ValueTask`, `IAsyncEnumerable<T>` and `IAsyncDisposable` types
+  - adds `IAsyncEnumerable<T>` sources support for `BulkCopy` with `net472` TFM
 
 ***
 
