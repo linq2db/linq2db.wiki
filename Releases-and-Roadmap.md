@@ -50,6 +50,9 @@
 - [#2853](https://github.com/linq2db/linq2db/issues/2853): allow `DataContext` override using `protected virtual void Dispose(bool disposing)` method
 - [#2857](https://github.com/linq2db/linq2db/issues/2857): improve duplicate columns detection
   - [#2856](https://github.com/linq2db/linq2db/issues/2856): fix `ArgumentOutOfRangeException` in `UNION` queries
+- [#2859](https://github.com/linq2db/linq2db/issues/2859): `INSERT` queries improvements
+  - [#2700](https://github.com/linq2db/linq2db/issues/2700): fixed cases when generated insert from select query could use default values intead of columns from select query
+  - [#2809](https://github.com/linq2db/linq2db/issues/2809): improve query build to support multiple `Set` calls for same column with last call win
 - [#2871](https://github.com/linq2db/linq2db/issues/2871): [PostgreSQL] Add set of `Sql.Ext.PostgreSQL().ValueIs*Any(...)` extensions to support operations with [`ANY`](https://www.postgresql.org/docs/current/functions-comparisons.html) array operator
 - [#2875](https://github.com/linq2db/linq2db/issues/2875): [PostgreSQL, Sybase] improve `UPDATE FROM subquery` SQL generation
 - [#2877](https://github.com/linq2db/linq2db/issues/2877): Downgraded version of `System.ComponentModel.Annotations` dependency for `netcoreapp3.1` to 4.7.0 from 5.0.0 to fix compatibility [issue](https://github.com/linq2db/linq2db/issues/2868) with Azure Functions runtime
