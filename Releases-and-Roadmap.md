@@ -20,6 +20,7 @@
 ### Release 3.3.0 (Planned)
 
 - [#1277](https://github.com/linq2db/linq2db/issues/1277): added new `LinqToDB.Common.Compilation.SetExpressionCompiler(...)` extension point to use alternative expressions compilers, e.g. [FastExpressionCompiler](https://github.com/dadhi/FastExpressionCompiler)
+  - right now you can face issues using FEC, e.g. see this [issue](https://github.com/dadhi/FastExpressionCompiler/issues/287)
 - [#1591](https://github.com/linq2db/linq2db/issues/1591): support for `dynamic` as raw query result
 - [#1752](https://github.com/linq2db/linq2db/issues/1752): fixed generated code for expression test generator
 - [#2619](https://github.com/linq2db/linq2db/issues/2619): fixed sql generation for `UNION` queries over sorted sub-queries
