@@ -58,6 +58,7 @@
 - [#2871](https://github.com/linq2db/linq2db/issues/2871): [PostgreSQL] Add set of `Sql.Ext.PostgreSQL().ValueIs*Any(...)` extensions to support operations with [`ANY`](https://www.postgresql.org/docs/current/functions-comparisons.html) array operator
 - [#2875](https://github.com/linq2db/linq2db/issues/2875): [PostgreSQL, Sybase] improve `UPDATE FROM subquery` SQL generation
 - [#2877](https://github.com/linq2db/linq2db/issues/2877): Downgraded version of `System.ComponentModel.Annotations` dependency for `netcoreapp3.1` to 4.7.0 from 5.0.0 to fix compatibility [issue](https://github.com/linq2db/linq2db/issues/2868) with Azure Functions runtime
+- [#2882](https://github.com/linq2db/linq2db/issues/2882): Prevent exceptions from `TempTable.Dispose`
 - [#2884](https://github.com/linq2db/linq2db/issues/2884): [SQL Server] use `DROP IF EXISTS` for `DropTable` for SQL Server 2016+
   - [#2885](https://github.com/linq2db/linq2db/issues/2885): Add SQL Server 2016 dialect support
 - [#2887](https://github.com/linq2db/linq2db/issues/2887): fix issue with `Sql.SqlFunctionAttribute` not respecting `IsPure` property
