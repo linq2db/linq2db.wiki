@@ -67,6 +67,9 @@
   - adds `IAsyncEnumerable<T>` sources support for `BulkCopy` with `net472` TFM
 - [#2901](https://github.com/linq2db/linq2db/issues/2901): Fixed incorrect implementation of `DisposeAsync` for transaction
   - [#2905](https://github.com/linq2db/linq2db/issues/2905): Call transaction's `DisposeAsync` in call async contexts instead of `Dispose`
+- [#2906](https://github.com/linq2db/linq2db/issues/2906):
+  - [#2898](https://github.com/linq2db/linq2db/issues/2898): Add `Operation` property to `TraceEvent` to identify operation, associated with event
+  - implement `IAsyncDisposable` in data context
 
 ***
 
