@@ -44,6 +44,7 @@
 - [#2797](https://github.com/linq2db/linq2db/issues/2797): fixed incorrect ternary expression translation to SQL
 - [#2816](https://github.com/linq2db/linq2db/issues/2816): added `string.IsNullOrWhiteSpace` method translation to SQL. Note that it translates handling of all whitespace characters as .net version. If you need to handle only spaces, use `Sql.Trim` method
   - Access implementation handles only ASCII whitespace characters (due to limitations of default Access configuration)
+- [#2822](https://github.com/linq2db/linq2db/issues/2822): ignore function/expression parameters, not used in SQL
 - [#2829](https://github.com/linq2db/linq2db/issues/2829): improve SQL generation for predicates
   - [#845](https://github.com/linq2db/linq2db/issues/845): generate better SQL for predicates
   - [#2800](https://github.com/linq2db/linq2db/issues/2800): fix incorrect predicate generation in `ExpressinoMethod`
