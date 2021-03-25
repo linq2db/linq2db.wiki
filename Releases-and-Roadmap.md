@@ -17,7 +17,11 @@
 
 ***
 
-### Release 3.3.0 (Planned)
+### Release 3.4.0 (Planned)
+
+***
+
+### Release 3.3.0
 
 - [#1277](https://github.com/linq2db/linq2db/issues/1277): added new `LinqToDB.Common.Compilation.SetExpressionCompiler(...)` extension point to use alternative expressions compilers, e.g. [FastExpressionCompiler](https://github.com/dadhi/FastExpressionCompiler)
   - right now you can face issues using FEC, e.g. see this [issue](https://github.com/dadhi/FastExpressionCompiler/issues/287)
