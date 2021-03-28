@@ -1,3 +1,5 @@
+- [Release 4.0.0 Preview 1](#release-400-preview-1)
+- [Release 3.4.0](#release-340)
 - [Release 3.3.0](#release-330)
 - [Release 3.2.3](#release-323)
 - [Release 3.2.2](#release-322)
@@ -13,6 +15,25 @@
 - [Release 3.0.1](#release-301)
 - [Release 3.0.0](https://github.com/linq2db/linq2db/wiki/Release-Notes-3.0.0)
 - [Older Versions](https://github.com/linq2db/linq2db/wiki/Archived-Release-Notes)
+
+
+***
+
+### Release 4.0.0 Preview 1 (Planned)
+
+With this release we start to publish previews of Linq To DB v4 (planned for release later this year). Previews will include all features and fixes from current v3 release and new features, fixes and refactorings for v4.
+This will allow users to use new features that require major version bump due to breaking changes without waiting for next major release.
+
+- [#2728](https://github.com/linq2db/linq2db/issues/2728):
+  - [#2643](https://github.com/linq2db/linq2db/issues/2643): MARS-like queries support. This feature will unblock execution of queries inside of enumeration of another open query without force materialization (e.g. using `ToList()/ToAray()` methods):
+    - [SQL Server]: `MultipeActiveResutSets=true` connection option required
+    - [MySQL/MariaDB][PostgreSQL]: feature is not supported due to provider or database protocol limitation
+  - [**BREAKING**] Access to current command data for data connection changed to support multiple active commands:
+    - `DataConnection.LastParameters` property removed
+    - `DataConnection.Command` property removed
+    - procedures, generated using T4 templates should be regenerated, as they were using removed properties
+    - to access command use new `DataConnection.OnCommandInitialized` event which is triggered after command object initialized (including command text and parameters). This event allow you to inspect, modify or even replace command
+  - [Sybase] Native bulk copy against temp table will automatically downgrade to SQL-based bulk copy implementation as native bulk copy doesn't support temp tables
 
 
 ***
