@@ -50,11 +50,31 @@ To fire event only once on next command you can use `db.OnNextCommandInitialized
 
 Event signature:
 ```cs
+// this event triggered after command completely initialized for execution
+// with both SQL command and parameters set
 DbCommand CommandInitialized(CommandInitializedEventData eventData, DbCommand command);
 
 struct CommandInitializedEventData
 {
     public DataConnection DataConnection { get; }
+}
+```
+
+Custom interceptor implementation:
+```cs
+// CommandInterceptor is a base class with noop implementation of ICommandInterceptor
+// you could also directly implement ICommandInterceptor
+public class MyCustomInterceptor : CommandInterceptor
+{
+    public override DbCommand CommandInitialized(CommandInitializedEventData eventData, DbCommand command)
+    {
+        // here you can add your custom logic, e.g.:
+        // - inspect command and save data from it
+        // - modify command options
+        // - completely replace command with new instance and return it from event
+
+        return command;
+    }
 }
 ```
 
