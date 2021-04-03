@@ -36,6 +36,7 @@ Based on: v3.3.0
     - procedures, generated using T4 templates should be regenerated, as they were using removed properties
     - to access command (on handle other events/extension points in future) we introduce interceptors support, similar to [EF.Core interceptors](https://docs.microsoft.com/en-us/ef/core/logging-events-diagnostics/interceptors) with some distinctions (see below)
   - [Sybase] Native bulk copy against temp table will automatically downgrade to SQL-based bulk copy implementation as native bulk copy doesn't support temp tables
+- [#2812](https://github.com/linq2db/linq2db/issues/2812): SQL Server 2000 support was removed (min. supported SQL Server version is 2005 from now). If you still need to support SQL Server 2000 you can use Linq To DB v3 or request support restore from us.
 
 #### Interceptors
 
