@@ -24,6 +24,8 @@
 With this release we start to publish previews of Linq To DB v4 (planned for release later this year). Previews will include all features and fixes from current v3 release and new features, fixes and refactorings for v4.
 This will allow users to use new features that require major version bump due to breaking changes without waiting for next major release.
 
+Based on: v3.3.0
+
 - [#2728](https://github.com/linq2db/linq2db/issues/2728):
   - [#2643](https://github.com/linq2db/linq2db/issues/2643): MARS-like queries support. This feature will unblock execution of queries inside of enumeration of another open query without force materialization (e.g. using `ToList()/ToAray()` methods):
     - [SQL Server]: `MultipeActiveResutSets=true` connection option required
@@ -32,8 +34,29 @@ This will allow users to use new features that require major version bump due to
     - `DataConnection.LastParameters` property removed
     - `DataConnection.Command` property removed
     - procedures, generated using T4 templates should be regenerated, as they were using removed properties
-    - to access command use new `DataConnection.OnCommandInitialized` event which is triggered after command object initialized (including command text and parameters). This event allow you to inspect, modify or even replace command
+    - to access command (on handle other events/extension points in future) we introduce interceptors support, similar to [EF.Core interceptors](https://docs.microsoft.com/en-us/ef/core/logging-events-diagnostics/interceptors) with some distinctions (see below)
   - [Sybase] Native bulk copy against temp table will automatically downgrade to SQL-based bulk copy implementation as native bulk copy doesn't support temp tables
+
+#### Interceptors
+
+With this release we are starting migration from events to interceptors and introduce first interceptor event `ICommandInterceptor.CommandInitialized`.
+
+Command interceptor(s) could be specified:
+- on `DataConnection` using `DataConnection.AddInterceptor(interceptor)` method
+- on `DataContext` using `DataContext.AddInterceptor(interceptor)` method
+- on `DataConnection` using `LinqToDbConnectionOptionsBuilder.AddInterceptor(interceptor)` method for fluent configuration
+
+To fire event only once on next command you can use `db.OnNextCommandInitialized(interceptor delegate)` method on `DataConnection` or `DataContext`.
+
+Event signature:
+```cs
+DbCommand CommandInitialized(CommandInitializedEventData eventData, DbCommand command);
+
+struct CommandInitializedEventData
+{
+    public DataConnection DataConnection { get; }
+}
+```
 
 
 ***
