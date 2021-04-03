@@ -34,22 +34,30 @@ Based on: v3.3.0
     - `DataConnection.LastParameters` property removed
     - `DataConnection.Command` property removed
     - procedures, generated using T4 templates should be regenerated, as they were using removed properties
-    - to access command (on handle other events/extension points in future) we introduce interceptors support, similar to [EF.Core interceptors](https://docs.microsoft.com/en-us/ef/core/logging-events-diagnostics/interceptors) with some distinctions (see below)
+    - to access `Command` (on handle other events/extension points in future) we introduce interceptors support, similar to [EF.Core interceptors](https://docs.microsoft.com/en-us/ef/core/logging-events-diagnostics/interceptors) with some distinctions (see below)
+    - following `DataConnection` events replaced with interceptors: `OnBeforeConnectionOpen`, `OnBeforeConnectionOpenAsync`, `OnConnectionOpened`, `OnConnectionOpenedAsync`
   - [Sybase] Native bulk copy against temp table will automatically downgrade to SQL-based bulk copy implementation as native bulk copy doesn't support temp tables
 - [#2812](https://github.com/linq2db/linq2db/issues/2812): SQL Server 2000 support was removed (min. supported SQL Server version is 2005 from now). If you still need to support SQL Server 2000 you can use Linq To DB v3 or request support restore from us.
 
 #### Interceptors
 
-With this release we are starting migration from events to interceptors and introduce first interceptor event `ICommandInterceptor.CommandInitialized` (more interceptors will be introduced in future releases).
+With this release we are starting migration from events to interceptors and introduce first interceptor events:
+- `ICommandInterceptor.CommandInitialized`: triggered after command initialization but before execution
+- `IConnectionInterceptor.ConnectionOpening`: triggered before connection open synchronously
+- `IConnectionInterceptor.ConnectionOpeningAsync`: triggered before connection open asynchronously
+- `IConnectionInterceptor.ConnectionOpened`: triggered after connection open synchronously
+- `IConnectionInterceptor.ConnectionOpenedAsync`: triggered after connection open asynchronously
 
-Command interceptor(s) could be specified:
+More interceptors will be introduced in future releases.
+
+Interceptors could be specified:
 - on `DataConnection` using `DataConnection.AddInterceptor(interceptor)` method
 - on `DataContext` using `DataContext.AddInterceptor(interceptor)` method
 - on `DataConnection` using `LinqToDbConnectionOptionsBuilder.AddInterceptor(interceptor)` method for fluent configuration
 
-To fire event only once on next command you can use `db.OnNextCommandInitialized(interceptor delegate)` method on `DataConnection` or `DataContext`.
+For `CommandInitialized` event to fire event only once on next command you can use `db.OnNextCommandInitialized(interceptor delegate)` method on `DataConnection` or `DataContext`.
 
-Event signature:
+Event signatures:
 ```cs
 // this event triggered after command completely initialized for execution
 // with both SQL command and parameters set
@@ -61,7 +69,24 @@ struct CommandInitializedEventData
 }
 ```
 
-Custom interceptor implementation:
+```cs
+void ConnectionOpening(ConnectionOpeningEventData eventData, DbConnection connection);
+Task ConnectionOpeningAsync(ConnectionOpeningEventData eventData, DbConnection connection, CancellationToken cancellationToken);
+void ConnectionOpened(ConnectionOpenedEventData eventData, DbConnection connection);
+Task ConnectionOpenedAsync(ConnectionOpenedEventData eventData, DbConnection connection, CancellationToken cancellationToken);
+
+struct ConnectionOpenedEventData
+{
+    public DataConnection DataConnection { get; }
+}
+
+struct ConnectionOpeningEventData
+{
+    public DataConnection DataConnection { get; }
+}
+```
+
+Custom interceptor implementation example (`ICommandInterceptor`):
 ```cs
 // CommandInterceptor is a base class with noop implementation of ICommandInterceptor
 // you could also directly implement ICommandInterceptor
@@ -79,6 +104,7 @@ public class MyCustomInterceptor : CommandInterceptor
 }
 ```
 
+Similar is for `ConnectionInterceptor/IConnectionInterceptor`.
 
 ***
 
