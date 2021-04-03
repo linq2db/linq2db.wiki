@@ -39,7 +39,7 @@ Based on: v3.3.0
 
 #### Interceptors
 
-With this release we are starting migration from events to interceptors and introduce first interceptor event `ICommandInterceptor.CommandInitialized`.
+With this release we are starting migration from events to interceptors and introduce first interceptor event `ICommandInterceptor.CommandInitialized` (more interceptors will be introduced in future releases).
 
 Command interceptor(s) could be specified:
 - on `DataConnection` using `DataConnection.AddInterceptor(interceptor)` method
