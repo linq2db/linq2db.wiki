@@ -38,6 +38,15 @@ Based on: v3.3.0
     - following `DataConnection` events replaced with interceptors: `OnBeforeConnectionOpen`, `OnBeforeConnectionOpenAsync`, `OnConnectionOpened`, `OnConnectionOpenedAsync`
   - [Sybase] Native bulk copy against temp table will automatically downgrade to SQL-based bulk copy implementation as native bulk copy doesn't support temp tables
 - [#2812](https://github.com/linq2db/linq2db/issues/2812): SQL Server 2000 support was removed (min. supported SQL Server version is 2005 from now). If you still need to support SQL Server 2000 you can use Linq To DB v3 or request support restore from us.
+- [#2929](https://github.com/linq2db/linq2db/issues/2929): replace use of ADO.NET interfaces with corresponding base classes everywhere. Following changes done:
+  - `IDataRecord`/`IDataReader` -> `DbDataReader`
+  - `IDbCommand` -> `DbCommand`
+  - `IDbDataParameter` -> `DbParameter`
+  - `IDbConnection` -> `DbConnection`
+  - `IDbTransaction` -> `IDbTransaction`
+  - [**BREAKING**]: if you had custom mappings that use those interfaces, they should be updated to use classes, e.g.:
+    - `MiniProfiler` unwrap mappings
+    - custom data reader expressions
 
 #### Interceptors
 
