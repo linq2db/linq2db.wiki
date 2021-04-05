@@ -1,3 +1,40 @@
+### Migration from ADO.NET interfaces
+
+`Linq To DB` replaced support of ADO.NET interfaces (listed below) with corresponding asbstract classes. Technically, even in v3 you can work with those interfaces only if they belong to class, inherited from corresponding abstract class.
+- `IDataReader` and `IDataRecord` -> `DbDataReader` class
+- `IDataRecord` -> `DbDataReader`
+- `IDbCommand` -> `DbCommand`
+- `IDbDataParameter` -> `DbParameter`
+- `IDbConnection` -> `DbConnection`
+- `IDbTransaction` -> `IDbTransaction`
+
+In most of cases compiler will give you error if you try to pass interface instead of class, but there are several cases where you need to change your code.
+
+##### MiniProfiler configuration
+If you used `MiniProfiler` and confired unwrap expressions accoording to [these notes](https://github.com/linq2db/linq2db#miniprofiler) you need to replace interfaces to classes in `SetConvertExpression` calls:
+```cs
+// V3
+MappingSchema.SetConvertExpression<ProfiledDbConnection,  IDbConnection> (db => db.WrappedConnection);
+MappingSchema.SetConvertExpression<ProfiledDbDataReader,  IDataReader>   (db => db.WrappedReader);
+MappingSchema.SetConvertExpression<ProfiledDbTransaction, IDbTransaction>(db => db.WrappedTransaction);
+MappingSchema.SetConvertExpression<ProfiledDbCommand,     IDbCommand>    (db => db.InternalCommand);
+
+// V4
+MappingSchema.SetConvertExpression<ProfiledDbConnection,  DbConnection> (db => db.WrappedConnection);
+MappingSchema.SetConvertExpression<ProfiledDbDataReader,  DataReader>   (db => db.WrappedReader);
+MappingSchema.SetConvertExpression<ProfiledDbTransaction, DbTransaction>(db => db.WrappedTransaction);
+MappingSchema.SetConvertExpression<ProfiledDbCommand,     DbCommand>    (db => db.InternalCommand);
+```
+
+##### Custom data reader expressions
+If you had custom data reader expressions configured on data provider, you need to replace uses of `IDataReader` with `DbDataReader`
+```cs
+// V3
+provider.SetProviderField<IDataReader, TimeSpan,DateTime>((r,i) => r.GetDateTime(i) - new DateTime(1970, 1, 1));
+// V4
+provider.SetProviderField<DbDataReader, TimeSpan,DateTime>((r,i) => r.GetDateTime(i) - new DateTime(1970, 1, 1));
+```
+
 ### Code removals
 
 - `bool Configuration.Linq.AllowMultipleQuery` setting removal: this setting had no effect in v3 already so you can just remove code that access it
