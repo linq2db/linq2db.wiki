@@ -30,9 +30,11 @@ MappingSchema.SetConvertExpression<ProfiledDbCommand,     DbCommand>    (db => d
 If you had custom data reader expressions configured on data provider, you need to replace uses of `IDataReader` with `DbDataReader`
 ```cs
 // V3
-provider.SetProviderField<IDataReader, TimeSpan,DateTime>((r,i) => r.GetDateTime(i) - new DateTime(1970, 1, 1));
+provider.SetProviderField<IDataReader, TimeSpan,DateTime>(
+    (r,i) => r.GetDateTime(i) - new DateTime(1970, 1, 1));
 // V4
-provider.SetProviderField<DbDataReader, TimeSpan,DateTime>((r,i) => r.GetDateTime(i) - new DateTime(1970, 1, 1));
+provider.SetProviderField<DbDataReader, TimeSpan,DateTime>(
+    (r,i) => r.GetDateTime(i) - new DateTime(1970, 1, 1));
 ```
 
 ### Code removals
