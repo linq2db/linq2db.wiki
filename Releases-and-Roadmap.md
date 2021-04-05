@@ -24,7 +24,7 @@
 With this release we start to publish previews of Linq To DB v4 (planned for release later this year). Previews will include all features and fixes from current v3 release and new features, fixes and refactorings for v4.
 This will allow users to use new features that require major version bump due to breaking changes without waiting for next major release.
 
-Based on: v3.3.0
+Based on: v3.3.0. For migration notes check [this document](Version-4-Migration)
 
 - [#2728](https://github.com/linq2db/linq2db/issues/2728):
   - [#2643](https://github.com/linq2db/linq2db/issues/2643): MARS-like queries support. This feature will unblock execution of queries inside of enumeration of another open query without force materialization (e.g. using `ToList()/ToAray()` methods):
@@ -47,6 +47,7 @@ Based on: v3.3.0
   - [**BREAKING**]: if you had custom mappings that use those interfaces, they should be updated to use classes, e.g.:
     - `MiniProfiler` unwrap mappings
     - custom data reader expressions
+- [#2930](https://github.com/linq2db/linq2db/issues/2930): remove functionality, marked in v3 with `[Obsolete]` attribute
 
 #### Interceptors
 
