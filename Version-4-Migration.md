@@ -1,10 +1,10 @@
-# Code removals
+### Code removals
 
 - `bool Configuration.Linq.AllowMultipleQuery` setting removal: this setting had no effect in v3 already so you can just remove code that access it
 - `Task DataConnection.CloseAsync(CancellationTask)` method removal: call parameter-less `CloseAsync()` method (close operation doesn't support cancellation)
 - `Task DataConnection.DisposeAsync(CancellationTask)` method removal: call parameter-less `DisposeAsync()` method (dispose operation doesn't support cancellation)
 
-## Removal of `BulkCopy` helpers on `<DB>Tools` classes
+#### Removal of `BulkCopy` helpers on `<DB>Tools` classes
 
 Those methods were just opionated shortcuts to `DataConnection.BulkCopy` method and to fix your code you just need to call it instead.
 
