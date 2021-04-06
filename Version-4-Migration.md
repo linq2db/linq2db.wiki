@@ -1,5 +1,11 @@
+- [Interceptors Migration](#migration-to-interceptors)
 - [ADO.NET Interfaces Removal](#migration-from-adonet-interfaces)
 - [Obsoleted code removal](##code-removals)
+
+### Migration to Interceptors
+
+Set of existing events, properties and static settings were replaced with interceptors.
+TODO:
 
 
 ### Migration from ADO.NET interfaces
