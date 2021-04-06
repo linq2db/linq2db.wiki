@@ -1,3 +1,7 @@
+- [ADO.NET Interfaces Removal](#migration-from-adonet-interfaces)
+- [Obsoleted code removal](##code-removals)
+
+
 ### Migration from ADO.NET interfaces
 
 `Linq To DB` replaced support of ADO.NET interfaces (listed below) with corresponding asbstract classes. Technically, even in v3 you can work with those interfaces only if they belong to class, inherited from corresponding abstract class.
