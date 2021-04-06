@@ -36,9 +36,11 @@ If you had custom data reader expressions configured on data provider, you need 
 // V3
 provider.SetProviderField<IDataReader, TimeSpan,DateTime>(
     (r,i) => r.GetDateTime(i) - new DateTime(1970, 1, 1));
+provider.SetToType<IDataReader,sbyte,int>("INTEGER", (r, i) => unchecked((sbyte)r.GetInt32(i)));
 // V4
 provider.SetProviderField<DbDataReader, TimeSpan,DateTime>(
     (r,i) => r.GetDateTime(i) - new DateTime(1970, 1, 1));
+provider.SetToType<DbDataReader,sbyte,int>("INTEGER", (r, i) => unchecked((sbyte)r.GetInt32(i)));
 ```
 
 ### Code removals
