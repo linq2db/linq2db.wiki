@@ -2,10 +2,157 @@
 - [ADO.NET Interfaces Removal](#migration-from-adonet-interfaces)
 - [Obsoleted code removal](##code-removals)
 
+### T4 Changes
+
+Due to changes to `DataConnection` API existing T4 models could produce compilation errors if stored procedures were generated for model. To resolve it you need to re-generate model using T4 templates.
+
 ### Migration to Interceptors
 
-Set of existing events, properties and static settings were replaced with interceptors.
-TODO:
+**IMPORTANT**: more interceptors will be added before final release
+
+In v4 release we replace multiple existing events, delegates, properties and static settings that piled up along time with iterceptors infrastructure. Interceptor is an instance of class, that implements one or multiple interceptor interfaces with events. It is registered in `Linq To DB` (usually in `DataConnection` or `DataContext` instance) and called when one of events, defined on interceptor is triggered.
+
+Supporting interceptors on `DataContext` level also allows user to use events, previously available only on `DataConnection` level.
+
+#### Implemented interceptors
+
+Interceptor interfaces:
+```cs
+// empty base interceptor marker interface
+interface IInterceptor { }
+
+// interceptor for command events
+public interface ICommandInterceptor : IInterceptor
+{
+    /// <summary>
+    /// Event, triggered after command prepared for execution with both command text and parameters set.
+    /// </summary>
+    /// <param name="eventData">Additional data for event.</param>
+    /// <param name="command">Initialized command instance.</param>
+    /// <returns>Returns command instance for execution.</returns>
+    DbCommand CommandInitialized(CommandInitializedEventData eventData, DbCommand command);
+}
+
+public interface IConnectionInterceptor : IInterceptor
+{
+    /// <summary>
+    /// Event, triggered before connection open.
+    /// </summary>
+    /// <param name="eventData">Additional data for event.</param>
+    /// <param name="connection">Connection instance.</param>
+    void ConnectionOpening(ConnectionOpeningEventData eventData, DbConnection connection);
+
+    /// <summary>
+    /// Event, triggered before asynchronous connection open.
+    /// </summary>
+    /// <param name="eventData">Additional data for event.</param>
+    /// <param name="connection">Connection instance.</param>
+    /// <param name="cancellationToken">Cancellation token.</param>
+    Task ConnectionOpeningAsync(ConnectionOpeningEventData eventData, DbConnection connection, CancellationToken cancellationToken);
+
+    /// <summary>
+    /// Event, triggered after connection opened.
+    /// </summary>
+    /// <param name="eventData">Additional data for event.</param>
+    /// <param name="connection">Connection instance.</param>
+    void ConnectionOpened(ConnectionOpenedEventData eventData, DbConnection connection);
+
+    /// <summary>
+    /// Event, triggered after connection opened asynchronously.
+    /// </summary>
+    /// <param name="eventData">Additional data for event.</param>
+    /// <param name="connection">Connection instance.</param>
+    /// <param name="cancellationToken">Cancellation token.</param>
+    Task ConnectionOpenedAsync(ConnectionOpenedEventData eventData, DbConnection connection, CancellationToken cancellationToken);
+}
+```
+
+To simplify interceptor implementation following noop base classes added.
+```cs
+public abstract class CommandInterceptor : ICommandInterceptor
+{
+    public virtual DbCommand CommandInitialized(CommandInitializedEventData eventData, DbCommand command) => command;
+}
+
+public abstract class ConnectionInterceptor : IConnectionInterceptor
+{
+    public virtual void ConnectionOpened(ConnectionOpenedEventData eventData, DbConnection connection)
+    {
+    }
+
+    public virtual Task ConnectionOpenedAsync(ConnectionOpenedEventData eventData, DbConnection connection, CancellationToken cancellationToken)
+    {
+        return Task.CompletedTask;
+    }
+
+    public virtual void ConnectionOpening(ConnectionOpeningEventData eventData, DbConnection connection)
+    {
+    }
+
+    public virtual Task ConnectionOpeningAsync(ConnectionOpeningEventData eventData, DbConnection connection, CancellationToken cancellationToken)
+    {
+        return Task.CompletedTask;
+    }
+}
+```
+
+Interceptor instance registration:
+```cs
+// registration in DataContext
+using (var ctx = new DataContext(...))
+{
+    ctx.AddInterceptor(interceptor);
+}
+
+// registration in DataConnection
+using (var ctx = new DataConnection(...))
+{
+    ctx.AddInterceptor(interceptor);
+}
+
+
+// registration in DataConnection using fluent configuration
+var builder = new LinqToDbConnectionOptionsBuilder()
+    .UseSqlServer(connectionString)
+    .WithInterceptor(interceptor);
+var dc = new DataConnection(builder.Build());
+```
+
+#### Functionality, replaced by interceptors
+
+##### DataConnection
+
+```cs
+// V3
+public event Action<DataConnection, IDbConnection>? OnBeforeConnectionOpen;
+// V4
+IConnectionInterceptor.ConnectionOpening(...);
+
+// V3
+public event Func<DataConnection, IDbConnection, CancellationToken, Task>? OnBeforeConnectionOpenAsync;
+// V4
+IConnectionInterceptor.ConnectionOpeningAsync(...);
+
+// V3
+public event Action<DataConnection, IDbConnection>? OnConnectionOpened;
+// V4
+IConnectionInterceptor.ConnectionOpened(...);
+
+// V3
+public event Func<DataConnection, IDbConnection, CancellationToken, Task>? OnConnectionOpenedAsync;
+// V4
+IConnectionInterceptor.ConnectionOpenedAsync(...);
+
+// V3
+public IDataParameterCollection? LastParameters;
+public  IDbCommand  Command;
+// V4
+ICommandInterceptor.CommandInitialized(...);
+// for one-time interception following extensions could be used:
+void OnNextCommandInitialized(this DataConnection dataConnection, Func<CommandInitializedEventData, DbCommand, DbCommand> onCommandInitialized);
+void OnNextCommandInitialized(this DataContext dataContext, Func<CommandInitializedEventData, DbCommand, DbCommand> onCommandInitialized);
+dataConnection.OnNextCommandInitialized((args, cmd) => { /**do something **/ return cmd; });
+```
 
 
 ### Migration from ADO.NET interfaces
