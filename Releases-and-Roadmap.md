@@ -120,6 +120,8 @@ Similar is for `ConnectionInterceptor/IConnectionInterceptor`.
 
 ### Release 3.4.0 (Planned)
 
+- [#2925](https://github.com/linq2db/linq2db/issues/2925): allow override of `TempTable.DisposeAsync` by making it `virtual`. Thanks to [David Acker](https://github.com/david-acker) for contribution
+
 ***
 
 ### Release 3.3.0
