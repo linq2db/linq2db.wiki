@@ -120,7 +120,73 @@ Similar is for `ConnectionInterceptor/IConnectionInterceptor`.
 
 ### Release 3.4.0 (Planned)
 
+- [#2831](https://github.com/linq2db/linq2db/issues/2831): [Oracle] `INSERT ALL`/`INSERT FIRST` statements support (see details below). Thanks to [@jods4](https://github.com/jods4) for contribution
 - [#2925](https://github.com/linq2db/linq2db/issues/2925): allow override of `TempTable.DisposeAsync` by making it `virtual`. Thanks to [David Acker](https://github.com/david-acker) for contribution
+
+#### INSERT ALL/FIRST support
+
+New API added to provide access to `INSERT ALL/FIRST` multi-table inserts, supported by Oracle.
+
+To define such query over table or subquery, you should apply `MultiInsert` method to them, define insert operations using `Into` (unconditional insert) or `When/Else` (conditional insert) method and execute it with `Insert`/`InsertAll`/`InsertFirst` or their async versions.
+
+<details> 
+<summary>SHOW EXAMPLES</summary>
+<p>
+
+```cs
+// INSERT ALL (unconditional)
+await source // query or table
+    .MultiInsert()
+        .Into(
+            db.GetTable<Table1>(),
+            x => new Table1 { ID = x.ID + 1, Value = x.N })
+        .Into(
+            db.GetTable<Table2>(),
+            x => new Table2 { ID = x.ID + 3, Int = x.ID + 1 })
+        .Into(
+            db.GetTable<Table3>(),
+            x => new Table3 { ID = x.ID + 3, Int = x.ID + 1 })
+    // execute
+    .InsertAllAsync();
+
+// INSERT ALL (conditional)
+await source // query or table
+    .MultiInsert()
+        .When(
+            src => src.Field1 > 10,
+            db.GetTable<Table1>(),
+            x => new Table1 { ID = x.ID + 1, Value = x.N })
+        .When(
+            src => src.Field1 < 5,
+            db.GetTable<Table2>(),
+            x => new Table2 { ID = x.ID + 3, Int = x.ID + 1 })
+        // optional Else
+        .Else( // for other records (Field1 in [5; 10] range)
+            db.GetTable<Table3>(),
+            x => new Table3 { ID = x.ID + 3, Int = x.ID + 1 })
+    // execute
+    .InsertAllAsync();
+
+// INSERT FIRST
+source // query or table
+    .MultiInsert()
+        .When(
+            src => src.Field1 > 10,
+            db.GetTable<Table1>(),
+            x => new Table1 { ID = x.ID + 1, Value = x.N })
+        .When(
+            src => src.Field1 < 5,
+            db.GetTable<Table2>(),
+            x => new Table2 { ID = x.ID + 3, Int = x.ID + 1 })
+        // optional Else
+        .Else( // for other records (Field1 in [5; 10] range)
+            db.GetTable<Table3>(),
+            x => new Table3 { ID = x.ID + 3, Int = x.ID + 1 })
+    // execute
+    .InsertFirst();
+```
+
+</p></details>
 
 ***
 
