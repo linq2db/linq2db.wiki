@@ -121,7 +121,34 @@ Similar is for `ConnectionInterceptor/IConnectionInterceptor`.
 ### Release 3.4.0 (Planned)
 
 - [#2831](https://github.com/linq2db/linq2db/issues/2831): [Oracle] `INSERT ALL`/`INSERT FIRST` statements support (see details below). Thanks to [@jods4](https://github.com/jods4) for contribution
+- [#2903](https://github.com/linq2db/linq2db/issues/2903): Query tags support (see details below). Thanks to [@jlukawska](https://github.com/jlukawska) for contribution
 - [#2925](https://github.com/linq2db/linq2db/issues/2925): allow override of `TempTable.DisposeAsync` by making it `virtual`. Thanks to [David Acker](https://github.com/david-acker) for contribution
+
+#### Query Tags
+
+Query tag is a comment, attached before query for any reason, but usually to trace source of specific query in logs/execution plans. To attach tag to query, call `TagQuery(commentText)` method on `IQueryable<T>`/`ITable<T>` instance in any place. All comments, attached to query will be aggregated into single comment.
+
+```cs
+var query = from x in db.Person.TagQuery("first tag").TagQuery("second tag") select x;
+query.ToList();
+```
+
+```sql
+/* first tag
+second tag */
+SELECT
+	x."FirstName",
+	x."PersonID",
+	x."LastName",
+	x."MiddleName",
+	x."Gender"
+FROM
+	"Person" x
+```
+
+##### Limitations
+- tags not supported for `CREATE TABLE` statement as we don't have `IQueryable` `CreateTable` API where you can attach `TagQuery` call
+- tags not supported for Access as Access SQL doesn't have comments
 
 #### INSERT ALL/FIRST support
 
