@@ -48,6 +48,7 @@ Based on: v3.3.0. For migration notes check [this document](Version-4-Migration)
     - `MiniProfiler` unwrap mappings
     - custom data reader expressions
 - [#2930](https://github.com/linq2db/linq2db/issues/2930): remove functionality, marked in v3 with `[Obsolete]` attribute
+- [#2944](https://github.com/linq2db/linq2db/issues/2944): reduce number of allocations in codebase arround arrays materialization
 
 #### Interceptors
 
