@@ -122,6 +122,7 @@ Similar is for `ConnectionInterceptor/IConnectionInterceptor`.
 
 - [#2831](https://github.com/linq2db/linq2db/issues/2831): [Oracle] `INSERT ALL`/`INSERT FIRST` statements support (see details below). Thanks to [@jods4](https://github.com/jods4) for contribution
 - [#2903](https://github.com/linq2db/linq2db/issues/2903): Query tags support (see details below). Thanks to [@jlukawska](https://github.com/jlukawska) for contribution
+- [#2919](https://github.com/linq2db/linq2db/issues/2919): fix support for internal members in projections
 - [#2925](https://github.com/linq2db/linq2db/issues/2925): allow override of `TempTable.DisposeAsync` by making it `virtual`. Thanks to [David Acker](https://github.com/david-acker) for contribution
 - [#2944](https://github.com/linq2db/linq2db/issues/2944): reduce number of allocations in codebase arround arrays materialization
 - [#2954](https://github.com/linq2db/linq2db/issues/2954): added `Sql.Default<T>()` helper to generate `DEFAULT` keyword (e.g. in insert queries)
