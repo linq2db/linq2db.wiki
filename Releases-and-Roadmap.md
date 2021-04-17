@@ -124,6 +124,7 @@ Similar is for `ConnectionInterceptor/IConnectionInterceptor`.
 - [#2903](https://github.com/linq2db/linq2db/issues/2903): Query tags support (see details below). Thanks to [@jlukawska](https://github.com/jlukawska) for contribution
 - [#2925](https://github.com/linq2db/linq2db/issues/2925): allow override of `TempTable.DisposeAsync` by making it `virtual`. Thanks to [David Acker](https://github.com/david-acker) for contribution
 - [#2944](https://github.com/linq2db/linq2db/issues/2944): reduce number of allocations in codebase arround arrays materialization
+- [#2956](https://github.com/linq2db/linq2db/issues/2956): [Oracle] fixed support for `OracleBlob`-typed parameters
 - [#2957](https://github.com/linq2db/linq2db/issues/2957): [Oracle] generate `DATE` and `TIMESTAMP` literals instead of `TO_DATE()` and `TO_TIMESTAMP()/TO_TIMESTAMP_TZ()` functions
 
 #### Query Tags
