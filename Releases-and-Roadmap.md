@@ -24,7 +24,7 @@
 With this release we start to publish previews of Linq To DB v4 (planned for release later this year). Previews will include all features and fixes from current v3 release and new features, fixes and refactorings for v4.
 This will allow users to use new features that require major version bump due to breaking changes without waiting for next major release.
 
-Based on: v3.3.0. For migration notes check [this document](Version-4-Migration)
+Based on: v3.4.0. For migration notes check [this document](Version-4-Migration)
 
 - [#2728](https://github.com/linq2db/linq2db/issues/2728):
   - [#2643](https://github.com/linq2db/linq2db/issues/2643): MARS-like queries support. This feature will unblock execution of queries inside of enumeration of another open query without force materialization (e.g. using `ToList()/ToAray()` methods):
@@ -143,6 +143,7 @@ Similar is for `ConnectionInterceptor/IConnectionInterceptor`.
     - do not emit `Precision`, `Scale` and `Length` properties on columns of types, that doesn't support them
     - do not emit output parameters for `FOR SELECT` stored procedures, that duplicate result table columns
 - [#2961](https://github.com/linq2db/linq2db/issues/2961): Fixed regression in 3.3.0 with `Linq To DB` failing to distinguish between `COUNT()` columns from different subqueries
+- [#2963](https://github.com/linq2db/linq2db/issues/2963): Fixed regression in 3.3.0 where `ArgumentException` could be thrown for `Sql.Expression`
 
 
 #### Query Tags
