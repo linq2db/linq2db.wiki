@@ -128,6 +128,21 @@ Similar is for `ConnectionInterceptor/IConnectionInterceptor`.
 - [#2954](https://github.com/linq2db/linq2db/issues/2954): added `Sql.Default<T>()` helper to generate `DEFAULT` keyword (e.g. in insert queries)
 - [#2956](https://github.com/linq2db/linq2db/issues/2956): [Oracle] fixed support for `OracleBlob`-typed parameters
 - [#2957](https://github.com/linq2db/linq2db/issues/2957): [Oracle] generate `DATE` and `TIMESTAMP` literals instead of `TO_DATE()` and `TO_TIMESTAMP()/TO_TIMESTAMP_TZ()` functions
+- [#2959](https://github.com/linq2db/linq2db/issues/2959): Initial Firebird 4 support (`FirebirdSql.Data.FirebirdClient` 8.0.1 or newer recommended)
+  - [Firebird] support new types `decfloat`, `decfloat(16)`, `timespan with time zone`, `time with time zone` and `int128` in queries and T4 templates. Types mapped to:
+    - `decfloat`/`decfloat(16)`: `FbDecFloat` (`DataType.DecFloat`). Specifying `Precision` <= 16 in mapping, `decfloat(16)` will be used
+    - `timespan with time zone`: `FbZonedDateTime` (`DataType.DateTimeOffset`)
+    - `time with time zone`: `FbZonedTime` (`DataType.TimeTZ`)
+    - `int128`: `BigInteger` (`DataType.Int128`)
+    - literals generation supported only for `int128` type, as for other types it is not allways possible to build literal
+  - [Firebird] remap `Sql.CurrentTimeStamp` from `CURRENT_TIMESTAMP` to `LOCALTIMESTAMP` as `CURRENT_TIMESTAMP` changed type to zoned type in Firebird 4
+  - [Firebird] use `TRIM(LEADING/TRAILING FROM {0})` instead of `RTRIM`/`LTRIM` UDFs, as UDFs were removed from Firebird 4
+  - [Mapping] fixed issue were `Linq To DB` searched for explicit/implict conversion operators for type conversion only in target type. Now it will check both types for suitable conversion
+  - [T4] added `Microsoft.Bcl.AsyncInterfaces.dll` assembly to T4 nugets to avoid irregular error from Visual Studio being unable to load it when running T4 template
+  - [T4][Firebird] improved model generation by T4 templates:
+    - do not emit `Precision`, `Scale` and `Length` properties on columns of types, that doesn't support them
+    - do not emit output parameters for `FOR SELECT` stored procedures, that duplicate result table columns
+
 
 #### Query Tags
 
