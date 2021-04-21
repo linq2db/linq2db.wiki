@@ -142,6 +142,7 @@ Similar is for `ConnectionInterceptor/IConnectionInterceptor`.
   - [T4][Firebird] improved model generation by T4 templates:
     - do not emit `Precision`, `Scale` and `Length` properties on columns of types, that doesn't support them
     - do not emit output parameters for `FOR SELECT` stored procedures, that duplicate result table columns
+- [#2961](https://github.com/linq2db/linq2db/issues/2961): Fixed regression in 3.3.0 with `Linq To DB` failing to distinguish between `COUNT()` columns from different subqueries
 
 
 #### Query Tags
