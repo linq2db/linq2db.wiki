@@ -144,6 +144,7 @@ Similar is for `ConnectionInterceptor/IConnectionInterceptor`.
     - do not emit output parameters for `FOR SELECT` stored procedures, that duplicate result table columns
 - [#2961](https://github.com/linq2db/linq2db/issues/2961): Fixed regression in 3.3.0 with `Linq To DB` failing to distinguish between `COUNT()` columns from different subqueries
 - [#2963](https://github.com/linq2db/linq2db/issues/2963): Fixed regression in 3.3.0 where `ArgumentException` could be thrown for `Sql.Expression`
+- [#2967](https://github.com/linq2db/linq2db/issues/2967): Renamed async method `DeleteWithOutput` to `DeleteWithOutputAsync`
 
 
 #### Query Tags
