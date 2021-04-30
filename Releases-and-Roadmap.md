@@ -145,7 +145,8 @@ Similar is for `ConnectionInterceptor/IConnectionInterceptor`.
 - [#2961](https://github.com/linq2db/linq2db/issues/2961): Fixed regression in 3.3.0 with `Linq To DB` failing to distinguish between `COUNT()` columns from different subqueries
 - [#2963](https://github.com/linq2db/linq2db/issues/2963): Fixed regression in 3.3.0 where `ArgumentException` could be thrown for `Sql.Expression`
 - [#2967](https://github.com/linq2db/linq2db/issues/2967): Renamed async method `DeleteWithOutput` to `DeleteWithOutputAsync`
-
+- [#2972](https://github.com/linq2db/linq2db/issues/2972): [PostgreSQL][DB2][Informix] hint types for `NULL` columns in queries to avoid errors when server cannot infer column type
+  - [Informix] improve boolean column selection to use `boolean` type instead of `char` when column selects boolean literals
 
 #### Query Tags
 
