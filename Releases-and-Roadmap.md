@@ -147,6 +147,7 @@ Similar is for `ConnectionInterceptor/IConnectionInterceptor`.
 - [#2967](https://github.com/linq2db/linq2db/issues/2967): Renamed async method `DeleteWithOutput` to `DeleteWithOutputAsync`
 - [#2972](https://github.com/linq2db/linq2db/issues/2972): [PostgreSQL][DB2][Informix] hint types for `NULL` columns in queries to avoid errors when server cannot infer column type
   - [Informix] improve boolean column selection to use `boolean` type instead of `char` when column selects boolean literals
+- [#2981](https://github.com/linq2db/linq2db/issues/2981): Fixed regression where some generic expression associations stopped to work in v3.3.0
 - [#2987](https://github.com/linq2db/linq2db/issues/2987):
   - [#2978](https://github.com/linq2db/linq2db/issues/2978): [PostgreSQL] support generation of `NaN`/`Infinity` literals for `real`/`double precision` types
   - use roundtrip format for float literals
