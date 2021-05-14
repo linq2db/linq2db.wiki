@@ -152,6 +152,7 @@ Similar is for `ConnectionInterceptor/IConnectionInterceptor`.
 - [#2987](https://github.com/linq2db/linq2db/issues/2987):
   - [#2978](https://github.com/linq2db/linq2db/issues/2978): [PostgreSQL] support generation of `NaN`/`Infinity` literals for `real`/`double precision` types
   - use roundtrip format for float literals
+- [#2994](https://github.com/linq2db/linq2db/issues/2994): Fixed case where `LinqToDB` were failing to translate entity comparison to comparison of primary keys
 
 #### Query Tags
 
