@@ -7,4 +7,4 @@ This page contains list of big features we currently working on or plan to imple
 |[Scaffolding Refactoring](https://github.com/linq2db/linq2db/issues/1383)||@MaceWindu|v4|?||
 |[Async API unification](https://github.com/linq2db/linq2db/issues/2603)||?|v3/4|?||
 |[HINT API](https://github.com/linq2db/linq2db/issues/2452)|?|?|?|?||
-|[Clikchouse Support](https://github.com/linq2db/linq2db/issues/1796)|?|@ili|?|?|in progress|
+|[Clickhouse Support](https://github.com/linq2db/linq2db/issues/1796)|?|@ili|?|?|in progress|
