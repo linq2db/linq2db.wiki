@@ -151,7 +151,7 @@ Similar is for `ConnectionInterceptor/IConnectionInterceptor`.
 - [#2981](https://github.com/linq2db/linq2db/issues/2981): Fixed regression where some generic expression associations stopped to work in v3.3.0
 - [#2983](https://github.com/linq2db/linq2db/issues/2983): [SQL Server] Added support for SQL Server identity columns in `DataExtensions.RetrieveIdentity()` API. To retrieve values using table identity definition, use `useIdentity: true` parameter value
 - [#2987](https://github.com/linq2db/linq2db/issues/2987):
-  - [#2978](https://github.com/linq2db/linq2db/issues/2978): [PostgreSQL] support generation of `NaN`/`Infinity` literals for `real`/`double precision` types
+  - [#2978](https://github.com/linq2db/linq2db/issues/2978), [#2997](https://github.com/linq2db/linq2db/issues/2997): [PostgreSQL][Oracle][Firebird] support generation of `NaN`/`Infinity` literals for `real`/`double precision` types
   - use roundtrip format for float literals
 - [#2994](https://github.com/linq2db/linq2db/issues/2994): Fixed case where `LinqToDB` were failing to translate entity comparison to comparison of primary keys
 
