@@ -126,6 +126,7 @@ Similar is for `ConnectionInterceptor/IConnectionInterceptor`.
 - [#2925](https://github.com/linq2db/linq2db/issues/2925): allow override of `TempTable.DisposeAsync` by making it `virtual`. Thanks to [David Acker](https://github.com/david-acker) for contribution
 - [#2937](https://github.com/linq2db/linq2db/issues/2937): fix `NullReferenceException` from `DataContext` on client-side `GroupBy` calls. Thanks [Alexey Yakovlev](https://github.com/yallie) for contribution
 - [#2944](https://github.com/linq2db/linq2db/issues/2944): reduce number of allocations in codebase arround arrays materialization
+- [#2946](https://github.com/linq2db/linq2db/issues/2946): added new extensions `Sql.IsDistinctFrom` and `Sql.IsNotDistinctFrom` that could be used to generate `IS [NOT] DISTINCT FROM` clause (or compatible expression for databases without it)
 - [#2947](https://github.com/linq2db/linq2db/issues/2947): improved case-(in)sensitive search using `string.EndsWith/StartsWith/Contains` methods with `StringComparison` parameter
 - [#2954](https://github.com/linq2db/linq2db/issues/2954): added `Sql.Default<T>()` helper to generate `DEFAULT` keyword (e.g. in insert queries)
 - [#2956](https://github.com/linq2db/linq2db/issues/2956): [Oracle] fixed support for `OracleBlob`-typed parameters
