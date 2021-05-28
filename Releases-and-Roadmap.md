@@ -161,6 +161,7 @@ Similar is for `ConnectionInterceptor/IConnectionInterceptor`.
 - [#3006](https://github.com/linq2db/linq2db/issues/3006):
   - [#3005](https://github.com/linq2db/linq2db/issues/3005) `InsertOrUpdate` API will recognize more update setter values as empty update to perform `INSERT IF NOT EXISTS` operation (in addition to already supported `r => new Table() {}` template): `null`, `record => null`, `record => new Table()`
   - [SQL Server 2005-][Sybase]: removed explicit transaction, generated for `InsertOrUpdate` operation
+- [#3014](https://github.com/linq2db/linq2db/issues/3014): Fixed issues with query parsing with operations after complex projection
 
 #### Query Tags
 
