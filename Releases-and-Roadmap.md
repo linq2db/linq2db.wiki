@@ -125,6 +125,10 @@ Similar is for `ConnectionInterceptor/IConnectionInterceptor`.
 - [#2903](https://github.com/linq2db/linq2db/issues/2903): Query tags support (see details below). Thanks to [@jlukawska](https://github.com/jlukawska) for contribution
 - [#2919](https://github.com/linq2db/linq2db/issues/2919): fix support for internal members in projections
 - [#2925](https://github.com/linq2db/linq2db/issues/2925): allow override of `TempTable.DisposeAsync` by making it `virtual`. Thanks to [David Acker](https://github.com/david-acker) for contribution
+- [#2936](https://github.com/linq2db/linq2db/issues/2936): added `Sql.TryConvert` and `Sq.TryConvertOrDefault` extentions:
+  - `Sql.TryConvert`: will return `NULL` if conversion failed. Supported by SQL Server 2012+ and Oracle 12.2+
+  - `Sql.TryConvertOrDefault`: will return provided default value if conversion failed. Supported by Oracle 12.2+
+  - Note that Oracle supports only limited set of conversions here (check for supported conversions in Oracle's documentation on CAST expression)
 - [#2937](https://github.com/linq2db/linq2db/issues/2937): fix `NullReferenceException` from `DataContext` on client-side `GroupBy` calls. Thanks [Alexey Yakovlev](https://github.com/yallie) for contribution
 - [#2944](https://github.com/linq2db/linq2db/issues/2944): reduce number of allocations in codebase arround arrays materialization
 - [#2946](https://github.com/linq2db/linq2db/issues/2946): added new extensions `Sql.IsDistinctFrom` and `Sql.IsNotDistinctFrom` that could be used to generate `IS [NOT] DISTINCT FROM` clause (or compatible expression for databases without it)
