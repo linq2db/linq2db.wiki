@@ -122,6 +122,7 @@ Similar is for `ConnectionInterceptor/IConnectionInterceptor`.
 
 - [#2363](https://github.com/linq2db/linq2db/issues/2363): [MSSQL] Add CTE support for MERGE satement source and target (support for CTE in MERGE for other databases will be implemented in next releases)
 - [#2831](https://github.com/linq2db/linq2db/issues/2831): [Oracle] `INSERT ALL`/`INSERT FIRST` statements support (see details below). Thanks to [@jods4](https://github.com/jods4) for contribution
+- [#2895](https://github.com/linq2db/linq2db/issues/2895): fix `NotImplementedException` for some complex eager load queries
 - [#2903](https://github.com/linq2db/linq2db/issues/2903): Query tags support (see details below). Thanks to [@jlukawska](https://github.com/jlukawska) for contribution
 - [#2919](https://github.com/linq2db/linq2db/issues/2919): fix support for internal members in projections
 - [#2925](https://github.com/linq2db/linq2db/issues/2925): allow override of `TempTable.DisposeAsync` by making it `virtual`. Thanks to [David Acker](https://github.com/david-acker) for contribution
