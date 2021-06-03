@@ -118,7 +118,7 @@ Similar is for `ConnectionInterceptor/IConnectionInterceptor`.
 
 ***
 
-### Release 3.4.0 (Planned)
+### Release 3.4.0
 
 - [#2144](https://github.com/linq2db/linq2db/issues/2144): add support for parameters in `BulkCopy` API in `BulkCopyType = BulkCopyType.MultipleRows` mode. To enable parameters use new option `BulkCopyOptions.UseParameters`. `BulkCopyOptions.MaxParametersForBatch` allows you to override limit of parameters per batch.
 - [#2321](https://github.com/linq2db/linq2db/issues/2321): [MSSQL] Add `UpdateWithOutput` and `UpdateWithOutputInto` API (including async variations) to support OUTPUT clause with update operation. For next releases we plan to extend support to other databases with OUTPUT/RETURNING clauses
