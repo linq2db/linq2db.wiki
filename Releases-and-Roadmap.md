@@ -164,6 +164,7 @@ Similar is for `ConnectionInterceptor/IConnectionInterceptor`.
   - [#2978](https://github.com/linq2db/linq2db/issues/2978), [#2997](https://github.com/linq2db/linq2db/issues/2997): [PostgreSQL][Oracle][Firebird] support generation of `NaN`/`Infinity` literals for `real`/`double precision` types
   - use roundtrip format for float literals
 - [#2994](https://github.com/linq2db/linq2db/issues/2994): Fixed case where `LinqToDB` were failing to translate entity comparison to comparison of primary keys
+- [#2998](https://github.com/linq2db/linq2db/issues/2998): added generation of data context constructor with generic `LinqToDbConnectionOptions<TContext>` argument in T4 and fixed multiple contexts generation in service container
 - [#3001](https://github.com/linq2db/linq2db/issues/3001): Fixed `Expression 'Alias(...)' is not a Field.` exception in assocations
 - [#3002](https://github.com/linq2db/linq2db/issues/3002): Fixed support of custom string-like types in search functions when type implements `IConvertible` and user-defined string conversions
 - [#3006](https://github.com/linq2db/linq2db/issues/3006):
