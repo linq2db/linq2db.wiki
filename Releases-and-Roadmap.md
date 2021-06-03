@@ -120,6 +120,7 @@ Similar is for `ConnectionInterceptor/IConnectionInterceptor`.
 
 ### Release 3.4.0 (Planned)
 
+- [#2144](https://github.com/linq2db/linq2db/issues/2144): add support for parameters in `BulkCopy` API in `BulkCopyType = BulkCopyType.MultipleRows` mode. To enable parameters use new option `BulkCopyOptions.UseParameters`. `BulkCopyOptions.MaxParametersForBatch` allows you to override limit of parameters per batch.
 - [#2321](https://github.com/linq2db/linq2db/issues/2321): [MSSQL] Add `UpdateWithOutput` and `UpdateWithOutputInto` API (including async variations) to support OUTPUT clause with update operation. For next releases we plan to extend support to other databases with OUTPUT/RETURNING clauses
 - [#2363](https://github.com/linq2db/linq2db/issues/2363): [MSSQL] Add CTE support for MERGE satement source and target (support for CTE in MERGE for other databases will be implemented in next releases)
 - [#2831](https://github.com/linq2db/linq2db/issues/2831): [Oracle] `INSERT ALL`/`INSERT FIRST` statements support (see details below). Thanks to [@jods4](https://github.com/jods4) for contribution
