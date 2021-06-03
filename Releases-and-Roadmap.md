@@ -181,6 +181,7 @@ Similar is for `ConnectionInterceptor/IConnectionInterceptor`.
 - [#3032](https://github.com/linq2db/linq2db/issues/3032): fixed several issues in `CreateTempTable` API:
   - [DB2] removed primary key generation for DB2 as it doesn't allow constraints in temporary tables
   - [#2922](https://github.com/linq2db/linq2db/issues/2922): [SQL Server] don't generate name for primary key constraint in temporary table to improve compatibility with contained databases
+- [#3035](https://github.com/linq2db/linq2db/issues/3035): fixed several issues in generated SQL for queries that combine `Distinct`, `Order` and `Take/Skip` calls
 
 #### Query Tags
 
