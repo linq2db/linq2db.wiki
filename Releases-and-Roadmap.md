@@ -126,6 +126,7 @@ Similar is for `ConnectionInterceptor/IConnectionInterceptor`.
 - [#2903](https://github.com/linq2db/linq2db/issues/2903): Query tags support (see details below). Thanks to [@jlukawska](https://github.com/jlukawska) for contribution
 - [#2919](https://github.com/linq2db/linq2db/issues/2919): fix support for internal members in projections
 - [#2925](https://github.com/linq2db/linq2db/issues/2925): allow override of `TempTable.DisposeAsync` by making it `virtual`. Thanks to [David Acker](https://github.com/david-acker) for contribution
+- [#2928](https://github.com/linq2db/linq2db/issues/2928): removed artifical limitations, that prevented use of `BulkCopy` API with `DataContext` instead of `DataConnection`
 - [#2936](https://github.com/linq2db/linq2db/issues/2936): added `Sql.TryConvert` and `Sq.TryConvertOrDefault` extentions:
   - `Sql.TryConvert`: will return `NULL` if conversion failed. Supported by SQL Server 2012+ and Oracle 12.2+
   - `Sql.TryConvertOrDefault`: will return provided default value if conversion failed. Supported by Oracle 12.2+
@@ -176,7 +177,6 @@ Similar is for `ConnectionInterceptor/IConnectionInterceptor`.
   - map `ulong` to `decimal(20)` for parameters and `CREATE TABLE` statement
 - [#3014](https://github.com/linq2db/linq2db/issues/3014): fixed issues with query parsing with operations after complex projection
 - [#3017](https://github.com/linq2db/linq2db/issues/3017): fixed concurrency issue in queries with `IN` expression with parameters
-- [#3031](https://github.com/linq2db/linq2db/issues/3031): removed artifical limitations, that prevented use of `BulkCopy` API with `DataContext` instead of `DataConnection`
 - [#3032](https://github.com/linq2db/linq2db/issues/3032): fixed several issues in `CreateTempTable` API:
   - [DB2] removed primary key generation for DB2 as it doesn't allow constraints in temporary tables
   - [#2922](https://github.com/linq2db/linq2db/issues/2922): [SQL Server] don't generate name for primary key constraint in temporary table to improve compatibility with contained databases
