@@ -131,6 +131,7 @@ Similar is for `ConnectionInterceptor/IConnectionInterceptor`.
   - `Sql.TryConvertOrDefault`: will return provided default value if conversion failed. Supported by Oracle 12.2+
   - Note that Oracle supports only limited set of conversions here (check for supported conversions in Oracle's documentation on CAST expression)
 - [#2937](https://github.com/linq2db/linq2db/issues/2937): fix `NullReferenceException` from `DataContext` on client-side `GroupBy` calls. Thanks [Alexey Yakovlev](https://github.com/yallie) for contribution
+- [#2939](https://github.com/linq2db/linq2db/issues/2939): fixed regression in interfaces support in queries
 - [#2944](https://github.com/linq2db/linq2db/issues/2944): reduce number of allocations in codebase arround arrays materialization
 - [#2946](https://github.com/linq2db/linq2db/issues/2946): added new extensions `Sql.IsDistinctFrom` and `Sql.IsNotDistinctFrom` that could be used to generate `IS [NOT] DISTINCT FROM` clause (or compatible expression for databases without it)
 - [#2947](https://github.com/linq2db/linq2db/issues/2947): improved case-(in)sensitive search using `string.EndsWith/StartsWith/Contains` methods with `StringComparison` parameter
