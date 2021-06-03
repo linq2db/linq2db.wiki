@@ -176,6 +176,7 @@ Similar is for `ConnectionInterceptor/IConnectionInterceptor`.
   - map `ulong` to `decimal(20)` for parameters and `CREATE TABLE` statement
 - [#3014](https://github.com/linq2db/linq2db/issues/3014): fixed issues with query parsing with operations after complex projection
 - [#3017](https://github.com/linq2db/linq2db/issues/3017): fixed concurrency issue in queries with `IN` expression with parameters
+- [#3031](https://github.com/linq2db/linq2db/issues/3031): removed artifical limitations, that prevented use of `BulkCopy` API with `DataContext` instead of `DataConnection`
 - [#3032](https://github.com/linq2db/linq2db/issues/3032): fixed several issues in `CreateTempTable` API:
   - [DB2] removed primary key generation for DB2 as it doesn't allow constraints in temporary tables
   - [#2922](https://github.com/linq2db/linq2db/issues/2922): [SQL Server] don't generate name for primary key constraint in temporary table to improve compatibility with contained databases
