@@ -1,6 +1,8 @@
 - [Interceptors Migration](#migration-to-interceptors)
 - [ADO.NET Interfaces Removal](#migration-from-adonet-interfaces)
-- [Obsoleted code removal](##code-removals)
+- [Obsoleted code removal](#code-removals)
+- [Provider-Specific changes](#provider-specific-changes)
+  - [Firebird](#firebird)
 
 If you cannot find answer to your migration-related question here, ask it [here](https://github.com/linq2db/linq2db/discussions) and we will update document with missing details.
 
@@ -166,3 +168,65 @@ dataConnection.BulkCopy(
 ```
 
 </p></details>
+
+### Provider-Specific Changes
+
+#### Firebird
+
+##### Guid to UUID default mapping
+
+V4 introduces default mapping of `Guid` type to `UUID` type (represented by `CHAR(16) CHARACTER SET OCTETS` type). It will affect existing applications that used `Guid`-typed columns, mapped to `CHAR(38)`, especially in queries with inlined parameters (as SQL literals), as it will start to generate binary literal instead.
+
+To update your application you have several options
+
+###### Specify `DataType` for string-types `Guid` columns
+
+You need to specify `DataType = DataType.Char` or `DataType = DataType.NChar` in column mapping:
+
+```cs
+// specify explicit DataType using attributes
+[Table]
+public class MyTable
+{
+    // map to fixed-length text database type
+    [Column(DataType = DataType.Char)]
+    public Guid GuidAsStringColumn1;
+
+    // map to fixed-length text database type
+    [Column(DataType = DataType.NChar)]
+    public Guid GuidAsStringColumn2;
+
+    // explicit mapping to UUID
+    [Column(DataType = DataType.Guid)]
+    public Guid GuidAsUUID1;
+
+    // default mapping to UUID
+    [Column]
+    public Guid GuidAsUUID2;
+}
+
+// or using fluent mapping
+ms.GetFluentMappingBuilder()
+.Entity<MyTable>()
+    .Property(e => e.GuidAsStringColumn1).HasDataType(DataType.Char)
+    .Property(e => e.GuidAsStringColumn2).HasDataType(DataType.NChar)
+    .Property(e => e.GuidAsUUID1).HasDataType(DataType.Guid)
+    .Property(e => e.GuidAsUUID2)
+```
+
+If your model generated using T4 templates and doesn't have `DataType` generated, you need to enable following T4 option and re-generate your model:
+```cs
+GenerateDataTypes = true;
+```
+
+###### Restore old behavior for all Guid columns by default
+
+Another option is to change default `Guid` `DataType` using following code:
+
+```cs
+// remap Guid to Char (or NChar)
+ms.SetDataType(typeof(Guid), DataType.Char);
+ms.SetDataType(typeof(Guid?), DataType.Char);
+```
+
+With this change `Linq To DB` will not use UUID type for `Guid` if you not specify `DataType.Guid` for column explicitly.
