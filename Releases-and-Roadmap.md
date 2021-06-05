@@ -48,73 +48,135 @@ Based on: v3.4.0. For migration notes check [this document](Version-4-Migration)
     - `MiniProfiler` unwrap mappings
     - custom data reader expressions
 - [#2930](https://github.com/linq2db/linq2db/issues/2930): remove functionality, marked in v3 with `[Obsolete]` attribute
+- [#2941](https://github.com/linq2db/linq2db/issues/2941):
+  - [#2934](https://github.com/linq2db/linq2db/issues/2934): add support for `LinqToDbConnectionOptions` to `DataContext`
+  - [#2927](https://github.com/linq2db/linq2db/issues/2927): migrate more `DataConnection` and `DataContext` events to interceptors (see details [here](https://github.com/linq2db/linq2db/wiki/Releases-and-Roadmap#interceptors))
+  - [SQLite] use `temp` schema for temporary tables explicitly to avoid naming conflicts with `main` schema
 
 #### Interceptors
 
-With this release we are starting migration from events to interceptors and introduce first interceptor events:
-- `ICommandInterceptor.CommandInitialized`: triggered after command initialization but before execution
-- `IConnectionInterceptor.ConnectionOpening`: triggered before connection open synchronously
-- `IConnectionInterceptor.ConnectionOpeningAsync`: triggered before connection open asynchronously
-- `IConnectionInterceptor.ConnectionOpened`: triggered after connection open synchronously
-- `IConnectionInterceptor.ConnectionOpenedAsync`: triggered after connection open asynchronously
+With this release we are starting migration from events to interceptors and introduce first interceptor events. For initial release we concentrating on migration of already existed functionality (e.g. events) to interceptors. New events without prior implementation will be added later or on request.
 
-More interceptors will be introduced in future releases.
+To see which APIs were replaced with interceptors check [migration notes](Version-4-Migration)
 
-Interceptors could be specified:
-- on `DataConnection` using `DataConnection.AddInterceptor(interceptor)` method
-- on `DataContext` using `DataContext.AddInterceptor(interceptor)` method
-- on `DataConnection` using `LinqToDbConnectionOptionsBuilder.AddInterceptor(interceptor)` method for fluent configuration
+###### `ICommandInterceptor`
 
-For `CommandInitialized` event to fire event only once on next command you can use `db.OnNextCommandInitialized(interceptor delegate)` method on `DataConnection` or `DataContext`.
+This interceptor provides access to events and operations associated with database command.
 
-Event signatures:
 ```cs
-// this event triggered after command completely initialized for execution
-// with both SQL command and parameters set
-DbCommand CommandInitialized(CommandInitializedEventData eventData, DbCommand command);
+// triggered after command initialization but before execution
+// it provides access to prepared SQL command and parameters
+DbCommand CommandInitialized(CommandEventData eventData, DbCommand command);
 
-struct CommandInitializedEventData
+// triggered before `ExecuteScalar/ExecuteScalarAsync` call on command
+// and could replace actual call by returning results from interceptor
+Option<object?>       ExecuteScalar     (CommandEventData eventData, DbCommand command, Option<object?> result);
+Task<Option<object?>> ExecuteScalarAsync(
+                                         CommandEventData eventData,
+                                         DbCommand command,
+                                         Option<object?> result,
+                                         CancellationToken cancellationToken);
+
+// triggered before `ExecuteNonQuery/ExecuteNonQueryAsync` call on command
+// and could replace actual call by returning results from interceptor
+Option<int>       ExecuteNonQuery     (CommandEventData eventData, DbCommand command, Option<int> result);
+Task<Option<int>> ExecuteNonQueryAsync(
+                                       CommandEventData eventData,
+                                       DbCommand command,
+                                       Option<int> result,
+                                       CancellationToken cancellationToken);
+
+// triggered before `ExecuteReader/ExecuteReaderAsync` call on command
+// and could replace actual call by returning results from interceptor
+Option<DbDataReader>       ExecuteReader     (
+                                              CommandEventData eventData,
+                                              DbCommand command,
+                                              CommandBehavior commandBehavior,
+                                              Option<DbDataReader> result);
+Task<Option<DbDataReader>> ExecuteReaderAsync(
+                                              CommandEventData eventData,
+                                              DbCommand command,
+                                              CommandBehavior commandBehavior,
+                                              Option<DbDataReader> result,
+                                              CancellationToken cancellationToken);
+
+struct CommandEventData
 {
     public DataConnection DataConnection { get; }
 }
+
+// convinience base class for custom interceptor implementation
+public abstract class CommandInterceptor : ICommandInterceptor
+{
+    // interceptor implementation as no-op virtual methods
+}
 ```
 
+###### `IDataContextInterceptor`
+
+This interceptor provides access to events and operations associated with database context (built-in class that implements `IDataContext`, e.g. `DataConnection` or `DataContext`).
+
 ```cs
+// triggered when new entity created during query materialization (except queries with explicit constructor call)
+object EntityCreated(DataContextEventData eventData, object entity);
+
+// triggered before data context instance `Close/CloseAsync` method execution
+void OnClosing(DataContextEventData eventData);
+Task OnClosingAsync(DataContextEventData eventData);
+
+// triggered after data context instance `Close/CloseAsync` method execution
+void OnClosed(DataContextEventData eventData);
+Task OnClosedAsync(DataContextEventData eventData);
+
+struct DataContextEventData
+{
+    public IDataContext Context { get; }
+}
+
+// convinience base class for custom interceptor implementation
+public abstract class DataContextInterceptor : IDataContextInterceptor
+{
+    // interceptor implementation as no-op virtual methods
+}
+```
+
+###### `IConnectionInterceptor`
+
+This interceptor provides access to events and operations associated with database connection.
+
+```cs
+// triggered before data connection `Open/OpenAsync` method execution
 void ConnectionOpening(ConnectionOpeningEventData eventData, DbConnection connection);
-Task ConnectionOpeningAsync(ConnectionOpeningEventData eventData, DbConnection connection, CancellationToken cancellationToken);
+Task ConnectionOpeningAsync(
+                            ConnectionOpeningEventData eventData,
+                            DbConnection connection,
+                            CancellationToken cancellationToken);
+
+// triggered after data connection `Open/OpenAsync` method execution
 void ConnectionOpened(ConnectionOpenedEventData eventData, DbConnection connection);
-Task ConnectionOpenedAsync(ConnectionOpenedEventData eventData, DbConnection connection, CancellationToken cancellationToken);
+Task ConnectionOpenedAsync(
+                           ConnectionOpenedEventData eventData,
+                           DbConnection connection,
+                           CancellationToken cancellationToken);
 
 struct ConnectionOpenedEventData
 {
     public DataConnection DataConnection { get; }
 }
 
-struct ConnectionOpeningEventData
+// convinience base class for custom interceptor implementation
+public abstract class ConnectionInterceptor : IConnectionInterceptor
 {
-    public DataConnection DataConnection { get; }
+    // interceptor implementation as no-op virtual methods
 }
 ```
 
-Custom interceptor implementation example (`ICommandInterceptor`):
-```cs
-// CommandInterceptor is a base class with noop implementation of ICommandInterceptor
-// you could also directly implement ICommandInterceptor
-public class MyCustomInterceptor : CommandInterceptor
-{
-    public override DbCommand CommandInitialized(CommandInitializedEventData eventData, DbCommand command)
-    {
-        // here you can add your custom logic, e.g.:
-        // - inspect command and save data from it
-        // - modify command options
-        // - completely replace command with new instance and return it from event
+##### Configuration
 
-        return command;
-    }
-}
-```
-
-Similar is for `ConnectionInterceptor/IConnectionInterceptor`.
+To register interceptor you can use:
+- `AddInterceptor` method on data context (e.g. `DataConnection` or `DataContext`)
+- add interceptor to `LinqToDbConnectionOptions` using `LinqToDbConnectionOptionsBuilder.AddInterceptor(interceptor)` API
+- for one-time execution of `ICommandInterceptor.CommandInitialized` event you can use `db.OnNextCommandInitialized(interceptor delegate)` method on `DataConnection` or `DataContext`
 
 ***
 
