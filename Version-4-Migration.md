@@ -31,7 +31,7 @@ Note that some functionality, provided by interceptors previously was available 
 | `DataConnection.LastParameters` field | `ICommandInterceptor.CommandInitialized` interceptor<br />or for one-time use<br/>`OnNextCommandInitialized` method |As this field used excessively by T4 for stored procedure wrappers, T4 model requires regeneration |
 | `DataConnection.Command` field | `ICommandInterceptor.CommandInitialized` interceptor<br />or for one-time use<br/>`OnNextCommandInitialized` method ||
 |`IDbCommandProcessor` interface<br/>+`DbCommandProcessorExtensions` class|`ICommandInterceptor` interceptor||
-|`IEntityServices` interface<br/> +`EntityCreatedEventArgs` class<br/> +`EntityCreatedEventArgs` class|`IDataContextInterceptor.EntityCreated` interceptor||
+|`IEntityServices` interface<br/> +`EntityCreatedEventArgs` class|`IDataContextInterceptor.EntityCreated` interceptor||
 
 ### Migration from ADO.NET interfaces
 
