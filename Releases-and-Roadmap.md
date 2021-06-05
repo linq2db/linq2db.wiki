@@ -70,7 +70,10 @@ DbCommand CommandInitialized(CommandEventData eventData, DbCommand command);
 
 // triggered before `ExecuteScalar/ExecuteScalarAsync` call on command
 // and could replace actual call by returning results from interceptor
-Option<object?>       ExecuteScalar     (CommandEventData eventData, DbCommand command, Option<object?> result);
+Option<object?>       ExecuteScalar     (
+                                         CommandEventData eventData,
+                                         DbCommand command,
+                                         Option<object?> result);
 Task<Option<object?>> ExecuteScalarAsync(
                                          CommandEventData eventData,
                                          DbCommand command,
@@ -117,7 +120,8 @@ public abstract class CommandInterceptor : ICommandInterceptor
 This interceptor provides access to events and operations associated with database context (built-in class that implements `IDataContext`, e.g. `DataConnection` or `DataContext`).
 
 ```cs
-// triggered when new entity created during query materialization (except queries with explicit constructor call)
+// triggered when new entity created during query materialization
+// (except queries with explicit constructor call)
 object EntityCreated(DataContextEventData eventData, object entity);
 
 // triggered before data context instance `Close/CloseAsync` method execution
@@ -177,6 +181,41 @@ To register interceptor you can use:
 - `AddInterceptor` method on data context (e.g. `DataConnection` or `DataContext`)
 - add interceptor to `LinqToDbConnectionOptions` using `LinqToDbConnectionOptionsBuilder.AddInterceptor(interceptor)` API
 - for one-time execution of `ICommandInterceptor.CommandInitialized` event you can use `db.OnNextCommandInitialized(interceptor delegate)` method on `DataConnection` or `DataContext`
+
+```cs
+// registration in DataContext
+using (var ctx = new DataContext(...))
+{
+    ctx.AddInterceptor(interceptor);
+
+    // one-time command prepared interceptor
+    ctx.OnNextCommandInitialized((args, cmd) =>
+    {
+        // save next command parameters to external variable
+        parameters = cmd.Parameters.Cast<DbParameter>().ToArray();
+	return cmd;
+    });
+}
+
+// registration in DataConnection
+using (var ctx = new DataConnection(...))
+{
+    ctx.AddInterceptor(interceptor);
+
+    // one-time command prepared interceptor
+    ctx.OnNextCommandInitialized((args, cmd) =>
+    {
+        // set oracle-specific command option for next command
+        ((OracleCommand)command).BindByName = false;
+    });
+}
+
+// registration in DataConnection using fluent configuration
+var builder = new LinqToDbConnectionOptionsBuilder()
+    .UseSqlServer(connectionString)
+    .WithInterceptor(interceptor);
+var dc = new DataConnection(builder.Build());
+```
 
 ***
 
