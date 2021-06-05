@@ -18,16 +18,20 @@ For basic information and list of implemented interceptors check [release notes]
 
 #### Functionality, replaced by interceptors
 
-##### DataConnection
+Note that some functionality, provided by interceptors previously was available only on specific implementation (usually `DataConnection`). With interceptors applied to all types of contexts now you can use it also with other contexts like `DataConext`.
 
 | Removed | Replacement | Notes |
 |:-|:-|:-|
-| `OnBeforeConnectionOpen` event | `IConnectionInterceptor.ConnectionOpening` interceptor ||
-| `OnBeforeConnectionOpenAsync` event | `IConnectionInterceptor.ConnectionOpeningAsync` interceptor ||
-| `OnConnectionOpened` event | `IConnectionInterceptor.ConnectionOpened` interceptor ||
-| `OnConnectionOpenedAsync` event | `IConnectionInterceptor.ConnectionOpenedAsync` interceptor ||
-| `LastParameters` field | `ICommandInterceptor.CommandInitialized` interceptor<br />or for one-time use<br/>`OnNextCommandInitialized` method |As this field used excessively by T4 for stored procedure wrappers, T4 model requires regeneration |
-| `Command` field | `ICommandInterceptor.CommandInitialized` interceptor<br />or for one-time use<br/>`OnNextCommandInitialized` method ||
+| `DataConnection.OnBeforeConnectionOpen` event | `IConnectionInterceptor.ConnectionOpening` interceptor ||
+| `DataConnection.OnBeforeConnectionOpenAsync` event | `IConnectionInterceptor.ConnectionOpeningAsync` interceptor ||
+| `DataConnection.OnConnectionOpened` event | `IConnectionInterceptor.ConnectionOpened` interceptor ||
+| `DataConnection.OnConnectionOpenedAsync` event | `IConnectionInterceptor.ConnectionOpenedAsync` interceptor ||
+|`DataConnection.OnClosed` event|`IDataContextInterceptor.OnClosed` interceptor<br/>`IDataContextInterceptor.OnClosedAsync` interceptor||
+|`IDataContext.OnClosing` event|`IDataContextInterceptor.OnClosing` interceptor<br/>`IDataContextInterceptor.OnClosingAsync` interceptor||
+| `DataConnection.LastParameters` field | `ICommandInterceptor.CommandInitialized` interceptor<br />or for one-time use<br/>`OnNextCommandInitialized` method |As this field used excessively by T4 for stored procedure wrappers, T4 model requires regeneration |
+| `DataConnection.Command` field | `ICommandInterceptor.CommandInitialized` interceptor<br />or for one-time use<br/>`OnNextCommandInitialized` method ||
+|`IDbCommandProcessor` interface|`ICommandInterceptor` interceptor||
+|`IEntityServices` interface<br/> +`EntityCreatedEventArgs` class<br/> +`EntityCreatedEventArgs` class|`IDataContextInterceptor.EntityCreated` interceptor||
 
 ### Migration from ADO.NET interfaces
 
@@ -87,6 +91,7 @@ provider.SetField<DbDataReader,long>((r,i) => r.GetInt64(i));
 - `OracleTools.DataReaderGetDecimal` field removal: this field wasn't used in v3 already so you can just remove code that access it
 - `SqlServerTools.DataReaderGetMoney` field removal: this field wasn't used in v3 already so you can just remove code that access it
 - `SqlServerTools.DataReaderGetDecimal` field removal: this field wasn't used in v3 already so you can just remove code that access it
+- `DataContext.BeginTransaction` and `DataContext.BeginTransactionAsync()` methods got rid of never used `bool autoCommitOnDispose` parameter
 
 #### Removal of `BulkCopy` helpers on `<DB>Tools` classes
 
