@@ -19,7 +19,7 @@
 
 ***
 
-### Release 4.0.0 Preview 1 (Planned)
+### Release 4.0.0 Preview 1
 
 With this release we start to publish previews of Linq To DB v4 (planned for release later this year). Previews will include all features and fixes from current v3 release and new features, fixes and refactorings for v4.
 This will allow users to use new features that require major version bump due to breaking changes without waiting for next major release.
