@@ -1,4 +1,5 @@
 - [Release 4.0.0 Preview 1](#release-400-preview-1)
+- [Release 3.4.1](#release-341)
 - [Release 3.4.0](#release-340)
 - [Release 3.3.0](#release-330)
 - [Release 3.2.3](#release-323)
@@ -220,6 +221,13 @@ var builder = new LinqToDbConnectionOptionsBuilder()
     .WithInterceptor(interceptor);
 var dc = new DataConnection(builder.Build());
 ```
+
+
+***
+
+### Release 3.4.1
+
+- [#3056](https://github.com/linq2db/linq2db/issues/3056): fixed regression in dynamic columns support (`Destination array was not long enough` exception)
 
 ***
 
