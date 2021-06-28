@@ -227,6 +227,7 @@ var dc = new DataConnection(builder.Build());
 
 ### Release 3.4.1
 
+- [#3043](https://github.com/linq2db/linq2db/issues/3043): fixed `Expression 'XXX' is not a Field` error for `ExpressionMethod`-based fields
 - [#3049](https://github.com/linq2db/linq2db/issues/3049): fixed `InvalidCastException` accessing parameter-like properties on custom data context in query
 - [#3056](https://github.com/linq2db/linq2db/issues/3056): fixed regression in dynamic columns support (`Destination array was not long enough` exception)
 - [#3057](https://github.com/linq2db/linq2db/issues/3057): improved `MappingSchema` conversion lookup to look for more generic conversions in more cases
