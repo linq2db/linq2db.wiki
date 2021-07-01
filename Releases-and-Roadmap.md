@@ -234,6 +234,7 @@ var dc = new DataConnection(builder.Build());
 - [#3057](https://github.com/linq2db/linq2db/issues/3057): improved `MappingSchema` conversion lookup to look for more generic conversions in more cases
 - [#3058](https://github.com/linq2db/linq2db/issues/3058): fixed stack overflow in queries with `Any()` applied to association
 - [#3061](https://github.com/linq2db/linq2db/issues/3061): fixed issue with `is_empty` join flag column missing from final projection for multiple APPLY joins
+- [#3082](https://github.com/linq2db/linq2db/issues/3082): support materialization of classes that doesn't have default constructor but have constructor with parameters, mapped to properties by name (e.g. C# 9 `record` types)
 
 ***
 
