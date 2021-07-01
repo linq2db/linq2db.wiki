@@ -227,6 +227,7 @@ var dc = new DataConnection(builder.Build());
 
 ### Release 3.4.1
 
+- [#1694](https://github.com/linq2db/linq2db/issues/1694): [MySQL] fixed compatibility with `ONLY_FULL_GROUP_BY` SQL mode
 - [#3038](https://github.com/linq2db/linq2db/issues/3038): fixed `ArgumentException` in `First`/`Single` methods translation
 - [#3043](https://github.com/linq2db/linq2db/issues/3043): fixed `Expression 'XXX' is not a Field` error for `ExpressionMethod`-based fields
 - [#3049](https://github.com/linq2db/linq2db/issues/3049): fixed `InvalidCastException` accessing parameter-like properties on custom data context in query
