@@ -236,6 +236,8 @@ var dc = new DataConnection(builder.Build());
 
 - [#3096](https://github.com/linq2db/linq2db/issues/3096): Removed incorrect use of `ThreadStatic` field in `RetryPolicy`
 - [#3103](https://github.com/linq2db/linq2db/issues/3103): Fixed regression in query filters with custom data context classes
+- [#3107](https://github.com/linq2db/linq2db/issues/3107): Fixed regression in `TableFunctionAttribute` with `IQueryable<T>` result type
+- [#3111](https://github.com/linq2db/linq2db/issues/3111): Fixed regression in mapping of entities with non-public constructors
 
 ***
 
