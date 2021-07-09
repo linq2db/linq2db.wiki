@@ -1,5 +1,6 @@
 - [Release 4.0.0 Preview 2](#release-400-preview-2)
 - [Release 4.0.0 Preview 1](#release-400-preview-1)
+- [Release 3.4.2](#release-342)
 - [Release 3.4.1](#release-341)
 - [Release 3.4.0](#release-340)
 - [Release 3.3.0](#release-330)
@@ -229,6 +230,11 @@ var builder = new LinqToDbConnectionOptionsBuilder()
 var dc = new DataConnection(builder.Build());
 ```
 
+***
+
+### Release 3.4.2
+
+- [#3096](https://github.com/linq2db/linq2db/issues/3096): Removed incorrect use of `ThreadStatic` field in `RetryPolicy`
 
 ***
 
