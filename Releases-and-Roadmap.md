@@ -235,6 +235,7 @@ var dc = new DataConnection(builder.Build());
 ### Release 3.4.2
 
 - [#3096](https://github.com/linq2db/linq2db/issues/3096): Removed incorrect use of `ThreadStatic` field in `RetryPolicy`
+- [#3103](https://github.com/linq2db/linq2db/issues/3103): Fixed regression in query filters with custom data context classes
 
 ***
 
