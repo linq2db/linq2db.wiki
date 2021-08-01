@@ -240,7 +240,7 @@ var dc = new DataConnection(builder.Build());
 
 ***
 
-### Release 3.4.2
+### Release 3.4.3
 
 - [#3138](https://github.com/linq2db/linq2db/issues/3138): [T4] Don't generate constructors with `LinqToDbConnectionOptions` parameter for data model if generated context derived from `DataContext`. Also added option to disable generation of those constructors explicitly: `GenerateLinqToDbConnectionOptionsConstructors = true`.
 
