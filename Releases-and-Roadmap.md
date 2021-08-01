@@ -242,6 +242,7 @@ var dc = new DataConnection(builder.Build());
 
 ### Release 3.4.3
 
+- [#3128](https://github.com/linq2db/linq2db/issues/3128): Fixed `InvalidCastException` when query contained some table methods applied to table, returned by `LoadWithAsTable` call (`With()`, `WithTableExpression()`, `TableName()`, `SchemaName()`, `DatabaseName()`, `ServerName()`, `IsTemporary()`, `TableOptions()`)
 - [#3130](https://github.com/linq2db/linq2db/issues/3130): [PostgreSQL] Added `DataType.Binary` support in provider-specific bulk copy
 - [#3135](https://github.com/linq2db/linq2db/issues/3135): [PostgreSQL] Added `DataType.UInt64` support for `long` fields in provider-specific bulk copy
 - [#3137](https://github.com/linq2db/linq2db/issues/3137): Fixed thread-safety issues with `QueryHints`/`NextQueryHints` context properties
