@@ -242,8 +242,8 @@ var dc = new DataConnection(builder.Build());
 
 ### Release 3.4.3
 
-- [#3137](https://github.com/linq2db/linq2db/issues/3137): Fix thread-safety issues with `QueryHints`/`NextQueryHints` context properties
-- [#3138](https://github.com/linq2db/linq2db/issues/3138): [T4] Don't generate constructors with `LinqToDbConnectionOptions` parameter for data model if generated context derived from `DataContext`. Also added option to disable generation of those constructors explicitly: `GenerateLinqToDbConnectionOptionsConstructors = true`.
+- [#3137](https://github.com/linq2db/linq2db/issues/3137): Fixed thread-safety issues with `QueryHints`/`NextQueryHints` context properties
+- [#3138](https://github.com/linq2db/linq2db/issues/3138): [T4] Disable generation of constructors with `LinqToDbConnectionOptions` parameter for data model if generated context derived from `DataContext`. Added option to disable generation of those constructors explicitly (`GenerateLinqToDbConnectionOptionsConstructors`, default: `true`).
 
 ***
 
