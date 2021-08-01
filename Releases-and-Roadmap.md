@@ -242,6 +242,8 @@ var dc = new DataConnection(builder.Build());
 
 ### Release 3.4.3
 
+- [#3130](https://github.com/linq2db/linq2db/issues/3130): [PostgreSQL] Added `DataType.Binary` support in provider-specific bulk copy
+- [#3135](https://github.com/linq2db/linq2db/issues/3135): [PostgreSQL] Added `DataType.UInt64` support for `long` fields in provider-specific bulk copy
 - [#3137](https://github.com/linq2db/linq2db/issues/3137): Fixed thread-safety issues with `QueryHints`/`NextQueryHints` context properties
 - [#3138](https://github.com/linq2db/linq2db/issues/3138): [T4] Disable generation of constructors with `LinqToDbConnectionOptions` parameter for data model if generated context derived from `DataContext`. Added option to disable generation of those constructors explicitly (`GenerateLinqToDbConnectionOptionsConstructors`, default: `true`).
 
