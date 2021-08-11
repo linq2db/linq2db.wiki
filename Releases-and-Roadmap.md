@@ -249,6 +249,7 @@ var dc = new DataConnection(builder.Build());
 - [#3138](https://github.com/linq2db/linq2db/issues/3138): [T4] Disable generation of constructors with `LinqToDbConnectionOptions` parameter for data model if generated context derived from `DataContext`. Added option to disable generation of those constructors explicitly (`GenerateLinqToDbConnectionOptionsConstructors`, default: `true`).
 - [#3147](https://github.com/linq2db/linq2db/issues/3147): [ImoutoChan](https://github.com/ImoutoChan) added support for non-public paremetrized constructors in mapping
 - [#3149](https://github.com/linq2db/linq2db/issues/3149): [T4] For Access OleDb provider disabled identity columns detection, as OleDb provider reports them incorrectly. It is still possible to generate identity information using ODBC Access provider.
+- [#3170](https://github.com/linq2db/linq2db/issues/3170): `EntityCreatedEventArgs` event arguments object extended with additional information: table name and table options flags to allow event receivers to distinguish between multiple tables using same mapping class (e.g. for main and temporary tables)
 
 ***
 
