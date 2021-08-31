@@ -2,6 +2,7 @@
 - [Release 4.0.0 Preview 3](#release-400-preview-3)
 - [Release 4.0.0 Preview 2](#release-400-preview-2)
 - [Release 4.0.0 Preview 1](#release-400-preview-1)
+- [Release 3.4.4](#release-344)
 - [Release 3.4.3](#release-343)
 - [Release 3.4.2](#release-342)
 - [Release 3.4.1](#release-341)
@@ -243,6 +244,13 @@ var builder = new LinqToDbConnectionOptionsBuilder()
     .WithInterceptor(interceptor);
 var dc = new DataConnection(builder.Build());
 ```
+
+
+***
+
+### Release 3.4.4
+
+- [#3109](https://github.com/linq2db/linq2db/issues/3109): fixed support for `IStructuralEquatable` keys (e.g. arrays, tuples) in eager load
 
 ***
 
