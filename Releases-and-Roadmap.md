@@ -255,6 +255,7 @@ var dc = new DataConnection(builder.Build());
 - [#3186](https://github.com/linq2db/linq2db/issues/3186):
   - [PostgreSQL] fixed v3.3 regression in `UPDATE ... FROM ...` queries generation
   - [Sybase ASE] improved join generation in `UPDATE ... FROM ...` queries to avoid mixing ANSI and non-ANSI joins, which makes ASE unhappy
+- [#3192](https://github.com/linq2db/linq2db/issues/3192): select only used columns when final projection contains condition, that could exclude columns from selection
 - [#3193](https://github.com/linq2db/linq2db/issues/3193): improve generated SQL for conditions by removing excessive brackets around `AND` conditions
 
 ***
