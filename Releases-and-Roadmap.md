@@ -251,6 +251,7 @@ var dc = new DataConnection(builder.Build());
 ### Release 3.4.4
 
 - [#3109](https://github.com/linq2db/linq2db/issues/3109): fixed support for `IStructuralEquatable` keys (e.g. arrays, tuples) in eager load
+- [#3182](https://github.com/linq2db/linq2db/issues/3182): fixed generated SQL for scalar boolean subqueries used as predicates
 - [#3186](https://github.com/linq2db/linq2db/issues/3186):
   - [PostgreSQL] fixed v3.3 regression in `UPDATE ... FROM ...` queries generation
   - [Sybase ASE] improved join generation in `UPDATE ... FROM ...` queries to avoid mixing ANSI and non-ANSI joins, which makes ASE unhappy
