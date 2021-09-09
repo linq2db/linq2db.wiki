@@ -257,6 +257,7 @@ var dc = new DataConnection(builder.Build());
   - [Sybase ASE] improved join generation in `UPDATE ... FROM ...` queries to avoid mixing ANSI and non-ANSI joins, which makes ASE unhappy
 - [#3192](https://github.com/linq2db/linq2db/issues/3192): select only used columns when final projection contains condition, that could exclude columns from selection
 - [#3193](https://github.com/linq2db/linq2db/issues/3193): improve generated SQL for conditions by removing excessive brackets around `AND` conditions
+- [#3198](https://github.com/linq2db/linq2db/issues/3198): fixed incorrect member to sql conversion caching, that could lead to bad SQL generation
 - [#3207](https://github.com/linq2db/linq2db/issues/3207): react to [undocumented](https://docs.oracle.com/en/database/oracle/oracle-database/21/odpnt/release_changes.html) breaking change is July releases of Oracle managed provider in byte order changes for Guid binary parameters: serialize `Guid` to `byte[]` on linq2db side before setting value to parameter
 
 ***
