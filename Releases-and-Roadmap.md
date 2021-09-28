@@ -3,6 +3,7 @@
 - [Release 4.0.0 Preview 3](#release-400-preview-3)
 - [Release 4.0.0 Preview 2](#release-400-preview-2)
 - [Release 4.0.0 Preview 1](#release-400-preview-1)
+- [Release 3.4.5](#release-345)
 - [Release 3.4.4](#release-344)
 - [Release 3.4.3](#release-343)
 - [Release 3.4.2](#release-342)
@@ -252,6 +253,10 @@ var builder = new LinqToDbConnectionOptionsBuilder()
 var dc = new DataConnection(builder.Build());
 ```
 
+***
+
+### Release 3.4.4
+- [#3216](https://github.com/linq2db/linq2db/issues/3216): fixed query caching [regression](https://github.com/linq2db/linq2db/issues/3192#issuecomment-919105226)
 
 ***
 
