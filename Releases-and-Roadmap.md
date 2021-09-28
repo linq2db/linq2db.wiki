@@ -255,7 +255,7 @@ var dc = new DataConnection(builder.Build());
 
 ***
 
-### Release 3.4.4
+### Release 3.4.5
 - [#3216](https://github.com/linq2db/linq2db/issues/3216): fixed query caching [regression](https://github.com/linq2db/linq2db/issues/3192#issuecomment-919105226)
 
 ***
