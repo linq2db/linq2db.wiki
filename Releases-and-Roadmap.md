@@ -1,7 +1,4 @@
-- [Release 4.0.0 Preview 5](#release-400-preview-5)
-- [Release 4.0.0 Preview 4](#release-400-preview-4)
-- [Release 4.0.0 Preview 3](#release-400-preview-3)
-- [Release 4.0.0 Preview 2](#release-400-preview-2)
+- [Release 4.0.0 Previews 2-6](#release-400-previews-2-6)
 - [Release 4.0.0 Preview 1](#release-400-preview-1)
 - [Release 3.4.5](#release-345)
 - [Release 3.4.4](#release-344)
@@ -27,27 +24,14 @@
 
 ***
 
-### Release 4.0.0 Preview 5
+### Release 4.0.0 Previews 2-6
 
-Refresh with new fixes from [3.4.4](#release-344)
-
-***
-
-### Release 4.0.0 Preview 4
-
-Refresh with new fixes from [3.4.3](#release-343)
-
-***
-
-### Release 4.0.0 Preview 3
-
-Refresh with new fixes from [3.4.2](#release-342)
-
-***
-
-### Release 4.0.0 Preview 2
-
-Refresh with new fixes from [3.4.1](#release-341)
+No new v4-specific features, only changes from underlying v3 releases:
+- preview 6: updates from [3.4.5](#release-345)
+- preview 5: updates from [3.4.4](#release-344)
+- preview 4: updates from [3.4.3](#release-343)
+- preview 3: updates from [3.4.2](#release-342)
+- preview 2: updates from [3.4.1](#release-341)
 
 ***
 
