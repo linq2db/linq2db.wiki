@@ -27,7 +27,7 @@
 ### Release 4.0.0 Previews 2-6
 
 No new v4-specific features, only changes from underlying v3 releases:
-- preview 6: updates from [3.4.5](#release-345)
+- <a name='#release-400-preview5'>preview 6</a>: updates from [3.4.5](#release-345)
 - preview 5: updates from [3.4.4](#release-344)
 - preview 4: updates from [3.4.3](#release-343)
 - preview 3: updates from [3.4.2](#release-342)
