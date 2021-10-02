@@ -256,6 +256,7 @@ var dc = new DataConnection(builder.Build());
 ***
 
 ### Release 3.4.5
+- [#2970](https://github.com/linq2db/linq2db/issues/2970): [MySQL/MariaDB] fixed SQL for `contains` predicate
 - [#3216](https://github.com/linq2db/linq2db/issues/3216): fixed query caching [regression](https://github.com/linq2db/linq2db/issues/3192#issuecomment-919105226)
 - [#3217](https://github.com/linq2db/linq2db/issues/3217): fixed `null` values handling regression in eager load
 - [#3220](https://github.com/linq2db/linq2db/issues/3220): fixed issues with caching of client-side collections used as tables
