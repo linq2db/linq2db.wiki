@@ -260,6 +260,7 @@ var dc = new DataConnection(builder.Build());
 - [#3217](https://github.com/linq2db/linq2db/issues/3217): fixed `null` values handling regression in eager load
 - [#3220](https://github.com/linq2db/linq2db/issues/3220): fixed issues with caching of client-side collections used as tables
 - [#3224](https://github.com/linq2db/linq2db/issues/3224): fixed issue in T4 templates when multiple versions of same assembly loaded. Thanks to [@AgentFire](https://github.com/AgentFire) for fix
+- [#3233](https://github.com/linq2db/linq2db/issues/3233): added support for enumerable collections to be used as tables
 
 ***
 
