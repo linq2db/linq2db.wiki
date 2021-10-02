@@ -27,15 +27,17 @@
 ### Release 4.0.0 Previews 2-6
 
 No new v4-specific features, only changes from underlying v3 releases:
-- <a name='release-400-preview5'>preview 6</a>: updates from [3.4.5](#release-345)
-- preview 5: updates from [3.4.4](#release-344)
-- preview 4: updates from [3.4.3](#release-343)
-- preview 3: updates from [3.4.2](#release-342)
-- preview 2: updates from [3.4.1](#release-341)
+- <a name='release-400-preview6'>preview 6</a>: updates from [3.4.5](#release-345)
+- <a name='release-400-preview5'>preview 5</a>: updates from [3.4.4](#release-344)
+- <a name='release-400-preview4'>preview 4</a>: updates from [3.4.3](#release-343)
+- <a name='release-400-preview3'>preview 3</a>: updates from [3.4.2](#release-342)
+- <a name='release-400-preview2'>preview 2</a>: updates from [3.4.1](#release-341)
 
 ***
 
 ### Release 4.0.0 Preview 1
+
+<a name='release-400-preview1'></a>
 
 With this release we start to publish previews of Linq To DB v4 (planned for release later this year). Previews will include all features and fixes from current v3 release and new features, fixes and refactorings for v4.
 This will allow users to use new features that require major version bump due to breaking changes without waiting for next major release.
