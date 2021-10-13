@@ -245,9 +245,20 @@ var dc = new DataConnection(builder.Build());
 
 ### Release 3.4.6
 - [#3158](https://github.com/linq2db/linq2db/issues/3158): fixed `ArgumentException` thrown from correct call of `Sql.Property(...)`
+- [#3241](https://github.com/linq2db/linq2db/issues/3241): [SQL Server] added support for `OUTPUT` clause in `MERGE`. New APIs:
+  - `MergeWithOutput`, `MergeWithOutputAsync`: executes merge and return output records
+  - `MergeWithOutputInto`, `MergeWithOutputIntoAsync`: executes merge and insert output records into specified table
+- [#3244](https://github.com/linq2db/linq2db/issues/3244):
+  - [#3242](https://github.com/linq2db/linq2db/issues/3242): fixed concurrency issues in eager load
+  - [#3248](https://github.com/linq2db/linq2db/issues/3248): fixed incorrect caching of UDT parameters
+  - fixed 3.4.5 regression: `Sequence 'value(LinqToDB.Linq.Builder.ParameterContainer).GetValue(0)' cannot be converted to SQL`
+  - fixed 3.4.5 regression: `NotImplementedException : Projection of in-memory collections is not implemented`
 - [#3245](https://github.com/linq2db/linq2db/issues/3245): [Oracle] documented bulk copy mode switch `OracleTools.UseAlternativeBulkCopy`
 - [#3246](https://github.com/linq2db/linq2db/issues/3246): fixed issue with property discovery when inherited property overriden using `new` keyword
 - [#3251](https://github.com/linq2db/linq2db/issues/3251): аixed issue when data connection could use wrong mapping schema if you configure it with mapping schema, created using following approach: `new DataConnection(new MappingSchema(otherDataConnection.MappingSchema))` (creation of mapping schema using schema from another data connection)
+- [#3254](https://github.com/linq2db/linq2db/issues/3254):
+  - [#3253](https://github.com/linq2db/linq2db/issues/3253): fix serious query cache pollution by queries that use `Set`/`Value` method overloads with non-lambda value parameter for update/insert queries
+  - implemented multiple memory optimizations across library code
 
 ***
 
