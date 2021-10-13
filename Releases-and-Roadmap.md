@@ -244,6 +244,7 @@ var dc = new DataConnection(builder.Build());
 
 ### Release 3.4.5
 - [#3245](https://github.com/linq2db/linq2db/issues/3245): [Oracle] documented bulk copy mode switch `OracleTools.UseAlternativeBulkCopy`
+- [#3251](https://github.com/linq2db/linq2db/issues/3251): Fixed issue when data connection could use wrong mapping schema if you configure it with mapping schema, created using following approach: `new DataConnection(new MappingSchema(otherDataConnection.MappingSchema))` (creation of mapping schema using schema from another data connection)
 
 ***
 
