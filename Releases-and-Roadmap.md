@@ -1,4 +1,4 @@
-- [Release 4.0.0 Previews 2-6](#release-400-previews-2-6)
+- [Release 4.0.0 Previews 2-7](#release-400-previews-2-7)
 - [Release 4.0.0 Preview 1](#release-400-preview-1)
 - [Release 3.4.5](#release-345)
 - [Release 3.4.4](#release-344)
@@ -24,9 +24,10 @@
 
 ***
 
-### Release 4.0.0 Previews 2-6
+### Release 4.0.0 Previews 2-7
 
 No new v4-specific features, only changes from underlying v3 releases:
+- <a name='release-400-preview7'>preview 7</a>: updates from [3.4.6](#release-346)
 - <a name='release-400-preview6'>preview 6</a>: updates from [3.4.5](#release-345)
 - <a name='release-400-preview5'>preview 5</a>: updates from [3.4.4](#release-344)
 - <a name='release-400-preview4'>preview 4</a>: updates from [3.4.3](#release-343)
@@ -238,6 +239,11 @@ var builder = new LinqToDbConnectionOptionsBuilder()
     .WithInterceptor(interceptor);
 var dc = new DataConnection(builder.Build());
 ```
+
+***
+
+### Release 3.4.5
+- [#3245](https://github.com/linq2db/linq2db/issues/3245): [Oracle] documented bulk copy mode switch `OracleTools.UseAlternativeBulkCopy`
 
 ***
 
