@@ -1,6 +1,6 @@
 - [Release 4.0.0 Previews 2-7](#release-400-previews-2-7)
 - [Release 4.0.0 Preview 1](#release-400-preview-1)
-- [Release 3.4.6](#release-346)
+- [Release 3.5.0](#release-350)
 - [Release 3.4.5](#release-345)
 - [Release 3.4.4](#release-344)
 - [Release 3.4.3](#release-343)
@@ -28,7 +28,7 @@
 ### Release 4.0.0 Previews 2-7
 
 No new v4-specific features, only changes from underlying v3 releases:
-- <a name='release-400-preview7'>preview 7</a>: updates from [3.4.6](#release-346)
+- <a name='release-400-preview7'>preview 7</a>: updates from [3.5.0](#release-350)
 - <a name='release-400-preview6'>preview 6</a>: updates from [3.4.5](#release-345)
 - <a name='release-400-preview5'>preview 5</a>: updates from [3.4.4](#release-344)
 - <a name='release-400-preview4'>preview 4</a>: updates from [3.4.3](#release-343)
@@ -243,7 +243,8 @@ var dc = new DataConnection(builder.Build());
 
 ***
 
-### Release 3.4.6
+### Release 3.5.0
+
 - [#3158](https://github.com/linq2db/linq2db/issues/3158): fixed `ArgumentException` thrown from correct call of `Sql.Property(...)`
 - [#3241](https://github.com/linq2db/linq2db/issues/3241): [SQL Server] added support for `OUTPUT` clause in `MERGE`. New APIs:
   - `MergeWithOutput`, `MergeWithOutputAsync`: executes merge and return output records
