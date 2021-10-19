@@ -248,6 +248,7 @@ var dc = new DataConnection(builder.Build());
 ### Release 3.5.1
 
 ***
+- [#3270](https://github.com/linq2db/linq2db/issues/3270): added support for `Enumerable/Queryable.Contains` extension method
 - [#3276](https://github.com/linq2db/linq2db/issues/3276): fixed `LinqToDBException: Source must be enumerable` exception, when null value of `IEnumerable` type used in query
 - [#3279](https://github.com/linq2db/linq2db/issues/3279): fixed regression in `Nullable<T>.Value/HasValue` properties handling
 - [#3281](https://github.com/linq2db/linq2db/issues/3281): fixed performance regression, introduced in 3.5.0, and implemented more optimizations to reduce memory use
