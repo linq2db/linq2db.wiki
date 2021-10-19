@@ -1,5 +1,6 @@
-- [Release 4.0.0 Previews 2-7](#release-400-previews-2-7)
+- [Release 4.0.0 Previews 2-8](#release-400-previews-2-8)
 - [Release 4.0.0 Preview 1](#release-400-preview-1)
+- [Release 3.5.1](#release-351)
 - [Release 3.5.0](#release-350)
 - [Release 3.4.5](#release-345)
 - [Release 3.4.4](#release-344)
@@ -25,9 +26,10 @@
 
 ***
 
-### Release 4.0.0 Previews 2-7
+### Release 4.0.0 Previews 2-8
 
 No new v4-specific features, only changes from underlying v3 releases:
+- <a name='release-400-preview8'>preview 8</a>: updates from [3.5.1](#release-351)
 - <a name='release-400-preview7'>preview 7</a>: updates from [3.5.0](#release-350)
 - <a name='release-400-preview6'>preview 6</a>: updates from [3.4.5](#release-345)
 - <a name='release-400-preview5'>preview 5</a>: updates from [3.4.4](#release-344)
@@ -242,6 +244,13 @@ var dc = new DataConnection(builder.Build());
 ```
 
 ***
+
+### Release 3.5.1
+
+***
+- [#3276](https://github.com/linq2db/linq2db/issues/3276): fixed `LinqToDBException: Source must be enumerable` exception, when null value of `IEnumerable` type used in query
+- [#3279](https://github.com/linq2db/linq2db/issues/3279): fixed regression in `Nullable<T>.Value/HasValue` properties handling
+- [#3281](https://github.com/linq2db/linq2db/issues/3281): fixed performance regression, introduced in 3.5.0, and implemented more optimizations to reduce memory use
 
 ### Release 3.5.0
 
