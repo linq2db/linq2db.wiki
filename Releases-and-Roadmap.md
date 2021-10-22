@@ -248,6 +248,7 @@ var dc = new DataConnection(builder.Build());
 ### Release 3.5.1
 
 ***
+- [#3260](https://github.com/linq2db/linq2db/issues/3260): fixed `Argument types do not match` exception when `DefaultIfEmpty(?)` call followed by aggregate function with return type not matching sequence type
 - [#3265](https://github.com/linq2db/linq2db/issues/3265): improved parameter deduplication logic
 - [#3269](https://github.com/linq2db/linq2db/issues/3269): fix query cache miss for queries that use `Set`/`Value` method overloads with non-lambda value parameter for nullable columns
 - [#3270](https://github.com/linq2db/linq2db/issues/3270): added support for `Enumerable/Queryable.Contains` extension method
