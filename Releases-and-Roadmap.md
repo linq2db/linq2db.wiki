@@ -1,5 +1,6 @@
-- [Release 4.0.0 Previews 2-8](#release-400-previews-2-8)
+- [Release 4.0.0 Previews 2-9](#release-400-previews-2-9)
 - [Release 4.0.0 Preview 1](#release-400-preview-1)
+- [Release 3.5.2](#release-352)
 - [Release 3.5.1](#release-351)
 - [Release 3.5.0](#release-350)
 - [Release 3.4.5](#release-345)
@@ -26,9 +27,10 @@
 
 ***
 
-### Release 4.0.0 Previews 2-8
+### Release 4.0.0 Previews 2-9
 
 No new v4-specific features, only changes from underlying v3 releases:
+- <a name='release-400-preview9'>preview 9</a>: updates from [3.5.2](#release-352)
 - <a name='release-400-preview8'>preview 8</a>: updates from [3.5.1](#release-351)
 - <a name='release-400-preview7'>preview 7</a>: updates from [3.5.0](#release-350)
 - <a name='release-400-preview6'>preview 6</a>: updates from [3.4.5](#release-345)
@@ -242,6 +244,12 @@ var builder = new LinqToDbConnectionOptionsBuilder()
     .WithInterceptor(interceptor);
 var dc = new DataConnection(builder.Build());
 ```
+
+***
+
+### Release 3.5.2
+
+- [#3259](https://github.com/linq2db/linq2db/issues/3259): [SQL Server] fixed generated SQL for aggregates with outer references
 
 ***
 
