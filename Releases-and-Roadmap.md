@@ -249,6 +249,7 @@ var dc = new DataConnection(builder.Build());
 
 ### Release 3.5.2
 
+- [#3148](https://github.com/linq2db/linq2db/issues/3148): add handing of `DefaultExpression` (`default(T)` operator). Affects only 3rd-party expression generators, e.g. `OData` libraries as C# compiler never generates this expression
 - [#3259](https://github.com/linq2db/linq2db/issues/3259): [SQL Server] fixed generated SQL for aggregates with outer references
 
 ***
