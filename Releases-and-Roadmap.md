@@ -252,9 +252,11 @@ var dc = new DataConnection(builder.Build());
 - [#3148](https://github.com/linq2db/linq2db/issues/3148): add handing of `DefaultExpression` (`default(T)` operator). Affects only 3rd-party expression generators, e.g. `OData` libraries as C# compiler never generates this expression
 - [#3257](https://github.com/linq2db/linq2db/issues/3257): fixed subquery generation issues
 - [#3259](https://github.com/linq2db/linq2db/issues/3259): [SQL Server][SAP HANA] fixed generated SQL for aggregates with outer references, improved/fixed sorting generation over complex subquery columns
+- [#3298](https://github.com/linq2db/linq2db/issues/3298): [PostgreSQL] generate typed `smallint` literals to avoid overload resolution errors (e.g. for cases when constant passed to function with `smallint` parameter)
 - [#3304](https://github.com/linq2db/linq2db/issues/3304): fixed `ArgumentException` during mapping generation for column with custom type mapping over `DataParameter`
 - [#3309](https://github.com/linq2db/linq2db/issues/3309): [SQL Server] generate `COALESCE(x, y)` instead if `IIF(x is null, y, x)`
 - [#3312](https://github.com/linq2db/linq2db/issues/3312): Fixed race condition in `MappingSchema` that could lead to rare `NullReferenceException` errors
+- [#3319](https://github.com/linq2db/linq2db/issues/3319): use `Assembly.Location` instead of `Assembly.CodeBase` for non-`.NET Framework` T4 hosts in T4 templates (thanks to [Pavlo Dudka](https://github.com/pavlo-dudka) for PR)
 
 ***
 
