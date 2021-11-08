@@ -7,3 +7,4 @@
 - [Firebird](https://firebirdsql.org/en/reference-manuals/): Versions 2.5 - 4.0
 - [Informix](https://www.ibm.com/docs/en/informix-servers/14.10?topic=documentation-sql-programming): Versions: 12.10, 14.10
 - [MariaDB](https://mariadb.com/kb/en/sql-statements-structure/)
+- [MySQL](https://dev.mysql.com/doc/refman/8.0/en/) : Versions: 5.6 - 8.0
