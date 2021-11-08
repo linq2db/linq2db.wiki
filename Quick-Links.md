@@ -8,3 +8,4 @@
 - [Informix](https://www.ibm.com/docs/en/informix-servers/14.10?topic=documentation-sql-programming): Versions: 12.10, 14.10
 - [MariaDB](https://mariadb.com/kb/en/sql-statements-structure/)
 - [MySQL](https://dev.mysql.com/doc/refman/8.0/en/) : Versions: 5.6 - 8.0
+- Oracle: [Older Versions](https://docs.oracle.com/en/database/oracle/oracle-database/index.html), [11g R2](https://docs.oracle.com/cd/E11882_01/server.112/e41084/toc.htm), [12c R1](https://docs.oracle.com/database/121/SQLRF/toc.htm), [12c R2](https://docs.oracle.com/en/database/oracle/oracle-database/12.2/sqlrf/index.html), [18c](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/index.html), [19c](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/index.html), [21с](https://docs.oracle.com/en/database/oracle/oracle-database/21/sqlrf/index.html)
