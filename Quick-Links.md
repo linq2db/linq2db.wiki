@@ -4,3 +4,4 @@
 - [DB2 LUW](https://www.ibm.com/docs/en/db2/11.5?topic=fundamentals-sql) : Versions 9.7 - 11.5
 - [DB2 Z/OS](https://www.ibm.com/docs/en/db2-for-zos/12?topic=db2-sql) : Versions 11, 12
 - [DB2 for iSeries](https://www.ibm.com/docs/en/i/7.4?topic=reference-sql) : Versions 7.1 - 7.4
+- [Firebird](https://firebirdsql.org/en/reference-manuals/): Versions 2.5 - 4.0
