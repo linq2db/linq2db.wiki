@@ -12,3 +12,4 @@
 - [PostgreSQL](https://www.postgresql.org/docs/current/sql.html): Versions: 7.1+
 - [SAP HANA](https://help.sap.com/viewer/4fe29514fd584807ac9f2a04f6754767/2.0.05/en-US/20ff532c751910148657c32fe3431a9f.html) : Versions: 1.0 SPS12+
 - [SQL CE](https://docs.microsoft.com/en-us/previous-versions/sql/sql-server-2005/ms173372(v=sql.90))
+- [SQLite](https://sqlite.org/lang.html)
