@@ -1,4 +1,5 @@
 # SQL Reference
 
 - [MS Access](https://docs.microsoft.com/en-us/office/client-developer/access/desktop-database-reference/microsoft-access-sql-reference)
-- [DB2 LUW](https://www.ibm.com/docs/en/db2/11.5?topic=fundamentals-sql) (9.7 - 11.5)
+- [DB2 LUW](https://www.ibm.com/docs/en/db2/11.5?topic=fundamentals-sql) : Versions 9.7 - 11.5
+- [DB2 Z/OS](https://www.ibm.com/docs/en/db2-for-zos/12?topic=db2-sql) : Versions 11, 12
