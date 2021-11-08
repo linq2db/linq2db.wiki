@@ -256,6 +256,7 @@ var dc = new DataConnection(builder.Build());
 - [#3309](https://github.com/linq2db/linq2db/issues/3309): [SQL Server] generate `COALESCE(x, y)` instead if `IIF(x is null, y, x)`
 - [#3312](https://github.com/linq2db/linq2db/issues/3312): Fixed race condition in `MappingSchema` that could lead to rare `NullReferenceException` errors
 - [#3319](https://github.com/linq2db/linq2db/issues/3319): use `Assembly.Location` instead of `Assembly.CodeBase` for non-`.NET Framework` T4 hosts in T4 templates (thanks to [Pavlo Dudka](https://github.com/pavlo-dudka) for PR)
+- [#3324](https://github.com/linq2db/linq2db/issues/3324): [Informix] use `CHAR_LENGTH` function instead of `LENGTH` for `string.Length`/`Sql.Length(str)` mappings
 
 ***
 
