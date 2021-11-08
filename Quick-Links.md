@@ -10,3 +10,4 @@
 - [MySQL](https://dev.mysql.com/doc/refman/8.0/en/) : Versions: 5.6 - 8.0
 - Oracle: [Older Versions](https://docs.oracle.com/en/database/oracle/oracle-database/index.html), [11g R2](https://docs.oracle.com/cd/E11882_01/server.112/e41084/toc.htm), [12c R1](https://docs.oracle.com/database/121/SQLRF/toc.htm), [12c R2](https://docs.oracle.com/en/database/oracle/oracle-database/12.2/sqlrf/index.html), [18c](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/index.html), [19c](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/index.html), [21с](https://docs.oracle.com/en/database/oracle/oracle-database/21/sqlrf/index.html)
 - [PostgreSQL](https://www.postgresql.org/docs/current/sql.html): Versions: 7.1+
+- [SAP HANA](https://help.sap.com/viewer/4fe29514fd584807ac9f2a04f6754767/2.0.05/en-US/20ff532c751910148657c32fe3431a9f.html) : Versions: 1.0 SPS12+
