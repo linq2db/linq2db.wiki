@@ -261,6 +261,7 @@ var dc = new DataConnection(builder.Build());
   - [**MySqlConnector 2.0.0**] ([#194](https://github.com/linq2db/linq2db.EntityFrameworkCore/issues/194)): fixed `BulkCopy` support (no other changes required)
   - [**Microsoft.Data.Sqlite 6.0.0**]: we highly recommend to skip this version and wait for future releases, as we encounter multiple bugs with it. For same reason we will not provide any support for this version
   - [**Npgsql 6.0.0**]: there is no changes in current release for this version (planned for next release). In general it works, except errors with date types with `Kind.Unspecified`. We will review those errors for next release and decide wether we need to change something on our side or it's issue with user data
+- [#3336](https://github.com/linq2db/linq2db/issues/3336): fixed issue where `query.ToString()` call could open connection to database
 
 ***
 
