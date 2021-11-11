@@ -258,9 +258,9 @@ var dc = new DataConnection(builder.Build());
 - [#3319](https://github.com/linq2db/linq2db/issues/3319): use `Assembly.Location` instead of `Assembly.CodeBase` for non-`.NET Framework` T4 hosts in T4 templates (thanks to [Pavlo Dudka](https://github.com/pavlo-dudka) for PR)
 - [#3324](https://github.com/linq2db/linq2db/issues/3324): [Informix] use `CHAR_LENGTH` function instead of `LENGTH` for `string.Length`/`Sql.Length(str)` mappings
 - [#3333](https://github.com/linq2db/linq2db/issues/3333): support for recent .net 6 related releases of database providers:
- - [#194](https://github.com/linq2db/linq2db.EntityFrameworkCore/issues/194): fixed `BulkCopy` support with `MySqlConnector` 2.0.0 (no other changes required)
- - `Microsoft.Data.Sqlite` 6.0.0 - we highly recommend to postpone update to this version, as we encounter multiple bugs with it
- - `Npgsql` 6.0.0 - there is no changes in current release for this version (planned for next release) and in general it works, except errors with date types with `Kind.Unspecified`. We will review them for next release and decide wether we need to change something on our side or it's issue with user data
+  - [#194](https://github.com/linq2db/linq2db.EntityFrameworkCore/issues/194): fixed `BulkCopy` support with `MySqlConnector` 2.0.0 (no other changes required)
+  - `Microsoft.Data.Sqlite` 6.0.0 - we highly recommend to postpone update to this version, as we encounter multiple bugs with it
+  - `Npgsql` 6.0.0 - there is no changes in current release for this version (planned for next release) and in general it works, except errors with date types with `Kind.Unspecified`. We will review them for next release and decide wether we need to change something on our side or it's issue with user data
 
 ***
 
