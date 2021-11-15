@@ -257,6 +257,11 @@ This release contains only changes ([#3343](https://github.com/linq2db/linq2db/p
 - [npgsql]: add new setting `PostgreSQLTools.NormalizeTimestampData = true` to automatically fix `DateTimeOffset.Offset` and `DateTime.Kind` for data, passed as parameters or in `BulkCopy` according to used type (`timestamp` or `timestamptz`) to met new `npgsql` 6 requirements for those values. Set it to `false` if you want to fix your data on application level. This option doesn't handle complex types like `NpgsqlRange<T>`.
 - [sqlite]: added new API `SQLiteTools.ClearAllPools(provider)` to clear connection pools for SQLite provider(s). Works with `System.Data.SQLite` and `Microsoft.Data.Sqlite` 6.0.0+ (for previous versions it does nothing).
 
+If you want to adopt `npgsql` 6 changes in default `DateTime` mapping from `timestamp` to `timestamptz`, you need to specify new defaults for it in mapping schema (don't forget that your database also should use `timestamptz` type for affected columns):
+```cs
+mappingSchema.AddScalarType(typeof(DateTime), DataType.DateTimeOffset);
+mappingSchema.AddScalarType(typeof(DateTime?), DataType.DateTimeOffset);
+```
 
 ***
 
