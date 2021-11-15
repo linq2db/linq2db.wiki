@@ -1,5 +1,6 @@
-- [Release 4.0.0 Previews 2-9](#release-400-previews-2-9)
+- [Release 4.0.0 Previews 2-10](#release-400-previews-2-10)
 - [Release 4.0.0 Preview 1](#release-400-preview-1)
+- [Release 3.6.0](#release-360)
 - [Release 3.5.2](#release-352)
 - [Release 3.5.1](#release-351)
 - [Release 3.5.0](#release-350)
@@ -27,9 +28,10 @@
 
 ***
 
-### Release 4.0.0 Previews 2-9
+### Release 4.0.0 Previews 2-10
 
 No new v4-specific features, only changes from underlying v3 releases:
+- <a name='release-400-preview10'>preview 10</a>: updates from [3.6.0](#release-360)
 - <a name='release-400-preview9'>preview 9</a>: updates from [3.5.2](#release-352)
 - <a name='release-400-preview8'>preview 8</a>: updates from [3.5.1](#release-351)
 - <a name='release-400-preview7'>preview 7</a>: updates from [3.5.0](#release-350)
@@ -244,6 +246,17 @@ var builder = new LinqToDbConnectionOptionsBuilder()
     .WithInterceptor(interceptor);
 var dc = new DataConnection(builder.Build());
 ```
+
+
+***
+
+### Release 3.6.0
+
+This release contains only changes ([#3343](https://github.com/linq2db/linq2db/pull/3343)), required for better support of recent major releases of [Npgsql 6.0.0](https://www.nuget.org/packages/Npgsql/6.0.0) and [Microsoft.Data.Sqlite 6.0.0](https://www.nuget.org/packages/Microsoft.Data.Sqlite/6.0.0):
+- [npgsql 6]: for parameters of `DateTime` type with `DataType.DateTime` or `DataType.DateTime2` type (default types, used for `DateTime` by linq2db), explicitly set `timestamp` type as `Npgsql` tries to use `timestamptz` for them if type is not set
+- [npgsql]: add new setting `PostgreSQLTools.NormalizeTimestampData = true` to automatically fix `DateTimeOffset.Offset` and `DateTime.Kind` for data, passed as parameters or in `BulkCopy` according to used type (`timestamp` or `timestamptz`) to met new `npgsql` 6 requirements for those values. Set it to `false` if you want to fix your data on application level. This option doesn't handle complex types like `NpgsqlRange<T>`.
+- [sqlite]: added new API `SQLiteTools.ClearAllPools(provider)` to clear connection pools for SQLite provider(s). Works with `System.Data.SQLite` and `Microsoft.Data.Sqlite` 6.0.0+ (for previous versions it does nothing).
+
 
 ***
 
