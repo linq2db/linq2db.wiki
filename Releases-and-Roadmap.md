@@ -1,5 +1,6 @@
-- [Release 4.0.0 Previews 2-10](#release-400-previews-2-10)
+- [Release 4.0.0 Previews 2-11](#release-400-previews-2-11)
 - [Release 4.0.0 Preview 1](#release-400-preview-1)
+- [Release 3.7.0](#release-370)
 - [Release 3.6.0](#release-360)
 - [Release 3.5.2](#release-352)
 - [Release 3.5.1](#release-351)
@@ -28,9 +29,10 @@
 
 ***
 
-### Release 4.0.0 Previews 2-10
+### Release 4.0.0 Previews 2-11
 
 No new v4-specific features, only changes from underlying v3 releases:
+- <a name='release-400-preview11'>preview 11</a>: updates from [3.7.0](#release-370)
 - <a name='release-400-preview10'>preview 10</a>: updates from [3.6.0](#release-360)
 - <a name='release-400-preview9'>preview 9</a>: updates from [3.5.2](#release-352)
 - <a name='release-400-preview8'>preview 8</a>: updates from [3.5.1](#release-351)
@@ -246,6 +248,12 @@ var builder = new LinqToDbConnectionOptionsBuilder()
     .WithInterceptor(interceptor);
 var dc = new DataConnection(builder.Build());
 ```
+
+***
+
+### Release 3.7.0
+
+- [#3355](https://github.com/linq2db/linq2db/issues/3355): fixed issues, discovered by PVS-Studio team
 
 
 ***
