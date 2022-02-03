@@ -1,4 +1,5 @@
-- [Release 4.0.0 Previews 2-11](#release-400-previews-2-11)
+- [Release 4.0.0 Preview 11](#release-400-preview-11)
+- [Release 4.0.0 Previews 2-10](#release-400-previews-2-10)
 - [Release 4.0.0 Preview 1](#release-400-preview-1)
 - [Release 3.7.0](#release-370)
 - [Release 3.6.0](#release-360)
@@ -29,10 +30,44 @@
 
 ***
 
-### Release 4.0.0 Previews 2-11
+### Release 4.0.0 Preview 11
+
+- [#3297](https://github.com/linq2db/linq2db/issues/3297):
+  - adds Query Extensions API to extend queries with custom SQL at specific points. See [details](#query-extensions-api) below.
+  - [SQL Server] adds new SQL Server dialect levels: `SqlServerVersion.v2014` and `SqlServerVersion.v2019` enum values and `ProviderName.SqlServer2019` identifier
+  - improved SQL optimization to remove unnecessary nesting for SQL like `SELECT * FROM (sub-query)`
+
+#### Query Extensions API
+
+For additional examples and documentation check [this article](https://linq2db.github.io/articles/sql/Query-Extensions.html).
+
+This new feature allows user to attach custom SQL to LINQ queries at several extension points. This allows user to use most of database-specific SQL statement extensions without downgrading to raw SQL queries. E.g.:
+- specify database-specific query hints
+- annotate queries or subqueries with custom comments
+- other non-hint code
+
+In previous versions of Linq To DB we had several API with for limited support for such extensions:
+- `With` table extension to add MSSQL-style table hint `WITH(...)`
+- `WithTableExpression` table extension to add custom table hint
+- `DataConnection.QueryHints` and `DataConnection.NextQueryHints` to add custom SQL as suffix or prefix to next query or queries.
+Those API are still available and supported. E.g. `QueryHints` and `NextQueryHints` could be useful with non-linq APIs, where new extensions API is not available.
+
+For list of extension points check [this table](https://linq2db.github.io/articles/sql/Query-Extensions.html#common-hint-extensions). More extension points could be added on user request in future.
+
+Except extension API itself we added a lot of ready-to-use extensions (mostly hints) for supported databases. If you still cannot find some hint you need - create feature request. Available extensions:
+- `LinqToDB.DataProvider.<DB_NAME>.<DB_NAME>Hints` extension classes with db-specific hints for tables, joins, (sub-)queries
+- `As<DB_NAME>()` extension method in `LinqToDB.DataProvider.<DB_NAME>` namespace which could be used to specify extensions for use with specific database type. This is useful for applications that should work with multiple database types (e.g. `Oracle` and `PostgreSQL`) and want to use same linq query code for them.
+- `QueryName` extension to set a name to (sub-)query which will be used as reference to query from query-specific hint (for databases with query naming support)
+- `TableId`, `Sql.TableName`, `Sql.TableSpec`, `Sql.TableAlias` methods to assign identifier to table for reference from hint. It is similar to `QueryName` but used for tables instead of (sub-)queries
+- hint methods `TableHint`, `TablesInScopeHint`, `IndexHint`, `JoinHint`, `SubQueryHint` and `QueryHint`
+
+To create your own extension you can use new `Sql.QueryExtensionAttribute` attribute. Check existing extensions for examples.
+
+***
+
+### Release 4.0.0 Previews 2-10
 
 No new v4-specific features, only changes from underlying v3 releases:
-- <a name='release-400-preview11'>preview 11</a>: updates from [3.7.0](#release-370)
 - <a name='release-400-preview10'>preview 10</a>: updates from [3.6.0](#release-360)
 - <a name='release-400-preview9'>preview 9</a>: updates from [3.5.2](#release-352)
 - <a name='release-400-preview8'>preview 8</a>: updates from [3.5.1](#release-351)
