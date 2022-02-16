@@ -32,6 +32,8 @@
 
 ### Release 4.0.0 Preview 11
 
+Also contains all changes from [Release 3.7.0](#release-370)
+
 - [#2452](https://github.com/linq2db/linq2db/issues/2452): Query Extensions API to extend queries with custom SQL at specific points. See [details](#query-extensions-api) below.
   - [SQL Server] adds new SQL Server dialect levels: `SqlServerVersion.v2014` and `SqlServerVersion.v2019` enum values and `ProviderName.SqlServer2019` identifier
   - improved SQL optimization to remove unnecessary nesting for SQL like `SELECT * FROM (sub-query)`
