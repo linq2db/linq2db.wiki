@@ -292,6 +292,7 @@ var dc = new DataConnection(builder.Build());
 - [#3355](https://github.com/linq2db/linq2db/issues/3355): fixed issues, discovered by PVS-Studio team
 - [#3423](https://github.com/linq2db/linq2db/issues/3423): Fix `default` argument type to be generic instrad of `int` for `Lag` and `Lead` window functions
   - also adds one- and two- parameters overloads for those functions: `LAG(expr)`, `LAG(expr, offset)` in addition to existing `LAG(expr, offset, default)` and same for `LEAD`
+- [#3438](https://github.com/linq2db/linq2db/pull/3438): [MySQL] add support for `MySqlDecimal` type, introduced in `MySqlConnector` 2.1.0
 
 
 ***
