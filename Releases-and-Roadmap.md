@@ -39,6 +39,47 @@ Also contains all changes from [Release 3.7.0](#release-370)
   - improved SQL optimization to remove unnecessary nesting for SQL like `SELECT * FROM (sub-query)`
 - [#3441](https://github.com/linq2db/linq2db/issues/3441): Removed `netcoreapp2.1` TFM. Linq To DB still available for .NET Core 2.1 using `netstandard2.0` TFM.
 
+#### Interceptors (updates)
+
+This release brings some changes to interceptors feature, introduced in earlier releases:
+- added new `IUnwrapDataObjectInterceptor` interceptor to work with data connection wrappers, e.g. [MiniProfiler](https://miniprofiler.com/dotnet/)
+- moved `EntityCreated` interceptor event from `IDataContextInterceptor` to separate `IEntityServiceInterceptor`
+
+##### `IUnwrapDataObjectInterceptor`
+
+This interceptor replaces old approach, where you need to registrer unwrap expressions in `MappingSchema`.
+
+Example of interceptor implementation for `MiniProfiler`:
+```cs
+public class UnwrapProfilerInterceptor : UnwrapDataObjectInterceptor
+{
+    // as interceptor is thread-safe, we will create
+    // and use single instance of it
+    public static readonly IInterceptor Instance = new UnwrapProfilerInterceptor();
+
+	public override DbConnection UnwrapConnection(IDataContext dataContext, DbConnection connection)
+	{
+		return connection is ProfiledDbConnection c ? c.WrappedConnection : connection;
+	}
+
+	public override DbTransaction UnwrapTransaction(IDataContext dataContext, DbTransaction transaction)
+	{
+		return transaction is ProfiledDbTransaction t ? t.WrappedTransaction : transaction;
+	}
+
+	public override DbCommand UnwrapCommand(IDataContext dataContext, DbCommand command)
+	{
+		return command is ProfiledDbCommand c ? c.InternalCommand : command;
+	}
+
+	public override DbDataReader UnwrapDataReader(IDataContext dataContext, DbDataReader dataReader)
+	{
+		return dataReader is ProfiledDbDataReader dr ? dr.WrappedReader : dataReader;
+	}
+}
+```
+
+
 #### Query Extensions API
 
 For additional examples and documentation check [this article](https://linq2db.github.io/articles/sql/Query-Extensions.html).
