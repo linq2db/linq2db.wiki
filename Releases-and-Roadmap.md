@@ -44,6 +44,7 @@ Also contains all changes from [Release 3.7.0](#release-370)
 This release brings some changes to interceptors feature, introduced in earlier releases:
 - added new `IUnwrapDataObjectInterceptor` interceptor to work with data connection wrappers, e.g. [MiniProfiler](https://miniprofiler.com/dotnet/)
 - moved `EntityCreated` interceptor event from `IDataContextInterceptor` to separate `IEntityServiceInterceptor`
+- renamed `ConnectionOpenedEventData` and `ConnectionOpeningEventData` structs to `ConnectionEventData`
 
 ##### `IUnwrapDataObjectInterceptor`
 
