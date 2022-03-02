@@ -47,7 +47,7 @@ This release brings some changes to interceptors feature, introduced in earlier 
 
 ##### `IUnwrapDataObjectInterceptor`
 
-This interceptor replaces old approach, where you need to registrer unwrap expressions in `MappingSchema`.
+This interceptor replaces old approach, where you need to register unwrap expressions in `MappingSchema`.
 
 Example of interceptor implementation for `MiniProfiler`:
 ```cs
