@@ -39,7 +39,7 @@ Also contains all changes from [Release 3.7.0](#release-370)
   - improved SQL optimization to remove unnecessary nesting for SQL like `SELECT * FROM (sub-query)`
 - [#3441](https://github.com/linq2db/linq2db/issues/3441): Removed `netcoreapp2.1` TFM. Linq To DB still available for .NET Core 2.1 using `netstandard2.0` TFM.
 
-#### Interceptors (updates)
+#### Interceptors (Changes since previous releases)
 
 This release brings some changes to interceptors feature, introduced in earlier releases:
 - added new `IUnwrapDataObjectInterceptor` interceptor to work with data connection wrappers, e.g. [MiniProfiler](https://miniprofiler.com/dotnet/)
