@@ -33,7 +33,8 @@ Note that some functionality, provided by interceptors previously was available 
 | `DataConnection.LastParameters` field | `ICommandInterceptor.CommandInitialized` interceptor<br />or for one-time use<br/>`OnNextCommandInitialized` method |As this field used excessively by T4 for stored procedure wrappers, T4 model requires regeneration |
 | `DataConnection.Command` field | `ICommandInterceptor.CommandInitialized` interceptor<br />or for one-time use<br/>`OnNextCommandInitialized` method ||
 |`IDbCommandProcessor` interface<br/>+`DbCommandProcessorExtensions` class|`ICommandInterceptor` interceptor||
-|`IEntityServices` interface<br/> +`EntityCreatedEventArgs` class|`IDataContextInterceptor.EntityCreated` interceptor||
+|`IEntityServices` interface<br/> +`EntityCreatedEventArgs` class|`IEntityServiceInterceptor.EntityCreated` interceptor||
+|`MiniProfiler` (or other wrapper) converters registration in `MappingSchema`|`IUnwrapDataObjectInterceptor` interceptor||
 
 ### Migration from ADO.NET interfaces
 
@@ -47,20 +48,47 @@ Note that some functionality, provided by interceptors previously was available 
 
 In most of cases compiler will give you error if you try to pass interface instead of class, but there are several cases where you need to change your code.
 
-##### MiniProfiler configuration
-If you used `MiniProfiler` and confired unwrap expressions accoording to [these notes](https://github.com/linq2db/linq2db#miniprofiler) you need to replace interfaces to classes in `SetConvertExpression` calls:
+##### Connection wrappers (e.g. MiniProfiler) configuration
+If you used `MiniProfiler` or any other tool that use connection wrappers, you need to update your integration code.
+Previously integration were done using convert expressions registration in mapping schema. Now you should use `IUnwrapDataObjectInterceptor` for it.
+
 ```cs
-// V3
+// V3: MiniProfiler unwrap converters registration
 MappingSchema.SetConvertExpression<ProfiledDbConnection,  IDbConnection> (db => db.WrappedConnection);
 MappingSchema.SetConvertExpression<ProfiledDbDataReader,  IDataReader>   (db => db.WrappedReader);
 MappingSchema.SetConvertExpression<ProfiledDbTransaction, IDbTransaction>(db => db.WrappedTransaction);
 MappingSchema.SetConvertExpression<ProfiledDbCommand,     IDbCommand>    (db => db.InternalCommand);
 
-// V4
-MappingSchema.SetConvertExpression<ProfiledDbConnection,  DbConnection> (db => db.WrappedConnection);
-MappingSchema.SetConvertExpression<ProfiledDbDataReader,  DataReader>   (db => db.WrappedReader);
-MappingSchema.SetConvertExpression<ProfiledDbTransaction, DbTransaction>(db => db.WrappedTransaction);
-MappingSchema.SetConvertExpression<ProfiledDbCommand,     DbCommand>    (db => db.InternalCommand);
+// V4: interceptor
+public class UnwrapProfilerInterceptor : UnwrapDataObjectInterceptor
+{
+    // as interceptor is thread-safe, we will create
+    // and use single instance of it
+    public static readonly IInterceptor Instance = new UnwrapProfilerInterceptor();
+
+	public override DbConnection UnwrapConnection(IDataContext dataContext, DbConnection connection)
+	{
+		return connection is ProfiledDbConnection c ? c.WrappedConnection : connection;
+	}
+
+	public override DbTransaction UnwrapTransaction(IDataContext dataContext, DbTransaction transaction)
+	{
+		return transaction is ProfiledDbTransaction t ? t.WrappedTransaction : transaction;
+	}
+
+	public override DbCommand UnwrapCommand(IDataContext dataContext, DbCommand command)
+	{
+		return command is ProfiledDbCommand c ? c.InternalCommand : command;
+	}
+
+	public override DbDataReader UnwrapDataReader(IDataContext dataContext, DbDataReader dataReader)
+	{
+		return dataReader is ProfiledDbDataReader dr ? dr.WrappedReader : dataReader;
+	}
+}
+
+// check interceptors documentation to find out alternative ways to register interceptor
+dataConnection.AddInterceptor(UnwrapProfilerInterceptor.Instance);
 ```
 
 ##### Custom data reader expressions
