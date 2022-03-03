@@ -41,6 +41,8 @@ Also contains all changes from [Release 3.7.0](#release-370)
 
 #### Interceptors (Changes since previous releases)
 
+You can also read about interceptors in `Linq To DB` [here](https://linq2db.github.io/articles/general/interceptors.html).
+
 This release brings some changes to interceptors feature, introduced in earlier releases:
 - added new `IUnwrapDataObjectInterceptor` interceptor to work with data connection wrappers, e.g. [MiniProfiler](https://miniprofiler.com/dotnet/)
 - moved `EntityCreated` interceptor event from `IDataContextInterceptor` to separate `IEntityServiceInterceptor`
