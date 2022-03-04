@@ -334,6 +334,7 @@ var dc = new DataConnection(builder.Build());
 
 ### Release 3.7.0
 
+- [#3353](https://github.com/linq2db/linq2db/issues/3353): [SQL Server] added ` Sql.Ext.SqlServer().IsNull(...)` extension for `ISNULL` mapping. Thanks to [@marcnet80](https://github.com/marcnet80) for contribution.
 - [#3355](https://github.com/linq2db/linq2db/issues/3355): fixed issues, discovered by PVS-Studio team
 - [#3371](https://github.com/linq2db/linq2db/issues/3371): fixed `NullReferenceException` in conditional expression handling
 - [#3375](https://github.com/linq2db/linq2db/issues/3375): added support for `IReadOnlyCollection<T>.Contains` method mapping to `IN` clause
