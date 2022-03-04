@@ -335,8 +335,11 @@ var dc = new DataConnection(builder.Build());
 ### Release 3.7.0
 
 - [#3355](https://github.com/linq2db/linq2db/issues/3355): fixed issues, discovered by PVS-Studio team
+- [#3375](https://github.com/linq2db/linq2db/issues/3375](): added support for `IReadOnlyCollection<T>.Contains` method mapping to `IN` clause
+- [#3402](https://github.com/linq2db/linq2db/issues/3402): fixed issue when empty subquery generation in conditional expressions
 - [#3423](https://github.com/linq2db/linq2db/issues/3423): Fix `default` argument type to be generic instrad of `int` for `Lag` and `Lead` window functions
   - also adds one- and two- parameters overloads for those functions: `LAG(expr)`, `LAG(expr, offset)` in addition to existing `LAG(expr, offset, default)` and same for `LEAD`
+- [#3432](https://github.com/linq2db/linq2db/pull/3432): fixed issue with `OUTER APPLY` still generated instead of `LEFT JOIN` for some cases with `Configuration.Linq.PreferApply = false` option
 - [#3438](https://github.com/linq2db/linq2db/pull/3438): [MySQL] add support for `MySqlDecimal` type, introduced in `MySqlConnector` 2.1.0
 - [#3440](https://github.com/linq2db/linq2db/pull/3440): Fix performance degradation on materialization of large data sets
 
