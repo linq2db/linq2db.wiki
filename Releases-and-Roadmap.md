@@ -335,6 +335,7 @@ var dc = new DataConnection(builder.Build());
 ### Release 3.7.0
 
 - [#3355](https://github.com/linq2db/linq2db/issues/3355): fixed issues, discovered by PVS-Studio team
+- [#3371](https://github.com/linq2db/linq2db/issues/3371): fixed `NullReferenceException` in conditional expression handling
 - [#3375](https://github.com/linq2db/linq2db/issues/3375): added support for `IReadOnlyCollection<T>.Contains` method mapping to `IN` clause
 - [#3402](https://github.com/linq2db/linq2db/issues/3402): fixed issue when empty subquery generation in conditional expressions
 - [#3423](https://github.com/linq2db/linq2db/issues/3423): Fix `default` argument type to be generic instrad of `int` for `Lag` and `Lead` window functions
