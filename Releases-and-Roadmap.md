@@ -334,6 +334,7 @@ var dc = new DataConnection(builder.Build());
 
 ### Release 3.7.0
 
+- [#3076](https://github.com/linq2db/linq2db/issues/3076): added tracing for transaction start, commit and rollback events
 - [#3327](https://github.com/linq2db/linq2db/issues/3327): added `AsValueInsertable` extension to `IQueryable<T>` interface to convert it to updateable query. Thanks to [@MihailsKuzmins](https://github.com/MihailsKuzmins) for contribution.
 - [#3353](https://github.com/linq2db/linq2db/issues/3353): [SQL Server] added ` Sql.Ext.SqlServer().IsNull(...)` extension for `ISNULL` mapping. Thanks to [@marcnet80](https://github.com/marcnet80) for contribution.
 - [#3355](https://github.com/linq2db/linq2db/issues/3355): fixed issues, discovered by PVS-Studio team
