@@ -348,6 +348,8 @@ var dc = new DataConnection(builder.Build());
 - [#3432](https://github.com/linq2db/linq2db/pull/3432): fixed issue with `OUTER APPLY` still generated instead of `LEFT JOIN` for some cases with `Configuration.Linq.PreferApply = false` option
 - [#3438](https://github.com/linq2db/linq2db/pull/3438): [MySQL] add support for `MySqlDecimal` type, introduced in `MySqlConnector` 2.1.0
 - [#3440](https://github.com/linq2db/linq2db/pull/3440): Fix performance degradation on materialization of large data sets
+- [#3461](https://github.com/linq2db/linq2db/pull/3461): Improve PostgreSQL enums support. For proper enum handling specify both enum name and `DataType.Enum` on mapped column, e.g. `Column(DataType = DataType.Enum, DbType = "custom_enum")`
+  - [#3368](https://github.com/linq2db/linq2db/pull/3368): support of custom types in native bulk copy by specifying type name in column mapping, e.g. `Column(DbName = "type_name_here")`
 
 
 ***
