@@ -337,6 +337,8 @@ var dc = new DataConnection(builder.Build());
 - [#3076](https://github.com/linq2db/linq2db/issues/3076): added tracing for transaction start, commit and rollback events
 - [#3161](https://github.com/linq2db/linq2db/issues/3161): fixed regression with selection of column values using subqueries (`First`/`FirstOrDefault`)
 - [#3327](https://github.com/linq2db/linq2db/issues/3327): added `AsValueInsertable` extension to `IQueryable<T>` interface to convert it to updateable query. Thanks to [@MihailsKuzmins](https://github.com/MihailsKuzmins) for contribution.
+- [#3328](https://github.com/linq2db/linq2db/issues/3328): `OUTPUT`/`RETURNING` clause support for all databases that have it (`MariaDB`, `SQLite`, `PostgreSQL` and `Firebird`) for `INSERT`, `UPDATE`, `DELETE` and `MERGE` statements. Query from `returning` is not supported yet (implemented by `PostgreSQL`).
+  - [#3044](https://github.com/linq2db/linq2db/issues/3044): Fixed `OUTPUT`/`RETURNING` issues with complex queries (e.g. `UPDATE FROM complext_query`)
 - [#3353](https://github.com/linq2db/linq2db/issues/3353): [SQL Server] added ` Sql.Ext.SqlServer().IsNull(...)` extension for `ISNULL` mapping. Thanks to [@marcnet80](https://github.com/marcnet80) for contribution.
 - [#3355](https://github.com/linq2db/linq2db/issues/3355): fixed issues, discovered by PVS-Studio team
 - [#3371](https://github.com/linq2db/linq2db/issues/3371): fixed `NullReferenceException` in conditional expression handling
