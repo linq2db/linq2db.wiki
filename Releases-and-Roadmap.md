@@ -352,6 +352,23 @@ var dc = new DataConnection(builder.Build());
 - [#3440](https://github.com/linq2db/linq2db/pull/3440): Fix performance degradation on materialization of large data sets
 - [#3461](https://github.com/linq2db/linq2db/pull/3461): Improve PostgreSQL enums support. For proper enum handling specify both enum name and `DataType.Enum` on mapped column, e.g. `Column(DataType = DataType.Enum, DbType = "custom_enum")`
   - [#3368](https://github.com/linq2db/linq2db/pull/3368): support of custom types in native bulk copy by specifying type name in column mapping, e.g. `Column(DbName = "type_name_here")`
+- [#3474](https://github.com/linq2db/linq2db/pull/3474): Improve handling of several .net types across providers
+  - [#2839](https://github.com/linq2db/linq2db/pull/2839): [Firebird] fixed bulk copy support for `varchar` columns. Previously data inserted with char type and could have padded with spaces to match length of longest value in inserted set
+  - `Guid` support fixes:
+    - [DB2] fixed table creation for entity with `Guid?` columns. Update literal generation to generate `BX'...'` literal instead of `CAST(x'...' as char(16) for bit data)`
+    - [Firebird] add missing `CreateTable` support (using `CHAR(16) CHARACTER SET OCTETS` type) and add binary literal generation. Added `Sql.Ext.Firebird().UuidToChar(Guid)` extension to map `UUID_TO_CHAR` Firebird function
+    - [Informix] add missing `CreateTable` support (using `VARCHAR(36)` type). Literal value example: `d8948d42-7b56-4dd3-b522-51a07c818e14`
+    - [SQL CE] add missing `CreateTable` support (using `UNIQUEIDENTIFIER` type)
+    - [Sybase ASE] add missing `CreateTable` support (using `VARCHAR(36)` type). Literal value example: `d8948d42-7b56-4dd3-b522-51a07c818e14`
+    - [SQLite] remove `CAST(... as blob)` around binary literal for `Guid`
+    - [Oracle] replace `CAST(... as raw(16))` with `HEXTORAW('...')` for `Guid` literal
+  - `Byte` support fixed:
+    - [DB2] `Byte` type mapped to `SMALLINT`
+    - [Informix] `Byte` type mapped to `SMALLINT`, fixed byte values support in parameters
+  - mapped and unmapped enums support fixed:
+    - [Sybase] Fix enum-typed columns support in native provider bulk copy
+  - `bool` support fixed:
+    - [Sybase] Create non-nullable `bit` column (type doesn't support nullability in Sybase ASE) by `CreateTable`
 
 
 ***
