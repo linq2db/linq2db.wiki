@@ -374,6 +374,7 @@ var dc = new DataConnection(builder.Build());
   - [#3359](https://github.com/linq2db/linq2db/pull/3359): flatten queries with multiple set operators (e.g. now we generate `q1 UNION q2 UNION q3` instead of `SELECT FROM (q1 UNION q2) UNION q3`). This also fixes recursive CTEs with 3 or more subqueries as they require flat `SET`.
   - [#3357](https://github.com/linq2db/linq2db/pull/3357): fix calculated columns use in `SET` queries
   - [#3357](https://github.com/linq2db/linq2db/pull/3357): fix issues with `SET` queries with sort applied to whole query
+  - [Access] Fixed compatibility issue with Access ODBC provider when select list contains `NULL` column value as parameter
 
 ***
 
