@@ -1,4 +1,4 @@
-- [Release 4.0.0 Preview 11](#release-400-preview-11)
+- [Release 4.0.0](#release-400)
 - [Release 4.0.0 Previews 2-10](#release-400-previews-2-10)
 - [Release 4.0.0 Preview 1](#release-400-preview-1)
 - [Release 3.7.0](#release-370)
@@ -30,7 +30,7 @@
 
 ***
 
-### Release 4.0.0 Preview 11
+### Release 4.0.0
 
 Also contains all changes from [Release 3.7.0](#release-370)
 
@@ -352,6 +352,8 @@ var dc = new DataConnection(builder.Build());
 - [#3440](https://github.com/linq2db/linq2db/pull/3440): Fix performance degradation on materialization of large data sets
 - [#3461](https://github.com/linq2db/linq2db/pull/3461): Improve PostgreSQL enums support. For proper enum handling specify both enum name and `DataType.Enum` on mapped column, e.g. `Column(DataType = DataType.Enum, DbType = "custom_enum")`
   - [#3368](https://github.com/linq2db/linq2db/pull/3368): support of custom types in native bulk copy by specifying type name in column mapping, e.g. `Column(DbName = "type_name_here")`
+- [#3468](https://github.com/linq2db/linq2db/pull/3468): fixed support of `Sql.Property` in calculated columns
+- [#3472](https://github.com/linq2db/linq2db/pull/3472): fixed support for `DataConnection.GetTable` method calls in expression methods
 - [#3474](https://github.com/linq2db/linq2db/pull/3474): Improve handling of several .net types across providers
   - [#2839](https://github.com/linq2db/linq2db/pull/2839): [Firebird] fixed bulk copy support for `varchar` columns. Previously data inserted with char type and could have padded with spaces to match length of longest value in inserted set
   - `Guid` support fixes:
@@ -375,6 +377,7 @@ var dc = new DataConnection(builder.Build());
   - [#3357](https://github.com/linq2db/linq2db/pull/3357): fix calculated columns use in `SET` queries
   - [#3357](https://github.com/linq2db/linq2db/pull/3357): fix issues with `SET` queries with sort applied to whole query
   - [Access] Fixed compatibility issue with Access ODBC provider when select list contains `NULL` column value as parameter
+- [#3478](https://github.com/linq2db/linq2db/pull/3478): [DB2][Informix] added support for `Net5.IBM.Data.Db2*` and `Net.IBM.Data.Db2*` providers
 
 ***
 
