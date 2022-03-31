@@ -339,6 +339,10 @@ var dc = new DataConnection(builder.Build());
 - [#3327](https://github.com/linq2db/linq2db/issues/3327): added `AsValueInsertable` extension to `IQueryable<T>` interface to convert it to updateable query. Thanks to [@MihailsKuzmins](https://github.com/MihailsKuzmins) for contribution.
 - [#3328](https://github.com/linq2db/linq2db/issues/3328): `OUTPUT`/`RETURNING` clause support for all databases that have it (`MariaDB`, `SQLite`, `PostgreSQL` and `Firebird`) for `INSERT`, `UPDATE`, `DELETE` and `MERGE` statements. Query from `returning` is not supported yet (implemented by `PostgreSQL`).
   - [#3044](https://github.com/linq2db/linq2db/issues/3044): Fixed `OUTPUT`/`RETURNING` issues with complex queries (e.g. `UPDATE FROM complext_query`)
+- [#3339](https://github.com/linq2db/linq2db/issues/3339): ROW (tuple) support
+  - added support for ROW constructors (sql objects, defined in form `(x, y, ... z)` or `ROW(x, y, ... z)`) (database-dependent). See more details [below](#row-constructors)
+  - [#2204](https://github.com/linq2db/linq2db/issues/2204), [#2657](https://github.com/linq2db/linq2db/issues/2657): implemented `UPDATE SET row = values` generation for `update from` queries for databases without `UPDATE FROM` support which support `UPDATE ROW` syntax: Oracle, SQLite (versions in [3.15-3.33) range), DB2
+  - [#2844](https://github.com/linq2db/linq2db/issues/2844): added support for `UPDATE FROM` query generation for SQLite (requires SQLIte 3.33+)
 - [#3353](https://github.com/linq2db/linq2db/issues/3353): [SQL Server] added ` Sql.Ext.SqlServer().IsNull(...)` extension for `ISNULL` mapping. Thanks to [@marcnet80](https://github.com/marcnet80) for contribution.
 - [#3355](https://github.com/linq2db/linq2db/issues/3355): fixed issues, discovered by PVS-Studio team
 - [#3371](https://github.com/linq2db/linq2db/issues/3371): fixed `NullReferenceException` in conditional expression handling
@@ -378,6 +382,72 @@ var dc = new DataConnection(builder.Build());
   - [#3357](https://github.com/linq2db/linq2db/pull/3357): fix issues with `SET` queries with sort applied to whole query
   - [Access] Fixed compatibility issue with Access ODBC provider when select list contains `NULL` column value as parameter
 - [#3478](https://github.com/linq2db/linq2db/pull/3478): [DB2][Informix] added support for `Net5.IBM.Data.Db2*` and `Net.IBM.Data.Db2*` providers
+
+#### Row Constructors
+
+See also [PR](https://github.com/linq2db/linq2db/pull/3339) notes.
+
+Row constructor (or tuple) is SQL object, declared as set of unnamed values using `(x, y, ..., z)` or `ROW(x, y, ..., z)` syntax (syntax depends on database).
+
+Depending on database support level, tuples could be used:
+- in common operators `==`, `<>`, `IS [NOT] NULL`, `[NOT] IN`, comparison operators (supported operators vary per-database and for some we perform conversion to supported non-row syntax)
+- in row-specific operators: `OVERLAPS`
+- in `UPDATE` query to update multiple columns with single expression (makes sense when column values set by same sub-query and database doesn't support `UPDATE FROM` syntax)
+
+New API:
+
+```cs
+// row value constructor
+Sql.Row(...);
+// row OVERLAPS operator (extension method)
+Sql.Overlaps(this SqlRow thisRow, SqlRow otherRow);
+```
+
+Examples:
+
+```cs
+// update multiple columns using values from sub-query
+db.UserData
+  .Where(t => t.Id == 4)
+  // update using values from sub-query
+  .Set(
+    t => Sql.Row(t.FirstName, t.LastName), 
+    t => (from s in db.Users where s.Id == t.OtherId select Sql.Row(s.FirstName, s.LastName)).Single()))
+  // update another two columns using literal values
+  .Set(
+    t => Sql.Row(t.SecondName, t.Surname)
+    t => Sql.Row("John", "Doe"))
+  // regular one-column SETter
+  .Set(t => t.SingleColumn, 0)
+  .Update();
+
+// select all records with date range overlaps specified range
+db.Tasks.Where(t => Sql.Row(t.StartDate, t.EndDate).Overlaps(Sql.Row(fromDate, toDate))).ToArray();
+```
+
+Support per-database:
+| Provider | Comparisons | IS&nbsp;NULL | IN | OVERLAPS | BETWEEN | Comp. to (SELECT) | UPDATE (SELECT) | UPDATE (literal)
+| --- | --- | --- | --- | --- | --- | --- | --- | ---
+| Access | ⬇ | ⬇ | ⬇ | ⛔ | ⬇ | ⛔ | ⛔ | ⛔ 
+| DB2 | ✅ | ⬇ | ⬇ | ✅ | ✅| ⛔ | ✅ | ✅
+| Firebird | ⬇ | ⬇ | ⬇ | ⛔ | ⬇ | ⛔ | ⛔ | ⛔   
+| Informix | ✅ (1) | ⬇ | ✅ | ⛔ | ⬇ | ⛔ | ⛔ | ⛔ 
+| MySQL/MariaDB | ✅ | ⬇ | ✅ | ⛔ | ⬇ | ✅ | ⛔ | ⛔ 
+| Oracle | ✅ (1) | ⬇ | ✅ | ✅ | ⬇ | ✅ | ✅ | ⛔
+| PostgreSQL | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅
+| SQLite | ✅ | ⬇ | ⬇ | ⛔ | ✅ | ✅ | ⛔ | ⛔ 
+| SAP HANA 2 | ⬇ | ⬇ | ⬇ | ⛔ | ⬇ | ⛔ | ⛔ | ⛔ 
+| SqlCe | ⬇ | ⬇ | ⬇ | ⛔ | ⬇ | ⛔ | ⛔ | ⛔ 
+| SQL Server | ⬇ | ⬇ | ⬇ | ⛔ | ⬇ | ⛔ | ⛔ | ⛔ 
+| SAP/Sybase ASE | ⬇ | ⬇ | ⬇ | ⛔ | ⬇ | ⛔ | ⛔ | ⛔ 
+
+- ⬇ : feature coverted to non-row SQL
+- ✅ : feature supported and use ROWs
+- ⛔ : feature not suppored and will generate error
+
+Notes:
+1. Oracle and Informix only support equality operators (= and <>), none of >, >=, <, <= supported.
+
 
 ***
 
