@@ -375,6 +375,7 @@ var dc = new DataConnection(builder.Build());
     - [Sybase] Fix enum-typed columns support in native provider bulk copy
   - `bool` support fixed:
     - [Sybase] Create non-nullable `bit` column (type doesn't support nullability in Sybase ASE) by `CreateTable`
+- [#3475](https://github.com/linq2db/linq2db/pull/3475): fixed support for overridden virtual methods(properties) in queries, when member mapping specified for base method only. Now linq2db will search for mapping in base classes if called method not mapped.
 - [#3477](https://github.com/linq2db/linq2db/pull/3477): fixed multiple issues in `SET`(union)/`CTE` queries
   - [#3357](https://github.com/linq2db/linq2db/pull/3357): add missing support to `record class` and other record-like types (classes with column values set using constructor) in `SET`/`CTE` queries
   - [#3359](https://github.com/linq2db/linq2db/pull/3359): flatten queries with multiple set operators (e.g. now we generate `q1 UNION q2 UNION q3` instead of `SELECT FROM (q1 UNION q2) UNION q3`). This also fixes recursive CTEs with 3 or more subqueries as they require flat `SET`.
