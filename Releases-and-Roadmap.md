@@ -383,6 +383,7 @@ var dc = new DataConnection(builder.Build());
   - [#3357](https://github.com/linq2db/linq2db/pull/3357): fix issues with `SET` queries with sort applied to whole query
   - [Access] Fixed compatibility issue with Access ODBC provider when select list contains `NULL` column value as parameter
 - [#3478](https://github.com/linq2db/linq2db/pull/3478): [DB2][Informix] added support for `Net5.IBM.Data.Db2*` and `Net.IBM.Data.Db2*` providers
+- [#3487](https://github.com/linq2db/linq2db/pull/3487): fixed empty outer apply record detection when multiple applies used by query
 
 #### Row Constructors
 
