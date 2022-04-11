@@ -38,6 +38,10 @@ Also contains all changes from [Release 3.7.0](#release-370)
   - [SQL Server] adds new SQL Server dialect levels: `SqlServerVersion.v2014` and `SqlServerVersion.v2019` enum values and `ProviderName.SqlServer2019` identifier
   - improved SQL optimization to remove unnecessary nesting for SQL like `SELECT * FROM (sub-query)`
 - [#3097](https://github.com/linq2db/linq2db/issues/3097): Default value for `Configuration.ContinueOnCapturedContext` setting changed to `false` (as it should be)
+- [#3411](https://github.com/linq2db/linq2db/issues/3411): [SQL Server] Added pre-generated mappings for `sys` and `INFORMATION_SCHEMA` schemas for SQL Server:
+  - `LinqToDB.DataProvider.SqlServer.SqlType`: type name generators
+  - `LinqToDB.DataProvider.SqlServer.SqlFn`: functions and variables
+  - `LinqToDB.Tools.DataProvider.SqlServer.Schemas.SystemDB` (`linq2db.Tools` nuget package): system schemas data context
 - [#3441](https://github.com/linq2db/linq2db/issues/3441): Removed `netcoreapp2.1` TFM. Linq To DB still available for .NET Core 2.1 using `netstandard2.0` TFM.
 
 #### Interceptors (Changes since previous releases)
