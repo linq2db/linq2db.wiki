@@ -38,11 +38,34 @@ Also contains all changes from [Release 3.7.0](#release-370)
   - [SQL Server] adds new SQL Server dialect levels: `SqlServerVersion.v2014` and `SqlServerVersion.v2019` enum values and `ProviderName.SqlServer2019` identifier
   - improved SQL optimization to remove unnecessary nesting for SQL like `SELECT * FROM (sub-query)`
 - [#3097](https://github.com/linq2db/linq2db/issues/3097): Default value for `Configuration.ContinueOnCapturedContext` setting changed to `false` (as it should be)
+- [#3410](https://github.com/linq2db/linq2db/issues/3410): Remote context refactoring. See [more details](#remote-context) below
 - [#3411](https://github.com/linq2db/linq2db/issues/3411): [SQL Server] Added pre-generated mappings for `sys` and `INFORMATION_SCHEMA` schemas for SQL Server:
   - `LinqToDB.DataProvider.SqlServer.SqlType`: type name generators
   - `LinqToDB.DataProvider.SqlServer.SqlFn`: functions and variables
   - `LinqToDB.Tools.DataProvider.SqlServer.Schemas.SystemDB` (`linq2db.Tools` nuget package): system schemas data context
 - [#3441](https://github.com/linq2db/linq2db/issues/3441): Removed `netcoreapp2.1` TFM. Linq To DB still available for .NET Core 2.1 using `netstandard2.0` TFM.
+
+#### Remote Context
+
+[PR](https://github.com/linq2db/linq2db/pull/3410)
+
+Remote data context allows `Linq To DB` to work with database indirectly by sending LINQ queries to server application over network. This feature were introduced long time ago mostly to facilitate database access for runtimes with limited functionality (e.g. currently dead Silverlight or mono-based mobile frameworks).
+
+Initial implementation (pre-4 versions) supported only .NET Framework and two transports:
+- WCF
+- ASMX WebServices
+
+With 4.0 release we refresh this feature to support modern frameworks and transports. List of changes:
+- ASMX WebServices transport support removed (this is quite old technology nobody really should use for at least recent 10 years)
+- GRPC transport added
+- .NET (Core) support added (GRPC-only, WCF implementation currently limited to .NET Framework)
+- WCF an GRPC transport implemntations support async transport APIs for async queries (previously all network requests used blocking API)
+- Core functionality made public to allow new transport implementations by users
+- Existing transports implementations moved to separate nugets: [linq2db.Remote.Grpc](https://www.nuget.org/packages/linq2db.Remote.Grpc) and [linq2db.Remote.Wcf](https://www.nuget.org/packages/linq2db.Remote.Wcf)
+
+We can add more transports in future on request.
+
+For use examples, check examples [here](https://github.com/linq2db/linq2db/tree/master/Examples) (Remote folder).
 
 #### Interceptors (Changes since previous releases)
 
