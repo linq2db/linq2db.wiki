@@ -47,7 +47,7 @@ Also contains all changes from [Release 3.7.0](#release-370)
 
 #### Remote Context
 
-[PR](https://github.com/linq2db/linq2db/pull/3410)
+Thanks to [Vyacheslav Avdeev](https://github.com/lsoft) for [PR](https://github.com/linq2db/linq2db/pull/3410).
 
 Remote data context allows `Linq To DB` to work with database indirectly by sending LINQ queries to server application over network. This feature were introduced long time ago mostly to facilitate database access for runtimes with limited functionality (e.g. currently dead Silverlight or mono-based mobile frameworks).
 
