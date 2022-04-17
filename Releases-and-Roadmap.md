@@ -44,6 +44,8 @@ Also contains all changes from [Release 3.7.0](#release-370)
   - `LinqToDB.DataProvider.SqlServer.SqlFn`: functions and variables
   - `LinqToDB.Tools.DataProvider.SqlServer.Schemas.SystemDB` (`linq2db.Tools` nuget package): system schemas data context
 - [#3441](https://github.com/linq2db/linq2db/issues/3441): Removed `netcoreapp2.1` TFM. Linq To DB still available for .NET Core 2.1 using `netstandard2.0` TFM.
+- [#3496](https://github.com/linq2db/linq2db/issues/3496): [*Breaking*] `DataConnection.GetTable` instance methods removed as they duplicate existing data context extension methods
+- [#3499](https://github.com/linq2db/linq2db/issues/3499): Enable CTE support for SQL Server 2005 dialect
 
 #### Remote Context
 
