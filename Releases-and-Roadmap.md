@@ -1,4 +1,4 @@
-- [Release 4.0.0](#release-400)
+- [Release 4.0.0 Release Candidate 1](#release-400-release-candidate-1)
 - [Release 4.0.0 Previews 2-10](#release-400-previews-2-10)
 - [Release 4.0.0 Preview 1](#release-400-preview-1)
 - [Release 3.7.0](#release-370)
@@ -30,7 +30,9 @@
 
 ***
 
-### Release 4.0.0
+### Release 4.0.0 Release Candidate 1
+
+<a name='release-400-rc1'></a>
 
 Also contains all changes from [Release 3.7.0](#release-370)
 
