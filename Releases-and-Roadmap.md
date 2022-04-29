@@ -41,7 +41,9 @@ Also contains all changes from [Release 3.7.0](#release-370)
   - improved SQL optimization to remove unnecessary nesting for SQL like `SELECT * FROM (sub-query)`
 - [#2582](https://github.com/linq2db/linq2db/issues/2582): Improved handling of changes to mapping schema to avoid issues when changes ignored due to cached queries
 - [#2619](https://github.com/linq2db/linq2db/issues/2619): Improved support for set (`UNION`-like) queries with sorting
-- [#3097](https://github.com/linq2db/linq2db/issues/3097): Default value for `Configuration.ContinueOnCapturedContext` setting changed to `false` (as it should be)
+- [#3097](https://github.com/linq2db/linq2db/issues/3097): Default value for `Configuration.ContinueOnCapturedContext` setting changed to `false` 
+(as it should be)
+- [#3098](https://github.com/linq2db/linq2db/issues/3098): New database scaffold dotnet tool implemented to replace old T4 templates. See [more details](#scaffold-tool) below
 - [#3410](https://github.com/linq2db/linq2db/issues/3410): Remote context refactoring. See [more details](#remote-context) below
 - [#3411](https://github.com/linq2db/linq2db/issues/3411): [SQL Server] Added pre-generated mappings for `sys` and `INFORMATION_SCHEMA` schemas for SQL Server:
   - `LinqToDB.DataProvider.SqlServer.SqlType`: type name generators
@@ -54,6 +56,56 @@ Also contains all changes from [Release 3.7.0](#release-370)
 - [#3508](https://github.com/linq2db/linq2db/issues/3508): Support `IReadOnlyDictionary.ContainsKey` method in queries
 - [#3514](https://github.com/linq2db/linq2db/issues/3514): fixed SQL generation for `[NOT] IN (...)` operator in `CompareNullsAsValues = true` mode to use value semantics for `null`
 - [#3515](https://github.com/linq2db/linq2db/issues/3515): [**Breaking**] `Sql.<type_name>` database type name generation properties moved to `Sql.Types.` "namespace" to avoid naming conflicts with `using static Sql` code
+- [**BREAKING**] Default SQL Server provider changed from `System.Data.SqlClient` to `Microsoft.Data.SqlClient` (you can use `SqlServerTools.Provider` property to change it back)
+- [**BREAKING**] We are marking most of database provider classes (e.g. `SqlServerDataProvider`) as abstract. There are many reasons why you shouldn't create provider instance manually. Proper way to get provider instance is to use `<dbname>Tools.GetDataProvider(...)` method or `DataConnection.GetDataProvider(...)` methods. Only situation when you should create provider instance manually is when you sub-class provider to override some of it's methods. And even is such case it is better to register your provider implementation in `DataConnection` with `AddDataProvider` method.
+
+#### Obsoletions
+
+With this release we obsolete some code:
+- several properties on `AssociationAttribute` (`KeyName`, `BackReferenceName`, `IsBackReference`, `Relationship`) and `Relationship` enum. It was never used by `Linq To DB`. T4 templates and scaffolding tool will not generate them anymore.
+- `DataConnection.OnTrace` property. `LinqToDBConnectionOptions.OnTrace` should be used instead
+
+#### Scaffold Tool
+
+For detailed documentation check [tool nuget readme](https://www.nuget.org/packages/linq2db.cli#readme-tab).
+
+For feedback please use this [discussion](https://github.com/linq2db/linq2db/discussions/3531).
+
+With RC1 we release initial version of new database scaffolding tool, which will replace T4 templates.
+
+We still plan to ship T4 templates for `Linq To DB` 4 but there is no plans to introduce new T4 features and we plan to obsolete them completely in future (`Linq To DB` 5 probably?).
+
+##### Reasoning behind new tool development
+
+T4 templates were introduced in times when Visual Studio and .NET Framework were only development platforms and doesn't reflect current situation on .NET world anymore:
+- Visual Studio not available for non-Windows platforms and other IDEs lack support for T4 preprocessing features, required for them to work (e.g. MS Build directives support)
+- Visual Studio runs T4 templates using .NET Framework as host (x86 for VS 2017- and x64 process for VS 2022). Other IDEs could use .NET Core runtime for T4 templates. This creates two usability issues:
+  - T4 templates use .NET Framework versions of database providers which will not work in .NET Core hosts
+  - some database providers use unmanaged code and require specific process architecture, but Visual Studio doesn't give users such choice
+
+Those are main issues, that cannot be solved with current T4 templates architecture.
+
+##### What is implemented for current release
+
+Current release (4.0.0-rc.1) ships base scaffolding functionality and initial support for scaffolding process customization. Currently customization includes hooks for database schema load process. Later releases will add remaining hooks.
+
+List of additional changes:
+- new implementation has full control over generated code which allows it to generate valid code where T4 templates could fail:
+  - automatic detection and fix of naming conflicts within generated code including method overloads handling and support for conflicting names from external code (requires from user to provide list of conflicting identifiers). E.g. see T4 issues [#1586](https://github.com/linq2db/linq2db/issues/1586), [#2168](https://github.com/linq2db/linq2db/issues/2168)
+  - proper literals generation (e.g. escaping of characters in generated strings)
+  - language-agnostic model allows generation of data model code in different laanguages/language versions (current release ships only C# support, but at least we plan to introduce F# support in future)
+- [#1825](https://github.com/linq2db/linq2db/issues/1825): file-per-class code generation support
+- [#1897](https://github.com/linq2db/linq2db/issues/1897): new option to enable/disable `@return` parameter scaffolding for SQL Server stored procedures
+- [#2793](https://github.com/linq2db/linq2db/issues/2793): new options to generate various entity `Find` and `FinqQuery` extension methods including async versions of `Find` method
+- [Access] support for mixed scaffold mode, which use two database providers to load database schema: `OLE DB` and `ODBC` providers. This feature is needed, because both `OLE DB` and `ODBC` providers return incorrect/incomplete database schema, but those errors are specific only to one provider. When we merge schemas from both providers - we receive correct database schema for scaffolding.
+- support for generation of async stored procedure mappings
+- more flexible identifier generation options
+- extensibility hook to override type mapping of database type to .NET type
+- added some more database types mappings to .net type in scaffolding (previously default type `object` used):
+  - [Sybase]: `usmallint`, `uint`, `ubigint`, `bigdatetime`, `date`, `time`, `bigtime`, `unitext`, `unichar`, `univarchar`
+  - [Oracle]: `BINARY_INTEGER`, `INTERVAL DAY TO ...`, `INTERVAL YEAR TO MONTH`
+  - [PostgreSQL]: `regproc` (as string), custom enum (as string, in future we can add C# enum generation), default multi-/range types (except custom range types)
+  - scaffold tool will generate error message to console when unknown database type found. If this is standard type - it is recommended to report it as issue so we can add support for it. For custom types it is better to use extensibility hook to specify proper .net type for it.
 
 #### Remote Context
 
@@ -85,6 +137,15 @@ This release brings some changes to interceptors feature, introduced in earlier 
 - added new `IUnwrapDataObjectInterceptor` interceptor to work with data connection wrappers, e.g. [MiniProfiler](https://miniprofiler.com/dotnet/)
 - moved `EntityCreated` interceptor event from `IDataContextInterceptor` to separate `IEntityServiceInterceptor`
 - renamed `ConnectionOpenedEventData` and `ConnectionOpeningEventData` structs to `ConnectionEventData`
+- added `AfterExecuteReader` interceptor to `ICommandInterceptor` interface
+
+##### `ICommandInterceptor.AfterExecuteReader`
+
+This interceptor is triggered after `DbCommand.ExecuteReader(CommandBehavior)` or `DbCommand.ExecuteReaderAsync(CommandBehavior, CancellationToken)` calls before reader enumeration. E.g. it could be used to modify reader options before data enumeration (Oracle provider could have such options).
+
+```cs
+void AfterExecuteReader(CommandEventData eventData, DbCommand command, CommandBehavior commandBehavior, DbDataReader dataReader);
+```
 
 ##### `IUnwrapDataObjectInterceptor`
 
