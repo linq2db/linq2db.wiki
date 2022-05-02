@@ -1,3 +1,4 @@
+- [Release 4.0.0 Release Candidate 2](#release-400-release-candidate-2)
 - [Release 4.0.0 Release Candidate 1](#release-400-release-candidate-1)
 - [Release 4.0.0 Previews 2-10](#release-400-previews-2-10)
 - [Release 4.0.0 Preview 1](#release-400-preview-1)
@@ -30,6 +31,14 @@
 
 ***
 
+### Release 4.0.0 Release Candidate 2
+
+<a name='release-400-rc2'></a>
+
+- [#3502](https://github.com/linq2db/linq2db/issues/3502): `DateOnly` type support (all databases)
+
+***
+
 ### Release 4.0.0 Release Candidate 1
 
 <a name='release-400-rc1'></a>
@@ -54,7 +63,7 @@ For migration notes check [this document](Version-4-Migration).
 - [#3441](https://github.com/linq2db/linq2db/issues/3441): Removed `netcoreapp2.1` TFM. Linq To DB still available for .NET Core 2.1 using `netstandard2.0` TFM.
 - [#3496](https://github.com/linq2db/linq2db/issues/3496): [**Breaking**] `DataConnection.GetTable` instance methods removed as they duplicate existing data context extension methods
 - [#3499](https://github.com/linq2db/linq2db/issues/3499): Enable CTE support for SQL Server 2005 dialect
-- [#3502](https://github.com/linq2db/linq2db/issues/3502): `DateOnly` type support (all databases)
+- ~[#3502](https://github.com/linq2db/linq2db/issues/3502): `DateOnly` type support (all databases)~ due to packaging error, feature will be shipped in RC2
 - [#3508](https://github.com/linq2db/linq2db/issues/3508): Support `IReadOnlyDictionary.ContainsKey` method in queries
 - [#3514](https://github.com/linq2db/linq2db/issues/3514): fixed SQL generation for `[NOT] IN (...)` operator in `CompareNullsAsValues = true` mode to use value semantics for `null`
 - [#3515](https://github.com/linq2db/linq2db/issues/3515): [**Breaking**] `Sql.<type_name>` database type name generation properties moved to `Sql.Types.` "namespace" to avoid naming conflicts with `using static Sql` code
