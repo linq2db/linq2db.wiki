@@ -36,6 +36,7 @@
 <a name='release-400-rc2'></a>
 
 - [#3502](https://github.com/linq2db/linq2db/issues/3502): `DateOnly` type support (all databases)
+- [#3542](https://github.com/linq2db/linq2db/issues/3542): fix support for members, marked with `Sql.ExpressionAttribute`, in association queries
 
 ***
 
