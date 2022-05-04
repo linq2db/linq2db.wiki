@@ -36,6 +36,9 @@
 <a name='release-400-rc2'></a>
 
 - [#3502](https://github.com/linq2db/linq2db/issues/3502): `DateOnly` type support (all databases)
+- [#3534](https://github.com/linq2db/linq2db/issues/3534): Scaffold tool improvements
+  - adds extension points to customize generated entities, procedures, functions and associations
+  - adds `--equatable-entities` option to implement functionality of `Equatable.ttinclude` T4 template in scaffold tool (generation of `IEquality<T>` interface implementation on entity classes)
 - [#3542](https://github.com/linq2db/linq2db/issues/3542): fix support for members, marked with `Sql.ExpressionAttribute`, in association queries
 
 ***
