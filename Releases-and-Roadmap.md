@@ -49,6 +49,7 @@
 - [#3542](https://github.com/linq2db/linq2db/issues/3542): fix support for members, marked with `Sql.ExpressionAttribute`, in association queries
 - [#3543](https://github.com/linq2db/linq2db/issues/3543): fix rare `IndexOutOfRangeException` in queries with functions
 - [#3547](https://github.com/linq2db/linq2db/issues/3547): add `Sql.NullIf` function, mapped to `NULLIF` sql function (with emulation for databases which doesn't support it)
+- [#3548](https://github.com/linq2db/linq2db/issues/3548): fixed regression in `PostgreSQL` enum parameters support
 
 #### Packages Support
 
