@@ -40,10 +40,37 @@
 - [#3534](https://github.com/linq2db/linq2db/issues/3534): Scaffold tool improvements
   - adds extension points to customize generated entities, procedures, functions and associations
   - adds `--equatable-entities` option to implement functionality of `Equatable.ttinclude` T4 template in scaffold tool (generation of `IEquality<T>` interface implementation on entity classes)
+- [#3536](https://github.com/linq2db/linq2db/issues/3536): add support for [database packages](#packages-support)
+  - add new `Package` property in `Sql.TableFunctionAttribute`
+  - automatically wrap table function call in `TABLE(...)` wrapper for `DB2 LUW` and `Oracle 11` dialects
+  - [Oracle][Firebird][DB2] add support for functions and packages to Schema API
+  - add support for package procedures and functions to scaffold by `T4` and [`linq2db.cli`](https://www.nuget.org/packages/linq2db.cli)
 - [#3541](https://github.com/linq2db/linq2db/issues/3541): improve value nullability tracking, annotate functions in `Sql` class for nullability where it was missing
 - [#3542](https://github.com/linq2db/linq2db/issues/3542): fix support for members, marked with `Sql.ExpressionAttribute`, in association queries
 - [#3543](https://github.com/linq2db/linq2db/issues/3543): fix rare `IndexOutOfRangeException` in queries with functions
 - [#3547](https://github.com/linq2db/linq2db/issues/3547): add `Sql.NullIf` function, mapped to `NULLIF` sql function (with emulation for databases which doesn't support it)
+
+#### Packages Support
+
+Database package is a named group of procedures and functions (plus types and variables in some DB), supported by following databases:
+
+- Oracle Database
+- DB2 LUW (under `module` name)
+- Firebird 3+
+- SAP HANA (under `library` name)
+- MariaDB
+
+By support of packages in `Linq To DB` we mean following:
+
+- support of package table functions mapping using `Sql.TableFunctionAttribute` by adding `Sql.TableFunctionAttribute.Package` property to specify package name for function
+- support of package functions and procedures in `Schema API`
+- support for package functions and procedures in database scaffolding (using both `T4` templates and [`linq2db.cli`](https://www.nuget.org/packages/linq2db.cli) utility)
+
+Known issues and limitations:
+
+- [MariaDB] package stored procedures cannot be called using stored procedure API (`QueryProc`, `ExecuteProc`) with `MySql.Data` provider (provider bug). User should use raw sql calls like `CALL package.proc(...)` or even better - switch to [`MySqlConnector`](https://mysqlconnector.net/) provider
+- [SAP HANA] library functions/procedures cannot be called using native unmanaged provider due to provider bug. `ODBC` provider should be used
+- [SAP HANA][MariaDB] packages not supported by Schema API (and scaffolding) because those databases don't expose required metadata
 
 ***
 
