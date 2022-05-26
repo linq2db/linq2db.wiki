@@ -35,6 +35,7 @@
 
 ### Release 4.0.1
 
+- [#1878](https://github.com/linq2db/linq2db/issues/1878): fix `Guid` compatibility issue with `Microsoft.Data.SQLite` 3+. Now it is possible to map `Guid` to text by using `Column(DbType="TEXT")` or `Column(DataType=DataType.ONE_OF_TEXT_TYPES_HERE)`. Default `Guid` mapping is still remains `binary`
 - [#3563](https://github.com/linq2db/linq2db/issues/3563): add missing dependencies to `linq2db.PostgreSQL` T4 nuget
 - [#3564](https://github.com/linq2db/linq2db/issues/3564): fixed issues with pre-generated scaffolding template (missing namespace and NRT warnings). Thanks to [Alexey Zagoskin](https://github.com/Powerz) for fixing it
 - [#3567](https://github.com/linq2db/linq2db/issues/3567): improve scaffold tool help to include default switch values for T4 compat mode
