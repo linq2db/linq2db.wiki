@@ -41,6 +41,7 @@
 - [#3568](https://github.com/linq2db/linq2db/issues/3568): fixed names of generated files by scaffold tool to have same name as generated class even after class renamed by scaffold interceptor
 - [#3569](https://github.com/linq2db/linq2db/issues/3569): add new switch `--generated-suffix` to scaffold tool to add `.generated` suffix to generated file names
 - [#3575](https://github.com/linq2db/linq2db/issues/3575): fixed `linq2db.AspNet` nuget to reference proper version of `Microsoft.Extensions.DependencyInjection`
+- [#3578](https://github.com/linq2db/linq2db/issues/3578): [CLI] removed database name from name of table/view/procedure, returned by schema by default. Use new option `--database-in-name` to re-enable it
 
 ***
 
