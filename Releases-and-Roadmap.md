@@ -1,3 +1,4 @@
+- [Release 4.1.0](#release-410)
 - [Release 4.0.1](#release-401)
 - [Release 4.0.0](#release-400)
 - [Release 4.0.0 Release Candidate 2](#release-400-release-candidate-2)
@@ -30,6 +31,12 @@
 - [Release 3.0.1](#release-301)
 - [Release 3.0.0](https://github.com/linq2db/linq2db/wiki/Release-Notes-3.0.0)
 - [Older Versions](https://github.com/linq2db/linq2db/wiki/Archived-Release-Notes)
+
+***
+
+### Release 4.1.0
+
+- [#3596](https://github.com/linq2db/linq2db/issues/3596): [SQL Server] Add `OPENJSON` function mapping (`LinqToDB.DataProvider.SqlServer.SqlFn.OpenJson(...)`)
 
 ***
 
