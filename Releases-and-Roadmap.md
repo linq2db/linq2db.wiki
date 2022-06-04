@@ -36,6 +36,7 @@
 
 ### Release 4.1.0
 
+- [#3591](https://github.com/linq2db/linq2db/issues/3591): fix exception from `DataContext.ctor(IDataProvider, string)` contructor
 - [#3596](https://github.com/linq2db/linq2db/issues/3596): [SQL Server] Add `OPENJSON` function mapping (`LinqToDB.DataProvider.SqlServer.SqlFn.OpenJson(...)`)
 
 ***
