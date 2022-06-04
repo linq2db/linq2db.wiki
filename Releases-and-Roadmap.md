@@ -36,6 +36,7 @@
 
 ### Release 4.1.0
 
+- [#861](https://github.com/linq2db/linq2db/issues/861): fix tracing for misconfigured/failed connection
 - [#3585](https://github.com/linq2db/linq2db/issues/3585): [Oracle] Add support for `Devart.Data.Oracle` provider
 - [#3591](https://github.com/linq2db/linq2db/issues/3591): fix exception from `DataContext.ctor(IDataProvider, string)` contructor
 - [#3594](https://github.com/linq2db/linq2db/issues/3594): Improve typing of `COALESCE`
