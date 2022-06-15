@@ -47,6 +47,7 @@
 - [#3604](https://github.com/linq2db/linq2db/issues/3604): [Scaffold] Fixed include/exclude object filter parsing when both `schema` and `name`/`regex` filters specified
 - [#3611](https://github.com/linq2db/linq2db/issues/3611): [MySQL] Support `ColumnAttribute.Length` values in [256, 65535] range for `VarChar` type for `CreateTable` APIs
 - [#3612](https://github.com/linq2db/linq2db/issues/3612): [Scaffold] Fix exception from `help scaffold` command from some environments
+- [#3615](https://github.com/linq2db/linq2db/issues/3615): [Scaffold] Update naming options configuration approach. Now you don't need to specify all naming option properties from scratch if you want to change only one property (e.g. name casing) - values for unspecified properties will be taken from default option value
 
 ***
 
