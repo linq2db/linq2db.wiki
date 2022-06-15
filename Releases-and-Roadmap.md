@@ -43,6 +43,7 @@
 - [#3594](https://github.com/linq2db/linq2db/issues/3594): Improve typing of `COALESCE`
 - [#3596](https://github.com/linq2db/linq2db/issues/3596): [SQL Server] Add `OPENJSON` function mapping (`LinqToDB.DataProvider.SqlServer.SqlFn.OpenJson(...)`)
 - [#3601](https://github.com/linq2db/linq2db/issues/3601): [Oracle] Specify `DataType.Cursor` for `ref cursor` columns in scaffold
+- [#3612](https://github.com/linq2db/linq2db/issues/3612): [Scaffold] Fix exception from `help scaffold` command from some environments
 
 ***
 
