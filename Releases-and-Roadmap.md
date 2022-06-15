@@ -37,6 +37,7 @@
 ### Release 4.1.0
 
 - [#861](https://github.com/linq2db/linq2db/issues/861): fix tracing for misconfigured/failed connection
+- [#3557](https://github.com/linq2db/linq2db/issues/3557): Fix cases where optional association could produce `INNER JOIN` instead of `LEFT JOIN`
 - [#3585](https://github.com/linq2db/linq2db/issues/3585): [Oracle] Add support for `Devart.Data.Oracle` provider
   - [#3610](https://github.com/linq2db/linq2db/issues/3610): fix scaffolding exception with Oracle 19+
 - [#3591](https://github.com/linq2db/linq2db/issues/3591): fix exception from `DataContext.ctor(IDataProvider, string)` contructor
