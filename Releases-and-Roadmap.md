@@ -1,3 +1,4 @@
+- [Release 4.1.1](#release-411)
 - [Release 4.1.0](#release-410)
 - [Release 4.0.1](#release-401)
 - [Release 4.0.0](#release-400)
@@ -7,6 +8,15 @@
 - [Release 4.0.0 Preview 1](#release-400-preview-1)
 - [Releases 3.x](https://github.com/linq2db/linq2db/wiki/Release-Notes-3.0.0)
 - [Older Versions](https://github.com/linq2db/linq2db/wiki/Archived-Release-Notes)
+
+***
+
+### Release 4.1.1
+
+- [#3630](https://github.com/linq2db/linq2db/issues/3630): [SQL Server] fix type load exception for self-extracting applications
+- [#3633](https://github.com/linq2db/linq2db/issues/3633): fix `AddLinqToDBContext` DI helper to support context constructors with additional parameters
+- [#3636](https://github.com/linq2db/linq2db/issues/3636): fix `GROUP BY` query caching
+- [#3637](https://github.com/linq2db/linq2db/issues/3637): improve typing of `CASE` expression
 
 ***
 
