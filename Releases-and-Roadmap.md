@@ -13,6 +13,7 @@
 
 ### Release 4.1.1
 
+- [#3629](https://github.com/linq2db/linq2db/issues/3629): fix `OUTPUT`/`RETURNING` into temporary table
 - [#3630](https://github.com/linq2db/linq2db/issues/3630): [SQL Server] fix type load exception for self-extracting applications
 - [#3633](https://github.com/linq2db/linq2db/issues/3633): fix `AddLinqToDBContext` DI helper to support context constructors with additional parameters
 - [#3636](https://github.com/linq2db/linq2db/issues/3636): fix `GROUP BY` query caching
