@@ -15,3 +15,4 @@
 - [SQLite](https://sqlite.org/lang.html)
 - [SQL Server](https://docs.microsoft.com/en-us/sql/t-sql/language-reference?view=sql-server-ver15)
 - [Sybase ASE 16.0+](https://help.sap.com/viewer/e0d4539d39c34f52ae9ef822c2060077/16.0.4.1/en-US/a65f93d2bc2b101484fe9237b2163674.html)
+- [ClickHouse](https://clickhouse.com/docs/en/sql-reference)
