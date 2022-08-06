@@ -13,12 +13,12 @@
 - [FAQ](FAQ)
 - [Connection Management](Managing-data-connection)
 - [Tutorials](Tutorials)
+- [SQL Features](SQL-Features)
 
 ## SQL Features
 
 - [Bulk Copy](Bulk-Copy)
 - [CTE](CTE)
-- [JOIN operators](Join-Operators)
 - [MERGE](Merge-API)
   - [[API|Merge-API-:-Description]]
   - [[Database Support|Merge-API-Background-Information-and-Providers-Support]]
