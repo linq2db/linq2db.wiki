@@ -132,7 +132,7 @@ REGR_SXY                                                                        
 #### Engines that support Window Functions
 - [Oracle](https://docs.oracle.com/cd/E11882_01/server.112/e41084/functions004.htm)
 - [MSSQL](https://docs.microsoft.com/en-us/sql/t-sql/queries/select-over-clause-transact-sql)
-- [Postresql](https://www.postgresql.org/docs/current/static/tutorial-window.html)
+- [PostreSQL](https://www.postgresql.org/docs/current/static/tutorial-window.html)
 - [MariaDB](https://mariadb.com/kb/en/mariadb/window-functions)
 - [MySQL 8](https://dev.mysql.com/doc/refman/8.0/en/window-functions-usage.html)
 - [DB2 z/OS](https://www.ibm.com/support/knowledgecenter/en/SSEPEK_12.0.0/sqlref/src/tpc/db2z_olapspecification.html)
@@ -141,4 +141,5 @@ REGR_SXY                                                                        
 - [Informix](https://www.ibm.com/support/knowledgecenter/en/SSGU8G_12.1.0/com.ibm.sqls.doc/ids_sqs_2584.htm)
 - [SAP HANA](http://help-legacy.sap.com/saphelp_hanaplatform/helpdata/en/20/a353327519101495dfd0a87060a0d3/content.htm)
 - [SAP ASE](http://infocenter.sybase.com/help/index.jsp?topic=/com.sybase.infocenter.dc38151.1602/doc/html/san1278452950084.html)
-- [Firebird 3](https://www.firebirdsql.org/file/documentation/release_notes/html/en/3_0/rnfb30-dml-windowfuncs.html)
+- [Firebird (3+)](https://www.firebirdsql.org/file/documentation/release_notes/html/en/3_0/rnfb30-dml-windowfuncs.html)
+- [ClickHouse](https://clickhouse.com/docs/en/sql-reference/window-functions/)
