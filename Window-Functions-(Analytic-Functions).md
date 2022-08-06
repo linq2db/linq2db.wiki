@@ -1,4 +1,4 @@
-Window functions are implemented as extension methods for static `Sql.Ext` property. For defining Partitioning and Ordering fluent syntax is used and it is closest as possible to original SQL syntax.
+Window functions are implemented as extension methods for static `Sql.Ext` property. To add modifiers (e.g. partitioning or ordering) fluent syntax is used and is closest as possible to original SQL syntax.
 
 #### C# Syntax:
 ```cs
