@@ -14,7 +14,7 @@
 - [Connection Management](Managing-data-connection)
 - [Tutorials](Tutorials)
 
-## Features
+## SQL Features
 
 - [Bulk Copy](Bulk-Copy)
 - [CTE](CTE)
