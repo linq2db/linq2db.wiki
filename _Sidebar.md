@@ -22,6 +22,5 @@
 
 ## Development
 
-- [Roadmap](Roadmap)
 - [INSERT](INSERT-API-Designs)
 - [Links](quick-links)
