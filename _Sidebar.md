@@ -20,6 +20,9 @@
 - [CTE](CTE)
 - [Joins](Join-Operators)
 - [Merge](Merge-API)
+  - [[API Description|Merge-API-:-Description]]
+  - [[Merge Support per Database Engine|Merge-API-Background-Information-and-Providers-Support]]
+  - [[Migration from old API guide|Merge-API-:-Migration-from-Previous-API]]
 - [Window Functions](Window-(Analytic)-Functions)
 
 ## Development
