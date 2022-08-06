@@ -15,7 +15,7 @@
 - [CTE](CTE)
 - [Joins](Join-Operators)
 - [Merge](Merge-API)
-- [Window Functions](Window-Functions-(Analytic-Functions))
+- [Window Functions](Window-(Analytic)-Functions)
 
 ## Development
 
