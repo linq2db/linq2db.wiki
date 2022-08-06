@@ -1,3 +1,4 @@
+- [Release 4.2.0](#release-420)
 - [Release 4.1.1](#release-411)
 - [Release 4.1.0](#release-410)
 - [Release 4.0.1](#release-401)
@@ -8,6 +9,10 @@
 - [Release 4.0.0 Preview 1](#release-400-preview-1)
 - [Releases 3.x](https://github.com/linq2db/linq2db/wiki/Release-Notes-3.0.0)
 - [Older Versions](https://github.com/linq2db/linq2db/wiki/Archived-Release-Notes)
+
+***
+
+### Release 4.2.0
 
 ***
 
