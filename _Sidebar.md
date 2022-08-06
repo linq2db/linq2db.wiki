@@ -5,6 +5,7 @@
 
 ## Releases
 - [Release Notes](Releases-and-Roadmap)
+- [Release Notes for V3](Release-Notes-3.0.0)
 - [Migration to V4](Version-4-Migration)
 
 ## Help
