@@ -2,7 +2,7 @@
 * [License](https://github.com/linq2db/linq2db/blob/master/MIT-LICENSE.txt)
 * [[Releases and Roadmap]]
 
-### LINQ Video
+### Video Tutorials (old)
 
 * <a target='_blank' href='http://youtu.be/Qc-5UpMYQO0'>LINQ to SqlServer</a>
 
