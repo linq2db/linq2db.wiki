@@ -15,14 +15,6 @@
 - [Tutorials](Tutorials)
 - [SQL Features](SQL-Features)
 
-## SQL Features
-
-- [MERGE](Merge-API)
-  - [[API|Merge-API-:-Description]]
-  - [[Database Support|Merge-API-Background-Information-and-Providers-Support]]
-  - [[Old API Migration|Merge-API-:-Migration-from-Previous-API]]
-- [Window Functions](Window-(Analytic)-Functions)
-
 ## Development
 
 - [INSERT](INSERT-API-Designs)
