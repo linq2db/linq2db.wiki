@@ -1,3 +1,4 @@
 - [Bulk Copy](https://linq2db.github.io/articles/sql/Bulk-Copy.html)
-- [CTE(Common table Expressions)](https://linq2db.github.io/articles/sql/CTE.html)
+- [CTE (Common table Expressions)](https://linq2db.github.io/articles/sql/CTE.html)
 - [JOIN operators](https://linq2db.github.io/articles/sql/Join-Operators.html)
+- [Window (Analytic) Functions](https://linq2db.github.io/articles/sql/Window-Functions-(Analytic-Functions).html)
