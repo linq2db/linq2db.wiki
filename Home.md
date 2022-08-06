@@ -31,20 +31,6 @@
 
 Haven't found your database? [Check this issue](https://github.com/linq2db/linq2db/issues/1014)
 
-### Supported frameworks
--------------
-Framework | [linq2db v1.x](https://www.nuget.org/packages/linq2db/) | [linq2db.Core v1.x](https://www.nuget.org/packages/linq2db.Core/) | [linq2db v2.x](https://www.myget.org/feed/linq2db/package/nuget/linq2db) 
----|---|---|---
-.Net 4 | Yes | Yes | 
-.Net 4.5 | Yes | Yes | Yes
-.Net 4.5.1 |  | Yes | 
-Silverlight 4+ | Yes | |  
-Mono | Yes |  | 
-WindowsStore 8 | Yes |  | 
-.NETStandard 1.6 |  | Yes | Yes
-.NETStandard 2.0 |  |  | Yes
-.NETCoreApp 2.0 |  |  | Yes
-
 ### Links
 
 * <a href='http://blog.linq2db.com'>Blog</a>
