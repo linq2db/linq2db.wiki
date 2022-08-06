@@ -7,7 +7,7 @@
 - [Release Notes](Releases-and-Roadmap)
 - [Release Notes for v3](Release-Notes-3.0.0)
 - [Release Notes for v2](Release-Notes-2.0.0)
-- [Migration to V4](Version-4-Migration)
+- [Migration to v4](Version-4-Migration)
 
 ## Help
 - [FAQ](FAQ)
