@@ -1,5 +1,3 @@
-Support of Window Functions also known as Analytic Functions in `LINQ To DB` is based on [Oracle's Documentation](https://docs.oracle.com/cd/E11882_01/server.112/e41084/functions004.htm) and all mentioned functions are supported. 
-
 Window functions are implemented as extension methods for static `Sql.Ext` property. For defining Partitioning and Ordering fluent syntax is used and it is closest as possible to original SQL syntax.
 
 #### C# Syntax:
