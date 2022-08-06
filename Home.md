@@ -12,11 +12,8 @@
 
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=m--oX73EGeQ" target="_blank"><img src="http://img.youtube.com/vi/m--oX73EGeQ/0.jpg" alt="LINQ CRUD Operations" width="400"/></a>
 
-### LINQ Samples
-
-* [[Join Operators]]
-
 ### Supported databases
+* ClickHouse
 * DB2 (LUW, z/OS)
 * Firebird
 * Informix
