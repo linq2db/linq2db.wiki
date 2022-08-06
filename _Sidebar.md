@@ -18,7 +18,7 @@
 
 - [Bulk Copy](Bulk-Copy)
 - [CTE](CTE)
-- [Joins](Join-Operators)
+- [JOIN operators](Join-Operators)
 - [MERGE](Merge-API)
   - [[API|Merge-API-:-Description]]
   - [[Database Support|Merge-API-Background-Information-and-Providers-Support]]
