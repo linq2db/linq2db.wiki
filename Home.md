@@ -9,6 +9,7 @@
 * DB2 (LUW, z/OS)
 * Firebird
 * Informix
+* MariaDB
 * Microsoft Access
 * Microsoft Sql Azure
 * Microsoft Sql Server
@@ -18,7 +19,7 @@
 * PostgreSQL
 * SQLite
 * SAP HANA
-* Sybase ASE
+* SAP/Sybase ASE
 * [DB2 iSeries](https://github.com/LinqToDB4iSeries/Linq2DB4iSeries)
 
 Haven't found your database? [Check this issue](https://github.com/linq2db/linq2db/issues/1014)
