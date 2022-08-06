@@ -18,7 +18,6 @@
 ## SQL Features
 
 - [Bulk Copy](Bulk-Copy)
-- [CTE](CTE)
 - [MERGE](Merge-API)
   - [[API|Merge-API-:-Description]]
   - [[Database Support|Merge-API-Background-Information-and-Providers-Support]]
