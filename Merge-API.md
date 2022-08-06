@@ -1,11 +1,6 @@
 # Important
 This API available since linq2db 1.9.0. It superseeds previous version of API with very limited functionality. For migration from old API check link below.
 
-# Related Pages
- - [[API Description|Merge-API-:-Description]]
- - [[Merge Support per Database Engine|Merge-API-Background-Information-and-Providers-Support]]
- - [[Migration from old API guide|Merge-API-:-Migration-from-Previous-API]]
-
 # Introduction
 
 Merge is an atomic operation to update table (target) content using other table (source). Merge API provides methods to build Merge command and execute it. Command could have following elements (availability depends on database engine, see [[support table|Merge-API-:-Background-Information-and-Providers-Support]] for more details):
