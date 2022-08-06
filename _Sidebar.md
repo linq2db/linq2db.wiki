@@ -1,8 +1,11 @@
 - [Home](./)
 - [Intro](Introduction)
-- [Release Notes](Releases-and-Roadmap)
 - [Report Issue](Issue-reporting)
 - [Contribution](How-can-I-help)
+
+## Releases
+- [Release Notes](Releases-and-Roadmap)
+- [Migration to V4](Version-4-Migration)
 
 ## Help
 - [FAQ](FAQ)
