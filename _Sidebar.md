@@ -10,7 +10,7 @@
 ## Help
 - [FAQ](FAQ)
 - [Connection Management](Managing-data-connection)
-
+- [Tutorials](Tutorials)
 
 ## Features
 
