@@ -14,6 +14,7 @@
 
 ### Release 4.2.0
 
+- [#3649](https://github.com/linq2db/linq2db/issues/3649): Improve `UPDATE ... FROM` queries support for PostgreSQL and SQLite
 - [#3683](https://github.com/linq2db/linq2db/issues/3683):
   - made changes to `Linq To DB` to support databases without transactions (e.g. `ClickHouse`)
   - added `TransientRetryPolicy` and `DbExceptionTransientExceptionDetector` classes to support new property `DbException.IsTransient` by retry policy mechanism. Requires `.NET 5` or greater
