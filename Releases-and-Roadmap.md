@@ -18,6 +18,8 @@
 - [#3683](https://github.com/linq2db/linq2db/issues/3683):
   - made changes to `Linq To DB` to support databases without transactions (e.g. `ClickHouse`)
   - added `TransientRetryPolicy` and `DbExceptionTransientExceptionDetector` classes to support new property `DbException.IsTransient` by retry policy mechanism. Requires `.NET 5` or greater
+- [#3685](https://github.com/linq2db/linq2db/issues/3685): fix `null` values handling in enumerable sources to generate `NULL alias` instead of `NULLalias`, which could lead to sql errors for some databases
+- [#3689](https://github.com/linq2db/linq2db/issues/3689): Fix date/time strings generation i queries to generate fixed-length components (e.g. `01:05` for time instead of `1:5`)
 
 ***
 
