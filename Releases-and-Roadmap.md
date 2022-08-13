@@ -21,6 +21,20 @@
 - [#3685](https://github.com/linq2db/linq2db/issues/3685): fix `null` values handling in enumerable sources to generate `NULL alias` instead of `NULLalias`, which could lead to sql errors for some databases
 - [#3687](https://github.com/linq2db/linq2db/issues/3687): fix argument nullability tracking for `CAST` and some other functions to avoid null checks generation for non-nullable arguments
 - [#3689](https://github.com/linq2db/linq2db/issues/3689): Fix date/time strings generation i queries to generate fixed-length components (e.g. `01:05` for time instead of `1:5`)
+- [#3690](https://github.com/linq2db/linq2db/issues/3690):
+  - obsolete `SqlDataType.GetDataType` method (`MappingSchema.GetDataType` should be used)
+   - **[BREAKING]**: Conversion functions that doesn't specify exact type (`System.Convert.ToDecimal`, `LinqToDB.Common.Convert`) change behavior for decimal type. They will generate cast to decimal type definition, specified in mapping schema (usually `decimal` without precision and scale set). Previously they used hardcoded `decimal(29, 10)` type.
+     - Workarounds:
+       - register suitable decimal type mapping in mapping schema (not recommended): `mappingSchema.AddScalarType(typeof(decimal), new SqlDataType(new DbDataType(typeof(decimal), DataType.Decimal, null, null, <precision>, <scale>)));`
+       - use better-typed convert API, e.g. `Sql.Convert(Sql.Types.Decimal(<precision>,<scale>), convertedValue)`
+     - List of affected providers:
+       - DB2: `decimal(29, 10)` -> `decimal`
+       - Firebird: `decimal(18, 10)` -> `decimal`
+       - SQL Sever CE: `decimal(29, 10)` -> `decimal`
+       - SQL Sever: `decimal(29, 10)` -> `decimal`
+       - MySQL/MariaDB: `decimal(29, 10)` -> `decimal`
+       - SAP/Sybase ASE: `decimal(29, 10)` -> `decimal`
+       - Oracle: `decimal(29, 10)` -> `decimal`
 
 ***
 
