@@ -14,6 +14,7 @@
 
 ### Release 4.2.0
 
+- [#1796](https://github.com/linq2db/linq2db/issues/1796): new `ClickHouse` database provider. See [details](#clickhouse) below
 - [#3649](https://github.com/linq2db/linq2db/issues/3649): Improve `UPDATE ... FROM` queries support for PostgreSQL and SQLite
 - [#3683](https://github.com/linq2db/linq2db/issues/3683):
   - made changes to `Linq To DB` to support databases without transactions (e.g. `ClickHouse`)
@@ -35,6 +36,27 @@
        - MySQL/MariaDB: `decimal(29, 10)` -> `decimal`
        - SAP/Sybase ASE: `decimal(29, 10)` -> `decimal`
        - Oracle: `decimal(29, 10)` -> `decimal`
+
+#### ClickHouse
+
+This release adds initial support for `ClickHouse` database.
+
+Following providers/protocols supported:
+
+- MySQL interface using [MySqlConnector](https://github.com/mysql-net/MySqlConnector)
+- HTTP(S) interface using [ClickHouse.Client](https://github.com/DarkWanderer/ClickHouse.Client)
+- TCP (binary) interface using [Octonica.ClickHouseClient](https://github.com/Octonica/ClickHouseClient)
+
+To see supported data type mappings and related issues with providers see [this](https://github.com/linq2db/linq2db/blob/master/Source/LinqToDB/DataProvider/ClickHouse/README.md) document.
+
+##### Additional features
+
+- added new bulk copy options `BulkCopyOptions.MaxDegreeOfParallelism` and `BulkCopyOptions.WithoutSession` for `ClickHouse.Client` HTTP provider
+- CLI scaffold: implemented
+- T4 scaffold: not planned
+- query parameters: not supported/not planned
+- LinqPAD support: will be added in future releases
+- Custom query hints/extensions: will be added in future releases (feedback on which extensions needed is welcome)
 
 ***
 
