@@ -16,6 +16,7 @@
 
 - [#1796](https://github.com/linq2db/linq2db/issues/1796): new `ClickHouse` database provider. See [details](#clickhouse) below
 - [#3649](https://github.com/linq2db/linq2db/issues/3649): Improve `UPDATE ... FROM` queries support for PostgreSQL and SQLite
+- [#3667](https://github.com/linq2db/linq2db/issues/3667): Fix compatibility with `Npgsql` 7
 - [#3683](https://github.com/linq2db/linq2db/issues/3683):
   - made changes to `Linq To DB` to support databases without transactions (e.g. `ClickHouse`)
   - added `TransientRetryPolicy` and `DbExceptionTransientExceptionDetector` classes to support new property `DbException.IsTransient` by retry policy mechanism. Requires `.NET 5` or greater
@@ -36,6 +37,7 @@
        - MySQL/MariaDB: `decimal(29, 10)` -> `decimal`
        - SAP/Sybase ASE: `decimal(29, 10)` -> `decimal`
        - Oracle: `decimal(29, 10)` -> `decimal`
+- [#3703](https://github.com/linq2db/linq2db/issues/3703): add support for `NpgsqlInterval` type from `Npgsql` 6
 
 #### ClickHouse
 
