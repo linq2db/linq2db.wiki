@@ -17,6 +17,10 @@
 - [#1796](https://github.com/linq2db/linq2db/issues/1796): new `ClickHouse` database provider. See [details](#clickhouse) below
 - [#3584](https://github.com/linq2db/linq2db/issues/3584): [PostgreSQL] Add `MERGE` queries support to `PostgreSQL` provider (requires PostgreSQL 15)
 - [#3649](https://github.com/linq2db/linq2db/issues/3649): [PostgreSQL][SQLite] Improve `UPDATE ... FROM` queries support for PostgreSQL and SQLite
+- [#3659](https://github.com/linq2db/linq2db/issues/3659): [SQL Server] Add initial support for SQL Server 2022:
+  - new dialect `SqlServerVersion.v2022`
+  - support for [INGORE NULLS](https://docs.microsoft.com/en-us/sql/t-sql/functions/first-value-transact-sql?view=sql-server-ver15) qualifier for FIRST_VALUE/LAST_VALUE window functions (requires CTP 2.0)
+  - support for [IS [NOT] DISTINCT FROM](https://docs.microsoft.com/en-us/sql/t-sql/queries/is-distinct-from-transact-sql?view=sql-server-ver15) operator (requires CTP 2.1)
 - [#3667](https://github.com/linq2db/linq2db/issues/3667): Fix compatibility with `Npgsql` 7
 - [#3683](https://github.com/linq2db/linq2db/issues/3683):
   - made changes to `Linq To DB` to support databases without transactions (e.g. `ClickHouse`)
