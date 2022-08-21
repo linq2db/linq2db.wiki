@@ -22,7 +22,7 @@
   - support for [INGORE NULLS](https://docs.microsoft.com/en-us/sql/t-sql/functions/first-value-transact-sql?view=sql-server-ver15) qualifier for FIRST_VALUE/LAST_VALUE window functions (requires CTP 2.0)
   - support for [IS [NOT] DISTINCT FROM](https://docs.microsoft.com/en-us/sql/t-sql/queries/is-distinct-from-transact-sql?view=sql-server-ver15) operator (requires CTP 2.1)
 - [#3667](https://github.com/linq2db/linq2db/issues/3667): Fix compatibility with `Npgsql` 7
-- [#3676](https://github.com/linq2db/linq2db/issues/3676): [Scaffold CLI] fixed `transformation` support
+- [#3676](https://github.com/linq2db/linq2db/issues/3676): [Scaffold CLI] fixed `transformation` option support from command line or `json` config
   - `none` value is recognized
   - help mentions proper name for `association` value (instead of non-existing `t4`)
 - [#3683](https://github.com/linq2db/linq2db/issues/3683):
