@@ -22,6 +22,7 @@
   - support for [INGORE NULLS](https://docs.microsoft.com/en-us/sql/t-sql/functions/first-value-transact-sql?view=sql-server-ver15) qualifier for FIRST_VALUE/LAST_VALUE window functions (requires CTP 2.0)
   - support for [IS [NOT] DISTINCT FROM](https://docs.microsoft.com/en-us/sql/t-sql/queries/is-distinct-from-transact-sql?view=sql-server-ver15) operator (requires CTP 2.1)
 - [#3667](https://github.com/linq2db/linq2db/issues/3667): Fix compatibility with `Npgsql` 7
+- [#3668](https://github.com/linq2db/linq2db/issues/3668): Fixed `An item with the same key has already been added` error for `GroupBy` queries with eager load inroduced by 4.1.1 release
 - [#3676](https://github.com/linq2db/linq2db/issues/3676): [Scaffold CLI] fixed `transformation` option support from command line or `json` config
   - `none` value is recognized
   - help mentions proper name for `association` value (instead of non-existing `t4`)
