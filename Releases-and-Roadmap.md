@@ -51,6 +51,7 @@
 - [#3705](https://github.com/linq2db/linq2db/issues/3705):
   - [PostgreSQL] add type hint to `bytea` and `uuid` literals (`::bytea`, `::uuid`)
   - [PostgreSQL] add new SQL dialect `PostgreSQLVersion.v15`. Enables `MERGE` query generation for `InsertOrReplace/Update` APIs
+- [#3709](https://github.com/linq2db/linq2db/issues/3709): [CLI] fix `ColumnType not provided by schema for table` error for `Access` scaffolding using `ODBC` provider for `decimal` columns
 
 #### ClickHouse
 
