@@ -16,6 +16,7 @@
 
 - [#1796](https://github.com/linq2db/linq2db/issues/1796): new `ClickHouse` database provider. See [details](#clickhouse) below
 - [#3584](https://github.com/linq2db/linq2db/issues/3584): [PostgreSQL] Add `MERGE` queries support to `PostgreSQL` provider (requires PostgreSQL 15)
+- [#3595](https://github.com/linq2db/linq2db/issues/3595): Add new command interceptor events `BeforeReaderDispose` and `BeforeReaderDisposeAsync` invoked before `DbDataReader` disposal
 - [#3649](https://github.com/linq2db/linq2db/issues/3649): [PostgreSQL][SQLite] Improve `UPDATE ... FROM` queries support for PostgreSQL and SQLite
 - [#3659](https://github.com/linq2db/linq2db/issues/3659): [SQL Server] Add initial support for SQL Server 2022:
   - new dialect `SqlServerVersion.v2022`
