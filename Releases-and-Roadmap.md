@@ -57,6 +57,7 @@
   - [PostgreSQL] add new SQL dialect `PostgreSQLVersion.v15`. Enables `MERGE` query generation for `InsertOrReplace/Update` APIs
 - [#3709](https://github.com/linq2db/linq2db/issues/3709): [CLI] fix `ColumnType not provided by schema for table` error for `Access` scaffolding using `ODBC` provider for `decimal` columns
 - [#3729](https://github.com/linq2db/linq2db/issues/3729): fix `Merge` into table with query filters defined
+- [#3731](https://github.com/linq2db/linq2db/issues/3731): [Oracle] reset `ArrayBindCount` property on `OracleCommand` to prevent exception on command reuse after `BulkCopy` in `AlternativeBulkCopy.InsertInto` mode
 
 #### ClickHouse
 
