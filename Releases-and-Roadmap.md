@@ -29,6 +29,10 @@
 - [#3676](https://github.com/linq2db/linq2db/issues/3676): [Scaffold CLI] fixed `transformation` option support from command line or `json` config
   - `none` value is recognized
   - help mentions proper name for `association` value (instead of non-existing `t4`)
+- [#3679](https://github.com/linq2db/linq2db/issues/3679): [Scaffold] Add by-name filtering options for stored procedures, scalar and aggregate functions (table functions already covered):
+  - `include-stored-procedures` / `exclude-stored-procedures`
+  - `include-scalar-functions` / `exclude-scalar-functions`
+  - `include-aggregate-functions` / `exclude-aggregate-functions`
 - [#3683](https://github.com/linq2db/linq2db/issues/3683):
   - made changes to `Linq To DB` to support databases without transactions (e.g. `ClickHouse`)
   - added `TransientRetryPolicy` and `DbExceptionTransientExceptionDetector` classes to support new property `DbException.IsTransient` by retry policy mechanism. Requires `.NET 5` or greater
@@ -60,6 +64,9 @@
 - [#3729](https://github.com/linq2db/linq2db/issues/3729): fix `Merge` into table with query filters defined
 - [#3731](https://github.com/linq2db/linq2db/issues/3731): [Oracle] reset `ArrayBindCount` property on `OracleCommand` to prevent exception on command reuse after `BulkCopy` in `AlternativeBulkCopy.InsertInto` mode
 - [#3738](https://github.com/linq2db/linq2db/issues/3738): remove incorrect database type inferring logic for binary expressions
+- [#3747](https://github.com/linq2db/linq2db/issues/3747): [Scaffold] CLI tool improvements
+  - tolerate allow trailing commas in JSON config
+  - properly detect and report conflicting options in JSON config
 
 #### ClickHouse
 
