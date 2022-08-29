@@ -56,6 +56,7 @@
        - SAP/Sybase ASE: `decimal(29, 10)` -> `decimal`
        - Oracle: `decimal(29, 10)` -> `decimal`
 - [#3697](https://github.com/linq2db/linq2db/issues/3697): Fix issue when `UpdateWithOutput` could generate `NULL` instead of column in outputs for complex queries
+- [#3701](https://github.com/linq2db/linq2db/issues/3701): add support for sequence name configuration for column using fluent mapping (`UseSequence` or `HasAttribute(SequenceNameAttribute)` methods)
 - [#3703](https://github.com/linq2db/linq2db/issues/3703): [PostgreSQL] add support for `NpgsqlInterval` type from `Npgsql` 6
 - [#3705](https://github.com/linq2db/linq2db/issues/3705):
   - [PostgreSQL] add type hint to `bytea` and `uuid` literals (`::bytea`, `::uuid`)
