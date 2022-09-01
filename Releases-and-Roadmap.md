@@ -36,7 +36,7 @@
   - `include-aggregate-functions` / `exclude-aggregate-functions`
 - [#3683](https://github.com/linq2db/linq2db/issues/3683):
   - made changes to `Linq To DB` to support databases without transactions (e.g. `ClickHouse`)
-  - added `TransientRetryPolicy` and `DbExceptionTransientExceptionDetector` classes to support new property `DbException.IsTransient` by retry policy mechanism. Requires `.NET 5` or greater
+  - added `TransientRetryPolicy` and `DbExceptionTransientExceptionDetector` classes to support new property `DbException.IsTransient` by retry policy mechanism. Available for `net6.0` tfm
 - [#3684](https://github.com/linq2db/linq2db/issues/3684): fix `Argument types do not match` exception when `ValueConverter` with `HandlesNulls = true` option used
 - [#3685](https://github.com/linq2db/linq2db/issues/3685): fix `null` values handling in enumerable sources to generate `NULL alias` instead of `NULLalias`, which could lead to sql errors for some databases
 - [#3687](https://github.com/linq2db/linq2db/issues/3687): fix argument nullability tracking for `CAST` and some other functions to avoid null checks generation for non-nullable arguments
