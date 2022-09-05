@@ -1,3 +1,4 @@
+- [Release 4.X](#release-4x)
 - [Release 4.2.0](#release-420)
 - [Release 4.1.1](#release-411)
 - [Release 4.1.0](#release-410)
@@ -9,6 +10,23 @@
 - [Release 4.0.0 Preview 1](#release-400-preview-1)
 - [Releases 3.x](https://github.com/linq2db/linq2db/wiki/Release-Notes-3.0.0)
 - [Older Versions](https://github.com/linq2db/linq2db/wiki/Archived-Release-Notes)
+
+***
+
+### Release 4.X
+
+- [#3759](https://github.com/linq2db/linq2db/issues/3759):
+  - Update SQL Server 2022 support to RC.0 level (`chars` parameter support for `string.TrimEnd(string value, char[] chars)` and `string.TrimStart(string value, char[] chars)` mappings)
+  - add `chars` parameter support for `string.TrimEnd(string value, char[] chars)` and `string.TrimStart(string value, char[] chars)` mappings for following databases:
+    - SQLite
+    - SAP HANA
+    - PostgreSQL
+    - Oracle
+    - Informix
+    - DB2
+    - ClickHouse
+    - SQL Server 2022
+
 
 ***
 
