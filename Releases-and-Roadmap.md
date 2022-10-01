@@ -1,4 +1,4 @@
-- [Release 4.X](#release-4x)
+- [Release 4.3.0](#release-430)
 - [Release 4.2.0](#release-420)
 - [Release 4.1.1](#release-411)
 - [Release 4.1.0](#release-410)
@@ -13,8 +13,9 @@
 
 ***
 
-### Release 4.X
+### Release 4.3.0
 
+- [#3462](https://github.com/linq2db/linq2db/issues/3462): support single query generation for queries with multiple `cross apply` clauses
 - [#3759](https://github.com/linq2db/linq2db/issues/3759):
   - Update SQL Server 2022 support to RC.0 level (`chars` parameter support for `string.TrimEnd(string value, char[] chars)` and `string.TrimStart(string value, char[] chars)` mappings)
   - add `chars` parameter support for `string.TrimEnd(string value, char[] chars)` and `string.TrimStart(string value, char[] chars)` mappings for following databases:
