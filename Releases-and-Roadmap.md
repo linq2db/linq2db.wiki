@@ -27,7 +27,7 @@
     - DB2
     - ClickHouse
     - SQL Server 2022
-
+- [#3774](https://github.com/linq2db/linq2db/issues/3774): fix 4.2.0 regression with handling of `IN` clauses in columns
 
 ***
 
