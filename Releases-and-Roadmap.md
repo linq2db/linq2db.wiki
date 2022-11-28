@@ -1,3 +1,4 @@
+- [Release 4.4.0](#release-440)
 - [Release 4.3.0](#release-430)
 - [Release 4.2.0](#release-420)
 - [Release 4.1.1](#release-411)
@@ -10,6 +11,15 @@
 - [Release 4.0.0 Preview 1](#release-400-preview-1)
 - [Releases 3.x](https://github.com/linq2db/linq2db/wiki/Release-Notes-3.0.0)
 - [Older Versions](https://github.com/linq2db/linq2db/wiki/Archived-Release-Notes)
+
+***
+
+### Release 4.4.0
+
+- [#3797](https://github.com/linq2db/linq2db/issues/3797): [ClickHouse] enable support for `EXCEPT ALL`/`INTERCEPT ALL` set operators
+- [#3811](https://github.com/linq2db/linq2db/issues/3811): Fix equality implementation for `System.Data.Linq.Binary` type for .net (core) runtimes
+- [#3826](https://github.com/linq2db/linq2db/issues/3826): Improve error message for `CREATE TABLE` command when column database type cannot be determined automatically to include column member's .NET type name
+- [#3829](https://github.com/linq2db/linq2db/issues/3829): [ClickHouse] add support for `ClickHouseDecimal` type from `ClickHouse.Client` provider
 
 ***
 
