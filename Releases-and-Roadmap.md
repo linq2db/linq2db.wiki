@@ -23,6 +23,7 @@
 - [#3803](https://github.com/linq2db/linq2db/issues/3803): Scaffold framework improvements:
   - add `AfterSourceCodeGenerated(FinalDataModel model)` interceptor to provide access to data model used for code generation with actual indentifiers, used for generated code, set
   - add `string? ForeignKeyName` property to `AssociationModel` class
+- [#3809](https://github.com/linq2db/linq2db/issues/3809): fix issue in conditional expressions handling for associated tables
 - [#3810](https://github.com/linq2db/linq2db/issues/3810): [Scaffold] fixed composite foreign key association generation to use all key columns instead of first key column only 
 - [#3811](https://github.com/linq2db/linq2db/issues/3811): Fix equality implementation for `System.Data.Linq.Binary` type for .net (core) runtimes
 - [#3820](https://github.com/linq2db/linq2db/issues/3820): [Scaffold] add native support for `net6.0` and `net7.0` to scaffold cli tool
