@@ -17,6 +17,9 @@
 ### Release 4.4.0
 
 - [#3797](https://github.com/linq2db/linq2db/issues/3797): [ClickHouse] enable support for `EXCEPT ALL`/`INTERCEPT ALL` set operators
+- [#3803](https://github.com/linq2db/linq2db/issues/3803): Scaffold framework improvements:
+  - add `AfterSourceCodeGenerated(FinalDataModel model)` interceptor to provide access to data model used for code generation with actual indentifiers, used for generated code, set
+  - add `string? ForeignKeyName` property to `AssociationModel` class
 - [#3811](https://github.com/linq2db/linq2db/issues/3811): Fix equality implementation for `System.Data.Linq.Binary` type for .net (core) runtimes
 - [#3826](https://github.com/linq2db/linq2db/issues/3826): Improve error message for `CREATE TABLE` command when column database type cannot be determined automatically to include column member's .NET type name
 - [#3829](https://github.com/linq2db/linq2db/issues/3829): [ClickHouse] add support for `ClickHouseDecimal` type from `ClickHouse.Client` provider
