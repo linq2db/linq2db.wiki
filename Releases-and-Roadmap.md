@@ -17,6 +17,7 @@
 ### Release 4.4.0
 
 - [#3218](https://github.com/linq2db/linq2db/issues/3218): [T4][SQLite] fixed issue with schema load where it could fail due to outdated sqlite runtime version used
+- [#3579](https://github.com/linq2db/linq2db/issues/3579): corrected nullability annotations on `Sql.Collate` function
 - [#3760](https://github.com/linq2db/linq2db/issues/3760), [#3834](https://github.com/linq2db/linq2db/issues/3834): fixed issue where `InsertWithOutput` API cannot handle columns when column's name and property's name are different
 - [#3762](https://github.com/linq2db/linq2db/issues/3762): [Scaffold] fix SQL Server scalar function mappings to always include schema name as required by SQL Server
 - [#3777](https://github.com/linq2db/linq2db/issues/3777): [Scaffold] fixed issue where scaffold could generate classes/properties in different order between generations. From now generated code will have mappings for tables and functions ordered by name in database and columns by column ordinal
