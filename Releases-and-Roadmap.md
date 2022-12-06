@@ -37,7 +37,7 @@
 - [#3843](https://github.com/linq2db/linq2db/issues/3843): expose constructor of `DataReaderWrapper` class to unblock custom `DataReader` extensions implementation
 - [#3854](https://github.com/linq2db/linq2db/issues/3854): [SQL Server] temporal tables support in schema/scaffold:
   - mark from/to validity range columns as read-only
-  - mark temporal history table as readonly
+  - mark temporal history table as read-only
   - add option to ignore history tables on schema load (`mssql-ignore-temporal-history-tables` flag in `linq2db.cli` and `GetSchemaOptions.IgnoreSystemHistoryTables` in schema API)
 - [#3855](https://github.com/linq2db/linq2db/issues/3855): implement `IAsyncDisposable` on `DataContextTransaction`
 
