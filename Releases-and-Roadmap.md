@@ -19,6 +19,7 @@
 - [#3218](https://github.com/linq2db/linq2db/issues/3218): [T4][SQLite] fixed issue with schema load where it could fail due to outdated sqlite runtime version used
 - [#3579](https://github.com/linq2db/linq2db/issues/3579): corrected nullability annotations on `Sql.Collate` function
 - [#3760](https://github.com/linq2db/linq2db/issues/3760), [#3834](https://github.com/linq2db/linq2db/issues/3834): fixed issue where `InsertWithOutput` API cannot handle columns when column's name and property's name are different
+- [#3761](https://github.com/linq2db/linq2db/issues/3761): improve mapping of `Nullable<T>.GetValueOrDefault()` to generate query parameter
 - [#3762](https://github.com/linq2db/linq2db/issues/3762): [Scaffold] fix SQL Server scalar function mappings to always include schema name as required by SQL Server
 - [#3777](https://github.com/linq2db/linq2db/issues/3777): [Scaffold] fixed issue where scaffold could generate classes/properties in different order between generations. From now generated code will have mappings for tables and functions ordered by name in database and columns by column ordinal
 - [#3791](https://github.com/linq2db/linq2db/issues/3791): fix `InvalidOperationException: No coercion operator is defined...` error when custom conversion specified between types with `TypeConverter` support
@@ -32,6 +33,7 @@
 - [#3820](https://github.com/linq2db/linq2db/issues/3820): [Scaffold] add native support for `net6.0` and `net7.0` to scaffold cli tool
 - [#3826](https://github.com/linq2db/linq2db/issues/3826): Improve error message for `CREATE TABLE` command when column database type cannot be determined automatically to include column member's .NET type name
 - [#3829](https://github.com/linq2db/linq2db/issues/3829): [ClickHouse] add support for `ClickHouseDecimal` type from `ClickHouse.Client` provider
+- [#3837](https://github.com/linq2db/linq2db/issues/3837): [Informix] Improve SQL generation for `Nvl` function
 - [#3843](https://github.com/linq2db/linq2db/issues/3843): expose constructor of `DataReaderWrapper` class to unblock custom `DataReader` extensions implementation
 - [#3855](https://github.com/linq2db/linq2db/issues/3855): implement `IAsyncDisposable` on `DataContextTransaction`
 
