@@ -40,6 +40,8 @@
   - mark temporal history table as read-only
   - add option to ignore history tables on schema load (`mssql-ignore-temporal-history-tables` flag in `linq2db.cli` and `GetSchemaOptions.IgnoreSystemHistoryTables` in schema API)
 - [#3855](https://github.com/linq2db/linq2db/issues/3855): implement `IAsyncDisposable` on `DataContextTransaction`
+- [#3863](https://github.com/linq2db/linq2db/issues/3863): disposal of transaction without explicit call to `Rollback` method will not call `Rollback` explicitly on transaction object anymore (transaction still be rolled back)
+  - **BREAKING** such transactions will not generate `RollbackTransaction` trace event anymore. Also we introduce new `DisposeTransaction` trace event as replacement
 
 ***
 
