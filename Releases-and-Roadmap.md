@@ -43,6 +43,7 @@
 - [#3855](https://github.com/linq2db/linq2db/issues/3855): implement `IAsyncDisposable` on `DataContextTransaction`
 - [#3863](https://github.com/linq2db/linq2db/issues/3863): disposal of transaction without explicit call to `Rollback` method will not call `Rollback` explicitly on transaction object anymore (transaction still be rolled back by database provider if needed)
   - **BREAKING** such transactions will not generate `RollbackTransaction` trace event anymore. Also we introduce new `DisposeTransaction` trace event as replacement
+- [#3865](https://github.com/linq2db/linq2db/issues/3865): fixed `ValueConverter` support in remote context
 
 ***
 
