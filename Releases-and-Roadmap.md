@@ -19,6 +19,7 @@
 - [#3218](https://github.com/linq2db/linq2db/issues/3218): [T4][SQLite] fixed issue with schema load where it could fail due to outdated sqlite runtime version used
 - [#3579](https://github.com/linq2db/linq2db/issues/3579): corrected nullability annotations on `Sql.Collate` function
 - [#3712](https://github.com/linq2db/linq2db/issues/3712): add `InsertWithOutput` extensions for `IValueInsertable` interface
+- [#3751](https://github.com/linq2db/linq2db/issues/3751): treat non-nullable columns from left joins as nullable during SQL generation
 - [#3760](https://github.com/linq2db/linq2db/issues/3760), [#3834](https://github.com/linq2db/linq2db/issues/3834): fixed issue where `InsertWithOutput` API cannot handle columns when column's name and property's name are different
 - [#3761](https://github.com/linq2db/linq2db/issues/3761): improve mapping of `Nullable<T>.GetValueOrDefault()` to generate query parameter
 - [#3762](https://github.com/linq2db/linq2db/issues/3762): [Scaffold] fix SQL Server scalar function mappings to always include schema name as required by SQL Server
@@ -32,6 +33,7 @@
 - [#3810](https://github.com/linq2db/linq2db/issues/3810): [Scaffold] fixed composite foreign key association generation to use all key columns instead of first key column only 
 - [#3811](https://github.com/linq2db/linq2db/issues/3811): Fix equality implementation for `System.Data.Linq.Binary` type for .net (core) runtimes
 - [#3820](https://github.com/linq2db/linq2db/issues/3820): [Scaffold] add native support for `net6.0` and `net7.0` to scaffold cli tool
+- [#3825](https://github.com/linq2db/linq2db/issues/3825): Fixed support for some mapping attributes in fluent mapping (`MapValueAttribute` and some more)
 - [#3826](https://github.com/linq2db/linq2db/issues/3826): Improve error message for `CREATE TABLE` command when column database type cannot be determined automatically to include column member's .NET type name
 - [#3829](https://github.com/linq2db/linq2db/issues/3829): [ClickHouse] add support for `ClickHouseDecimal` type from `ClickHouse.Client` provider
 - [#3837](https://github.com/linq2db/linq2db/issues/3837): [Informix] Improve SQL generation for `Nvl` function
