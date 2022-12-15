@@ -24,6 +24,7 @@
 - [#3761](https://github.com/linq2db/linq2db/issues/3761): improve mapping of `Nullable<T>.GetValueOrDefault()` to generate query parameter
 - [#3762](https://github.com/linq2db/linq2db/issues/3762): [Scaffold] fix SQL Server scalar function mappings to always include schema name as required by SQL Server
 - [#3777](https://github.com/linq2db/linq2db/issues/3777): [Scaffold] fixed issue where scaffold could generate classes/properties in different order between generations. From now generated code will have mappings for tables and functions ordered by name in database and columns by column ordinal
+- [#3788](https://github.com/linq2db/linq2db/issues/3788), [#3872](https://github.com/linq2db/linq2db/issues/3872): improve `GroupBy(constant)` optimization to exclude unnecessary `GROUP BY` generation
 - [#3791](https://github.com/linq2db/linq2db/issues/3791): fix `InvalidOperationException: No coercion operator is defined...` error when custom conversion specified between types with `TypeConverter` support
 - [#3797](https://github.com/linq2db/linq2db/issues/3797): [ClickHouse] enable support for `EXCEPT ALL`/`INTERCEPT ALL` set operators
 - [#3803](https://github.com/linq2db/linq2db/issues/3803): Scaffold framework improvements:
