@@ -1,3 +1,4 @@
+- [Release 5.0.0](#release-500)
 - [Release 4.4.0](#release-440)
 - [Release 4.3.0](#release-430)
 - [Release 4.2.0](#release-420)
@@ -11,6 +12,136 @@
 - [Release 4.0.0 Preview 1](#release-400-preview-1)
 - [Releases 3.x](https://github.com/linq2db/linq2db/wiki/Release-Notes-3.0.0)
 - [Older Versions](https://github.com/linq2db/linq2db/wiki/Archived-Release-Notes)
+
+***
+
+### Release 5.0.0
+
+- [#3530](https://github.com/linq2db/linq2db/issues/3530):
+  - [#471](https://github.com/linq2db/linq2db/issues/471): fix issue when changing some application-wide options form `Configuration.Linq` could affect existing connections/cached queries, see more details below on options rework
+  - add `void RemoveInterceptor(IInterceptor interceptor)` method to contexts
+  - add `DataConnection.OnRemoveInterceptor` event
+  - improved SQL dialect detection logic for SQL Server, PostgreSQL and Oracle to cache detection results per-connection string
+  - context options `DataOptions` instance accessible using `IDataContext.Options` property
+
+#### Provider Dialect Detection Changes
+
+`AutoDetect` logic enabled by default for SQL Server, PostgreSQL and Oracle providers if user doesn't specify required dialect version explicitly:
+- SQL Server provider will use `AutoDetect` logic to detect SQL dialect instread of `SQL Server 2008` dialect by default. To disable it set `SqlServerTools.AutoDetectProvider` to `false`
+- PostgreSQL provider will use `AutoDetect` logic to detect SQL dialect instread of `PostgreSQL 9.2` dialect by default. To disable it set `PostgreSQLTools.AutoDetectProvider` to `false`
+- Oracle provider will use `AutoDetect` logic to detect SQL dialect instread of `Oracle 12` dialect by default. To disable it set `OracleTools.AutoDetectProvider` to `false`
+
+#### Options Rework
+
+[PR](https://github.com/linq2db/linq2db/pull/3530)
+
+This PR introduce major options overhaul.
+
+##### Required changes to configuration code
+
+`LinqToDBConnectionOptionsBuilder` options builder class alongside with `LinqToDBConnectionOptions` and `LinqToDBConnectionOptions<T>` classes
+replaced with `DataOptions[<T>]` classes. This will require from you to change configuration logic a bit:
+
+```cs
+// OLD CONFIGURATION APPROACH
+
+// 1. create options builder
+var optionsBuilder = new LinqToDBConnectionOptionsBuilder();
+// 2. set options to builder
+optionsBuilder.UseSqlServer(connectionString);
+// 3. generate options object using Build() method and pass it to context or register in DI container
+new DataContext(optionsBuilder.Build());
+
+// NEW CONFIGURATION APPROACH
+
+// 1. create immutable options object
+var options = new DataOptions();
+// 2. "mutate" it using same configuration methods as before
+// IMPORTANT: because options object is immutable you should chaing configuration methods calls or save returned options object to variable
+options = options.UseSqlServer(connectionString);
+// 3. pass options to context/DI container
+new DataContext(options);
+```
+
+As you can notice main changes are:
+- two old configuration classes (builder and options) replaced with single options class
+- because options are immutable (compared to old builder), you must not forget to use results of `Use*` configuration methods
+- configuration build extensions not changed in general, several old extensions that were not used `Use*` naming pattern were renamed. See full list of renames below
+- `AspNet` configuration extensions `AddLinqToDB`\`AddLinqToDBContext` now require that you return options instance from `configure` delegate parameter
+
+##### Fix to application-wide options scope
+
+Changes to application-wide configuration options (see list of options below) doesn't affect already created contexts and cached queries
+
+- `Configuration.Linq.PreloadGroups`
+- `Configuration.Linq.IgnoreEmptyUpdate`
+- `Configuration.Linq.GenerateExpressionTest`
+- `Configuration.Linq.TraceMapperExpression`
+- `Configuration.Linq.DoNotClearOrderBys`
+- `Configuration.Linq.OptimizeJoins`
+- `Configuration.Linq.CompareNullsAsValues`
+- `Configuration.Linq.GuardGrouping`
+- `Configuration.Linq.DisableQueryCache`
+- `Configuration.Linq.CacheSlidingExpiration`
+- `Configuration.Linq.PreferApply`
+- `Configuration.Linq.KeepDistinctOrdered`
+- `Configuration.Linq.ParameterizeTakeSkip`
+- `Configuration.Linq.EnableAutoFluentMapping`
+
+Same logic applied to retry policy objects and application-wide options for them:
+
+- `Configuration.RetryPolicy.DefaultRandomFactor`
+- `Configuration.RetryPolicy.DefaultExponentialBase`
+- `Configuration.RetryPolicy.DefaultCoefficient`
+
+Also all those options now could be configured per-context using `Use<OptionName>` configuration extensions.
+
+For `Configuration.Linq` options:
+- `UsePreloadGroups`
+- `UseIgnoreEmptyUpdate`
+- `UseGenerateExpressionTest`
+- `UseTraceMapperExpression`
+- `UseDoNotClearOrderBys`
+- `UseOptimizeJoins`
+- `UseCompareNullsAsValues`
+- `UseGuardGrouping`
+- `UseDisableQueryCache`
+- `UseCacheSlidingExpiration`
+- `UsePreferApply`
+- `UseKeepDistinctOrdered`
+- `UseParameterizeTakeSkip`
+- `UseEnableAutoFluentMapping`
+
+For `Configuration.RetryPolicy` options:
+- `UseRetryPolicy`
+- `UseDefaultRetryPolicyFactory`
+- `UseFactory`
+- `UseMaxRetryCount`
+- `UseMaxDelay`
+- `UseRandomFactor`
+- `UseExponentialBase`
+- `UseCoefficient`
+
+
+##### Provider-specific options
+
+Introduced initial support for provider-specific options instead of application-wide settings, usually located in `<DB>Tools` provider classes.
+
+Current release contains only Oracle support using `OracleOptions` options object, configurable through `UseOracle` extension. It currently supports configuration of bulk copy type, prevously available through application-wide `OracleTools.DefaultBulkCopyType` and `OracleTools.UseAlternativeBulkCopy` properties only.
+
+More provider-specific options and providers will be added in future releases.
+
+#### Public API Changes/Renames
+
+- method rename: `UseAccessODBC` -> `UseAccessOdbc`
+- method rename: `WithInterceptor` -> `UseInterceptor`
+- method rename: `WithTracing` -> `UseTracing`
+- method rename: `WithTraceLevel` -> `UseTraceLevel`
+- method rename: `WriteTraceWith` -> `UseTraceWith`
+- property rename: `SqlServerTools.Provider` -> `SqlServerTools.DefaultProvider`
+- property rename: `GrpcDataContext.Options` -> `GrpcDataContext.ChannelOptions`
+- internal infrastructure support class `TypeExtensions` with `Type` extension methods (`UnwrapNullableType`, `IsNullableType`, `IsInteger`, `IsNumericType`, `IsSignedInteger`, `IsSignedType`) removed from public surface
+- added `OracleVersion.AutoDetect`, `PostgreSQLVersion.AutoDetect`, `SqlServerVersion.AutoDetect` enum values to explicitly specify that SQL dialect should be detected by `LinqToDB` based on server version
 
 ***
 
