@@ -57,7 +57,8 @@ new DataContext(optionsBuilder.Build());
 // 1. create immutable options object
 var options = new DataOptions();
 // 2. "mutate" it using same configuration methods as before
-// IMPORTANT: because options object is immutable you should chaing configuration methods calls or save returned options object to variable
+// IMPORTANT: because options object is immutable you should chaing configuration methods calls
+// or save returned options object to variable
 options = options.UseSqlServer(connectionString);
 // 3. pass options to context/DI container
 new DataContext(options);
