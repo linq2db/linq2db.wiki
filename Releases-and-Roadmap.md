@@ -143,6 +143,7 @@ More provider-specific options and providers will be added in future releases.
 - property rename: `GrpcDataContext.Options` -> `GrpcDataContext.ChannelOptions`
 - internal infrastructure support class `TypeExtensions` with `Type` extension methods (`UnwrapNullableType`, `IsNullableType`, `IsInteger`, `IsNumericType`, `IsSignedInteger`, `IsSignedType`) removed from public surface
 - added `OracleVersion.AutoDetect`, `PostgreSQLVersion.AutoDetect`, `SqlServerVersion.AutoDetect` enum values to explicitly specify that SQL dialect should be detected by `LinqToDB` based on server version
+- `LinqToDB.Common.Internal.ValueComparer[<T>]` classes removed from public surface
 
 ***
 
