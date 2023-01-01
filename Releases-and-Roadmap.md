@@ -24,6 +24,8 @@
   - add `DataConnection.OnRemoveInterceptor` event
   - improved SQL dialect detection logic for SQL Server, PostgreSQL and Oracle to cache detection results per-connection string
   - context options `DataOptions` instance accessible using `IDataContext.Options` property
+  - [T4] added new T4 setting `string GetDataOptionsMethod` to specify name of custom static method with `DataOptions` return type, called by generated constructors
+  - [t4] renamed T4 option `GenerateLinqToDBConnectionOptionsConstructors`  to `GenerateDataOptionsConstructors`
 
 #### Provider Dialect Detection Changes
 
@@ -124,6 +126,14 @@ For `Configuration.RetryPolicy` options:
 - `UseExponentialBase`
 - `UseCoefficient`
 
+Added `UseBulkCopy<option_name>()` helpers to configure connection-wide bulk copy defaults.
+
+Also for following option objects we added `With<option_name>` configuration extensions:
+- `BulkCopyOptions`
+- `RetryPolicyOptions`
+- `QueryTraceOptions`
+- `ConnectionOptions`
+- `LinqOptions`
 
 ##### Provider-specific options
 
@@ -151,9 +161,17 @@ List of available options (old options were marked with `Obsolete` attribute):
 - [DB2] `DB2SqlBuilderBase.IdentifierQuoteMode` -> `DB2Options.IdentifierQuoteMode`
 - [ClickHouse] `ClickHouseConfiguration.UseStandardCompatibleAggregates` -> `ClickHouseOptions.UseStandardCompatibleAggregates`
 
+#### T4 changes
+
+T4 templates updated to:
+- generate new options constructors
+- added new T4 setting `string GetDataOptionsMethod` to specify name of custom static method with `DataOptions` return type, called by generated constructors
+- renamed T4 option `GenerateLinqToDBConnectionOptionsConstructors`  to `GenerateDataOptionsConstructors`
 
 #### Public API Changes/Renames
 
+- `BulkCopyOption` changed from `class` to `class record`. Because class records are immutable, you should use `with` statement or new `With<BulkOption>()` helpers
+- added `DataConnection` constructors with `Func<DataOptions,DataOptions> optionsSetter` parameter to build options using `DataConnection.DefaultDataOptions` as input
 - method rename: `UseAccessODBC` -> `UseAccessOdbc`
 - method rename: `WithInterceptor` -> `UseInterceptor`
 - method rename: `WithTracing` -> `UseTracing`
