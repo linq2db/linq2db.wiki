@@ -19,6 +19,7 @@
 
 - [#3530](https://github.com/linq2db/linq2db/issues/3530):
   - [#471](https://github.com/linq2db/linq2db/issues/471): fix issue when changing some application-wide options form `Configuration.Linq` could affect existing connections/cached queries, see more details below on options rework
+  - [#472](https://github.com/linq2db/linq2db/issues/472): introduced connection-wide provider specific options instead of existing application-wide options
   - add `void RemoveInterceptor(IInterceptor interceptor)` method to contexts
   - add `DataConnection.OnRemoveInterceptor` event
   - improved SQL dialect detection logic for SQL Server, PostgreSQL and Oracle to cache detection results per-connection string
@@ -126,11 +127,30 @@ For `Configuration.RetryPolicy` options:
 
 ##### Provider-specific options
 
-Introduced initial support for provider-specific options instead of application-wide settings, usually located in `<DB>Tools` provider classes.
+Introduced support for provider-specific options instead of application-wide settings, usually located in `<DB>Tools` provider classes.
 
-Current release contains only Oracle support using `OracleOptions` options object, configurable through `UseOracle` extension. It currently supports configuration of bulk copy type, prevously available through application-wide `OracleTools.DefaultBulkCopyType` and `OracleTools.UseAlternativeBulkCopy` properties only.
+Current release contains options for all providers (see list below). They could be configured globally using `<DB>Options.Default` options set or using `Use<DB>` configuration extension.
 
-More provider-specific options and providers will be added in future releases.
+List of available options (old options were marked with `Obsolete` attribute):
+
+- [ALL] `<DB>Tools.DefaultBulkCopyType` -> `<DB>Options.BulkCopyType`
+- [MSSQL] `SqlServerConfiguration.GenerateScopeIdentity` -> `SqlServerOptions.GenerateScopeIdentity`
+- [SQL CE] `SqlCeConfiguration.InlineFunctionParameters` -> `SqlCeOptions.InlineFunctionParameters`
+- [SQLite] `SQLiteTools.AlwaysCheckDbNull` -> `SQLiteOptions.AlwaysCheckDbNull`
+- [PostgreSQL] `PostgreSQLTools.NormalizeTimestampData` -> `PostgreSQLOptions.NormalizeTimestampData`
+- [PostgreSQL] `PostgreSQLSqlBuilder.IdentifierQuoteMode` -> `PostgreSQLOptions.IdentifierQuoteMode`
+- [Oracle] `OracleTools.DontEscapeLowercaseIdentifiers` -> `OracleOptions.DontEscapeLowercaseIdentifiers`
+- [MySql] `MySqlSqlBuilder.ParameterSymbol` -> `MySqlOptions.ParameterSymbol`
+- [MySql] `MySqlSqlBuilder.TryConvertParameterSymbol` -> `MySqlOptions.TryConvertParameterSymbol`
+- [MySql] `MySqlSqlBuilder.CommandParameterPrefix` -> `MySqlOptions.CommandParameterPrefix`
+- [MySql] `MySqlSqlBuilder.SprocParameterPrefix` -> `MySqlOptions.SprocParameterPrefix`
+- [MySql] `MySqlSqlBuilder.ConvertParameterSymbols` -> `MySqlOptions.ConvertParameterSymbols`
+- [Informix] `InformixConfiguration.ExplicitFractionalSecondsSeparator` -> `InformixOptions.ExplicitFractionalSecondsSeparator`
+- [Firebird] `FirebirdConfiguration.IdentifierQuoteMode` -> `FirebirdOptions.IdentifierQuoteMode`
+- [Firebird] `FirebirdConfiguration.IsLiteralEncodingSupported` -> `FirebirdOptions.IsLiteralEncodingSupported`
+- [DB2] `DB2SqlBuilderBase.IdentifierQuoteMode` -> `DB2Options.IdentifierQuoteMode`
+- [ClickHouse] `ClickHouseConfiguration.UseStandardCompatibleAggregates` -> `ClickHouseOptions.UseStandardCompatibleAggregates`
+
 
 #### Public API Changes/Renames
 
