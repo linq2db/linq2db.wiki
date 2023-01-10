@@ -17,7 +17,7 @@
 
 ### Release 5.0.0
 
-- [#3530](https://github.com/linq2db/linq2db/issues/3530): [preview-1]
+- [preview.1][#3530](https://github.com/linq2db/linq2db/issues/3530):
   - [#471](https://github.com/linq2db/linq2db/issues/471): fix issue when changing some application-wide options form `Configuration.Linq` could affect existing connections/cached queries, see more details below on options rework
   - [#472](https://github.com/linq2db/linq2db/issues/472): introduced connection-wide provider specific options instead of existing application-wide options
   - add `void RemoveInterceptor(IInterceptor interceptor)` method to contexts
@@ -26,7 +26,7 @@
   - context options `DataOptions` instance accessible using `IDataContext.Options` property
   - [T4] added new T4 setting `string GetDataOptionsMethod` to specify name of custom static method with `DataOptions` return type, called by generated constructors
   - [t4] renamed T4 option `GenerateLinqToDBConnectionOptionsConstructors`  to `GenerateDataOptionsConstructors`
-- [#3898](https://github.com/linq2db/linq2db/issues/3898): [preview-1] removed obsoleted APIs
+- [preview.1][#3898](https://github.com/linq2db/linq2db/issues/3898): removed obsoleted APIs
 
 #### Provider Dialect Detection Changes
 
