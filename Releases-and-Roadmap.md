@@ -26,12 +26,14 @@
   - context options `DataOptions` instance accessible using `IDataContext.Options` property
   - [T4] added new T4 setting `string GetDataOptionsMethod` to specify name of custom static method with `DataOptions` return type, called by generated constructors
   - [t4] renamed T4 option `GenerateLinqToDBConnectionOptionsConstructors`  to `GenerateDataOptionsConstructors`
+  - [SQL Server] default SQL Server dialect bumped to SQL Server 2012 from 2008
+  - added support for automatic detection of SQL Server provider (`SqlServerProvider.AutoDetect`)
 - (preview.1) [#3898](https://github.com/linq2db/linq2db/issues/3898): removed obsoleted APIs
 
 #### Provider Dialect Detection Changes
 
 `AutoDetect` logic enabled by default for SQL Server, PostgreSQL and Oracle providers if user doesn't specify required dialect version explicitly:
-- SQL Server provider will use `AutoDetect` logic to detect SQL dialect instread of `SQL Server 2008` dialect by default. To disable it set `SqlServerTools.AutoDetectProvider` to `false`
+- SQL Server provider will use `AutoDetect` logic to detect SQL dialect instread of `SQL Server 2008` (`2012` starting from this release) dialect by default. To disable it set `SqlServerTools.AutoDetectProvider` to `false`
 - PostgreSQL provider will use `AutoDetect` logic to detect SQL dialect instread of `PostgreSQL 9.2` dialect by default. To disable it set `PostgreSQLTools.AutoDetectProvider` to `false`
 - Oracle provider will use `AutoDetect` logic to detect SQL dialect instread of `Oracle 12` dialect by default. To disable it set `OracleTools.AutoDetectProvider` to `false`
 
