@@ -1,4 +1,5 @@
 - [Release 5.0.0](#release-500)
+- [Release 5.0.0 Preview 1](#release-500-preview-1)
 - [Release 4.4.0](#release-440)
 - [Release 4.3.0](#release-430)
 - [Release 4.2.0](#release-420)
@@ -17,7 +18,13 @@
 
 ### Release 5.0.0
 
-- (preview.1) [#3530](https://github.com/linq2db/linq2db/issues/3530):
+***
+
+### Release 5.0.0 Preview 1
+
+<a name='release-500-preview1'></a>
+
+- [#3530](https://github.com/linq2db/linq2db/issues/3530):
   - [#471](https://github.com/linq2db/linq2db/issues/471): fix issue when changing some application-wide options form `Configuration.Linq` could affect existing connections/cached queries, see more details below on options rework
   - [#472](https://github.com/linq2db/linq2db/issues/472): introduced connection-wide provider specific options instead of existing application-wide options
   - add `void RemoveInterceptor(IInterceptor interceptor)` method to contexts
@@ -28,8 +35,8 @@
   - [t4] renamed T4 option `GenerateLinqToDBConnectionOptionsConstructors`  to `GenerateDataOptionsConstructors`
   - [SQL Server] default SQL Server dialect bumped to SQL Server 2012 from 2008
   - added support for automatic detection of SQL Server provider (`SqlServerProvider.AutoDetect`)
-- (preview.1) [#3898](https://github.com/linq2db/linq2db/issues/3898): removed obsoleted APIs
-- (preview.1) [#3902](https://github.com/linq2db/linq2db/issues/3902): [Sybase] fix issue with too long parameter name trimming
+- [#3898](https://github.com/linq2db/linq2db/issues/3898): removed obsoleted APIs
+- [#3902](https://github.com/linq2db/linq2db/issues/3902): [Sybase] fix issue with too long parameter name trimming
 
 #### Provider Dialect Detection Changes
 
