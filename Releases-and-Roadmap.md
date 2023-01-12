@@ -29,6 +29,7 @@
   - [SQL Server] default SQL Server dialect bumped to SQL Server 2012 from 2008
   - added support for automatic detection of SQL Server provider (`SqlServerProvider.AutoDetect`)
 - (preview.1) [#3898](https://github.com/linq2db/linq2db/issues/3898): removed obsoleted APIs
+- (preview.1) [#3902](https://github.com/linq2db/linq2db/issues/3902): [Sybase] fix issue with too long parameter name trimming
 
 #### Provider Dialect Detection Changes
 
