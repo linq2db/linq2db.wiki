@@ -27,6 +27,8 @@
 
 ***
 
+**LinqToDB**
+
 - [#3900](https://github.com/linq2db/linq2db/issues/3900): performance-related optimizations and refactorings
   - mapping attributes refactoring (see [below](#mapping-attributes-refactoring))
   - breaking changes to fluent mapping (see [below](#fluent-mapping-changes))
@@ -34,6 +36,10 @@
   - [**BREAKING CHANGE**] disable support for mapping attributes from `System.ComponentModel.DataAnnotations.Schema` and `System.Data.Linq.Mapping` namespaces by [default](#default-configuration-changes)
   - connection factory delegate accepts `DataOptions` instance now (`Func<DbConnection>` -> `Func<DataOptions, DbConnection>`). It allows user to access connection options, e.g. connection string: `options => new SqlConnection(options.ConnectionOptions.ConnectionString)`
   - [**BREAKING CHANGE**] custom `IMetadataReader` implementations should support requests for base attribute types. See more details [here](#metadata-reader-changes)
+
+**Scaffold CLI**
+
+- [#3896](https://github.com/linq2db/linq2db/issues/3896): fix `PE image doesn't contain managed metadata.` error when use T4 template for interceptors (thanks to [@AndyBan](https://github.com/AndyBan) for PR)
 
 #### Mapping attributes refactoring
 
