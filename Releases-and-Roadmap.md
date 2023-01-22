@@ -1,4 +1,5 @@
 - [Release 5.0.0](#release-500)
+- [Release 5.0.0 Preview 2](#release-500-preview-2)
 - [Release 5.0.0 Preview 1](#release-500-preview-1)
 - [Release 4.4.0](#release-440)
 - [Release 4.3.0](#release-430)
@@ -19,6 +20,207 @@
 ### Release 5.0.0
 
 ***
+
+### Release 5.0.0 Preview 2
+
+<a name='release-500-preview2'></a>
+
+***
+
+- [#3900](https://github.com/linq2db/linq2db/issues/3900): performance-related optimizations and refactorings
+  - mapping attributes refactoring (see [below](#mapping-attributes-refactoring))
+  - breaking changes to fluent mapping (see [below](#fluent-mapping-changes))
+  - [**BREAKING CHANGE**] `Configuration.Linq.EnableAutoFluentMapping` was renamed to `EnableContextSchemaEdit` to better reflect affected behavior and set it to `false` by [default](#default-configuration-changes)
+  - [**BREAKING CHANGE**] disable support for mapping attributes from `System.ComponentModel.DataAnnotations.Schema` and `System.Data.Linq.Mapping` namespaces by [default](#default-configuration-changes)
+  - connection factory delegate accepts `DataOptions` instance now (`Func<DbConnection>` -> `Func<DataOptions, DbConnection>`). It allows user to access connection options, e.g. connection string: `options => new SqlConnection(options.ConnectionOptions.ConnectionString)`
+  - [**BREAKING CHANGE**] custom `IMetadataReader` implementations should support requests for base attribute types. See more details [here](#metadata-reader-changes)
+
+#### Mapping attributes refactoring
+
+This release introduce major refactoring to mapping attributes which includes:
+- all mapping attributes now inherited from `MappingAttribute` base class, which means all of them now have `string? Configuration` property to specify configuration-specific mapping. Previously it wasn't possible to specify configuration-specific mappings using some mapping attributes;
+- `interface IMetadataReader` now has generic constrain `TAttribute: MappingAttribute` which will require changes from you, if you use custom metadata readers
+  - you need to add generic constrains to your implementation
+  - you cannot return non-mapping attributes from reader (which already was useless, as `linq2db` doesn't query such attributes from readers anyways)
+- attribute getter methods in `MappingSchema` class now also have `TAttribute: MappingAttribute` constrain now. This shouldn't affect most of users as those methods designed for use by `linq2db` itself
+
+#### Fluent mapping changes
+
+With this release we introduce breaking change to fluent mapping configuration, which will require changes from all users of fluent mapping.
+
+Previously to configure mappings using fluent builder all you need to do is to create builder using `mappingSchema.GetFluentMappingBuilder()` method and add mappings using builder method which immediatly reflected in mapping schema. We change this behavior to postpone configured mappings registration in mapping schema till explicit call to new `Build()` method on fluent mappings builder.
+
+E.g. you have following code which worked before:
+```cs
+// create new data context
+using var db = new MyDataContext();
+
+// create new mapping schema for fluent mappings
+// and add it to context
+var fluentMappings = new MappingSchema();
+db.AddMappingSchema(fluentMappings);
+
+// get mappings builder from mapping schema
+var builder = fluentMappings.GetFluentMappingBuilder();
+// or using context mapping schema directly
+// var builder = db.MappingSchema.GetFluentMappingBuilder();
+
+// configure mappings
+builder.Entity<MyEntity>().Property(e => e.Id).IsPrimaryKey();
+
+// all done, you can use your mappings already
+
+// delete entity by primary key value from Id property
+db.Delete(entity);
+```
+
+While it worked before, that example contains a lot of issues with performance and will not work in new version for at least two reasons:
+- there is no `Build()` method call, so context don't know anything about new mappings
+- `AddMappingSchema(..)` method called before mappings configured - this will also not work anymore, because fluent mappings not set to mapping schema yet
+- if you used `db.MappingSchema.GetFluentMappingBuilder()` approach - it will also will not work as we changed library defaults context mapping schema is not editable by default anymore
+
+Except those obvious breaking changes this example also have big performance issue: if you need to configure mappings you need to do it once and then use pre-configured mapping schema with all context instances otherwise you will have big performance penalty as `linq2db` will be unable to reuse cached mapping information.
+
+Proper configuration of (fluent) mappings:
+```cs
+// setup mappings once, e.g. in application startup or MyDataContext static constructor:
+
+private readonly MappingSchema _mappings;
+
+static MyDataContext()
+{
+    // create shared mapping schema instance with all context mappings
+    _mappings = new MappingSchema();
+
+    // configure fluent mappings
+    fluentMappings.GetFluentMappingBuilder()
+        .Entity<MyEntity>()
+            .Property(e => e.Id)
+                .IsPrimaryKey()
+        // (!) commit mappings to mapping schema
+        Build();
+
+    // also we can configure additional mappings
+    _mappings.SetConvertExpression(...);
+}
+
+// pass mapping schema to context base contructor (e.g. using DataOptions)
+public MyDataContext(DataOptions options)
+    : base(options.UseMappingSchema(_mappings))
+{
+}
+```
+
+#### Default configuration changes
+
+We are changing some library defaults to provide better performance by default. It could break some users.
+
+##### Data context mapping schema (`MappingSchema IDataContext.MappingSchema` property) from now is read-only by default.
+
+It means you cannot edit it from context instance:
+
+```cs
+var db = new MyContext();
+
+// add fluent mappings to context mapping schema
+db.MappingSchema.GetFluentMappingBuilder();
+// register new type conversion
+db.MappingSchema.SetConvertExpression(...);
+```
+
+You can restore old behavior using following code:
+```cs
+// application-wide switch
+Configuration.Linq.EnableContextSchemaEdit = true;
+
+// context-wide option
+var db = new MyContext(new DataOptions().UseEnableContextSchemaEdit(true));
+```
+
+But we wont recommend doing it as it will affect performance. Recommended approach is to create single mapping schema instance, configure it and use with all context instances. You can see example how to do it in [fluent mappings section](#fluent-mapping-changes).
+
+##### disable support for mapping attributes from non-linq2db namespaces
+
+In previous releases Linq To DB was able to consume some mapping attributes from `System.ComponentModel.DataAnnotations.Schema` and `System.Data.Linq.Mapping` namespaces.
+
+Starting from this release support for those attributes is not enabled by default. Those mappings were used by minor part of users but calls to corresponding metadata providers are done for all users.
+
+If you used them, you need to enable corresponding metadata readers:
+
+```cs
+// for System.Data.Linq.Mapping support
+var reader = SystemDataLinqAttributeReader();
+// for System.ComponentModel.DataAnnotations.Schema
+var reader = SystemComponentModelDataAnnotationsSchemaAttributeReader();
+
+// enable globally
+MappingSchema.Default.AddMetadataReader(reader);
+
+// enable for specific mapping schema (don't forget to setup
+// schema once per-application to benefit from mappings caching)
+mappingSchema.AddMetadataReader(reader);
+```
+
+#### Metadata Reader Changes
+
+If you implemented custom metadata reader in your application (`interface IMetadataReader`), you will need to make several changes to your implementation:
+
+1. add `where T : MappingAttribute` generic constrain to `GetAttributes` methods implementation
+2. change `GetAttributes` logic to support calls where `T = MappingAttribute`
+
+From this release linq2db could call `GetAttributes` methods using base attribute type instead of concrete type. E.g. `GetAttributes<MappingAttribute>` instead of `GetAttributes<TableAttribute>`. To support this new behavior you will need to make two changes to your implementation.
+
+Replace `T` check conditions to use `IsAssignableFrom`:
+
+```cs
+
+// old code
+if (typeof(T) == typeof(TableAttribute))
+{
+   // create and return TableAttribute instance
+}
+
+// new check. takes inheritance into account
+if (typeof(T).IsAssignableFrom(typeof(TableAttribute)))
+{
+   // create and return TableAttribute instance
+}
+
+```
+
+Return all applicable attributes if all of them derived from `T`:
+
+```cs
+
+// old code
+if (typeof(T) == typeof(ColumnAttribute))
+{
+   // create and return ColumnAttribute instance
+}
+else if (typeof(T) == typeof(Sql.ExpressionAttribute))
+{
+   // create and return Sql.ExpressionAttribute instance
+}
+
+// new code
+// because T could represent base class, both supported attributes should be returned
+var result = new List<T>();
+if (typeof(T).IsAssignableFrom(typeof(ColumnAttribute)))
+{
+   // create ColumnAttribute instance
+   result.Add(columnAttr);
+}
+
+if (typeof(T).IsAssignableFrom(typeof(Sql.ExpressionAttribute)))
+{
+   // create Sql.ExpressionAttribute instance
+   result.Add(expressionAttr);
+}
+
+// return all applicable attributes
+return result.ToArray();
+```
+
 
 ### Release 5.0.0 Preview 1
 
