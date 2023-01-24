@@ -29,7 +29,7 @@
 
 **LinqToDB**
 
-- [#2690](https://github.com/linq2db/linq2db/issues/2690): add support for C# Nullable Reference Types annotations to infer nullability of columns and single-record associations. To enable it, set `Configuration.UseNullableTypesMetadata = true;` option. Note that curently this is application-wide option and cannot be configured per-context.
+- [#2690](https://github.com/linq2db/linq2db/issues/2690): add support for C# Nullable Reference Types annotations to infer nullability of columns and single-record associations. To enable it, set `Configuration.UseNullableTypesMetadata = true;` option. Note that curently this is application-wide option and cannot be configured per-context
 - [#3900](https://github.com/linq2db/linq2db/issues/3900): performance-related optimizations and refactorings
   - mapping attributes refactoring (see [below](#mapping-attributes-refactoring))
   - breaking changes to fluent mapping (see [below](#fluent-mapping-changes))
