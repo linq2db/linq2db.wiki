@@ -29,6 +29,7 @@
 
 **LinqToDB**
 
+- [#553](https://github.com/linq2db/linq2db/issues/553): added API for record delete/update with optimistic lock. See [notes](#optimistic-lock-extensions) below
 - [#2690](https://github.com/linq2db/linq2db/issues/2690): add support for C# Nullable Reference Types annotations to infer nullability of columns and single-record associations. To enable it, set `Configuration.UseNullableTypesMetadata = true;` option. Note that curently this is application-wide option and cannot be configured per-context
 - [#3906](https://github.com/linq2db/linq2db/issues/3906): fixed `InvalidOperationException` in eager load
 - [#3910](https://github.com/linq2db/linq2db/issues/3910): fixed C# NRT annotations on `LoadWith`/`ThenLoad` APIs
@@ -47,6 +48,80 @@
 **Scaffold CLI**
 
 - [#3896](https://github.com/linq2db/linq2db/issues/3896): fix `PE image doesn't contain managed metadata.` error when use T4 template for interceptors (thanks to [@AndyBan](https://github.com/AndyBan) for PR)
+
+#### Optimistic Lock Extensions
+
+Namespace: `LinqToDB.Concurrency`.
+
+There are two new extensions to leverage record update and delete operations using optimistic locks:
+- `UpdateOptimistic[Async]`
+- `DeleteOptimistic[Async]`
+
+Those extensions:
+- accept record object you need to update or delete with version field value set and add version check to your query;
+- return number of affected records which you should check to see if operation executed successfully or nothing was updated/deleted due to version change in database or because record is not found.
+
+To use those extensions you need to tell `Linq To DB` which field should be used as version field and how to generate new version value on optimistic update. For that you should annotate it with `OptimisticLockPropertyAttribute` which provide several standard version generation strategies or implement your own one using `OptimisticLockPropertyBaseAttribute` as base attribute class.
+
+Built-in strategies:
+- `VersionBehavior.Auto`: use database-generated value. E.g. SQL Server `rowversion` field type or `UPDATE TRIGGER`
+- `VersionBehavior.AutoIncrement`: use autoincrement strategy (by +1) on numeric field
+- `VersionBehavior.Guid`: use `Guid.NewGuid()` client side generation. Could be applied to fields of `Guid`, `string` (using `guid.ToString()`) or `byte[]` (using `guid.ToByteArray()`) types
+
+Example:
+```cs
+[Table]
+public class MyTable
+{
+    [PrimaryKey, Identity]
+    public int Id { get;set; }
+
+    [Column]
+    [OptimisticLockProperty(VersionBehavior.Guid)]
+    public Guid Version { get;set; }
+
+    [Column]
+    public string Name { get;set; }
+
+    // ... other fields
+}
+
+using var db = new MyContext();
+
+var record1 = new MyTable()
+{
+    // initial version
+    Version = Guid.NewGuid(),
+    Name = "My Name"
+};
+
+// add record to database
+db.Insert(record1);
+
+record.Name = "New Name";
+if (db.UpdateOptimistic(record1) == 0)
+{
+    // update failed - sombody managed to remove our record or change it's version
+    throw new InvalidOperationException(
+        $"Update failed, record with id={record1.Id} and"
+            + $" version={record1.Version} wasn't found in database");
+}
+else
+{
+    // add additional condition to query
+    if (db.GetTable<MyTable>().Where(r => r.Name.Contains("My")).DeleteOptimistic(record1) == 0)
+    {
+        // use only primary key + version as delete condition
+        if (db.DeleteOptimistic(record1) == 0)
+        {
+            throw new InvalidOperationException(
+                $"Delete failed, record with id={record1.Id} and"
+                    + $" version={record1.Version} wasn't found in database");
+        }
+    }
+}
+```
+
 
 #### Mapping attributes refactoring
 
