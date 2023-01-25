@@ -61,7 +61,9 @@ Those extensions:
 - accept record object you need to update or delete with version field value set and add version check to your query;
 - return number of affected records which you should check to see if operation executed successfully or nothing was updated/deleted due to version change in database or because record is not found.
 
-To use those extensions you need to tell `Linq To DB` which field should be used as version field and how to generate new version value on optimistic update. For that you should annotate it with `OptimisticLockPropertyAttribute` which provide several standard version generation strategies or implement your own one using `OptimisticLockPropertyBaseAttribute` as base attribute class.
+To use those extensions you need to tell `Linq To DB` which field should be used as version field and how to generate new version value on optimistic update. For that you can:
+- annotate it with `OptimisticLockPropertyAttribute` which provides several standard version generation strategies;
+- implement your own one using `OptimisticLockPropertyBaseAttribute` as base attribute class and specify update expression in `GetNextValue` method.
 
 Built-in strategies:
 - `VersionBehavior.Auto`: use database-generated value. E.g. SQL Server `rowversion` field type or `UPDATE TRIGGER`
