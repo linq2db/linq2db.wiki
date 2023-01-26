@@ -138,7 +138,7 @@ This release introduce major refactoring to mapping attributes which includes:
 
 With this release we introduce breaking change to fluent mapping configuration, which will require changes from all users of fluent mapping.
 
-Previously to configure mappings using fluent builder all you need to do is to create builder using `mappingSchema.GetFluentMappingBuilder()` method and add mappings using builder method which immediatly reflected in mapping schema. We change this behavior to postpone configured mappings registration in mapping schema till explicit call to new `Build()` method on fluent mappings builder.
+Previously to configure mappings using fluent builder all you need to do is to create builder using `mappingSchema.GetFluentMappingBuilder()` method and add mappings using builder method which immediatly reflected in mapping schema. We change this behavior to postpone configured mappings registration in mapping schema till explicit call to new `Build(MappingSchema mappingSchema)` method on fluent mappings builder and remove `GetFluentMappingBuilder` from `MappingSchema`.
 
 E.g. you have following code which worked before:
 ```cs
@@ -165,9 +165,9 @@ db.Delete(entity);
 ```
 
 While it worked before, that example contains a lot of issues with performance and will not work in new version for at least two reasons:
-- there is no `Build()` method call, so context don't know anything about new mappings
+- there is no `Build(mappingSchema)` method call, so context don't know anything about new mappings
 - `AddMappingSchema(..)` method called before mappings configured - this will also not work anymore, because fluent mappings not set to mapping schema yet
-- if you used `db.MappingSchema.GetFluentMappingBuilder()` approach - it will also will not work as we changed library defaults context mapping schema is not editable by default anymore
+- if you used `GetFluentMappingBuilder` method on context schema `db.MappingSchema` - it will also will not work as we changed library defaults context mapping schema is not editable by default anymore
 
 Except those obvious breaking changes this example also have big performance issue: if you need to configure mappings you need to do it once and then use pre-configured mapping schema with all context instances otherwise you will have big performance penalty as `linq2db` will be unable to reuse cached mapping information.
 
@@ -183,12 +183,13 @@ static MyDataContext()
     _mappings = new MappingSchema();
 
     // configure fluent mappings
-    fluentMappings.GetFluentMappingBuilder()
+    // create builder instance explicitly
+    new FluentMappingBuilder()
         .Entity<MyEntity>()
             .Property(e => e.Id)
                 .IsPrimaryKey()
         // (!) commit mappings to mapping schema
-        Build();
+        Build(_mappings);
 
     // also we can configure additional mappings
     _mappings.SetConvertExpression(...);
