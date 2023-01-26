@@ -138,7 +138,7 @@ This release introduce major refactoring to mapping attributes which includes:
 
 With this release we introduce breaking change to fluent mapping configuration, which will require changes from all users of fluent mapping.
 
-Previously to configure mappings using fluent builder all you need to do is to create builder using `mappingSchema.GetFluentMappingBuilder()` method and add mappings using builder method which immediatly reflected in mapping schema. We change this behavior to postpone configured mappings registration in mapping schema till explicit call to new `Build(MappingSchema mappingSchema)` method on fluent mappings builder and remove `GetFluentMappingBuilder` from `MappingSchema` and `DataContext` classes.
+Previously to configure mappings using fluent builder all you need to do is to create builder using `mappingSchema.GetFluentMappingBuilder()` method and add mappings using builder method which immediatly reflected in mapping schema. We change this behavior to postpone configured mappings registration in mapping schema till explicit call to new `Build(MappingSchema mappingSchema)` method on fluent mappings builder and remove `GetFluentMappingBuilder` from `MappingSchema` and `DataContext` and `DataConnection` classes.
 
 E.g. you have following code which worked before:
 ```cs
