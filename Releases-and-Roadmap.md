@@ -138,7 +138,9 @@ This release introduce major refactoring to mapping attributes which includes:
 
 With this release we introduce breaking change to fluent mapping configuration, which will require changes from all users of fluent mapping.
 
-Previously to configure mappings using fluent builder all you need to do is to create builder using `mappingSchema.GetFluentMappingBuilder()` method and add mappings using builder method which immediatly reflected in mapping schema. We change this behavior to postpone configured mappings registration in mapping schema till explicit call to new `Build(MappingSchema mappingSchema)` method on fluent mappings builder and remove `GetFluentMappingBuilder` from `MappingSchema` and `DataContext` and `DataConnection` classes.
+Previously to configure mappings using fluent builder all you need to do is to create builder using `GetFluentMappingBuilder()` method on mapping schema or database context and add mappings using builder method which immediatly reflected in mapping schema.
+
+We change this behavior to postpone configured mappings registration in mapping schema till explicit call to new `Build()` method on fluent mappings builder and remove `GetFluentMappingBuilder` from `MappingSchema` and `DataContext` and `DataConnection` classes to make this breaking change explicit.
 
 E.g. you have following code which worked before:
 ```cs
@@ -154,6 +156,8 @@ db.AddMappingSchema(fluentMappings);
 var builder = fluentMappings.GetFluentMappingBuilder();
 // or using context mapping schema directly
 // var builder = db.MappingSchema.GetFluentMappingBuilder();
+// or
+// var builder = db.GetFluentMappingBuilder();
 
 // configure mappings
 builder.Entity<MyEntity>().Property(e => e.Id).IsPrimaryKey();
@@ -165,11 +169,11 @@ db.Delete(entity);
 ```
 
 While it worked before, that example contains a lot of issues with performance and will not work in new version for at least two reasons:
-- there is no `Build(mappingSchema)` method call, so context don't know anything about new mappings
-- `AddMappingSchema(..)` method called before mappings configured - this will also not work anymore, because fluent mappings not set to mapping schema yet
-- if you used `GetFluentMappingBuilder` method on context schema `db.MappingSchema` - it will also will not work as we changed library defaults context mapping schema is not editable by default anymore
+- there is no `Build()` method call yet, so context don't know anything about new mappings;
+- `AddMappingSchema(..)` method called before mappings configured - this will also not work anymore, because fluent mappings not set to mapping schema yet by `Build()` call;
+- if you used `GetFluentMappingBuilder` method on context/context schema - it will also will not work as we changed library defaults and context mapping schema is not editable by default anymore.
 
-Except those obvious breaking changes this example also have big performance issue: if you need to configure mappings you need to do it once and then use pre-configured mapping schema with all context instances otherwise you will have big performance penalty as `linq2db` will be unable to reuse cached mapping information.
+Except those obvious breaking changes this example also has big performance issue: if you need to configure mappings you need to do it once and then use pre-configured mapping schema with all context instances otherwise you will have big performance penalty as `linq2db` will be unable to reuse cached mapping information.
 
 Proper configuration of (fluent) mappings:
 ```cs
@@ -184,12 +188,12 @@ static MyDataContext()
 
     // configure fluent mappings
     // create builder instance explicitly
-    new FluentMappingBuilder()
+    new FluentMappingBuilder(_mappings)
         .Entity<MyEntity>()
             .Property(e => e.Id)
                 .IsPrimaryKey()
         // (!) commit mappings to mapping schema
-        Build(_mappings);
+        Build();
 
     // also we can configure additional mappings
     _mappings.SetConvertExpression(...);
