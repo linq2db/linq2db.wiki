@@ -233,15 +233,6 @@ var db = new MyContext(new DataOptions().UseEnableContextSchemaEdit(true));
 
 But we wont recommend doing it as it will affect performance. Recommended approach is to create single mapping schema instance, configure it and use with all context instances. You can see example how to do it in [fluent mappings section](#fluent-mapping-changes).
 
-##### TempTable API changes
-
-Because context mapping schema in now read-only by default, following API overloads with `setTable` delegate parameter:
-
-- `CreateTempTable[Async]`
-- `IntoTempTable[Async]`
-
-will not work by default because `setTable` needs to modify mapping schema. To fix it you will need to enable writeable schema for context, which use those APIs.
-
 ##### disable support for mapping attributes from non-linq2db namespaces
 
 In previous releases Linq To DB was able to consume some mapping attributes from `System.ComponentModel.DataAnnotations.Schema` and `System.Data.Linq.Mapping` namespaces.
