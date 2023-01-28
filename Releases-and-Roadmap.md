@@ -44,6 +44,7 @@
   - [**BREAKING CHANGE**] disable support for mapping attributes from `System.ComponentModel.DataAnnotations.Schema` and `System.Data.Linq.Mapping` namespaces by [default](#default-configuration-changes)
   - connection factory delegate accepts `DataOptions` instance now (`Func<DbConnection>` -> `Func<DataOptions, DbConnection>`). It allows user to access connection options, e.g. connection string: `options => new SqlConnection(options.ConnectionOptions.ConnectionString)`
   - [**BREAKING CHANGE**] custom `IMetadataReader` implementations should support requests for base attribute types. See more details [here](#metadata-reader-changes)
+- [#3933](https://github.com/linq2db/linq2db/issues/3933): fix context mapping schema pollution in temporary table APIs with custom entity configuration delegate parameter
 
 **Scaffold CLI**
 
