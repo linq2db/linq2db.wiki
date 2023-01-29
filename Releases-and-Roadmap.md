@@ -48,7 +48,9 @@
 
 **Scaffold CLI**
 
+- [#3728](https://github.com/linq2db/linq2db/issues/3728): fix one-to-one association name generation regression
 - [#3896](https://github.com/linq2db/linq2db/issues/3896): fix `PE image doesn't contain managed metadata.` error when use T4 template for interceptors (thanks to [@AndyBan](https://github.com/AndyBan) for PR)
+- [#3938](https://github.com/linq2db/linq2db/issues/3938): fix SQL Server support regression in `preview-1`
 
 #### Optimistic Lock Extensions
 
