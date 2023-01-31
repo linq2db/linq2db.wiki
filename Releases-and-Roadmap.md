@@ -32,12 +32,6 @@
 - [#553](https://github.com/linq2db/linq2db/issues/553): added API for record delete/update with optimistic lock. See [notes](#optimistic-lock-extensions) below
 - [#2690](https://github.com/linq2db/linq2db/issues/2690): add support for C# Nullable Reference Types annotations to infer nullability of columns and single-record associations. To enable it, set `Configuration.UseNullableTypesMetadata = true;` option. Note that curently this is application-wide option and cannot be configured per-context
 - [#3905](https://github.com/linq2db/linq2db/issues/3905): [MySql][MariaDB] added extensions to work with 'FOR UPDATE/SHARE' hints (see examples in [tests](https://github.com/linq2db/linq2db/blob/master/Tests/Linq/Extensions/MySqlTests.cs))
-- [#3906](https://github.com/linq2db/linq2db/issues/3906): fixed `InvalidOperationException` in eager load
-- [#3910](https://github.com/linq2db/linq2db/issues/3910): fixed C# NRT annotations on `LoadWith`/`ThenLoad` APIs
-- [#3921](https://github.com/linq2db/linq2db/issues/3921): fixed several issues with asociations:
-  - [#3658](https://github.com/linq2db/linq2db/issues/3658): respect `CanBeNull` for associations with custom predicate expression
-  - prevent "unused" inner join removal by sql optimizer if it was added by association
-  - fix generation of joins for associations for `Count` scalar queries
 - [#3900](https://github.com/linq2db/linq2db/issues/3900): performance-related optimizations and refactorings
   - mapping attributes refactoring (see [below](#mapping-attributes-refactoring))
   - breaking changes to fluent mapping (see [below](#fluent-mapping-changes))
@@ -45,6 +39,13 @@
   - [**BREAKING CHANGE**] disable support for mapping attributes from `System.ComponentModel.DataAnnotations.Schema` and `System.Data.Linq.Mapping` namespaces by [default](#default-configuration-changes)
   - connection factory delegate accepts `DataOptions` instance now (`Func<DbConnection>` -> `Func<DataOptions, DbConnection>`). It allows user to access connection options, e.g. connection string: `options => new SqlConnection(options.ConnectionOptions.ConnectionString)`
   - [**BREAKING CHANGE**] custom `IMetadataReader` implementations should support requests for base attribute types. See more details [here](#metadata-reader-changes)
+- [#3906](https://github.com/linq2db/linq2db/issues/3906): fixed `InvalidOperationException` in eager load
+- [#3910](https://github.com/linq2db/linq2db/issues/3910): fixed C# NRT annotations on `LoadWith`/`ThenLoad` APIs
+- [#3921](https://github.com/linq2db/linq2db/issues/3921): fixed several issues with asociations:
+  - [#3658](https://github.com/linq2db/linq2db/issues/3658): respect `CanBeNull` for associations with custom predicate expression
+  - prevent "unused" inner join removal by sql optimizer if it was added by association
+  - fix generation of joins for associations for `Count` scalar queries
+- [#3926](https://github.com/linq2db/linq2db/issues/3926): fixed issue in eager load
 - [#3933](https://github.com/linq2db/linq2db/issues/3933): fix context mapping schema pollution in temporary table APIs with custom entity configuration delegate parameter
 
 **Scaffold CLI**
