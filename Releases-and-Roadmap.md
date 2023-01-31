@@ -31,6 +31,7 @@
 
 - [#553](https://github.com/linq2db/linq2db/issues/553): added API for record delete/update with optimistic lock. See [notes](#optimistic-lock-extensions) below
 - [#2690](https://github.com/linq2db/linq2db/issues/2690): add support for C# Nullable Reference Types annotations to infer nullability of columns and single-record associations. To enable it, set `Configuration.UseNullableTypesMetadata = true;` option. Note that curently this is application-wide option and cannot be configured per-context
+- [#3905](https://github.com/linq2db/linq2db/issues/3905): [MySql][MariaDB] added extensions to work with 'FOR UPDATE/SHARE' hints ([examples](https://github.com/linq2db/linq2db/blob/master/Tests/Linq/Extensions/MySqlTests.cs))
 - [#3906](https://github.com/linq2db/linq2db/issues/3906): fixed `InvalidOperationException` in eager load
 - [#3910](https://github.com/linq2db/linq2db/issues/3910): fixed C# NRT annotations on `LoadWith`/`ThenLoad` APIs
 - [#3921](https://github.com/linq2db/linq2db/issues/3921): fixed several issues with asociations:
