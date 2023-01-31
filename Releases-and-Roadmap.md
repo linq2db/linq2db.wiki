@@ -47,6 +47,9 @@
   - fix generation of joins for associations for `Count` scalar queries
 - [#3926](https://github.com/linq2db/linq2db/issues/3926): fixed issue in eager load
 - [#3933](https://github.com/linq2db/linq2db/issues/3933): fix context mapping schema pollution in temporary table APIs with custom entity configuration delegate parameter
+- [#3939](https://github.com/linq2db/linq2db/issues/3939): add new connection extensions to simplify database connection setup without need to define interceptor class: `UseBeforeConnectionOpened`/`UseAfterConnectionOpened`. Both extensions accept sync delegate with connection instance parameter and optional async delegate for use from async code if you need to call blocking code from setup delegate. Some examples where it could be useful:
+  - Sql Server connection authentication setup using [`SqlCredential`](https://github.com/linq2db/linq2db/issues/2137) or [`AccessToken`](https://github.com/linq2db/linq2db/issues/1604)
+  - SQLite database encryption setup using `PRAGMA *KEY` [directives](https://www.sqlite.org/see/doc/trunk/www/readme.wiki)
 
 **Scaffold CLI**
 
