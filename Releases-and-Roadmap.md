@@ -50,6 +50,7 @@
 - [#3939](https://github.com/linq2db/linq2db/issues/3939): add new connection extensions to simplify database connection setup without need to define interceptor class: `UseBeforeConnectionOpened`/`UseAfterConnectionOpened`. Both extensions accept sync delegate with connection instance parameter and optional async delegate for use from async code if you need to call blocking code from setup delegate. Some examples where it could be useful:
   - Sql Server connection authentication setup using [`SqlCredential`](https://github.com/linq2db/linq2db/issues/2137) or [`AccessToken`](https://github.com/linq2db/linq2db/issues/1604)
   - SQLite database encryption setup using `PRAGMA *KEY` [directives](https://www.sqlite.org/see/doc/trunk/www/readme.wiki)
+- [#3943](https://github.com/linq2db/linq2db/issues/3943): improve performance of `System.Data.Linq.Binary` .NET Core compatibility class. Thanks to [Guillaume Lecomte](https://github.com/guillaume86) for PR
 
 **Scaffold CLI**
 
