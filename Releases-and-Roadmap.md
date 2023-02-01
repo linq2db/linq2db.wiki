@@ -1,6 +1,7 @@
 - [Release 5.0.0](#release-500)
 - [Release 5.0.0 Preview 2](#release-500-preview-2)
 - [Release 5.0.0 Preview 1](#release-500-preview-1)
+- [Release 4.4.0](#release-441)
 - [Release 4.4.0](#release-440)
 - [Release 4.3.0](#release-430)
 - [Release 4.2.0](#release-420)
@@ -494,6 +495,15 @@ T4 templates updated to:
 - added `OracleVersion.AutoDetect`, `PostgreSQLVersion.AutoDetect`, `SqlServerVersion.AutoDetect` enum values to explicitly specify that SQL dialect should be detected by `LinqToDB` based on server version
 - `LinqToDB.Common.Internal.ValueComparer[<T>]` classes removed from public surface
 
+***
+
+### Release 4.4.0
+
+- [#3946](https://github.com/linq2db/linq2db/issues/3946):
+  - [DB2][Firebird][Oracle] remove unnecessary wrapper subquery around `SELECT` with `CTE` for `INSERT FROM SELECT` queries
+  - [DB2] fixed position of `CTE` clause in `INSERT FROM SELECT` queries
+  - [#3945](https://github.com/linq2db/linq2db/issues/3945): fixed generation of addtional unnecessary columns in select sub-query with composite columns
+  - [PostgreSQL][Firebird][MySql][MariaDb] don't add `RECURSIVE` keyword to simple `CTE` clauses, defined by `GetCte` API
 ***
 
 ### Release 4.4.0
