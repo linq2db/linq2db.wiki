@@ -1,7 +1,7 @@
 - [Release 5.0.0](#release-500)
 - [Release 5.0.0 Preview 2](#release-500-preview-2)
 - [Release 5.0.0 Preview 1](#release-500-preview-1)
-- [Release 4.4.0](#release-441)
+- [Release 4.4.1](#release-441)
 - [Release 4.4.0](#release-440)
 - [Release 4.3.0](#release-430)
 - [Release 4.2.0](#release-420)
@@ -497,7 +497,7 @@ T4 templates updated to:
 
 ***
 
-### Release 4.4.0
+### Release 4.4.1
 
 - [#3946](https://github.com/linq2db/linq2db/issues/3946):
   - [DB2][Firebird][Oracle] remove unnecessary wrapper subquery around `SELECT` with `CTE` for `INSERT FROM SELECT` queries
