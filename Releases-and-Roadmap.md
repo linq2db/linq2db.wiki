@@ -1,4 +1,5 @@
 - [Release 5.0.0](#release-500)
+- [Release 5.0.0 RC 1](#release-500-rc-1)
 - [Release 5.0.0 Preview 2](#release-500-preview-2)
 - [Release 5.0.0 Preview 1](#release-500-preview-1)
 - [Release 4.4.1](#release-441)
@@ -22,11 +23,21 @@
 
 ***
 
+### Release 5.0.0 RC 1
+
+<a name='release-500-rc1'></a>
+
+**LinqToDB**
+
+- [#3643](https://github.com/linq2db/linq2db/issues/3643): added source table support to output/returning clause to Merge API:
+  - `MergeWithOutput[Async]` (SQL Server 2008+, Firebird 3.0+)
+  - `MergeWithOutputInto[Async]` (SQL Server 2008+)
+
+***
+
 ### Release 5.0.0 Preview 2
 
 <a name='release-500-preview2'></a>
-
-***
 
 **LinqToDB**
 
@@ -325,6 +336,7 @@ if (typeof(T).IsAssignableFrom(typeof(Sql.ExpressionAttribute)))
 return result.ToArray();
 ```
 
+***
 
 ### Release 5.0.0 Preview 1
 
