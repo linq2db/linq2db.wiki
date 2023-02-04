@@ -32,6 +32,7 @@
 - [#3643](https://github.com/linq2db/linq2db/issues/3643): added source table support to output/returning clause to Merge API:
   - `MergeWithOutput[Async]` (SQL Server 2008+, Firebird 3.0+)
   - `MergeWithOutputInto[Async]` (SQL Server 2008+)
+- [#3840](https://github.com/linq2db/linq2db/issues/3840): fix type convert issues in mapping generation
 
 ***
 
