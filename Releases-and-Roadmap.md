@@ -35,6 +35,10 @@
 - [#3840](https://github.com/linq2db/linq2db/issues/3840): fix type convert issues in mapping generation
 - [#3952](https://github.com/linq2db/linq2db/issues/3952): due to compatibility issues between `MySql.Data` provider and recent versions on `MariaDB` we drop support for `MySql.Data` provider use with `MariaDB`. You can still use it with old `MariaDB` versions, but we don't accept issues for this provider/database combination and recommend to use `MySqlConnector` provider (for `MySql` too)
 
+**linq2db.AspNet**
+
+- [#3953](https://github.com/linq2db/linq2db/issues/3953): downgrade required `Microsoft.Extensions.DependencyInjection` and `Microsoft.Extensions.Logging.Abstractions` dependencies to version 6 from 7
+
 ***
 
 ### Release 5.0.0 Preview 2
