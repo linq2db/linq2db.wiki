@@ -33,6 +33,9 @@
   - `MergeWithOutput[Async]` (SQL Server 2008+, Firebird 3.0+)
   - `MergeWithOutputInto[Async]` (SQL Server 2008+)
 - [#3840](https://github.com/linq2db/linq2db/issues/3840): fix type convert issues in mapping generation
+- [#3858](https://github.com/linq2db/linq2db/issues/3858):
+  - improve detection of cases when we can generate single query with `APPLY` instead of multiple queries
+  - [#3799](https://github.com/linq2db/linq2db/issues/3799): fix `NotImplementedException` from eager-load queries with single-record subqueries (e.g. using `FirstOrDefault`)
 - [#3952](https://github.com/linq2db/linq2db/issues/3952): due to compatibility issues between `MySql.Data` provider and recent versions on `MariaDB` we drop support for `MySql.Data` provider use with `MariaDB`. You can still use it with old `MariaDB` versions, but we don't accept issues for this provider/database combination and recommend to use `MySqlConnector` provider (for `MySql` too)
 
 **linq2db.AspNet**
