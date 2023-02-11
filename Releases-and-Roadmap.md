@@ -21,6 +21,10 @@
 
 ### Release 5.0.0
 
+**LinqToDB**
+
+- [#3959](https://github.com/linq2db/linq2db/issues/3959): fix issue with reverted default column order for mapping classes with inheritance
+
 ***
 
 ### Release 5.0.0 RC 1
