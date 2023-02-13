@@ -1,4 +1,4 @@
-- [Release 5.0.0](#release-500)
+- [Release 5.0.0 RC 2](#release-500-rc-2)
 - [Release 5.0.0 RC 1](#release-500-rc-1)
 - [Release 5.0.0 Preview 2](#release-500-preview-2)
 - [Release 5.0.0 Preview 1](#release-500-preview-1)
@@ -19,11 +19,16 @@
 
 ***
 
-### Release 5.0.0
+### Release 5.0.0 RC 2
+
+<a name='release-500-rc2'></a>
 
 **LinqToDB**
 
-- [#3959](https://github.com/linq2db/linq2db/issues/3959): fix issue with reverted default column order for mapping classes with inheritance
+- [#3959](https://github.com/linq2db/linq2db/issues/3959): fix issue with reverted default column order for mapping classes with inheritance. Thanks to [Guillaume Lecomte](https://github.com/guillaume86) for PR
+- [#3961](https://github.com/linq2db/linq2db/issues/3961): add support for custom association setter expression, used on association load using `LoadWith`/`ThenWith` APIs (Thanks to [Guillaume Lecomte](https://github.com/guillaume86) for PR):
+  - `AssociationAttribute.AssociationSetterExpressionMethod`
+  - `AssociationAttribute.AssociationSetterExpression`
 
 ***
 
