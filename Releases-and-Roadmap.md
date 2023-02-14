@@ -29,6 +29,7 @@
 - [#3961](https://github.com/linq2db/linq2db/issues/3961): add support for custom association setter expression, used on association load using `LoadWith`/`ThenWith` APIs (Thanks to [Guillaume Lecomte](https://github.com/guillaume86) for PR):
   - `AssociationAttribute.AssociationSetterExpressionMethod`
   - `AssociationAttribute.AssociationSetterExpression`
+- [#3967](https://github.com/linq2db/linq2db/issues/3967): fixed incorrect equality operators implementations for `DataOptions`
 - [#3970](https://github.com/linq2db/linq2db/issues/3970): add additional overloads to `Use<DB_NAME>` options configuration extensions without connection string parameter
 
 ***
