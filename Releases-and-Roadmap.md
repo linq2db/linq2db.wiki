@@ -31,6 +31,9 @@
   - `AssociationAttribute.AssociationSetterExpression`
 - [#3962](https://github.com/linq2db/linq2db/issues/3962): add additional overloads to `CreateTempTable` API to support anonymous classes
 - [#3967](https://github.com/linq2db/linq2db/issues/3967): fixed incorrect equality operators implementations for `DataOptions`
+- [#3969](https://github.com/linq2db/linq2db/issues/3969): ([#1592](https://github.com/linq2db/linq2db/issues/1592), [#1822](https://github.com/linq2db/linq2db/issues/1822)) replace `MappingSchema.EntityDescriptorCreatedCallback` instance delegate with
+  - application-wide `MappingSchema.EntityDescriptorCreatedCallback` static delegate
+  - context-specific delegate, set using `WithOnEntityDescriptorCreated`/`UseOnEntityDescriptorCreated` configuration extensions
 - [#3970](https://github.com/linq2db/linq2db/issues/3970): add additional overloads to `Use<DB_NAME>` options configuration extensions without connection string parameter
 
 ***
