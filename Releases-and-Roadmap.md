@@ -28,6 +28,7 @@
 - [#3981](https://github.com/linq2db/linq2db/issues/3981): simplify and clarify `IMetadataReader.GetAttributes` API contract:
   - remove use of generic arguments and set return type to `MappingAttribute[]` from `T[] where T: MappingAttribute`
   - document that implementation should return all mapping attributes for requested member/type
+- [#3983](https://github.com/linq2db/linq2db/issues/3983): fix `InvalidCastException` from `InsertWithOutput*` APIs when target and output types doesn't match
 
 ***
 
