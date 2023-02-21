@@ -1,3 +1,4 @@
+- [Release 5.0.0](#release-500)
 - [Release 5.0.0 RC 2](#release-500-rc-2)
 - [Release 5.0.0 RC 1](#release-500-rc-1)
 - [Release 5.0.0 Preview 2](#release-500-preview-2)
@@ -16,6 +17,17 @@
 - [Release 4.0.0 Preview 1](#release-400-preview-1)
 - [Releases 3.x](https://github.com/linq2db/linq2db/wiki/Release-Notes-3.0.0)
 - [Older Versions](https://github.com/linq2db/linq2db/wiki/Archived-Release-Notes)
+
+***
+
+### Release 5.0.0
+
+**LinqToDB**
+
+- [#3975](https://github.com/linq2db/linq2db/issues/3975): fix support for `AssociationSetterExpression` for cases when `Storage` use different type compared to mapped association
+- [#3981](https://github.com/linq2db/linq2db/issues/3981): simplify and clarify `IMetadataReader.GetAttributes` API contract:
+  - remove use of generic arguments and set return type to `MappingAttribute[]` from `T[] where T: MappingAttribute`
+  - document that implementation should return all mapping attributes for requested member/type
 
 ***
 
@@ -301,6 +313,8 @@ mappingSchema.AddMetadataReader(reader);
 ```
 
 #### Metadata Reader Changes
+
+**_Obsoletion note: in final release we removed generics from `GetAttributes` and require from them to return all attributes always_**
 
 If you implemented custom metadata reader in your application (`interface IMetadataReader`), you will need to make several changes to your implementation:
 
