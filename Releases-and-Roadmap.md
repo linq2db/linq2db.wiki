@@ -22,6 +22,8 @@
 
 ### Release 5.0.0
 
+Also check [V5 migration notes](Migration-to-v5).
+
 **LinqToDB**
 
 - [#3975](https://github.com/linq2db/linq2db/issues/3975): fix support for `AssociationSetterExpression` for cases when `Storage` use different type compared to mapped association
