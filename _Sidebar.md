@@ -9,6 +9,7 @@
 - [Release Notes for v2.0](Release-Notes-2.0.0)
 - [Release Notes for v1.x/v2.x](https://github.com/linq2db/linq2db/wiki/Archived-Release-Notes)
 - [Migration to v4](Version-4-Migration)
+- [Migration to v5](Migration-to-v5)
 
 ## Help
 - [FAQ](FAQ)
