@@ -31,7 +31,7 @@ Also check [V5 migration notes](Migration-to-v5).
   - remove use of generic arguments and set return type to `MappingAttribute[]` from `T[] where T: MappingAttribute`
   - document that implementation should return all mapping attributes for requested member/type
 - [#3983](https://github.com/linq2db/linq2db/issues/3983): fix `InvalidCastException` from `InsertWithOutput*` APIs when target and output types doesn't match
-- [#3986](https://github.com/linq2db/linq2db/issues/3986): fix `Contains` to `IN` conversion for cases with `null`s
+- [#3986](https://github.com/linq2db/linq2db/issues/3986): fix `Contains` to `IN` conversion for collections with `null` values
 
 ***
 
