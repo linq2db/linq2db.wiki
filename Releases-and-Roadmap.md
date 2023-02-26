@@ -1,3 +1,4 @@
+- [Release 5.0.1](#release-501)
 - [Release 5.0.0](#release-500)
 - [Release 5.0.0 RC 2](#release-500-rc-2)
 - [Release 5.0.0 RC 1](#release-500-rc-1)
@@ -17,6 +18,14 @@
 - [Release 4.0.0 Preview 1](#release-400-preview-1)
 - [Releases 3.x](https://github.com/linq2db/linq2db/wiki/Release-Notes-3.0.0)
 - [Older Versions](https://github.com/linq2db/linq2db/wiki/Archived-Release-Notes)
+
+***
+
+### Release 5.0.1
+
+**LinqToDB**
+
+- [#3997](https://github.com/linq2db/linq2db/issues/3997): don't throw exception from provider dialect detector when dialect already specified in context options and connection string is not set
 
 ***
 
