@@ -25,6 +25,9 @@
 
 **LinqToDB**
 
+- [#3966](https://github.com/linq2db/linq2db/issues/3966):
+  - prefer `field IN (subquery)` SQL generation instead of `EXISTS(subquery with field filter)` for scalar subqueries
+  - improve `boolean` type compatibility for `ClickHouse` for `Octonica` and `MySql` providers
 - [#3997](https://github.com/linq2db/linq2db/issues/3997): don't throw exception from provider dialect detector when dialect already specified in context options and connection string is not set
 
 ***
