@@ -1,4 +1,4 @@
-- [Release 5.0.1](#release-501)
+- [Release 5.1.0](#release-510)
 - [Release 5.0.0](#release-500)
 - [Release 5.0.0 RC 2](#release-500-rc-2)
 - [Release 5.0.0 RC 1](#release-500-rc-1)
@@ -21,7 +21,7 @@
 
 ***
 
-### Release 5.0.1
+### Release 5.1.0
 
 **LinqToDB**
 
@@ -29,6 +29,10 @@
   - prefer `field IN (subquery)` SQL generation instead of `EXISTS(subquery with field filter)` for scalar subqueries
   - improve `boolean` type compatibility for `ClickHouse` for `Octonica` and `MySql` providers
 - [#3997](https://github.com/linq2db/linq2db/issues/3997): don't throw exception from provider dialect detector when dialect already specified in context options and connection string is not set
+- [#4001](https://github.com/linq2db/linq2db/issues/4001):
+  - added new extension point for query hints/extensions generation: `QueryExtensionScope.TableNameHint`
+  - [SQL Server] add temporal table extensions to filter by `FOR SYSTEM_TIME` clause: `TemporalTableHint`, `TemporalTableAll`, `TemporalTableAsOf`, `TemporalTableFromTo`, `TemporalTableBetween`, `TemporalTableContainedIn`
+
 
 ***
 
