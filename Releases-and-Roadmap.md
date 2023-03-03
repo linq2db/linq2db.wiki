@@ -32,6 +32,7 @@
 - [#4001](https://github.com/linq2db/linq2db/issues/4001):
   - added new extension point for query hints/extensions generation: `QueryExtensionScope.TableNameHint`
   - [SQL Server] add temporal table extensions to filter by `FOR SYSTEM_TIME` clause: `TemporalTableHint`, `TemporalTableAll`, `TemporalTableAsOf`, `TemporalTableFromTo`, `TemporalTableBetween`, `TemporalTableContainedIn`
+- [#4006](https://github.com/linq2db/linq2db/issues/4006): add `BigInteger` type support for PostgreSQL
 
 
 ***
