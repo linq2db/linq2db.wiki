@@ -35,6 +35,7 @@
 - [#4006](https://github.com/linq2db/linq2db/issues/4006): add `BigInteger` type support for PostgreSQL
 - [#4010](https://github.com/linq2db/linq2db/issues/4010): improve handling of temporal table extensions, introduced in 5.0.0
 - [#4011](https://github.com/linq2db/linq2db/issues/4011): fix nullability tracking for deep-nested optional associations
+- [#4014](https://github.com/linq2db/linq2db/issues/4014): fix overloads conflict for `UsePostgreSQL` configuration extensions
 
 ***
 
