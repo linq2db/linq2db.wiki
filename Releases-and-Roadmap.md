@@ -36,6 +36,7 @@
 - [#4010](https://github.com/linq2db/linq2db/issues/4010): fix potential issues with hint extensions
 - [#4011](https://github.com/linq2db/linq2db/issues/4011): fix nullability tracking for deep-nested optional associations
 - [#4014](https://github.com/linq2db/linq2db/issues/4014): fix overloads conflict for `UsePostgreSQL` configuration extensions
+- [#4015](https://github.com/linq2db/linq2db/issues/4015): add `OptimisticFilter` extension to apply query filter over primary key and lock field for specific record
 
 ***
 
