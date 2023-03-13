@@ -40,6 +40,17 @@
 - [#4016](https://github.com/linq2db/linq2db/issues/4016): disable unused left join optimization for joins with hints
 - [#4022](https://github.com/linq2db/linq2db/issues/4022): fix work with inherited attributes on properties
 
+**Scaffold CLI**
+
+- [#4021](https://github.com/linq2db/linq2db/issues/4021):
+  - [#945](https://github.com/linq2db/linq2db/issues/945): add support for fluent metadata generation: new `--metadata` option with values `none`, `attributes` (default), `fluent`
+  - automatically pass generated mapping schema to context in generated context constructors (for fluent mapping and `PostgreSQL` tuples mapping)
+  - [PostgreSQL] fix error when scaffold includes `NpgsqlTypes.NpgsqlInterval` type
+  - [SQL CE] fix duplicate foreign key columns
+  - fixed equality generation for nullable `System.Data.SqlTypes.Sql*` struct types and `SqlHierarchyId`
+  - fixed equality generation for DB2 custom struct types (e.g. `DB2Int32`) including nullable types
+  - fixed defaults rendering in `--find-methods` command help, add `none` option to disable generation of `Find*` methods
+
 ***
 
 ### Release 5.0.0
