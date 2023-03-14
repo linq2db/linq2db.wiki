@@ -39,6 +39,7 @@
 - [#4015](https://github.com/linq2db/linq2db/issues/4015): add `WhereKeyOptimistic` extension to apply query filter over primary key and lock field for specific record
 - [#4016](https://github.com/linq2db/linq2db/issues/4016): disable unused left join optimization for joins with hints
 - [#4022](https://github.com/linq2db/linq2db/issues/4022): fix work with inherited attributes on properties
+- [#4027](https://github.com/linq2db/linq2db/issues/4027): fix regression in `DataConnection.DefaultSettings` assignment handling
 
 **Scaffold CLI**
 
