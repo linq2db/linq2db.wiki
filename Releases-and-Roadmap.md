@@ -1,3 +1,4 @@
+- [Release 5.1.1](#release-511)
 - [Release 5.1.0](#release-510)
 - [Release 5.0.0](#release-500)
 - [Release 5.0.0 RC 2](#release-500-rc-2)
@@ -18,6 +19,14 @@
 - [Release 4.0.0 Preview 1](#release-400-preview-1)
 - [Releases 3.x](https://github.com/linq2db/linq2db/wiki/Release-Notes-3.0.0)
 - [Older Versions](https://github.com/linq2db/linq2db/wiki/Archived-Release-Notes)
+
+***
+
+### Release 5.1.1
+
+**LinqToDB**
+
+- [#4037](https://github.com/linq2db/linq2db/issues/4037): fixed issue with incorrect use of connection string parameter by some of `[Oracle|PostgreSQL|SqlServer]Tools` APIs
 
 ***
 
