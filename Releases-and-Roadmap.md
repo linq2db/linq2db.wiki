@@ -25,6 +25,8 @@
 
 ### Release 5.2.0
 
+From now we have Discord server. Invite could be found [here](https://github.com/linq2db/linq2db#linq-to-db).
+
 
 **LinqToDB**
 
