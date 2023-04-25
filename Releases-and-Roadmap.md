@@ -23,7 +23,7 @@
 
 ***
 
-### Release 5.2.0
+### Release 5.2.0 (scheduled)
 
 We started our own Discord server. Invite could be found [here](https://github.com/linq2db/linq2db#linq-to-db).
 
