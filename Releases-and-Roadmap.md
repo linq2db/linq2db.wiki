@@ -34,6 +34,7 @@ We started our own Discord server. Invite could be found [here](https://github.c
 - [#4065](https://github.com/linq2db/linq2db/issues/4065): [Firebird] fix incorrect SQL generation for parameter-less stored procedure, called as table function
 - [#4070](https://github.com/linq2db/linq2db/issues/4070): [ClickHouse] fixed creation of temporary table with primary key in ClickHouse 23.3+
 - [#4072](https://github.com/linq2db/linq2db/issues/4072): add static `DataConnection.DefaultOnTraceConnection` property to set default application-wide trace handler
+- [#4079](https://github.com/linq2db/linq2db/issues/4079): fix `InvalidCastException` generated for some queries with `Sql.Property` API
 
 **Scaffold CLI**
 
