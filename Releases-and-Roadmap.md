@@ -38,6 +38,7 @@ We started our own Discord server. Invite could be found [here](https://github.c
 - [#4070](https://github.com/linq2db/linq2db/issues/4070): [ClickHouse] fixed creation of temporary table with primary key in ClickHouse 23.3+
 - [#4072](https://github.com/linq2db/linq2db/issues/4072): add static `DataConnection.DefaultOnTraceConnection` property to set default application-wide trace handler
 - [#4079](https://github.com/linq2db/linq2db/issues/4079): fix `InvalidCastException` generated for some queries with `Sql.Property` API
+- [#4082](https://github.com/linq2db/linq2db/issues/4082): fix materialization of entity, queried using implemented interface, where interface has read-only property and entity class implements it with setter
 - [#4086](https://github.com/linq2db/linq2db/issues/4086): fix multiple issues with `DataContext`:
   - [#4057](https://github.com/linq2db/linq2db/issues/4057): async eager load operation on `DataContext` could fail with exception `InvalidOperationException: There is already an open DataReader associated with this Connection which must be closed first.`
   - `DataContext` with `KeepConnectionAlive = false` setting closes implicit eager load transaction after first query
