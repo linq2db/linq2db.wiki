@@ -30,7 +30,7 @@ We started our own Discord server. Invite could be found [here](https://github.c
 
 **LinqToDB**
 
-- [#3776](https://github.com/linq2db/linq2db/issues/3776), [#3895](https://github.com/linq2db/linq2db/issues/3895), [213](https://github.com/linq2db/linq2db.EntityFrameworkCore/issues/213), [316](https://github.com/linq2db/linq2db.EntityFrameworkCore/issues/316): [PostgreSQL] fix issue with `DateTime` values `Kind` normalization, when it was converted to `Unspecified` for column of `timestamp with time zone` type. If you still have this issue, check that your column has type specified.
+- [#3776](https://github.com/linq2db/linq2db/issues/3776), [#3895](https://github.com/linq2db/linq2db/issues/3895), [EF#213](https://github.com/linq2db/linq2db.EntityFrameworkCore/issues/213), [EF#316](https://github.com/linq2db/linq2db.EntityFrameworkCore/issues/316): [PostgreSQL] fix issue with `DateTime` values `Kind` normalization, when it was converted to `Unspecified` for column of `timestamp with time zone` type. If you still have this issue, check that your column has type specified.
 - [#4045](https://github.com/linq2db/linq2db/issues/4045): [Oracle][PostgreSQL] fix issue with connection string parameter ignored by `PostgreSQLTools`/`OracleTools` in some methods
 - [#4046](https://github.com/linq2db/linq2db/issues/4046): Apply `DataParameter` conversions to parameters in more cases
 - [#4055](https://github.com/linq2db/linq2db/issues/4055): [MySQL] fix trailing hint generation for `INSERT` queries (e.g. `INSERT ... SELECT ... FOR UPDATE`)
