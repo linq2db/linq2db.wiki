@@ -36,6 +36,7 @@ We started our own Discord server. Invite could be found [here](https://github.c
 - [#4046](https://github.com/linq2db/linq2db/issues/4046): Apply `DataParameter` conversions to parameters in more cases
 - [#4055](https://github.com/linq2db/linq2db/issues/4055): [MySQL] fix trailing hint generation for `INSERT` queries (e.g. `INSERT ... SELECT ... FOR UPDATE`)
 - [#4065](https://github.com/linq2db/linq2db/issues/4065): [Firebird] fix incorrect SQL generation for parameter-less stored procedure, called as table function
+- [#4066](https://github.com/linq2db/linq2db/issues/4066): [ClickHouse] add helpers to specify join hints, `FINAL` modifier and `SETTINGS` clause (see [tests](https://github.com/linq2db/linq2db/blob/master/Tests/Linq/Extensions/ClickHouseTests.cs) for usage examples)
 - [#4070](https://github.com/linq2db/linq2db/issues/4070): [ClickHouse] fixed creation of temporary table with primary key in ClickHouse 23.3+
 - [#4072](https://github.com/linq2db/linq2db/issues/4072): add static `DataConnection.DefaultOnTraceConnection` property to set default application-wide trace handler
 - [#4079](https://github.com/linq2db/linq2db/issues/4079): fix `InvalidCastException` generated for some queries with `Sql.Property` API
