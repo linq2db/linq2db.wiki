@@ -1,3 +1,4 @@
+- [Release 5.3.0](#release-530)
 - [Release 5.2.0](#release-520)
 - [Release 5.1.1](#release-511)
 - [Release 5.1.0](#release-510)
@@ -20,6 +21,16 @@
 - [Release 4.0.0 Preview 1](#release-400-preview-1)
 - [Releases 3.x](https://github.com/linq2db/linq2db/wiki/Release-Notes-3.0.0)
 - [Older Versions](https://github.com/linq2db/linq2db/wiki/Archived-Release-Notes)
+
+***
+
+### Release 5.3.0 (planned)
+
+**LinqToDB**
+
+- [#4025](https://github.com/linq2db/linq2db/issues/4025): fix issue with `object->DataParameter` conversion being ignored
+- [#4098](https://github.com/linq2db/linq2db/issues/4098): fix issues with missing columns for queries with join to subquery
+- [#4107](https://github.com/linq2db/linq2db/issues/4107): fix merge keys selection into CTE for merge-into-cte queries
 
 ***
 
