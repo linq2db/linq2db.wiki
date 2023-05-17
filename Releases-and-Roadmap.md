@@ -1,4 +1,4 @@
-- [Release 5.3.0](#release-530)
+- [Release 5.2.1](#release-521)
 - [Release 5.2.0](#release-520)
 - [Release 5.1.1](#release-511)
 - [Release 5.1.0](#release-510)
@@ -24,13 +24,21 @@
 
 ***
 
-### Release 5.3.0 (planned)
+### Release 5.2.1 (planned)
 
 **LinqToDB**
 
 - [#4025](https://github.com/linq2db/linq2db/issues/4025): fix issue with `object->DataParameter` conversion being ignored
+- [#4074](https://github.com/linq2db/linq2db/issues/4074): improve discard of invalid `ORDER BY` columns from joined subqueries
+- [#4090](https://github.com/linq2db/linq2db/issues/4090): fix nullability tracking for `OUTER APPLY` columns
 - [#4098](https://github.com/linq2db/linq2db/issues/4098): fix issues with missing columns for queries with join to subquery
 - [#4107](https://github.com/linq2db/linq2db/issues/4107): fix merge keys selection into CTE for merge-into-cte queries
+- [#4113](https://github.com/linq2db/linq2db/issues/4113): fix regression in handling properties, which hide interface implementation with `new` keyword
+- [#4124](https://github.com/linq2db/linq2db/issues/4124): fix database provider detection for `ProviderName.MariaDB` name
+
+**Scaffold CLI**
+
+- [#4111](https://github.com/linq2db/linq2db/issues/4111): fix scaffold of table functions in separate schema class
 
 ***
 
