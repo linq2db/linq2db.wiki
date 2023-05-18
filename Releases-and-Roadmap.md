@@ -24,7 +24,7 @@
 
 ***
 
-### Release 5.2.1 (planned)
+### Release 5.2.1
 
 **LinqToDB**
 
