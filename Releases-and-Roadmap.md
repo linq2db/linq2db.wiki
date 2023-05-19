@@ -24,6 +24,15 @@
 
 ***
 
+### Release 5.2.2 (Planned)
+
+**Scaffold CLI**
+
+- [#4127](https://github.com/linq2db/linq2db/issues/4127): fix binding of output parameters for synchronous mappings of stored procedures
+
+
+***
+
 ### Release 5.2.1
 
 **LinqToDB**
