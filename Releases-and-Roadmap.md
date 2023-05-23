@@ -26,6 +26,10 @@
 
 ### Release 5.2.2 (Planned)
 
+**LinqToDB**
+
+- [#4043](https://github.com/linq2db/linq2db/issues/4043): add missing support for column converters (`IValueConverter`) by `Execute[Async](string sql)` API
+
 **Scaffold CLI**
 
 - [#4127](https://github.com/linq2db/linq2db/issues/4127): fix binding of output parameters for synchronous mappings of stored procedures
