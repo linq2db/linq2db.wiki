@@ -29,6 +29,9 @@
 **LinqToDB**
 
 - [#4043](https://github.com/linq2db/linq2db/issues/4043): add missing support for column converters (`IValueConverter`) by `Execute[Async](string sql)` API
+- [#4146](https://github.com/linq2db/linq2db/issues/4146):
+  - refactor query parameter names generation to avoid issues like [#3902](https://github.com/linq2db/linq2db/issues/3902) and [#4144](https://github.com/linq2db/linq2db/issues/4144)
+  - [PostgreSQL] fixed missing identifier quotation when identifier starts from non-letter and non-underscore character
 
 **Scaffold CLI**
 
