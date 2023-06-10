@@ -25,6 +25,16 @@
 
 ***
 
+### Release 5.3.0 (Planned)
+
+**LinqToDB**
+
+- [#4131](https://github.com/linq2db/linq2db/issues/4131):
+  - [#4058](https://github.com/linq2db/linq2db/issues/4058): [T4] fix issues with identifiers generation process steps, when C# keyword check applied before final name generated for some identifier types
+  - [T4] fix Oracle templates, broken by 5.0 release
+
+***
+
 ### Release 5.2.2
 
 **LinqToDB**
