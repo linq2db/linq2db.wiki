@@ -29,6 +29,7 @@
 
 **LinqToDB**
 
+- [#3273](https://github.com/linq2db/linq2db/issues/3273): [Oracle] Prefer single `COALESCE` function over multiple nested `NVL` for calls with 3 or more parameters. Thanks to [@ddas09](https://github.com/ddas09) for PR
 - [#4131](https://github.com/linq2db/linq2db/issues/4131):
   - [#4058](https://github.com/linq2db/linq2db/issues/4058): [T4] fix issues with identifiers generation process steps, when C# keyword check applied before final name generated for some identifier types
   - [T4] fix Oracle templates, broken by 5.0 release
