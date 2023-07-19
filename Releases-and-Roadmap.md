@@ -44,6 +44,7 @@
 - [#4146](https://github.com/linq2db/linq2db/issues/4146):
   - refactor query parameter names generation to avoid issues like [#3902](https://github.com/linq2db/linq2db/issues/3902) and [#4144](https://github.com/linq2db/linq2db/issues/4144)
   - [PostgreSQL] fixed missing identifier quotation when identifier starts from non-letter and non-underscore character
+- [#4210](https://github.com/linq2db/linq2db/issues/4210): fix nullability tracing for ternary expressions
 
 **Scaffold CLI**
 
