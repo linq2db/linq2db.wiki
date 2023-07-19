@@ -33,6 +33,8 @@
 - [#4131](https://github.com/linq2db/linq2db/issues/4131):
   - [#4058](https://github.com/linq2db/linq2db/issues/4058): [T4] fix issues with identifiers generation process steps, when C# keyword check applied before final name generated for some identifier types
   - [T4] fix Oracle templates, broken by 5.0 release
+- [#4204](https://github.com/linq2db/linq2db/issues/4204): fix issues with optimization of subquery with grouping
+- [#4210](https://github.com/linq2db/linq2db/issues/4210): fix nullability tracing for ternary expressions
 
 ***
 
@@ -44,7 +46,6 @@
 - [#4146](https://github.com/linq2db/linq2db/issues/4146):
   - refactor query parameter names generation to avoid issues like [#3902](https://github.com/linq2db/linq2db/issues/3902) and [#4144](https://github.com/linq2db/linq2db/issues/4144)
   - [PostgreSQL] fixed missing identifier quotation when identifier starts from non-letter and non-underscore character
-- [#4210](https://github.com/linq2db/linq2db/issues/4210): fix nullability tracing for ternary expressions
 
 **Scaffold CLI**
 
