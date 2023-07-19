@@ -33,7 +33,8 @@
 - [#4131](https://github.com/linq2db/linq2db/issues/4131):
   - [#4058](https://github.com/linq2db/linq2db/issues/4058): [T4] fix issues with identifiers generation process steps, when C# keyword check applied before final name generated for some identifier types
   - [T4] fix Oracle templates, broken by 5.0 release
-- [#4204](https://github.com/linq2db/linq2db/issues/4204): fix issues with optimization of subquery with grouping
+- [#4203](https://github.com/linq2db/linq2db/issues/4203): fix issue with query hints in subqueries
+- [#4204](https://github.com/linq2db/linq2db/issues/4204): fix issue with optimization of subquery with grouping
 - [#4210](https://github.com/linq2db/linq2db/issues/4210): fix nullability tracing for ternary expressions
 
 ***
