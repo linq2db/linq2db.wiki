@@ -34,6 +34,7 @@
   - [#4058](https://github.com/linq2db/linq2db/issues/4058): [T4] fix issues with identifiers generation process steps, when C# keyword check applied before final name generated for some identifier types
   - [T4] fix Oracle templates, broken by 5.0 release
 - [#4172](https://github.com/linq2db/linq2db/issues/4172): [Oracle] fix SQL, generated empty string comparis. Thanks to [Divyansh Bhatia](https://github.com/divyanshbhatia1) for PR
+- [#4175](https://github.com/linq2db/linq2db/issues/4175): fix issue with conditional expressions parsing in output/returning clause. Thanks to [Kasper Fabæch Brandt](https://github.com/poizan42) for PR
 - [#4182](https://github.com/linq2db/linq2db/issues/4182): fix table attributes support for `MergeWithOutputInto` output table. Thanks to [Kasper Fabæch Brandt](https://github.com/poizan42) for PR
 - [#4203](https://github.com/linq2db/linq2db/issues/4203): fix issue with query hints in subqueries
 - [#4204](https://github.com/linq2db/linq2db/issues/4204): fix issue with optimization of subquery with grouping
