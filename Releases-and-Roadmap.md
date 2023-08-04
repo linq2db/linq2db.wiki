@@ -36,6 +36,7 @@
 - [#4172](https://github.com/linq2db/linq2db/issues/4172): [Oracle] fix SQL, generated empty string comparis. Thanks to [Divyansh Bhatia](https://github.com/divyanshbhatia1) for PR
 - [#4175](https://github.com/linq2db/linq2db/issues/4175): fix issue with conditional expressions parsing in output/returning clause. Thanks to [Kasper Fabæch Brandt](https://github.com/poizan42) for PR
 - [#4182](https://github.com/linq2db/linq2db/issues/4182): fix table attributes support for `MergeWithOutputInto` output table. Thanks to [Kasper Fabæch Brandt](https://github.com/poizan42) for PR
+- [#4202](https://github.com/linq2db/linq2db/issues/4202): fix issues with sub-query hints in SET queries
 - [#4203](https://github.com/linq2db/linq2db/issues/4203): fix issue with query hints in subqueries
 - [#4204](https://github.com/linq2db/linq2db/issues/4204): fix issue with optimization of subquery with grouping
 - [#4210](https://github.com/linq2db/linq2db/issues/4210): fix nullability tracing for ternary expressions
