@@ -35,8 +35,10 @@
   - [#4058](https://github.com/linq2db/linq2db/issues/4058): [T4] fix issues with identifiers generation process steps, when C# keyword check applied before final name generated for some identifier types
   - [T4] fix Oracle templates, broken by 5.0 release
 - [#4134](https://github.com/linq2db/linq2db/issues/4134): [Scaffold] add `add-init-context` option to manage generation of `InitDataContext` partial method on context
+- [#4168](https://github.com/linq2db/linq2db/issues/4168), [#4174](https://github.com/linq2db/linq2db/issues/4174): fixed issue with linked server name being ignored by multiple APIs when only server name passed to API as input parameter
 - [#4172](https://github.com/linq2db/linq2db/issues/4172): [Oracle] fix SQL, generated empty string comparis. Thanks to [Divyansh Bhatia](https://github.com/divyanshbhatia1) for PR
 - [#4175](https://github.com/linq2db/linq2db/issues/4175): fix issue with conditional expressions parsing in output/returning clause. Thanks to [Kasper Fabæch Brandt](https://github.com/poizan42) for PR
+- [#4176](https://github.com/linq2db/linq2db/issues/4176): [Access] removed wrong identifier escaping logic, when identifier with dot in name was split into multi-component identifier
 - [#4182](https://github.com/linq2db/linq2db/issues/4182): fix table attributes support for `MergeWithOutputInto` output table. Thanks to [Kasper Fabæch Brandt](https://github.com/poizan42) for PR
 - [#4202](https://github.com/linq2db/linq2db/issues/4202): fix issues with sub-query hints in SET queries
 - [#4203](https://github.com/linq2db/linq2db/issues/4203): fix issue with query hints in subqueries
