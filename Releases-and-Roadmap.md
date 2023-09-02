@@ -47,6 +47,7 @@
 - [#4210](https://github.com/linq2db/linq2db/issues/4210): fix nullability tracing for ternary expressions
 - [#4219](https://github.com/linq2db/linq2db/issues/4219): [Oracle] limit generated query parameter length to 30 characters for Oracle 12+ temporary while we don't have explicit support for 12.2+ Oracle dialects
 - [#4228](https://github.com/linq2db/linq2db/issues/4228), [#4254](https://github.com/linq2db/linq2db/issues/4254): fix regression in parameter names generation
+- [#4229](https://github.com/linq2db/linq2db/issues/4229): fixed issue, when cached query could hold reference to initial data context object, preventing it from garbage collection. This could lead to excessive memory use by query cache (sometimes huge)
 
 ***
 
