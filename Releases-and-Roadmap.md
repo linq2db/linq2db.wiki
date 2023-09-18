@@ -31,10 +31,6 @@
 
 - [#3273](https://github.com/linq2db/linq2db/issues/3273): [Oracle] Prefer single `COALESCE` function over multiple nested `NVL` for calls with 3 or more parameters. Thanks to [@ddas09](https://github.com/ddas09) for PR
 - [#4122](https://github.com/linq2db/linq2db/issues/4122): log elements of collection-typed query parameters (e.g. arrays). By default only first 8 elements logged. Use `Configuration.MaxArrayParameterLengthLogging` setting to change this limit
-- [#4131](https://github.com/linq2db/linq2db/issues/4131):
-  - [#4058](https://github.com/linq2db/linq2db/issues/4058): [T4] fix issues with identifiers generation process steps, when C# keyword check applied before final name generated for some identifier types
-  - [T4] fix Oracle templates, broken by 5.0 release
-- [#4134](https://github.com/linq2db/linq2db/issues/4134): [Scaffold] add `add-init-context` option to manage generation of `InitDataContext` partial method on context
 - [#4168](https://github.com/linq2db/linq2db/issues/4168), [#4174](https://github.com/linq2db/linq2db/issues/4174): fixed issue with linked server name being ignored by multiple APIs when only server name passed to API as input parameter
 - [#4172](https://github.com/linq2db/linq2db/issues/4172): [Oracle] fix SQL, generated empty string comparis. Thanks to [Divyansh Bhatia](https://github.com/divyanshbhatia1) for PR
 - [#4175](https://github.com/linq2db/linq2db/issues/4175): fix issue with conditional expressions parsing in output/returning clause. Thanks to [Kasper Fabæch Brandt](https://github.com/poizan42) for PR
@@ -48,6 +44,13 @@
 - [#4219](https://github.com/linq2db/linq2db/issues/4219): [Oracle] limit generated query parameter length to 30 characters for Oracle 12+ temporary while we don't have explicit support for 12.2+ Oracle dialects
 - [#4228](https://github.com/linq2db/linq2db/issues/4228), [#4254](https://github.com/linq2db/linq2db/issues/4254): fix regression in parameter names generation
 - [#4229](https://github.com/linq2db/linq2db/issues/4229): fixed issue, when cached query could hold reference to initial data context object, preventing it from garbage collection. This could lead to excessive memory use by query cache (sometimes huge)
+
+**Scaffold**
+- [#4131](https://github.com/linq2db/linq2db/issues/4131):
+  - [T4] fix Oracle templates, broken by 5.0 release
+  - [#4058](https://github.com/linq2db/linq2db/issues/4058): [T4] fix issues with identifiers generation process steps, when C# keyword check applied before final name generated for some identifier types
+- [#4134](https://github.com/linq2db/linq2db/issues/4134): [CLI] add `add-init-context` option to manage generation of `InitDataContext` partial method on context
+- [#4255](https://github.com/linq2db/linq2db/issues/4255): [CLI] fixed multiple issues with parsing of generic types by `ITypeParser` implementation
 
 ***
 
