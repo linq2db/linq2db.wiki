@@ -51,6 +51,7 @@
   - [#4058](https://github.com/linq2db/linq2db/issues/4058): [T4] fix issues with identifiers generation process steps, when C# keyword check applied before final name generated for some identifier types
 - [#4134](https://github.com/linq2db/linq2db/issues/4134): [CLI] add `add-init-context` option to manage generation of `InitDataContext` partial method on context
 - [#4255](https://github.com/linq2db/linq2db/issues/4255): [CLI] fixed multiple issues with parsing of generic types by `ITypeParser` implementation
+- [#4278](https://github.com/linq2db/linq2db/issues/4278): [T4] we decided to cancel obsoletion of T4 nugets (scaffold [cli utility](https://www.nuget.org/packages/linq2db.cli) is still recomended way to scaffold database model)
 
 ***
 
