@@ -36,12 +36,9 @@
 - [#4175](https://github.com/linq2db/linq2db/issues/4175): fix issue with conditional expressions parsing in output/returning clause. Thanks to [Kasper Fabæch Brandt](https://github.com/poizan42) for PR
 - [#4176](https://github.com/linq2db/linq2db/issues/4176): [Access] removed wrong identifier escaping logic, when identifier with dot in name was split into multi-component identifier
 - [#4182](https://github.com/linq2db/linq2db/issues/4182): fix table attributes support for `MergeWithOutputInto` output table. Thanks to [Kasper Fabæch Brandt](https://github.com/poizan42) for PR
-- [#4196](https://github.com/linq2db/linq2db/issues/4196): add new option `PreferExistsForScalar` to configure generated SQL for scalar subquery conditions:
-  - `true`: `EXISTS (SELECT * FROM sequence WHERE sequence.key = value)`
-  - `false` (default): `value IN (SELECT sequence.key FROM sequence)`
-
-This feature is useful for databases (e.g. ClickHouse), which doesn't support correlated sub-queries by converting it to non-correlated one.
-
+- [#4196](https://github.com/linq2db/linq2db/issues/4196): add new option `PreferExistsForScalar` to configure generated SQL for scalar subquery conditions. This feature is useful for databases (e.g. ClickHouse), which doesn't support correlated sub-queries by converting it to non-correlated one.
+  - `PreferExistsForScalar = true`: `EXISTS (SELECT * FROM sequence WHERE sequence.key = value)`
+  - `PreferExistsForScalar = false` (default): `value IN (SELECT sequence.key FROM sequence)`
 - [#4201](https://github.com/linq2db/linq2db/issues/4201): support associations with different key types on both sides
 - [#4202](https://github.com/linq2db/linq2db/issues/4202): fix issues with sub-query hints in SET queries
 - [#4203](https://github.com/linq2db/linq2db/issues/4203): fix issue with query hints in subqueries
