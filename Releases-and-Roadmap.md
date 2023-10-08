@@ -49,6 +49,7 @@
 - [#4229](https://github.com/linq2db/linq2db/issues/4229): fixed issue, when cached query could hold reference to initial data context object, preventing it from garbage collection. This could lead to excessive memory use by query cache (sometimes huge)
 - [#4268](https://github.com/linq2db/linq2db/issues/4268): changed `DataConnection.WriteTraceLineConnection` setter accessibility to protected to allow direct assignment from child classes. Thanks to [@Metadorius](https://github.com/Metadorius) for PR
 - [#4275](https://github.com/linq2db/linq2db/issues/4275): some internal memory/performance optimizations to entity model build
+- [#4280](https://github.com/linq2db/linq2db/issues/4280): fixed exception when `Update<TBase>(derivedInstance)` API called for entity with inheritance mapping
 - [#4285](https://github.com/linq2db/linq2db/issues/4285): [PostgreSQL] fixed issues in identifier quotation logic
 
 **Scaffold**
