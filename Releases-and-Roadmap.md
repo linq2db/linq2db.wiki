@@ -57,6 +57,7 @@
 - [#4280](https://github.com/linq2db/linq2db/issues/4280): fixed exception when `Update<TBase>(derivedInstance)` API called for entity with inheritance mapping
 - [#4285](https://github.com/linq2db/linq2db/issues/4285): [PostgreSQL] fixed issues in identifier quotation logic
 - [#4299](https://github.com/linq2db/linq2db/issues/4299): fix potential issue with default struct constructors
+- [#4302](https://github.com/linq2db/linq2db/issues/4302): [Access] implement missing conversion to SQL `bool`
 
 **Scaffold**
 - [#4131](https://github.com/linq2db/linq2db/issues/4131):
