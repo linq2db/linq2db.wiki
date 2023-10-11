@@ -36,7 +36,7 @@
 - [#4175](https://github.com/linq2db/linq2db/issues/4175): fix issue with conditional expressions parsing in output/returning clause. Thanks to [Kasper Fabæch Brandt](https://github.com/poizan42) for PR
 - [#4176](https://github.com/linq2db/linq2db/issues/4176): [Access] removed wrong identifier escaping logic, when identifier with dot in name was split into multi-component identifier
 - [#4182](https://github.com/linq2db/linq2db/issues/4182): fix table attributes support for `MergeWithOutputInto` output table. Thanks to [Kasper Fabæch Brandt](https://github.com/poizan42) for PR
-- [#4196](https://github.com/linq2db/linq2db/issues/4196): add new option `PreferExistsForScalar` to configure generated SQL for scalar subquery conditions. This feature is useful for databases (e.g. ClickHouse), which doesn't support correlated sub-queries by converting it to non-correlated one.
+- [#4196](https://github.com/linq2db/linq2db/issues/4196): fixed `null` values support for `value IN (subquery)` syntax. Added new option `PreferExistsForScalar` to configure generated SQL for scalar subquery conditions. This feature is useful for databases (e.g. ClickHouse), which doesn't support correlated sub-queries by converting it to non-correlated one.
   - `PreferExistsForScalar = true`: `EXISTS (SELECT * FROM sequence WHERE sequence.key = value)`
   - `PreferExistsForScalar = false` (default): `value IN (SELECT sequence.key FROM sequence)`
 - [#4201](https://github.com/linq2db/linq2db/issues/4201): support associations with different key types on both sides
@@ -47,6 +47,7 @@
 - [#4219](https://github.com/linq2db/linq2db/issues/4219): [Oracle] limit generated query parameter length to 30 characters for Oracle 12+ temporary while we don't have explicit support for 12.2+ Oracle dialects
 - [#4228](https://github.com/linq2db/linq2db/issues/4228), [#4254](https://github.com/linq2db/linq2db/issues/4254): fix regression in parameter names generation
 - [#4229](https://github.com/linq2db/linq2db/issues/4229): fixed issue, when cached query could hold reference to initial data context object, preventing it from garbage collection. This could lead to excessive memory use by query cache (sometimes huge)
+- [#4256](https://github.com/linq2db/linq2db/issues/4256): fix issue with non-nullable constant values in sub-query projection to nullable projection field/property
 - [#4257](https://github.com/linq2db/linq2db/issues/4257): enable support for `IDataContext.CloseAfterUse = true` context flag in `BulkCopy` API
 - [#4261](https://github.com/linq2db/linq2db/issues/4261): fixed issue with embedding of enumerable collections with long path to collection
 - [#4263](https://github.com/linq2db/linq2db/issues/4263): [NativeAOT] fixed issue with `Expression.DebugView` trimmed away
