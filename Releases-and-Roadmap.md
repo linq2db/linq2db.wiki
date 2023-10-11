@@ -47,6 +47,7 @@
 - [#4219](https://github.com/linq2db/linq2db/issues/4219): [Oracle] limit generated query parameter length to 30 characters for Oracle 12+ temporary while we don't have explicit support for 12.2+ Oracle dialects
 - [#4228](https://github.com/linq2db/linq2db/issues/4228), [#4254](https://github.com/linq2db/linq2db/issues/4254): fix regression in parameter names generation
 - [#4229](https://github.com/linq2db/linq2db/issues/4229): fixed issue, when cached query could hold reference to initial data context object, preventing it from garbage collection. This could lead to excessive memory use by query cache (sometimes huge)
+- [#4257](https://github.com/linq2db/linq2db/issues/4257): enable support for `IDataContext.CloseAfterUse = true` context flag in `BulkCopy` API
 - [#4261](https://github.com/linq2db/linq2db/issues/4261): fixed issue with embedding of enumerable collections with long path to collection
 - [#4263](https://github.com/linq2db/linq2db/issues/4263): [NativeAOT] fixed issue with `Expression.DebugView` trimmed away
 - [#4267](https://github.com/linq2db/linq2db/issues/4267): [NativeAOT] implemented workaround for `NativeAOT` issue with `GetInterfaceMap` API
@@ -54,6 +55,7 @@
 - [#4275](https://github.com/linq2db/linq2db/issues/4275): some internal memory/performance optimizations to entity model build
 - [#4280](https://github.com/linq2db/linq2db/issues/4280): fixed exception when `Update<TBase>(derivedInstance)` API called for entity with inheritance mapping
 - [#4285](https://github.com/linq2db/linq2db/issues/4285): [PostgreSQL] fixed issues in identifier quotation logic
+- [#4299](https://github.com/linq2db/linq2db/issues/4299): fix potential issue with default struct constructors
 
 **Scaffold**
 - [#4131](https://github.com/linq2db/linq2db/issues/4131):
