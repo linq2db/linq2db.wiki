@@ -1,3 +1,4 @@
+- [Release 5.3.0](#release-530)
 - [Release 5.2.2](#release-522)
 - [Release 5.2.1](#release-521)
 - [Release 5.2.0](#release-520)
@@ -23,9 +24,16 @@
 - [Releases 3.x](https://github.com/linq2db/linq2db/wiki/Release-Notes-3.0.0)
 - [Older Versions](https://github.com/linq2db/linq2db/wiki/Archived-Release-Notes)
 
+
 ***
 
-### Release 5.3.0 (Planned)
+### Release 5.3.1 (Planned)
+
+**LinqToDB**
+
+***
+
+### Release 5.3.0
 
 **LinqToDB**
 
