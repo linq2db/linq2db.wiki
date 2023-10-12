@@ -40,7 +40,7 @@
 - [#3273](https://github.com/linq2db/linq2db/issues/3273): [Oracle] Prefer single `COALESCE` function over multiple nested `NVL` for calls with 3 or more parameters. Thanks to [@ddas09](https://github.com/ddas09) for PR
 - [#4122](https://github.com/linq2db/linq2db/issues/4122): log elements of collection-typed query parameters (e.g. arrays). By default only first 8 elements logged. Use `Configuration.MaxArrayParameterLengthLogging` setting to change this limit
 - [#4168](https://github.com/linq2db/linq2db/issues/4168), [#4174](https://github.com/linq2db/linq2db/issues/4174): fixed issue with linked server name being ignored by multiple APIs when only server name passed to API as input parameter
-- [#4172](https://github.com/linq2db/linq2db/issues/4172): [Oracle] fix SQL, generated empty string comparis. Thanks to [Divyansh Bhatia](https://github.com/divyanshbhatia1) for PR
+- [#4172](https://github.com/linq2db/linq2db/issues/4172): [Oracle] fix SQL, generated empty string comparison. Thanks to [Divyansh Bhatia](https://github.com/divyanshbhatia1) for PR
 - [#4175](https://github.com/linq2db/linq2db/issues/4175): fix issue with conditional expressions parsing in output/returning clause. Thanks to [Kasper Fabæch Brandt](https://github.com/poizan42) for PR
 - [#4176](https://github.com/linq2db/linq2db/issues/4176): [Access] removed wrong identifier escaping logic, when identifier with dot in name was split into multi-component identifier
 - [#4182](https://github.com/linq2db/linq2db/issues/4182): fix table attributes support for `MergeWithOutputInto` output table. Thanks to [Kasper Fabæch Brandt](https://github.com/poizan42) for PR
