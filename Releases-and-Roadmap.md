@@ -31,6 +31,8 @@
 
 **LinqToDB**
 
+- [#4309](https://github.com/linq2db/linq2db/issues/4309): fix compatibility with Npgsql 8
+
 ***
 
 ### Release 5.3.0
