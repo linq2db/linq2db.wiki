@@ -1,3 +1,4 @@
+- [Release 5.3.1](#release-531)
 - [Release 5.3.0](#release-530)
 - [Release 5.2.2](#release-522)
 - [Release 5.2.1](#release-521)
@@ -27,7 +28,7 @@
 
 ***
 
-### Release 5.3.1 (Planned)
+### Release 5.3.1
 
 **LinqToDB**
 
