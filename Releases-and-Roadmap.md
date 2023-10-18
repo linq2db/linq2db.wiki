@@ -1,3 +1,4 @@
+- [Release 5.3.2](#release-532)
 - [Release 5.3.1](#release-531)
 - [Release 5.3.0](#release-530)
 - [Release 5.2.2](#release-522)
@@ -25,6 +26,14 @@
 - [Releases 3.x](https://github.com/linq2db/linq2db/wiki/Release-Notes-3.0.0)
 - [Older Versions](https://github.com/linq2db/linq2db/wiki/Archived-Release-Notes)
 
+
+***
+
+### Release 5.3.1
+
+**LinqToDB**
+
+- [#4313](https://github.com/linq2db/linq2db/issues/4313): fix regression in Npgsql 7- support, introduced by 5.3.1 release
 
 ***
 
