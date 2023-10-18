@@ -29,7 +29,7 @@
 
 ***
 
-### Release 5.3.1
+### Release 5.3.2
 
 **LinqToDB**
 
