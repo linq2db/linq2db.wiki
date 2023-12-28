@@ -1,3 +1,5 @@
+See [Github.io documentation](https://linq2db.github.io/index.html) for more details.
+
 * [[Introduction]]
 * [License](https://github.com/linq2db/linq2db/blob/master/MIT-LICENSE.txt)
 * [[Releases and Roadmap]]
