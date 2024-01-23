@@ -1,3 +1,4 @@
+- [Release 5.4.0](#release-540)
 - [Release 5.3.2](#release-532)
 - [Release 5.3.1](#release-531)
 - [Release 5.3.0](#release-530)
@@ -26,6 +27,20 @@
 - [Releases 3.x](https://github.com/linq2db/linq2db/wiki/Release-Notes-3.0.0)
 - [Older Versions](https://github.com/linq2db/linq2db/wiki/Archived-Release-Notes)
 
+
+***
+
+### Release 5.4.0 (unreleased)
+
+**LinqToDB**
+
+- [#4005](https://github.com/linq2db/linq2db/pull/4005): adds metrics collection API
+  - [#3405](https://github.com/linq2db/linq2db/issues/3405): see `OpenTelemetry` integration [example](https://github.com/linq2db/linq2db/tree/master/Examples/Metrics/OpenTelemetry) in our samples
+- [#4341](https://github.com/linq2db/linq2db/issues/4341): mark configuration API methods with `[Pure]` attribute to highlight that they doesn't modify options object. Thanks to [@curllog](https://github.com/curllog) for PR
+
+**Scaffold CLI**
+
+- [#4373](https://github.com/linq2db/linq2db/pull/4373): fixed incorrect regular expression examples in help. Thanks to [Michel Bretschneider](https://github.com/embix) for PR
 
 ***
 
