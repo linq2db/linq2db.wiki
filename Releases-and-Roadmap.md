@@ -1,4 +1,4 @@
-- [Release 5.4.0](#release-540)
+- [Release 5.4.0](#release-540-unreleased)
 - [Release 5.3.2](#release-532)
 - [Release 5.3.1](#release-531)
 - [Release 5.3.0](#release-530)
