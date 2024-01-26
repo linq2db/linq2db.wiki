@@ -37,6 +37,7 @@
 - [#4005](https://github.com/linq2db/linq2db/pull/4005): adds metrics collection API
   - [#3405](https://github.com/linq2db/linq2db/issues/3405): see `OpenTelemetry` integration [example](https://github.com/linq2db/linq2db/tree/master/Examples/Metrics/OpenTelemetry) in our samples
   - add `Common.Configuration.TraceMaterializationActivity = false` option to enable materialization metrics collection
+- [#4252](https://github.com/linq2db/linq2db/issues/4252): add new setting `UseEnableConstantExpressionInOrderBy(bool)` to allow constants in `ORDER BY` clause to sort using ordinals. Note that we don't recommend to use it as we don't give guaranty over column order in generated query `SQL`
 - [#4341](https://github.com/linq2db/linq2db/issues/4341): mark configuration API methods with `[Pure]` attribute to highlight that they doesn't modify options object. Thanks to [@curllog](https://github.com/curllog) for PR
 - [#4389](https://github.com/linq2db/linq2db/issues/4389): [ClickHouse] fix bulk copy support with `ClickHouse.Client` 6.8.0+ provider
 
