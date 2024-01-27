@@ -39,6 +39,7 @@
   - add `Common.Configuration.TraceMaterializationActivity = false` option to enable materialization metrics collection
 - [#4252](https://github.com/linq2db/linq2db/issues/4252): add new setting `UseEnableConstantExpressionInOrderBy(bool)` to allow constants in `ORDER BY` clause to sort using ordinals. Note that we don't recommend to use it as we don't give guaranty over column order in generated query `SQL`
 - [#4327](https://github.com/linq2db/linq2db/issues/4327): fix issues with `null` handling in `IN (sub-query)/EXISTS` clauses
+- [#4337](https://github.com/linq2db/linq2db/issues/4337): fix 5.3.0 regression `LinqException: ...TransparentIdentifier... cannot be converted to SQL.`
 - [#4341](https://github.com/linq2db/linq2db/issues/4341): mark configuration API methods with `[Pure]` attribute to highlight that they doesn't modify options object. Thanks to [@curllog](https://github.com/curllog) for PR
 - [#4368](https://github.com/linq2db/linq2db/issues/4368): add support for one-way conversions registration using `mappingSchema.SetConvertExpression.SetConverter` methods using new `conversionType = ConversionType.[From/To]Database` parameter
 - [#4378](https://github.com/linq2db/linq2db/issues/4378): fix `BulkCopyOptions` copy constructor
