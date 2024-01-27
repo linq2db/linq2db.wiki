@@ -46,6 +46,10 @@
 
 - [#3624](https://github.com/linq2db/linq2db/issues/3624): Add `UseNodaTime(this MappingSchema mappingSchema[, Type LocalDateTime])` extensions to register `NodaTime.LocalDateTime` type mappings in mapping schema
 
+**Scaffold T4**
+
+- [#4375](https://github.com/linq2db/linq2db/issues/4375): emit procedures and functions ordered by name
+
 **Scaffold CLI**
 
 - [#4373](https://github.com/linq2db/linq2db/pull/4373): fixed incorrect regular expression examples in help. Thanks to [Michel Bretschneider](https://github.com/embix) for PR
