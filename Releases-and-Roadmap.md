@@ -49,10 +49,6 @@
 - [#4389](https://github.com/linq2db/linq2db/issues/4389): [ClickHouse] fix bulk copy support with `ClickHouse.Client` 6.8.0+ provider
 - [#4398](https://github.com/linq2db/linq2db/issues/4398): fix rare race conditions in connection options creation logic
 
-**LinqToDB.Tools**
-
-- [#3624](https://github.com/linq2db/linq2db/issues/3624): Add `UseNodaTime(this MappingSchema mappingSchema[, Type LocalDateTime])` extensions to register `NodaTime.LocalDateTime` type mappings in mapping schema
-
 **Scaffold T4**
 
 - [#4375](https://github.com/linq2db/linq2db/issues/4375): emit procedures and functions ordered by name
