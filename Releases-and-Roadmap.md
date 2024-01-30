@@ -48,6 +48,7 @@
 - [#4385](https://github.com/linq2db/linq2db/issues/4385): [Oracle] fix `DateOnly` support in array-bound bulk copy mode
 - [#4389](https://github.com/linq2db/linq2db/issues/4389): [ClickHouse] fix bulk copy support with `ClickHouse.Client` 6.8.0+ provider
 - [#4398](https://github.com/linq2db/linq2db/issues/4398): fix rare race conditions in connection options creation logic
+- [#4403](https://github.com/linq2db/linq2db/issues/4403): [Oracle] fix use of fixed-size buffer in multiple-rows bulk copy mode
 
 **Scaffold T4**
 
