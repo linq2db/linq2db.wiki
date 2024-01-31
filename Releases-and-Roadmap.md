@@ -50,6 +50,10 @@
 - [#4398](https://github.com/linq2db/linq2db/issues/4398): fix rare race conditions in connection options creation logic
 - [#4403](https://github.com/linq2db/linq2db/issues/4403): [Oracle] fix use of fixed-size buffer in multiple-rows bulk copy mode
 
+**LinqToDB Configuration**
+
+- [#4326](https://github.com/linq2db/linq2db/issues/4326): fix incorrect registration logic for `AddLinqToDBContext<TContext, TContextImplementation>()` overload
+
 **Scaffold T4**
 
 - [#4375](https://github.com/linq2db/linq2db/issues/4375): emit procedures and functions ordered by name
