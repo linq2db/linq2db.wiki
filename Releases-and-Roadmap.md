@@ -46,6 +46,7 @@
 - [#4378](https://github.com/linq2db/linq2db/issues/4378): fix `BulkCopyOptions` copy constructor
 - [#4383](https://github.com/linq2db/linq2db/issues/4383): fix inherited classes support in eager load
 - [#4385](https://github.com/linq2db/linq2db/issues/4385): [Oracle] fix `DateOnly` support in array-bound bulk copy mode
+- [#4387](https://github.com/linq2db/linq2db/issues/4387): [NativeAOT] fixed couple of NativeAOT issues. Note that we still doesn't support NativeAOT officially
 - [#4389](https://github.com/linq2db/linq2db/issues/4389): [ClickHouse] fix bulk copy support with `ClickHouse.Client` 6.8.0+ provider
 - [#4398](https://github.com/linq2db/linq2db/issues/4398): fix rare race conditions in connection options creation logic
 - [#4403](https://github.com/linq2db/linq2db/issues/4403): [Oracle] fix use of fixed-size buffer in multiple-rows bulk copy mode
