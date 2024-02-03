@@ -37,6 +37,7 @@
 - [#4005](https://github.com/linq2db/linq2db/pull/4005): adds metrics collection API
   - [#3405](https://github.com/linq2db/linq2db/issues/3405): see `OpenTelemetry` integration [example](https://github.com/linq2db/linq2db/tree/master/Examples/Metrics/OpenTelemetry) in our samples
   - add `Common.Configuration.TraceMaterializationActivity = false` option to enable materialization metrics collection
+- [#4217](https://github.com/linq2db/linq2db/issues/4217): fixed `SQL` generation of unnecessary `IS NOT NULL` checks for some of nullable boolean comparisons
 - [#4252](https://github.com/linq2db/linq2db/issues/4252): add new setting `UseEnableConstantExpressionInOrderBy(bool)` to allow constants in `ORDER BY` clause to sort using ordinals. Note that we don't recommend to use it as we don't give guaranty over column order in generated query `SQL`
 - [#4327](https://github.com/linq2db/linq2db/issues/4327): fix issues with `null` handling in `IN (sub-query)/EXISTS` clauses
 - [#4337](https://github.com/linq2db/linq2db/issues/4337): fix 5.3.0 regression `LinqException: ...TransparentIdentifier... cannot be converted to SQL.`
