@@ -44,6 +44,7 @@
 - [#4341](https://github.com/linq2db/linq2db/issues/4341): mark configuration API methods with `[Pure]` attribute to highlight that they doesn't modify options object. Thanks to [@curllog](https://github.com/curllog) for PR
 - [#4368](https://github.com/linq2db/linq2db/issues/4368): add support for one-way conversions registration using `mappingSchema.SetConvertExpression.SetConverter` methods using new `conversionType = ConversionType.[From/To]Database` parameter
 - [#4371](https://github.com/linq2db/linq2db/issues/4371): fix multiple issues where `CurrentCulture` used instead of `Invariant` culture
+  - [#3783](https://github.com/linq2db/linq2db/issues/3783): fix issue with non-SQL compatible negative literals generated for some cultures
 - [#4378](https://github.com/linq2db/linq2db/issues/4378): fix `BulkCopyOptions` copy constructor
 - [#4383](https://github.com/linq2db/linq2db/issues/4383): fix inherited classes support in eager load
 - [#4385](https://github.com/linq2db/linq2db/issues/4385): [Oracle] fix `DateOnly` support in array-bound bulk copy mode
