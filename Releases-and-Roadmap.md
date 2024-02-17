@@ -51,6 +51,7 @@
 - [#4389](https://github.com/linq2db/linq2db/issues/4389): [ClickHouse] fix bulk copy support with `ClickHouse.Client` 6.8.0+ provider
 - [#4398](https://github.com/linq2db/linq2db/issues/4398): fix rare race conditions in connection options creation logic
 - [#4403](https://github.com/linq2db/linq2db/issues/4403): [Oracle] fix use of fixed-size buffer in multiple-rows bulk copy mode
+- [#4415](https://github.com/linq2db/linq2db/issues/4415): fix regression in nullable aggregated scalar sub-queries handling
 - [#4426](https://github.com/linq2db/linq2db/issues/4426): fix `NullReferenceException` due to race conditions in context logging when user change trace levels
 
 **LinqToDB Configuration**
