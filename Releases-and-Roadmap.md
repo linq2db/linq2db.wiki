@@ -1,4 +1,4 @@
-- [Release 5.4.0](#release-540-unreleased)
+- [Release 5.4.0](#release-540)
 - [Release 5.3.2](#release-532)
 - [Release 5.3.1](#release-531)
 - [Release 5.3.0](#release-530)
@@ -30,7 +30,7 @@
 
 ***
 
-### Release 5.4.0 (unreleased)
+### Release 5.4.0
 
 **LinqToDB**
 
@@ -66,6 +66,7 @@
 **Scaffold CLI**
 
 - [#4373](https://github.com/linq2db/linq2db/pull/4373): fixed incorrect regular expression examples in help. Thanks to [Michel Bretschneider](https://github.com/embix) for PR
+- [#4428](https://github.com/linq2db/linq2db/pull/4428): add .NET 8 tool build
 
 ***
 
