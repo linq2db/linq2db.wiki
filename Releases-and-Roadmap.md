@@ -1,3 +1,4 @@
+- [Release 5.4.1](#release-541)
 - [Release 5.4.0](#release-540)
 - [Release 5.3.2](#release-532)
 - [Release 5.3.1](#release-531)
@@ -27,6 +28,14 @@
 - [Releases 3.x](https://github.com/linq2db/linq2db/wiki/Release-Notes-3.0.0)
 - [Older Versions](https://github.com/linq2db/linq2db/wiki/Archived-Release-Notes)
 
+***
+
+### Release 5.4.1
+
+**LinqToDB**
+
+- [#4445](https://github.com/linq2db/linq2db/pull/4445): [PostgreSQL] improve performance of native `BulkCopy`. Thanks to [@AndreyShipunov](https://github.com/AndreyShipunov) for PR
+- [#4456](https://github.com/linq2db/linq2db/pull/4456): [SQLite] Add optional `extension` parameter to `SQLiteTools.CreateDatabase` API to specify extension of created database file instead of hardcoded `.sqlite`. Thanks to [@alexey-leonovich](https://github.com/alexey-leonovich) for PR
 
 ***
 
