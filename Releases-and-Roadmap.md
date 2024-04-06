@@ -36,6 +36,7 @@
 
 - [#4445](https://github.com/linq2db/linq2db/pull/4445): [PostgreSQL] improve performance of native `BulkCopy`. Thanks to [@AndreyShipunov](https://github.com/AndreyShipunov) for PR
 - [#4456](https://github.com/linq2db/linq2db/pull/4456): [SQLite] Add optional `extension` parameter to `SQLiteTools.CreateDatabase` API to specify extension of created database file instead of hardcoded `.sqlite`. Thanks to [@alexey-leonovich](https://github.com/alexey-leonovich) for PR
+- [#4457](https://github.com/linq2db/linq2db/pull/4457): Fix connection leak issue with `DataContext` transactions/eager load when context used with auto-released connection without context disposal
 
 ***
 
