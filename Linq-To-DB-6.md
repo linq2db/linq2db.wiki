@@ -17,6 +17,22 @@ As part of work on this release we removed or changed some of existing APIs, whi
 
 - **(Preview 1)** ([#4332](https://github.com/linq2db/linq2db/pull/4332)) We removed context cloning functionality, which includes `IDataContext.Clone(bool)` and `IAsyncDbConnection.TryClone()` interface methods alongside with `ICloneable` interface implementation on `DataConnection`. This code was used by previous versions of `Linq To DB` as quite ugly workaround for design issues with complex queries translation. It was never intended for use by users and we don't plan to introduce any replacements.
 
+## Target Frameworks Review
+
+**(Preview 1)** ([PR #4370](https://github.com/linq2db/linq2db/pull/4370))
+
+We are removing some old frameworks, and add new.
+- `net45`, `net46` and `net472` target frameworks replaced with single `net462` target framework (lowest supported version of .NET Framework)
+- updated all nuget packages to include binaries for all supported frameworks
+
+New list of supported TFMs:
+- `net462`: .NET Framework 4.6.2, which is an oldest suppored .NET Framework version. Replaces `net45`, `net46` and `net472` in previous releases
+- `netstandard2.0`: to provide support out-of-date runtimes
+- `net6.0`: as lowest supported .NET version
+- `net8.0`: as latest supported .NET version
+
+All listed above TFMs added to all binary nugets except `linq2db.Remote.Wcf` which currently supports only .NET Framework.
+
 ## Fixed Issues
 
 Below is the list of known issues, fixed in this release (list is probably incomplete).
@@ -27,7 +43,7 @@ Below is the list of known issues, fixed in this release (list is probably incom
 
 ### F# Support Changes
 
-[PR](https://github.com/linq2db/linq2db/pull/4362)
+**(Preview 1)** [PR](https://github.com/linq2db/linq2db/pull/4362)
 
 As a part of query parser refactoring we decided to move F# support code to separate library which has following benefits:
 
