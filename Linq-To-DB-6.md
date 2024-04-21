@@ -25,3 +25,24 @@ Below is the list of known issues, fixed in this release (list is probably incom
 
 ### New Query Parser
 
+### F# Support Changes
+
+[PR](https://github.com/linq2db/linq2db/pull/4362)
+
+As a part of query parser refactoring we decided to move F# support code to separate library which has following benefits:
+
+- support is not enabled by default for all users meaning it doesn't affect performance of non-F# code;
+- new library use F# code instead of old approach with reflection and dynamic code where we need to access F#-specific functionality;
+- it will allow us to extend F# support in future more easily.
+
+For this release there is no functional changes to F# support, we just moved support code to separate library.
+
+If you use `Linq To DB` with F# code, you shold add reference to `linq2db.FSharp` nuget and enable F# support in your database context:
+
+```cs
+using var db = new DataConnection(
+  new DataOptions()
+    .UseSqlServer(@"Server=.\;Database=Northwind;Trusted_Connection=True;")
+    // enables F# Services for connection
+    .UseFSharp());
+```
