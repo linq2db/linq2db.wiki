@@ -24,7 +24,7 @@ As part of work on this release we removed or changed some of existing APIs, whi
 We are removing some old frameworks, and add new. New list of supported TFMs:
 
 - `net462`: .NET Framework 4.6.2, which is an oldest suppored .NET Framework version. Replaces `net45`, `net46` and `net472` in previous releases
-- `netstandard2.0`: to provide support out-of-date runtimes
+- `netstandard2.0`: to provide support for out-of-date runtimes
 - `net6.0`: as lowest supported .NET version
 - `net8.0`: as latest supported .NET version
 
