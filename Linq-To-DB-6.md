@@ -21,11 +21,8 @@ As part of work on this release we removed or changed some of existing APIs, whi
 
 **(Preview 1)** ([PR #4370](https://github.com/linq2db/linq2db/pull/4370))
 
-We are removing some old frameworks, and add new.
-- `net45`, `net46` and `net472` target frameworks replaced with single `net462` target framework (lowest supported version of .NET Framework)
-- updated all nuget packages to include binaries for all supported frameworks
+We are removing some old frameworks, and add new. New list of supported TFMs:
 
-New list of supported TFMs:
 - `net462`: .NET Framework 4.6.2, which is an oldest suppored .NET Framework version. Replaces `net45`, `net46` and `net472` in previous releases
 - `netstandard2.0`: to provide support out-of-date runtimes
 - `net6.0`: as lowest supported .NET version
