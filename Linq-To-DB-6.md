@@ -133,10 +133,28 @@ TODO
 
 **(Preview 1)** [PR](https://github.com/linq2db/linq2db/pull/4002)
 
-TODO
+#### Dialect Selection
+
+To improve SQL generation for modern MySQL and MariaDB we introduce `MySqlVersion` dialect configuration enumeration with has 3 dialects currently:
+
+- MySql 5.7 rolling release
+- MySql 8.0 rolling release
+- MariaDB 10/11 rolling release (we don't currently distinguish 10 vs 11 as MariaDB 11 doesn't have changes to SQL yet)
+
+As side-effect it could result in unsupported SQL generation for older MySql versions (pre-5.7). If you need to work with older MySql servers, please inform us, so we can (re)add support for them.
+
+#### Dialect-specific SQL Changes
+
+- `MySQL8`/`MariaDB` : for those dialects we don't generate `FROM DUAL` fake source anymore for table-less queries with filter
+- `MySQL8`/`MariaDB` : conversion to float/double now generates `CAST(? as DOUBLE/FLOAT)` instead of `CAST(? as DECIMAL(..))`
+- `MySQL8` : enabled generation of `LATERAL` joins where applicable for better SQL
+- `MySQL8`/`MariaDB` : enabled generation of `EXCEPT/INTERSECT ALL/DISTINCT` set operators instead of emulated SQL
+- ALL: generation of non-standard `FLOAT(N)` type for column table creation removed. If you need such type for some reason you can create feature request and use `DbType="FLOAT(5)"` column mapping as workaround
 
 ### SAP HANA
 
-**(Preview 1)** [PR](https://github.com/linq2db/linq2db/pull/4002)
+**(Preview 1)** [PR](https://github.com/linq2db/linq2db/pull/4002), [#3154](https://github.com/linq2db/linq2db/pull/3154)
 
-TODO
+`LATERAL` joins generation enabled for provider to produce better SQL where applicable.
+
+Please inform use if you need to use older (pre-HANA 2 SPS04) versions of SAP HANA, so we can add support for older versions.
