@@ -125,9 +125,28 @@ Dropped support for old versions (pre-`2.2.10`) of Octonica provider for TCP pro
 
 ### Firebird
 
-**(Preview 1)** [PR](https://github.com/linq2db/linq2db/pull/4002)
+**(Preview 1)** [PR](https://github.com/linq2db/linq2db/pull/4002), [#1024](https://github.com/linq2db/linq2db/issue/1024)
 
-TODO
+#### Dialect Selection
+
+For a long time we generated Firebird SQL to be compatible with 2.5 release. To improve this situation we introduce `FirebirdVersion` dialect configuration enumeration which has 4 dialects currently:
+
+- Firebird 2.5
+- Firebird 3.0
+- Firebird 4.0
+- Firebird 5.0
+
+Please inform use if you need to use older Firebird version (e.g. 2.1) or Dialect 1 databases, so we can add support for them.
+
+#### Dialect-specific SQL Changes
+
+- `3.0`+ : `bool` type mapped to `BOOLEAN` type by default. To use old mapping to `1`/`0` characters, use `2.5` dialect version or specify `DataType.Char` data type for boolean in your mapping
+- `3.0`+ : instead of `TAKE/SKIP` paging clause `Linq To DB` will generate `OFFSET/FETCH` clause
+- `3.0`+ : batch size for `BulkCopy` rised to 10Mb of generated SQL per batch instead of 64Kb for older versions
+- `4.0`+ : enabled generation of `LATERAL` joins where applicable for better SQL
+- `5.0`+ : rised limit of items in single `IN` predicate from 1 500 to 65 535 items
+- `5.0`+ : added support for `WHEN NOT MATCHED BY SOURCE` `MERGE` operations
+- `5.0`+ : added support for native `QUARTER` qualifier in `DatePart` functions
 
 ### MySQL/MariaDB
 
@@ -135,7 +154,7 @@ TODO
 
 #### Dialect Selection
 
-To improve SQL generation for modern MySQL and MariaDB we introduce `MySqlVersion` dialect configuration enumeration with has 3 dialects currently:
+To improve SQL generation for modern MySQL and MariaDB we introduce `MySqlVersion` dialect configuration enumeration which has 3 dialects currently:
 
 - MySql 5.7 rolling release
 - MySql 8.0 rolling release
@@ -153,7 +172,7 @@ As side-effect it could result in unsupported SQL generation for older MySql ver
 
 ### SAP HANA
 
-**(Preview 1)** [PR](https://github.com/linq2db/linq2db/pull/4002), [#3154](https://github.com/linq2db/linq2db/pull/3154)
+**(Preview 1)** [PR](https://github.com/linq2db/linq2db/pull/4002), [#3154](https://github.com/linq2db/linq2db/issue/3154)
 
 `LATERAL` joins generation enabled for provider to produce better SQL where applicable.
 
