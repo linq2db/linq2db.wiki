@@ -35,6 +35,8 @@ All listed above TFMs added to all binary nugets except `linq2db.Remote.Wcf` whi
 
 Below is the list of known issues, fixed in this release (list is probably incomplete).
 
+TODO
+
 ## New features
 
 ### New Query Parser
@@ -109,11 +111,32 @@ For most of cases migration to new API will not require changes to code, but if 
 
 #### Changes to Version Configuration
 
-TODO
+We adding provider/dialect versioning support for many providers that lacked it before.
+
+New dialect configuration enums:
+
+- `FirebirdVersion`
+- `MySqlVersion`
+
+New provider configuration enums:
+
+- `AccessProvider`
+- `InformixProvider`
+- `MySqlProvider`
+- `SQLiteProvider`
+- `SapHanaProvider`
+- `SybaseProvider`
+
+We are open for adding more dialects and providers in future. If you want to propose dialect/provider, please fill-in corresponding feature request to issues.
 
 #### Changes to `DBTools` Classes
 
 TODO
+
+#### Other Changes
+
+- `MappingSchema.AddScalarType` and `MappingSchema.SetDataType` methods for value types (structs) now automatically add mapping for nullable version of type so you don't need to use two calls to map both nullable and non-nullable type. You still can do it if for some reason you want completely different mapping for nullable type (highly discouraged), but call for nullable type should go after call for non-nullable type to avoid it being overwritten
+- database dialect detection now works with configuration that use external `DbConnection` or `DbTransaction` instance without connection string specified in configuration
 
 ## Database-specific Changes
 
