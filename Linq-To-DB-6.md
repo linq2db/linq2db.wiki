@@ -16,7 +16,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
 As part of work on this release we removed or changed some of existing APIs, which could require changes from you to use new version of `Linq To DB`.
 
 - **(Preview 1)** ([#4332](https://github.com/linq2db/linq2db/pull/4332)) We removed context cloning functionality, which includes `IDataContext.Clone(bool)` and `IAsyncDbConnection.TryClone()` interface methods alongside with `ICloneable` interface implementation on `DataConnection`. This code was used by previous versions of `Linq To DB` as quite ugly workaround for design issues with complex queries translation. It was never intended for use by users and we don't plan to introduce any replacements.
-- **(Preview 1)** [#4002](https://github.com/linq2db/linq2db/pull/4002) We replaced some provider configuration extensions for `DataOptions` with extensions having better name/parameters. For more details see (Unification of Database Configuration API)[#unification-of-database-configuration-api] below
+- **(Preview 1)** [#4002](https://github.com/linq2db/linq2db/pull/4002) We replaced some provider configuration extensions for `DataOptions` with extensions having better name/parameters. For more details see [Unification of Database Configuration API](#unification-of-database-configuration-api) below
 - **(Preview 1)** [#4002](https://github.com/linq2db/linq2db/pull/4002) We removed obsoleted APIs from `<DB>Tools` and unified `GetDataProvider`/`CreateDataConnection` APIs in those classes. For more details see [Changes to `DBTools` Classes](#changes-to-dbtools-classes) below
 
 ## Target Frameworks Review
