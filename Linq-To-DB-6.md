@@ -59,3 +59,11 @@ using var db = new DataConnection(
     // enables F# Services for connection
     .UseFSharp());
 ```
+
+## Database-specific Changes
+
+### ClickHouse
+
+**(Preview 1)** [PR](https://github.com/linq2db/linq2db/pull/4452)
+
+Dropped support for old versions (pre-`2.2.10`) of Octonica provider for TCP protocol. In any case we recommend to use latest version (currently `3.1.3`) as one having less compatibility issues with `Linq To DB`.
