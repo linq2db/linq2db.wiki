@@ -1,4 +1,4 @@
-TODO: page update is in progress
+TODO: page update is in progress for Preview 1
 
 ## About Release
 
