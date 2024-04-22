@@ -16,6 +16,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
 As part of work on this release we removed or changed some of existing APIs, which could require changes from you to use new version of `Linq To DB`.
 
 - **(Preview 1)** ([#4332](https://github.com/linq2db/linq2db/pull/4332)) We removed context cloning functionality, which includes `IDataContext.Clone(bool)` and `IAsyncDbConnection.TryClone()` interface methods alongside with `ICloneable` interface implementation on `DataConnection`. This code was used by previous versions of `Linq To DB` as quite ugly workaround for design issues with complex queries translation. It was never intended for use by users and we don't plan to introduce any replacements.
+- **(Preview 1)** [#4002](https://github.com/linq2db/linq2db/pull/4002) We replaced some provider configuration extensions for `DataOptions` with extensions having better name/parameters. For more details see (Unification of Database Configuration API)[#unification-of-database-configuration-api] below
 
 ## Target Frameworks Review
 
@@ -37,6 +38,8 @@ Below is the list of known issues, fixed in this release (list is probably incom
 ## New features
 
 ### New Query Parser
+
+TODO
 
 ### F# Support Changes
 
@@ -60,6 +63,58 @@ using var db = new DataConnection(
     .UseFSharp());
 ```
 
+### Unification of Database Configuration API
+
+**(Preview 1)** [PR](https://github.com/linq2db/linq2db/pull/4002)
+
+#### Changes to `DataOptions` Configuration API
+
+To configure database provider for connection context using `DataOption` we had a set of methods like `Use<DB_NAME>(...)` with naming and set of parameters and overloads vary per database without any system. To address this issue we:
+- introduced 4 overloads for databases with versioning support (per-provider or/and per-dialect)
+- 2 overloads for databases without versioning (currently it is only `SQL CE`)
+- added versioning support for databases that lacked it
+
+API with 4 overloads:
+
+```cs
+// DB here is database provider name, e.g. MySql
+
+// overloads without version parameters
+UseDB(this DataOptions options, Func<DBOptions, DBOptions> optionSetter);
+UseDB(this DataOptions options, string connectionString, Func<DBOptions, DBOptions> optionSetter);
+
+// overloads with versioning parameters (dialect/provider)
+// database provider could have only one versioning parameter if it doesn't have versioning for second
+UseDB(
+    this DataOptions                 options,
+         DBVersion                   dialect          = DBVersion.AutoDetect,
+         DBProvider                  provider         = DBProvider.AutoDetect,
+         Func<DBOptions, DBOptions>? optionSetter     = null);
+UseDB(
+    this DataOptions                 options,
+         string                      connectionString,
+         DBVersion                   dialect          = DBVersion.AutoDetect,
+         DBProvider                  provider         = DBProvider.AutoDetect,
+         Func<DBOptions, DBOptions>? optionSetter     = null);
+```
+
+API with 2 overloads:
+
+```cs
+UseSqlCe(this DataOptions options, Func<DBOptions, DBOptions>? optionSetter = null);
+UseSqlCe(this DataOptions options, string connectionString, Func<DBOptions, DBOptions>? optionSetter = null);
+```
+
+For most of cases migration to new API will not require changes to code, but if you used removed overload, you will need to update call to use new one.
+
+#### Changes to Version Configuration
+
+TODO
+
+#### Changes to `DBTools` Classes
+
+TODO
+
 ## Database-specific Changes
 
 ### ClickHouse
@@ -67,3 +122,21 @@ using var db = new DataConnection(
 **(Preview 1)** [PR](https://github.com/linq2db/linq2db/pull/4452)
 
 Dropped support for old versions (pre-`2.2.10`) of Octonica provider for TCP protocol. In any case we recommend to use latest version (currently `3.1.3`) as one having less compatibility issues with `Linq To DB`.
+
+### Firebird
+
+**(Preview 1)** [PR](https://github.com/linq2db/linq2db/pull/4002)
+
+TODO
+
+### MySQL/MariaDB
+
+**(Preview 1)** [PR](https://github.com/linq2db/linq2db/pull/4002)
+
+TODO
+
+### SAP HANA
+
+**(Preview 1)** [PR](https://github.com/linq2db/linq2db/pull/4002)
+
+TODO
