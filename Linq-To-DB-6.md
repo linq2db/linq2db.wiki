@@ -132,7 +132,49 @@ We are open for adding more dialects and providers in future. If you want to pro
 
 #### Changes to `DBTools` Classes
 
-TODO
+Each database provider has utility class `<DB>Tools` where `DB` is provider name.
+
+##### Obsoleted members removal
+
+In previous releases we obsoleted bunch of methods and properties in those classes (e.g. global provider configuration options and `BulkCopy` methods) that duplicate existing functionality. In this release we are removing those APIs.
+
+##### Unification of `*Tools` API
+
+- all `Tools` classes now expose `AutoDetectProvider` option to globally enable or disable provider/dialect detection logic. This option is missing for SQL CE provider as it doesn't have versioning and thus detection logic. Note that we always recommend to specify provider and dialect explicitly to avoid incorrect detection if you don't need to work with dynamic environments.
+- `*Tools.GetDataProvider` API signature changed to accept provider version/dialect enumerations where applicable.
+- `*Tools.CreateDataConnection` API refactored to be 3 methods with
+  - connection string or `DbConnection` or `DbTransaction` as first parameter
+  - provider version/dialect enumerations as second parameter where applicable
+
+Example (for SQL Server):
+
+```cs
+static class SqlServerTools
+{
+    // AutoDetectProvider property
+    public static bool AutoDetectProvider { get; set; }
+
+    // GetDataProvider API shape
+    public static IDataProvider GetDataProvider(
+        SqlServerVersion  version          = SqlServerVersion.AutoDetect,
+        SqlServerProvider provider         = SqlServerProvider.AutoDetect,
+        string?           connectionString = null);
+
+    // CreateDataConnection API shape
+    public static DataConnection CreateDataConnection(
+        string            connectionString,
+        SqlServerVersion  version  = SqlServerVersion.AutoDetect,
+        SqlServerProvider provider = SqlServerProvider.AutoDetect);
+    public static DataConnection CreateDataConnection(
+        DbConnection      connection,
+        SqlServerVersion  version  = SqlServerVersion.AutoDetect,
+        SqlServerProvider provider = SqlServerProvider.AutoDetect);
+    public static DataConnection CreateDataConnection(
+        DbTransaction     transaction,
+        SqlServerVersion  version  = SqlServerVersion.AutoDetect,
+        SqlServerProvider provider = SqlServerProvider.AutoDetect);
+}
+```
 
 #### Other Changes
 
