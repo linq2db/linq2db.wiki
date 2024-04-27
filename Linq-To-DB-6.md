@@ -37,6 +37,8 @@ All listed above TFMs added to all binary nugets except `linq2db.Remote.Wcf` whi
 
 Below is the list of known issues, fixed in this release (list is probably incomplete).
 
+**(Preview 1)**
+
 - [#417](https://github.com/linq2db/linq2db/issues/417): support F# `leftOuterJoin` LINQ operator translation
 - [#649](https://github.com/linq2db/linq2db/issues/649): support VB.NET `Group By` LINQ operator translation
 - [#3586](https://github.com/linq2db/linq2db/issues/3586): `cannot be converted to SQL` exception for complex query used as filter with `Any` LINQ method
