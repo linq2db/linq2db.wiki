@@ -37,13 +37,38 @@ All listed above TFMs added to all binary nugets except `linq2db.Remote.Wcf` whi
 
 Below is the list of known issues, fixed in this release (list is probably incomplete).
 
-TODO
+ - [#4284](https://github.com/linq2db/linq2db/issues/4284): example of complex query successfully parsed by new parser
 
 ## New features
 
 ### New Query Parser
 
+Parser refactoring introduce a lot of improvements to LINQ handling and query generation, here we will try to mention most of the changes.
+
+#### Changes to Parsing
+
 TODO
+
+#### Changes to Query Generation
+
+##### Avoid Parameters with Implicit Paging
+
+Previously we always generated parameters by default for all paged queries if database supported parameters in paging clause. This makes sense for user-defined paging, but doesn't add any value for queries with paging generated as part of query translation logic where it always has same values.
+
+Now we will use literals for such queries to avoid unnecessary parameters use:
+- `(First|Single)[OrDefault][Async]` queries
+
+```cs
+var result = db.Table.Select(r => r.Field).Single();
+```
+
+```sql
+-- OLD
+SELECT t.Field FROM Table t LIMIT :take
+
+-- NEW
+SELECT t.Field FROM Table t LIMIT 2
+```
 
 ### F# Support Changes
 
