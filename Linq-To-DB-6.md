@@ -86,7 +86,7 @@ If final query projection contains column which doesn't use server values/code, 
 
 ##### Simplify simple update
 
-We don't prefix fields in single-table updates with table name anymore.
+We don't add unnecessary table name prefix to fields in single-table updates.
 
 ```sql
 -- OLD
