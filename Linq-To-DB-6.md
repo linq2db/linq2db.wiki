@@ -84,6 +84,19 @@ If final query projection contains column which doesn't use server values/code, 
 - we don't need to generate column typing code for databases that have issues with literals and parameters typing when they don't used in context where type could infered
 - we don't risk to fail/loose data for types which doesn't support lossless round-tripping for some or all values
 
+##### Simplify simple update
+
+Don't prefix fields in single-table updates with table name.
+
+```sql
+-- OLD
+Update Table SET Table.Field = value
+
+-- NEW
+Update Table SET Field = value
+```
+
+
 ### F# Support Changes
 
 **(Preview 1)** [PR](https://github.com/linq2db/linq2db/pull/4362)
