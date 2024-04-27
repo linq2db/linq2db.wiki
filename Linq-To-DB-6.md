@@ -37,7 +37,7 @@ All listed above TFMs added to all binary nugets except `linq2db.Remote.Wcf` whi
 
 Below is the list of known issues, fixed in this release (list is probably incomplete).
 
- - [#4284](https://github.com/linq2db/linq2db/issues/4284): example of complex query successfully parsed by new parser
+ - [#4284](https://github.com/linq2db/linq2db/issues/4284): `InvalidCastException` when parse complex query
 
 ## New features
 
@@ -51,7 +51,7 @@ TODO
 
 #### Changes to Query Generation
 
-##### Avoid Parameters with Implicit Paging
+##### Avoid parameters with implicit paging
 
 Previously we always generated parameters by default for all paged queries if database supported parameters in paging clause. This makes sense for user-defined paging, but doesn't add any value for queries with paging generated as part of query translation logic where it always has same values.
 
@@ -69,6 +69,13 @@ SELECT t.Field FROM Table t LIMIT :take
 -- NEW
 SELECT t.Field FROM Table t LIMIT 2
 ```
+
+##### Avoid pushing client-side values in final projection to server
+
+If final query projection contains column which doesn't use server values/code, we don't try to convert it to query parameter anymore and set it's value on client during materialization. This has several benefints:
+- we don't roundtrip column value to server and back
+- we don't need to generate column typing code for databases that have issues with literals and parameters typing when they don't used in context where type could infered
+- we don't risk to fail/loose data for types which doesn't support lossless round-tripping for some or all values
 
 ### F# Support Changes
 
