@@ -101,6 +101,7 @@ Applicable to:
 ##### Other minor changes
 
 - capitalized some SQL keywords and functions that used lower-case or pascale-case for more uniform SQL generation
+- integer literals not typed explicitly anymore using `toInt32(x)`
 
 ### F# Support Changes
 
