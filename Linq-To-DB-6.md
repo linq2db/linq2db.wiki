@@ -96,6 +96,11 @@ Update Table SET Table.Field = value
 Update Table SET Field = value
 ```
 
+Applicable to:
+
+##### Other minor changes
+
+- capitalize some SQL keywords and functions that used lower-case or pascale-case for more uniform SQL generation
 
 ### F# Support Changes
 
