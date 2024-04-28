@@ -100,7 +100,7 @@ Applicable to:
 
 ##### Other minor changes
 
-- capitalize some SQL keywords and functions that used lower-case or pascale-case for more uniform SQL generation
+- capitalized some SQL keywords and functions that used lower-case or pascale-case for more uniform SQL generation
 
 ### F# Support Changes
 
