@@ -64,6 +64,7 @@ Previously we always generated parameters by default for all paged queries if da
 Now we will use literals for such queries to avoid unnecessary parameters use:
 - `(First|Single)[OrDefault][Async]` queries
 - `(First|Single)[OrDefault]` sub-queries
+- queries with constant values used for paging
 
 ```cs
 var result = db.Table.Select(r => r.Field).Single();
