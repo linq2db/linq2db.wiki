@@ -47,7 +47,36 @@ Below is the list of known issues, fixed in this release (list is probably incom
 
 ## New features
 
+### New Helper For Table Functions
+
+**(Preview 1)**
+
+Previously client-side implementation of table function required user to use reflection to get mapper method `MethodInfo` instance:
+
+```sql
+[Sql.TableFunction(Name="GetParentByID")]
+public ITable<Parent> GetParentByID(int? id)
+{
+    var methodInfo = typeof(Functions).GetMethod("GetParentByID", new [] {typeof(int?)})!;
+    return _ctx.GetTable<Parent>(this, methodInfo, id);
+}
+```
+
+We are adding new helper method `TableFromExpression`, which could be used instead:
+
+```sql
+[Sql.TableFunction(Name="GetParentByID")]
+public ITable<Parent> GetParentByID(int? id)
+{
+    return _ctx.TableFromExpression(() => GetParentByID(id));
+}
+```
+
+We will also update table functions scaffolding using CLI and T4 templates to use this new extension.
+
 ### New Query Parser
+
+**(Preview 1)**
 
 Parser refactoring introduce a lot of improvements to LINQ handling and query generation, here we will try to mention most of the changes. Also note that most of fixed issues in list above are fixed thanks to new parser implementation too.
 
