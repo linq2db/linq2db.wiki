@@ -47,11 +47,11 @@ Below is the list of known issues, fixed in this release (list is probably incom
 
 ## New features
 
-### New Helper For Table Functions
+### New Helper For Table Functions and Expressions
 
 **(Preview 1)**
 
-Previously client-side implementation of table function required user to use reflection to get mapper method `MethodInfo` instance:
+Previously client-side implementation of table function or expression required user to use reflection to get mapper method `MethodInfo` instance:
 
 ```sql
 [Sql.TableFunction(Name="GetParentByID")]
@@ -59,6 +59,15 @@ public ITable<Parent> GetParentByID(int? id)
 {
     var methodInfo = typeof(Functions).GetMethod("GetParentByID", new [] {typeof(int?)})!;
     return _ctx.GetTable<Parent>(this, methodInfo, id);
+}
+
+static readonly MethodInfo _methodInfo = /* get generic MethodInfo*/;
+
+[Sql.TableExpression("{0} {1} WITH (TABLOCK)")]
+public static ITable<T> WithTabLock<T>(IDataContext ctx)
+    where T : class
+{
+    return ctx.GetTable<T>(null, _methodInfo.MakeGenericMethod(typeof(T)));
 }
 ```
 
@@ -69,6 +78,13 @@ We are adding new helper method `TableFromExpression`, which could be used inste
 public ITable<Parent> GetParentByID(int? id)
 {
     return _ctx.TableFromExpression(() => GetParentByID(id));
+}
+
+[Sql.TableExpression("{0} {1} WITH (TABLOCK)")]
+public static ITable<T> WithTabLock<T>(IDataContext ctx)
+    where T : class
+{
+    return ctx.TableFromExpression(() => ctx.WithTabLock<T>());
 }
 ```
 
