@@ -98,11 +98,14 @@ Update Table SET Field = value
 ```
 
 Applicable to:
+TODO
 
 ##### Other minor changes
 
 - capitalized some SQL keywords and functions that used lower-case or pascale-case for more uniform SQL generation
 - integer literals not typed explicitly anymore using `toInt32(x)`
+- wrap some parameters into type casts for databases that have issues with parameter typing: DB2, Firebird
+- use `::` type cast instead of `CAST(...)` for PostgreSQL in more places
 
 ### F# Support Changes
 
