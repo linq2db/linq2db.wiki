@@ -235,7 +235,7 @@ TODO: specify some
 - [SQL Server] use `CAST` instead `CONVERT` where it is possible
 - [SQLite] use proper `INTEGER` storage type instead of `Int` in type conversions: `CAST(smth AS INTEGER)`
 - generate `CROSS JOIN` instead of non-ANSI join syntax `FROM Table1 t1, Table2 t2` for databases that support `CROSS JOIN`
-- [SQL CE, ClickHouse] generate column aliases in some places where it could confuse database otherwise
+- [SQL CE, ClickHouse, Oracle] generate column aliases in some places where it could confuse database otherwise
 - [SQL CE, SAP HANA, Firebird, DB2] Simplify SET clause for simple INSERT to not mention target table `UPDATE table SET table.field = value` -> `UPDATE table SET field = value`
 
 ### F# Support Changes
