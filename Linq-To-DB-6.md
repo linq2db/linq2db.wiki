@@ -193,6 +193,8 @@ TODO
 - [PostgreSQL] use `::` type cast instead of `CAST(...)` in more places
 - [SQL Server] use `CAST` instead `CONVERT` where it is possible
 - [SQLite] use proper `INTEGER` storage type instead of `Int` in type conversions: `CAST(smth AS INTEGER)`
+- generate `CROSS JOIN` instead of non-ANSI join syntax `FROM Table1 t1, Table2 t2` for databases that support `CROSS JOIN`
+- [SQL CE, ClickHouse] generate column aliases in some places where it could confuse database otherwise
 
 ### F# Support Changes
 
