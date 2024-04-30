@@ -109,6 +109,33 @@ Now we finally converted this functionality to use same mechanisms as we use for
 - it use improved SQL generation to avoid additional queries when possible
 - `GuardGrouping` check is still in place, but we discovered that in older versions it was failing to report in some cases. It means that you can start getting `GuardGrouping` errors in queries where it was silent before. It doesn't mean we started to generate additional queries here - they were always here, but it wasn't reported before due to incorrect query validation
 
+##### Improved JOINs
+
+`Linq To DB` generates more effective SQL in many places by:
+
+- using `LATERAL`/`APPLY` joins
+- using Window functions
+- more effectively optimize existing joins and sub-queries
+
+`LATERAL`/`APPLY` joins now could be used with:
+- MySQL 8
+- SAP HANA 2
+- Firebird 4
+- Oracle
+- PostgreSQL 9.3
+- SQL CE
+- SQL Server
+
+Window functions not supported by:
+- SAP/Sybase ASE
+- MySQL 5.7
+- Firebird 2.5
+- Access
+
+##### Other minor changes and improvements
+
+- TODO
+
 #### Changes to Query Generation
 
 ##### Avoid parameters with implicit paging
@@ -154,7 +181,7 @@ Update Table SET Field = value
 Applicable to:
 TODO
 
-##### Other minor changes
+##### Other minor changes and improvements
 
 - [ALL] capitalized some SQL keywords and functions that used lower-case or pascale-case for more uniform SQL generation
 - [ClickHouse] integer literals not typed explicitly anymore using `toInt32(x)`
