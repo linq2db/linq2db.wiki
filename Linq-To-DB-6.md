@@ -98,7 +98,16 @@ Parser refactoring introduce a lot of improvements to LINQ handling and query ge
 
 #### Changes to Parsing
 
-TODO
+##### Better non-SQL `GroupBy` handling
+
+C# `GroupBy` method allows you to write LINQ query which cannot be directly translated to SQL where you group data by some key and then select data from group, which is not present in key or not aggregate and for such queries to work we were adding additional queries to load missing data. As it is quite easy to write such query by mistake some time ago we introduced `GuardGrouping` option to generate exception in those cases.
+
+Another downside of such queries is that we used legacy mechanism to invoke additional queries using cloned connection, so basically extra data load was done on separate connection and of course separate transaction.
+
+Now we finally converted this functionality to use same mechanisms as we use for eager load (you can see in this release notes that we removed connection cloning support as it is not needed anymore):
+- additional data loaded using same connection
+- it use improved SQL generation to avoid additional queries when possible
+- `GuardGrouping` check is still in place, but we discovered that in older versions it was failing to report in some cases. It means that you can start getting `GuardGrouping` errors in queries where it was silent before. It doesn't mean we started to generate additional queries here - they were always here, but it wasn't reported before due to incorrect query validation
 
 #### Changes to Query Generation
 
