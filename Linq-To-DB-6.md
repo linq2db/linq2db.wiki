@@ -109,6 +109,9 @@ Now we finally converted this functionality to use same mechanisms as we use for
 - it use improved SQL generation to avoid additional queries when possible
 - `GuardGrouping` check is still in place, but we discovered that in older versions it was failing to report in some cases. It means that you can start getting `GuardGrouping` errors in queries where it was silent before. It doesn't mean we started to generate additional queries here - they were always here, but it wasn't reported before due to incorrect query validation
 
+##### Changes to `order by entity` behavior
+
+Previously for such queries we produced `ORDER BY primary_key_fields`. From now we will generate `ORDER BY all_entity_fields`. In any case this is hardly useful scenario as in both cases user don't specify fields order, which could result in random ordering results.
 
 ##### Other minor changes and improvements
 
@@ -189,6 +192,7 @@ TODO
 - [DB2, Firebird] wrap parameters into type casts in places where database could fail to type parameter and report typing error
 - [PostgreSQL] use `::` type cast instead of `CAST(...)` in more places
 - [SQL Server] use `CAST` instead `CONVERT` where it is possible
+- [SQLite] use proper `INTEGER` storage type instead of `Int` in type conversions: `CAST(smth AS INTEGER)`
 
 ### F# Support Changes
 
