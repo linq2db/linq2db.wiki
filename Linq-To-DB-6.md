@@ -98,6 +98,23 @@ Parser refactoring introduce a lot of improvements to LINQ handling and query ge
 
 #### Changes to Parsing
 
+##### Support for associations and eager load over SET query
+
+Now you can use eager load and use associations on query, that produce SET:
+
+```sql
+var queryPartients1 = ...;
+var queryPartients2 = ...;
+
+queryPartients2
+   // concat will result in SET query
+   .Concat(queryPartients2)
+   // after it you still able to access joined table using association Person
+   // or eager load Doctors association
+   .Select(r => new { r.Diagnosis, r.Person.FirstName, r.Doctors })
+   .ToArray();
+```
+
 ##### Better non-SQL `GroupBy` handling
 
 C# `GroupBy` method allows you to write LINQ query which cannot be directly translated to SQL where you group data by some key and then select data from group, which is not present in key or not aggregate and for such queries to work we were adding additional queries to load missing data. As it is quite easy to write such query by mistake some time ago we introduced `GuardGrouping` option to generate exception in those cases.
