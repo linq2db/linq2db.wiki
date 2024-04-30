@@ -103,6 +103,16 @@ Parser refactoring introduce a lot of improvements to LINQ handling and query ge
 
 #### Changes to Parsing
 
+##### Better client-side values support in intermediate projections
+
+Previously if intermediate projection contained client-side value, which could not be converted to parameter/literal and not used by query itself, it produced exception anyways. Now this scenario is possible.
+
+```cs
+var c = new LocalClass();
+// previously Distinct call lead to error, as query already contained non-translatable to SQL value
+var _ = db.Parent.Select(p => new { c, p.Value1 }).Distinct().ToList();
+```
+
 ##### Better support for SET queries
 
 SET queries support gratly improved in this release making sub-queries with SET operators behave like other subqueries.
