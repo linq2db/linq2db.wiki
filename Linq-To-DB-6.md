@@ -103,7 +103,23 @@ Parser refactoring introduce a lot of improvements to LINQ handling and query ge
 
 #### Changes to Parsing
 
-##### Better client-side values support in intermediate projections
+##### Intermediate projection improvements
+
+###### Support for tuples
+
+We now can track tuples in projections.
+
+```cs
+var query =
+    from p in db.Parent
+    select Tuple.Create(Tuple.Create(p.ParentID, p.Value1), Tuple.Create(p.Value1, p.ParentID));
+
+var resultQuery = from q in query
+    where q.Item2.Item1 != null
+    select q;
+```
+
+###### Better client-side values support in intermediate projections
 
 Previously if intermediate projection contained client-side value, which could not be converted to parameter/literal and not used by query itself, it produced exception anyways. Now this scenario is possible.
 
