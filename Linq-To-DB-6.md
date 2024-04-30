@@ -119,6 +119,12 @@ Previously for such queries we produced `ORDER BY primary_key_fields`. From now 
 
 #### Changes to Query Generation
 
+##### Ordering removal from sub-queries
+
+Specifying sort order on subquery doesn't produce `ORDER BY` clauses anymore if ordering is not affecting results. E.g.:
+- sub-query has paging
+- sub-query use window functions
+
 ##### Improved JOINs
 
 `Linq To DB` generates more effective SQL in many places by:
