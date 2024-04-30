@@ -156,10 +156,11 @@ TODO
 
 ##### Other minor changes
 
-- capitalized some SQL keywords and functions that used lower-case or pascale-case for more uniform SQL generation
-- integer literals not typed explicitly anymore using `toInt32(x)`
-- wrap some parameters into type casts for databases that have issues with parameter typing: DB2, Firebird
-- use `::` type cast instead of `CAST(...)` for PostgreSQL in more places
+- [ALL] capitalized some SQL keywords and functions that used lower-case or pascale-case for more uniform SQL generation
+- [ClickHouse] integer literals not typed explicitly anymore using `toInt32(x)`
+- [DB2, Firebird] wrap parameters into type casts in places where database could fail to type parameter and report typing error
+- [PostgreSQL] use `::` type cast instead of `CAST(...)` in more places
+- [SQL Server] use `CAST` instead `CONVERT` where it is possible
 
 ### F# Support Changes
 
