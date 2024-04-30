@@ -99,22 +99,17 @@ Parser refactoring introduce a lot of improvements to LINQ handling and query ge
 
 #### Changes to Parsing
 
-##### Support for associations and eager load over SET query
+##### Better support for SET queries
 
-Now you can use eager load and use associations on query, that produce SET:
+SET queries support gratly improved in this release making sub-queries with SET operators behave like other subqueries.
 
-```sql
-var queryPartients1 = ...;
-var queryPartients2 = ...;
+Now you can use them with:
+- eager load
+- associations
+- inheritance
+- use different constants in same column sourced from different sets (wasn't working properly before without hacks)
 
-queryPartients2
-   // concat will result in SET query
-   .Concat(queryPartients2)
-   // after it you still able to access joined table using association Person
-   // or eager load Doctors association
-   .Select(r => new { r.Diagnosis, r.Person.FirstName, r.Doctors })
-   .ToArray();
-```
+You can find many examples in [tests](https://github.com/linq2db/linq2db/blob/a11751d293353888471069ef6a11bbcfb94bd076/Tests/Linq/Linq/SetOperatorComplexTests.cs).
 
 ##### Better non-SQL `GroupBy` handling
 
@@ -194,20 +189,11 @@ If final query projection contains column which doesn't use server values/code, 
 - we don't need to generate column typing code for databases that have issues with literals and parameters typing when they don't used in context where type could infered
 - we don't risk to fail/loose data for types which doesn't support lossless round-tripping for some or all values
 
-##### Simplify simple update
+##### Complex INSERT improvements
 
-We don't add unnecessary table name prefix to fields in single-table updates.
+Many improvements were made for better support and SQL generation for INSERT queries, which reference other tables.
 
-```sql
--- OLD
-Update Table SET Table.Field = value
-
--- NEW
-Update Table SET Field = value
-```
-
-Applicable to:
-TODO
+TODO: specify some
 
 ##### Other minor changes and improvements
 
@@ -219,6 +205,7 @@ TODO
 - [SQLite] use proper `INTEGER` storage type instead of `Int` in type conversions: `CAST(smth AS INTEGER)`
 - generate `CROSS JOIN` instead of non-ANSI join syntax `FROM Table1 t1, Table2 t2` for databases that support `CROSS JOIN`
 - [SQL CE, ClickHouse] generate column aliases in some places where it could confuse database otherwise
+- [SQL CE, SAP HANA, Firebird, DB2] Simplify SET clause for simple INSERT to not mention target table `UPDATE table SET table.field = value` -> `UPDATE table SET field = value`
 
 ### F# Support Changes
 
