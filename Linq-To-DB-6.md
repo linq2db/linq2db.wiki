@@ -41,6 +41,7 @@ Below is the list of known issues, fixed in this release (list is probably incom
 
 - [#417](https://github.com/linq2db/linq2db/issues/417): support F# `leftOuterJoin` LINQ operator translation
 - [#649](https://github.com/linq2db/linq2db/issues/649): support VB.NET `Group By` LINQ operator translation
+- [#680](https://github.com/linq2db/linq2db/issues/680): support aggregation functions with filters
 - [#1644](https://github.com/linq2db/linq2db/issues/1644): `Expression is not a table` error in CTE
 - [#2264](https://github.com/linq2db/linq2db/issues/2264): support for entity selection in CTE
 - [#2461](https://github.com/linq2db/linq2db/issues/2461): support for associations and eager load over SET queries
@@ -106,6 +107,10 @@ Parser refactoring introduce a lot of improvements to LINQ handling and query ge
 #### Changes to Parsing
 
 ##### Intermediate projection improvements
+
+###### Aggregates improvements
+
+Handling of standard aggregate functions with filters (e.g. `.Count(e => ...)`) greatly improved and now generates filter in aggregate instead of producing subquery with filter moved to `WHERE`.
 
 ###### Support for tuples
 
