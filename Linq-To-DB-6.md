@@ -42,6 +42,7 @@ Below is the list of known issues, fixed in this release (list is probably incom
 - [#417](https://github.com/linq2db/linq2db/issues/417): support F# `leftOuterJoin` LINQ operator translation
 - [#649](https://github.com/linq2db/linq2db/issues/649): support VB.NET `Group By` LINQ operator translation
 - [#1644](https://github.com/linq2db/linq2db/issues/1644): `Expression is not a table` error in CTE
+- [#2264](https://github.com/linq2db/linq2db/issues/2264): support for associated entities selection in CTE
 - [#2461](https://github.com/linq2db/linq2db/issues/2461): support for associations and eager load over SET queries
 - [#2511](https://github.com/linq2db/linq2db/issues/2511): support for associations and eager load over SET queries
 - [#2948](https://github.com/linq2db/linq2db/issues/2948): support complex sub-queries in SET queries
@@ -132,7 +133,10 @@ var _ = db.Parent.Select(p => new { c, p.Value1 }).Distinct().ToList();
 
 ##### Improvements to CTE
 
-CTE now better handles complex queries inside CTE expression and also support scalar-typed CTEs without need to declare wrapping object:
+CTE now handles more queries that failed before:
+- support for intermediate projections in CTE query fixed
+- added support for scalar-typed CTEs without need to declare wrapping object
+- support selection of associated entities including associations
 
 ```cs
 // no need to define class to store int-typed column anymore
@@ -140,13 +144,14 @@ CTE now better handles complex queries inside CTE expression and also support sc
 var cteRecursive = db.GetCte<int>(cte =>
     (
         from c in db.Child.Take(1)
-        select c.ChildID
+        // select associated Parent record
+        select new { c.ChildID, c.Parent }
     )
     .Concat
     (
         from c in db.Child
         from ct in cte.InnerJoin(ct => ct == c.ChildID + 1)
-        select c.ChildID + 1
+        select new { c.ChildID + 1, (Parent?)null }
     )
     , "MY_CTE");
 
