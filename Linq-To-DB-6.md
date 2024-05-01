@@ -254,11 +254,13 @@ If final query projection contains column which doesn't use server values/code, 
 - we don't need to generate column typing code for databases that have issues with literals and parameters typing when they don't used in context where type could infered
 - we don't risk to fail/loose data for types which doesn't support lossless round-tripping for some or all values
 
-##### Complex INSERT improvements
+##### INSERT improvements
 
-Many improvements were made for better support and SQL generation for INSERT queries, which reference other tables.
+- multiple improvements to SQL generation for INSERTs which reference other tables
 
-TODO: specify some
+##### UPDATE improvements
+
+- don't generate unnecessary `FROM` clause in some cases, where it was generated before
 
 ##### Other minor changes and improvements
 
