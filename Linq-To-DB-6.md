@@ -271,6 +271,7 @@ TODO: specify some
 - generate `CROSS JOIN` instead of non-ANSI join syntax `FROM Table1 t1, Table2 t2` for databases that support `CROSS JOIN`
 - [SQL CE, ClickHouse, Oracle] generate column aliases in some places where it could confuse database otherwise
 - [SQL CE, SAP HANA, Firebird, DB2] Simplify SET clause for simple INSERT to not mention target table `UPDATE table SET table.field = value` -> `UPDATE table SET field = value`
+- [SAP HANA] enable support for paging in sub-queries
 
 ### F# Support Changes
 
