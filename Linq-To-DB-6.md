@@ -193,7 +193,7 @@ Previously for such queries we produced `ORDER BY primary_key_fields`. From now 
 
 ##### Other minor changes and improvements
 
-- TODO
+- column nullability tracing was greatly improved
 
 #### Changes to Query Generation
 
