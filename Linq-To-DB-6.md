@@ -140,6 +140,10 @@ var _ = db.Parent.Select(p => new { c, p.Value1 }).Distinct().ToList();
 
 Many issues with OUTPUT clause generation in complex queries were fixed.
 
+##### Improvements to MERGE
+
+Improved associations support in MERGE queries.
+
 ##### Improvements to CTE
 
 CTE now handles more queries that failed before:
