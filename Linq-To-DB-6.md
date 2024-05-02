@@ -138,7 +138,7 @@ var _ = db.Parent.Select(p => new { c, p.Value1 }).Distinct().ToList();
 
 ##### Improvements to OUTPUT/RETURNING queries
 
-Many issues with OUTPUT clause generation were fixed.
+Many issues with OUTPUT clause generation in complex queries were fixed.
 
 ##### Improvements to CTE
 
