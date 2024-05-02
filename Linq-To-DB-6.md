@@ -284,6 +284,7 @@ If final query projection contains column which doesn't use server values/code, 
 - [SQL CE, SAP HANA, Firebird, DB2] Simplify SET clause for simple INSERT to not mention target table `UPDATE table SET table.field = value` -> `UPDATE table SET field = value`
 - [SAP HANA] enable support for paging in sub-queries
 - [SQLite] enable SQL row support in update queries
+- avoid removal of sub-queries with complex columns if those columns used multiple times by outer query to avoid multiple expression evaluations
 
 ### F# Support Changes
 
