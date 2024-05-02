@@ -274,7 +274,7 @@ If final query projection contains column which doesn't use server values/code, 
 - [PostgreSQL] use `::` type cast instead of `CAST(...)` in more places
 - [SQL Server] use `CAST` instead `CONVERT` where it is possible
 - [SQLite] use proper `INTEGER` storage type instead of `Int` in type conversions: `CAST(smth AS INTEGER)`
-- generate `CROSS JOIN` instead of non-ANSI join syntax `FROM Table1 t1, Table2 t2` for databases that support `CROSS JOIN`
+- [SQL Server, Firebird, PostgreSQL, Oracle, Informix, SAP HANA] generate `CROSS JOIN` instead of non-ANSI join syntax `FROM Table1 t1, Table2 t2` for databases that support `CROSS JOIN`
 - [SQL CE, ClickHouse, Oracle] generate column aliases in some places where it could confuse database otherwise
 - [SQL CE, SAP HANA, Firebird, DB2] Simplify SET clause for simple INSERT to not mention target table `UPDATE table SET table.field = value` -> `UPDATE table SET field = value`
 - [SAP HANA] enable support for paging in sub-queries
