@@ -265,6 +265,7 @@ If final query projection contains column which doesn't use server values/code, 
 ##### INSERT improvements
 
 - multiple improvements to SQL generation for INSERTs which reference other tables
+- [SQLite] improve `InsertOrUpdate` queries to generate single `INSERT ... ON CONFLICT ...` query
 
 ##### UPDATE improvements
 
