@@ -136,6 +136,10 @@ var c = new LocalClass();
 var _ = db.Parent.Select(p => new { c, p.Value1 }).Distinct().ToList();
 ```
 
+##### Improvements to OUTPUT/RETURNING queries
+
+Many issues with OUTPUT clause generation were fixed.
+
 ##### Improvements to CTE
 
 CTE now handles more queries that failed before:
