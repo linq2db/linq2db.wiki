@@ -286,6 +286,7 @@ If final query projection contains column which doesn't use server values/code, 
 - [SQLite] enable SQL row support in update queries
 - avoid removal of sub-queries with complex columns if those columns used multiple times by outer query to avoid multiple expression evaluations
 - improved optimization of predicates
+- [SQLite] extend `DateTime` precision to standard 3 digits (milliseconds) from 1 digit
 
 ### F# Support Changes
 
