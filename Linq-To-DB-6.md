@@ -285,6 +285,7 @@ If final query projection contains column which doesn't use server values/code, 
 - [SAP HANA] enable support for paging in sub-queries
 - [SQLite] enable SQL row support in update queries
 - avoid removal of sub-queries with complex columns if those columns used multiple times by outer query to avoid multiple expression evaluations
+- improved optimization of predicates
 
 ### F# Support Changes
 
