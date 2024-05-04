@@ -307,6 +307,17 @@ If final query projection contains column which doesn't use server values/code, 
 - improved optimization of predicates
 - [SQLite] extend `DateTime` precision to standard 3 digits (milliseconds) from 1 digit
 
+Fixed issue when `Delete` applied to query with `SelectMany` to select association could delete from wrong table:
+
+```cs
+// previously this query would generate DELETE for Parent table instead of GrandChildren table
+db.GetTable<Parent>()
+    .Where     (x => harnessIds.Contains(x.ParentID))
+    .SelectMany(x => x.Children)
+    .SelectMany(x => x.GrandChildren)
+    .Delete();
+```
+
 ### F# Support Changes
 
 **(Preview 1)** [PR](https://github.com/linq2db/linq2db/pull/4362)
