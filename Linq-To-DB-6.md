@@ -20,6 +20,25 @@ As part of work on this release we removed or changed some of existing APIs, whi
 - **(Preview 1)** [#4002](https://github.com/linq2db/linq2db/pull/4002) We removed obsoleted APIs from `<DB>Tools` and unified `GetDataProvider`/`CreateDataConnection` APIs in those classes. For more details see [Changes to `DBTools` Classes](#changes-to-dbtools-classes) below
 - **(Preview 1)** obsoleted T4 scaffold templates property `GenerateLinqToDBConnectionOptionsConstructors` removed. It was duplicating existing `GenerateDataOptionsConstructors` property
 
+### Changes to GroupBy extensions
+
+`Sql.GroupBy.*` extensions (`Rollup`, `Cube`, `GroupingSets`) changed parameter type from delegate to object, so you will need to update your calls and remove `() => ` from it:
+
+```cs
+var grouped = from q in query
+    // old syntax
+    //group q by Sql.GroupBy.Rollup(() => new { q.Id1, q.Id2 })
+    // new syntax
+    group q by Sql.GroupBy.Rollup(new { q.Id1, q.Id2 })
+    into g
+    select new
+    {
+        g.Key.Id1,
+        Count = g.Count()
+    };
+```
+
+
 ## Target Frameworks Review
 
 **(Preview 1)** ([PR #4370](https://github.com/linq2db/linq2db/pull/4370))
