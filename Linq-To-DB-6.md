@@ -22,7 +22,7 @@ As part of work on this release we removed or changed some of existing APIs, whi
 
 ### Changes to GroupBy extensions
 
-`Sql.GroupBy.*` extensions (`Rollup`, `Cube`, `GroupingSets`) changed parameter type from delegate to object, so you will need to update your calls and remove `() => ` from it:
+`Sql.GroupBy.*` extensions (`Rollup`, `Cube`, `GroupingSets`) simplified parameter type from delegate to object, so you will need to update your calls and remove `() => ` from it:
 
 ```cs
 var grouped = from q in query
