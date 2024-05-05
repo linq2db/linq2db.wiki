@@ -1,3 +1,15 @@
+## About This Release
+
+In Linq To DB 6 we concentrated on refactoring of existing query parser, which architecture had no significant changes for more than 10 years, leading to multiple issues when you need to add new functionality or fix existing one. With this refactoring we plan to reach following goals:
+
+- make code more clean and easy to understand;
+- get rid of a lot of shortcuts and workarounds;
+- fix performance issues with old parser implementation;
+- fix long standing issues in query parsing and generation;
+- prepare grounds for future improvements.
+
+Doing such refactorings could introduce regressions, so we urge you to try it early and report any issues you discovered.
+
 - [About This Release](#about-this-release)
 - [API Removals/Changes](#api-removalschanges)
   - [Changes to GroupBy extensions](#changes-to-groupby-extensions)
@@ -50,18 +62,6 @@
   - [SQLite](#sqlite)
   - [SQL Server](#sql-server)
   - [SAP/Sybase ASE](#sapsybase-ase)
-
-## About This Release
-
-In Linq To DB 6 we concentrated on refactoring of existing query parser, which architecture had no significant changes for more than 10 years, leading to multiple issues when you need to add new functionality or fix existing one. With this refactoring we plan to reach following goals:
-
-- make code more clean and easy to understand;
-- get rid of a lot of shortcuts and workarounds;
-- fix performance issues with old parser implementation;
-- fix long standing issues in query parsing and generation;
-- prepare grounds for future improvements.
-
-Doing such refactorings could introduce regressions, so we urge you to try it early and report any issues you discovered.
 
 ## API Removals/Changes
 
