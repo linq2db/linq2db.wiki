@@ -1,8 +1,60 @@
-TODO: page update is in progress for Preview 1
+- [About This Release](#about-this-release)
+- [API Removals/Changes](#api-removalschanges)
+  - [Changes to GroupBy extensions](#changes-to-groupby-extensions)
+- [Target Frameworks Review](#target-frameworks-review)
+- [New features](#new-features)
+  - [Helper For Table Functions and Expressions Mapping](#helper-for-table-functions-and-expressions-mapping)
+  - [New Query Parser](#new-query-parser)
+    - [Projection handling improvements](#projection-handling-improvements)
+    - [Aggregation functions improvements](#aggregation-functions-improvements)
+    - [Improvements to DML queries with OUTPUT/RETURNING clause](#improvements-to-dml-queries-with-outputreturning-clause)
+    - [Improvements to MERGE queries](#improvements-to-merge-queries)
+    - [Improvements to CTE (Common Table Expression) clause](#improvements-to-cte-common-table-expression-clause)
+    - [Improvements to SET operators translation](#improvements-to-set-operators-translation)
+    - [Better non-SQL `GroupBy` handling](#better-non-sql-groupby-handling)
+    - [Changes to `order by entity` behavior](#changes-to-order-by-entity-behavior)
+    - [Column nullability tracing](#column-nullability-tracing)
+    - [Imrovements to sub-queries and JOINs](#imrovements-to-sub-queries-and-joins)
+      - [Ineffective ORDER BY removal](#ineffective-order-by-removal)
+      - [Better JOINs optimization](#better-joins-optimization)
+      - [Wider LATERAL/APPLY JOINs use](#wider-lateralapply-joins-use)
+    - [Parameters translation changes](#parameters-translation-changes)
+    - [INSERT improvements](#insert-improvements)
+    - [UPDATE improvements](#update-improvements)
+    - [DELETE improvements](#delete-improvements)
+    - [Other  parser improvements and fixes](#other--parser-improvements-and-fixes)
+  - [F# Support Changes](#f-support-changes)
+  - [Unification of Database Configuration API](#unification-of-database-configuration-api)
+    - [Changes to `DataOptions` configuration API](#changes-to-dataoptions-configuration-api)
+    - [Changes to database/provider version configuration](#changes-to-databaseprovider-version-configuration)
+    - [Changes to `DBTools` classes](#changes-to-dbtools-classes)
+      - [Obsoleted members removal](#obsoleted-members-removal)
+      - [Unification of `*Tools` API](#unification-of-tools-api)
+    - [Other Changes](#other-changes)
+- [Database-specific Changes](#database-specific-changes)
+  - [Access](#access)
+  - [ClickHouse](#clickhouse)
+  - [DB2](#db2)
+  - [Firebird](#firebird)
+    - [Firebird Dialect selection](#firebird-dialect-selection)
+    - [Firebird dialect-specific SQL changes](#firebird-dialect-specific-sql-changes)
+    - [Other Firebird support changes](#other-firebird-support-changes)
+  - [Informix](#informix)
+  - [MySQL/MariaDB](#mysqlmariadb)
+    - [MySQL Dialect selection](#mysql-dialect-selection)
+    - [MySQL dialect-specific SQL changes](#mysql-dialect-specific-sql-changes)
+  - [Oracle](#oracle)
+  - [PostgreSQL](#postgresql)
+  - [SAP HANA](#sap-hana)
+  - [SQL CE](#sql-ce)
+  - [SQLite](#sqlite)
+  - [SQL Server](#sql-server)
+  - [SAP/Sybase ASE](#sapsybase-ase)
 
-## About Release
+## About This Release
 
 In Linq To DB 6 we concentrated on refactoring of existing query parser, which architecture had no significant changes for more than 10 years, leading to multiple issues when you need to add new functionality or fix existing one. With this refactoring we plan to reach following goals:
+
 - make code more clean and easy to understand;
 - get rid of a lot of shortcuts and workarounds;
 - fix performance issues with old parser implementation;
@@ -15,14 +67,14 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
 
 As part of work on this release we removed or changed some of existing APIs, which could require changes from you to use new version of `Linq To DB`.
 
-- **(Preview 1)** ([#4332](https://github.com/linq2db/linq2db/pull/4332)) We removed context cloning functionality, which includes `IDataContext.Clone(bool)` and `IAsyncDbConnection.TryClone()` interface methods alongside with `ICloneable` interface implementation on `DataConnection`. This code was used by previous versions of `Linq To DB` as quite ugly workaround for design issues with complex queries translation. It was never intended for use by users and we don't plan to introduce any replacements.
-- **(Preview 1)** [#4002](https://github.com/linq2db/linq2db/pull/4002) We replaced some provider configuration extensions for `DataOptions` with extensions having better name/parameters. For more details see [Unification of Database Configuration API](#unification-of-database-configuration-api) below
-- **(Preview 1)** [#4002](https://github.com/linq2db/linq2db/pull/4002) We removed obsoleted APIs from `<DB>Tools` and unified `GetDataProvider`/`CreateDataConnection` APIs in those classes. For more details see [Changes to `DBTools` Classes](#changes-to-dbtools-classes) below
-- **(Preview 1)** obsoleted T4 scaffold templates property `GenerateLinqToDBConnectionOptionsConstructors` removed. It was duplicating existing `GenerateDataOptionsConstructors` property
+- [[PR #4332](https://github.com/linq2db/linq2db/pull/4332)] We removed context cloning functionality, which includes `IDataContext.Clone(bool)` and `IAsyncDbConnection.TryClone()` interface methods alongside with `ICloneable` interface implementation on `DataConnection`. This code was used by previous versions of `Linq To DB` as quite ugly workaround for complex queries translation. It was never intended for use by users and we don't plan to introduce any replacements.
+- [[PR #4002](https://github.com/linq2db/linq2db/pull/4002)] We replaced some provider configuration extension methods for `DataOptions` with extensions having better name and/or parameters. For more details see [Unification of Database Configuration API](#unification-of-database-configuration-api) below.
+- [[PR #4002](https://github.com/linq2db/linq2db/pull/4002)] We removed obsoleted APIs from `<DB>Tools` classes and unified `GetDataProvider`/`CreateDataConnection` APIs in those. For more details see [Changes to `DBTools` Classes](#changes-to-dbtools-classes) below.
+- Removed obsoleted T4 scaffold template property `GenerateLinqToDBConnectionOptionsConstructors`. It was replaced with `GenerateDataOptionsConstructors` property some time ago.
 
 ### Changes to GroupBy extensions
 
-`Sql.GroupBy.*` extensions (`Rollup`, `Cube`, `GroupingSets`) simplified parameter type from delegate to object, so you will need to update your calls and remove `() => ` from it:
+For `Sql.GroupBy.*` methods (`Rollup`, `Cube`, `GroupingSets`) we simplified parameter type from delegate to object, so you will need to update your calls and remove `() =>` from them:
 
 ```cs
 var grouped = from q in query
@@ -38,58 +90,42 @@ var grouped = from q in query
     };
 ```
 
-
 ## Target Frameworks Review
 
-**(Preview 1)** ([PR #4370](https://github.com/linq2db/linq2db/pull/4370))
+[PR #4370](https://github.com/linq2db/linq2db/pull/4370)
 
-We are removing some old frameworks, and add new. New list of supported TFMs:
+We performed some cleanup to list of supported frameworks to remove some that are EOL and add new ones. New list of supported TFMs:
 
-- `net462`: .NET Framework 4.6.2, which is an oldest suppored .NET Framework version. Replaces `net45`, `net46` and `net472` in previous releases
+- `net462`: .NET Framework 4.6.2, which is an oldest suppored .NET Framework version. Replaces `net45`, `net46` and `net472` TFMs we shipped with previous releases
 - `netstandard2.0`: to provide support for out-of-date runtimes and TFMs (`netstandard2.1` and `netcoreapp3.1` were removed)
 - `net6.0`: as lowest supported .NET version
 - `net8.0`: as latest supported .NET version
 
-All listed above TFMs added to all binary nugets except `linq2db.Remote.Wcf` which currently supports only .NET Framework.
-
-## Fixed Issues
-
-Below is the list of known issues, fixed in this release (list is probably incomplete).
-
-**(Preview 1)**
-
-- [#417](https://github.com/linq2db/linq2db/issues/417): support F# `leftOuterJoin` LINQ operator translation
-- [#649](https://github.com/linq2db/linq2db/issues/649): support VB.NET `Group By` LINQ operator translation
-- [#680](https://github.com/linq2db/linq2db/issues/680): support aggregation functions with filters
-- [#1644](https://github.com/linq2db/linq2db/issues/1644): `Expression is not a table` error in CTE
-- [#2264](https://github.com/linq2db/linq2db/issues/2264): support for entity selection in CTE
-- [#2461](https://github.com/linq2db/linq2db/issues/2461): support for associations and eager load over SET queries
-- [#2511](https://github.com/linq2db/linq2db/issues/2511): support for associations and eager load over SET queries
-- [#2948](https://github.com/linq2db/linq2db/issues/2948): support complex sub-queries in SET queries
-- [#3150](https://github.com/linq2db/linq2db/issues/3150): support contant columns in SET sub-queries
-- [#3346](https://github.com/linq2db/linq2db/issues/3346): support projection of composite properties in SET sub-queries
-- [#3586](https://github.com/linq2db/linq2db/issues/3586): `cannot be converted to SQL` exception for complex query used as filter with `Any` LINQ method
-- [#3699](https://github.com/linq2db/linq2db/issues/3699): `NotImplementedException` translating expressions with `Invoke` calls. Such expressions could be generated by F# compiler
-- [#4284](https://github.com/linq2db/linq2db/issues/4284): `InvalidCastException` when parse complex query
+All listed above TFMs added to all binary nugets except `linq2db.Remote.Wcf`, which currently supports only .NET Framework.
 
 ## New features
 
-### New Helper For Table Functions and Expressions
+### Helper For Table Functions and Expressions Mapping
 
-**(Preview 1)**
+Previously client-side implementation of table function or expression required user to use reflection to get instance of `MethodInfo` for mapped method:
 
-Previously client-side implementation of table function or expression required user to use reflection to get mapper method `MethodInfo` instance:
-
-```sql
+```cs
+// table function example
 [Sql.TableFunction(Name="GetParentByID")]
 public ITable<Parent> GetParentByID(int? id)
 {
+    // to be able to call GetParentByID from non-Expression context
+    // we need to provide code, that will return ITable instance
+    // for mapped function.
+    // This API requires MemberInfo of mapped method as parameter
     var methodInfo = typeof(Functions).GetMethod("GetParentByID", new [] {typeof(int?)})!;
     return _ctx.GetTable<Parent>(this, methodInfo, id);
 }
 
 static readonly MethodInfo _methodInfo = /* get generic MethodInfo*/;
 
+// Table expression example for generic method and context passed as parameter
+// Generic method requires that we instantiate MemberInfo for concrete generic parameter type
 [Sql.TableExpression("{0} {1} WITH (TABLOCK)")]
 public static ITable<T> WithTabLock<T>(IDataContext ctx)
     where T : class
@@ -98,9 +134,9 @@ public static ITable<T> WithTabLock<T>(IDataContext ctx)
 }
 ```
 
-We are adding new helper method `TableFromExpression`, which could be used instead:
+To make this code easier we added new `IDataContext` extenstion method `TableFromExpression`, which could be used instead:
 
-```sql
+```cs
 [Sql.TableFunction(Name="GetParentByID")]
 public ITable<Parent> GetParentByID(int? id)
 {
@@ -115,68 +151,92 @@ public static ITable<T> WithTabLock<T>(IDataContext ctx)
 }
 ```
 
-We will also update table functions scaffolding using CLI and T4 templates to use this new extension.
+We also update table functions scaffolding using CLI and T4 templates to use this new extension (not available in Preview 1).
 
 ### New Query Parser
 
-**(Preview 1)**
+This is a huge piece of work that took us (mostly [@sdanyliv](https://github.com/sdanyliv)) couple of years to complete. It introduces a lot of improvements to LINQ handling and query generation and below we will try to mention most of the changes. This work contributes to wast majority of issues, fixed with this release and probably more as we need some time to verify and close issues, reported over years.
 
-Parser refactoring introduce a lot of improvements to LINQ handling and query generation, here we will try to mention most of the changes. Also note that most of fixed issues in list above are fixed thanks to new parser implementation too.
+#### Projection handling improvements
 
-#### Changes to Parsing
+A lot improvements made to to track columns in intermediate projections. Some examples are:
 
-##### Intermediate projection improvements
-
-###### Aggregates improvements
-
-Handling of standard aggregate functions with filters (e.g. `.Count(e => ...)`) greatly improved and now generates filter in aggregate instead of producing subquery with filter moved to `WHERE`.
-
-###### Support for tuples
-
-We now can track tuples in projections.
+- we now can track `Tuple<>` instances in projections
+- use of client-side value in projection doesn't produce error in cases when it cannot be converted to SQL. E.g. you add some class instance to intermediate query projection just to be able to select it in final projection later
 
 ```cs
+// instance of local class, which clearly not translatable to SQL
+var c = new LocalClass();
+
 var query =
     from p in db.Parent
-    select Tuple.Create(Tuple.Create(p.ParentID, p.Value1), Tuple.Create(p.Value1, p.ParentID));
+    // tuple construnctor parameters properly mapped to tuple fields later
+    select Tuple.Create(Tuple.Create(p.ParentID, p.Value1, c), Tuple.Create(p.Value1, p.ParentID));
 
 var resultQuery = from q in query
     where q.Item2.Item1 != null
-    select q;
+    // Item3 references instance of LocalClass we added to projection above
+    select new { q.Item1, q.Item3 };
 ```
 
-###### Better client-side values support in intermediate projections
+For final query projection we don't try to translate it to SQL anymore and set it's value on client during materialization. This has several benefits:
 
-Previously if intermediate projection contained client-side value, which could not be converted to parameter/literal and not used by query itself, it produced exception anyways. Now this scenario is possible.
+- we don't roundtrip column value to server and back
+- we don't need to generate column typing code for databases that have issues with literals and parameters typing when they don't used in context where type could infered without inspecting parameter type
+- we don't risk to fail/loose data for types which doesn't support lossless round-tripping for some or all values (e.g. `NaN` floating point number)
+
+#### Aggregation functions improvements
+
+Related issues:
+
+- [#680](https://github.com/linq2db/linq2db/issues/680) : better support for standard aggregation functions with filters
+
+We finally implement proper translation of standard LINQ aggregate methods (`Count`, `Avg`, `Min`, `Max`, `Sum`) with filters to SQL. Old implementation converted such aggregates to scalar subqueries with filter moved to sub-query filter. As workaround you could have used aggregate functions, provided by `Linq To DB`. Note that they are still useful as they provide support for more aggregate functions and support SQL-specific parameters, not available for `IEnumerable` classes.
 
 ```cs
-var c = new LocalClass();
-// previously Distinct call lead to error, as query already contained non-translatable to SQL value
-var _ = db.Parent.Select(p => new { c, p.Value1 }).Distinct().ToList();
+from r in db.Address
+    group r by r.City
+     select
+     {
+        r.City,
+        // this will be converterted to subquery in linq2db 5
+        // and to COUNT(BuildingNumber = 1) in this release
+        Count1 = r.Count(r => r.BuildingNumber == 1),
+        // workaround with linq2db-provided aggregate mapping
+        Count2 = r.CountExt(r => r.BuildingNumber == 1)
+     }
 ```
 
-##### Improvements to OUTPUT/RETURNING queries
+#### Improvements to DML queries with OUTPUT/RETURNING clause
 
-Many issues with OUTPUT clause generation in complex queries were fixed.
+Old implementation of this feature had a lot of issues when user tried to return data from complex DML queries resulting in wrong data or even invalid SQL generation. New parser fix them all making this feature first-class citizen.
 
-##### Improvements to MERGE
+Note that this doesn't include support for querying to DML outputs, supported by some databases like PostgreSQL. This is a separate feature we didn't implemented yet.
 
-Improved associations support in MERGE queries.
+#### Improvements to MERGE queries
 
-##### Improvements to CTE
+Not many noticable changes here as it already worked quite well. We've made improvements to associations handling to offload them to source query in more cases instead of using sub-queries in operations clause (which was not supported by some databases too).
 
-CTE now handles more queries that failed before:
-- support for intermediate projections in CTE query fixed
-- added support for scalar-typed CTEs without need to declare wrapping object
-- support selection of entities in CTE projection
+#### Improvements to CTE (Common Table Expression) clause
+
+Related issues:
+
+- [#1644](https://github.com/linq2db/linq2db/issues/1644): `Expression is not a table` error in CTE
+- [#2264](https://github.com/linq2db/linq2db/issues/2264): circular reference errors in CTE
+
+Some improvements are:
+
+- CTE benefits from projections tracking improvements making it possible to use more complex queries in CTE
+- new you can use scalar-typed CTEs without need to declare wrapping object
+- selection of entities in CTE projection without need to define explicit column for each field is now supported
 
 ```cs
-// no need to define class to store int-typed column anymore
-// you can use int or any other scalar type as cte record type directly
+// no need to define wrapping class to store int-typed column anymore
+// you can use int or any other scalar type as CTE record type directly
 var cteRecursive = db.GetCte<int>(cte =>
     (
         from c in db.Child.Take(1)
-        // select whole entity without decomposition 
+        // select whole entity without explicit decomposition
         select new { c.ChildID, c }
     )
     .Concat
@@ -190,124 +250,94 @@ var cteRecursive = db.GetCte<int>(cte =>
 var result = cteRecursive.ToArray();
 ```
 
-##### Improvements to SET queries
+#### Improvements to SET operators translation
 
-SET queries support gratly improved in this release making sub-queries with SET operators behave like other subqueries.
+Related issues:
 
-Now you can use them with:
-- eager load
-- associations
-- inheritance
-- use different constants in same column sourced from different sets (wasn't working properly before without hacks)
-- use of composite mappings in SET sub-queries
+- [#2461](https://github.com/linq2db/linq2db/issues/2461): support for associations and eager load over SET queries
+- [#2511](https://github.com/linq2db/linq2db/issues/2511): support for associations and eager load over SET queries
+- [#2948](https://github.com/linq2db/linq2db/issues/2948): support complex sub-queries in SET queries
+- [#3150](https://github.com/linq2db/linq2db/issues/3150): support contant columns in SET sub-queries
+- [#3346](https://github.com/linq2db/linq2db/issues/3346): support projection of composite properties in SET sub-queries
 
-You can find many examples in [tests](https://github.com/linq2db/linq2db/blob/a11751d293353888471069ef6a11bbcfb94bd076/Tests/Linq/Linq/SetOperatorComplexTests.cs).
+SET operators (UNION, EXCEPT, INTERSECT) support was a big pain point in previous versions of `Linq To DB` (you can check issues above for some examples) having very limited functionality and a lot of issues with existing functionality.
 
-##### Better non-SQL `GroupBy` handling
+This release tries to address all those issues:
 
-C# `GroupBy` method allows you to write LINQ query which cannot be directly translated to SQL where you group data by some key and then select data from group, which is not present in key or not aggregate and for such queries to work we were adding additional queries to load missing data. As it is quite easy to write such query by mistake some time ago we introduced `GuardGrouping` option to generate exception in those cases.
+- `Linq To DB` now is not anymore confused by constants in selection list of SET sub-queries leading to wrong results where constant value from one side of SET could appear as value in record, produced by another side of SET operator
+- you can finally use associations and eager load functionality with records, returned by SET operator
+- you can use entities with inheritance mappings with SET operator
+- composite column mappings also work now.
 
-Another downside of such queries is that we used legacy mechanism to invoke additional queries using cloned connection, so basically extra data load was done on separate connection and of course separate transaction.
+You can find some nice use-case examples in our tests [here](https://github.com/linq2db/linq2db/blob/a11751d293353888471069ef6a11bbcfb94bd076/Tests/Linq/Linq/SetOperatorComplexTests.cs).
 
-Now we finally converted this functionality to use same mechanisms as we use for eager load (you can see in this release notes that we removed connection cloning support as it is not needed anymore):
-- additional data loaded using same connection
-- it use improved SQL generation to avoid additional queries when possible
-- `GuardGrouping` check is still in place, but we discovered that in older versions it was failing to report in some cases. It means that you can start getting `GuardGrouping` errors in queries where it was silent before. It doesn't mean we started to generate additional queries here - they were always here, but it wasn't reported before due to incorrect query validation
+#### Better non-SQL `GroupBy` handling
 
-##### Changes to `order by entity` behavior
+C# `GroupBy` method allows you to write LINQ query that cannot be directly translated to SQL, because it allows you return data, which is not a part of grouping key clause or aggregate, required for SQL's `GROUP BY`.
 
-Previously for such queries we produced `ORDER BY primary_key_fields`. From now we will generate `ORDER BY all_entity_fields`. In any case this is hardly useful scenario as in both cases user don't specify fields order, which could result in random ordering results.
+For such queries `Linq To DB` used very old and ugly hack where it loaded this additional data using extra queries we created copy of current connection, which was already busy with main query, to load extra data for each returned group:
 
-##### Other minor changes and improvements
+- cloned connection wasn't attached to main connection transaction, meaning it could have returned (or not) unexpected data
+- each group record produced separate select query leading to infamous `n+1` query problem
 
-- column nullability tracing was greatly improved
+As a partial "workaround" we had (and still have) `GuardGrouping (=true)` setting to produce exception for such queries because it is quite easy to write such query without noticing it will not translate well to SQL.
 
-#### Changes to Query Generation
+With current release where we migrated such queries handling from legacy approach to eager load mechanism where `Linq To DB` tries to load requested data effectively with few if not one query.
 
-##### Ordering removal from sub-queries
+There are couple of side-effects:
 
-Specifying sort order on subquery doesn't produce `ORDER BY` clauses anymore if ordering is not affecting results. E.g. `ORDER BY` preserved if:
-- sub-query has paging
-- sub-query use window functions
+- as mentioned above we removed connection cloning API used only by old `GroupBy` implementation
+- there is a behavior change to `GuardGrouping` guard. We still have it in place in cases you don't want to have unexpected eager load from your queries, but we discovered that old guard implementation was actually faulty and failed to fire in some cases. This means you could start getting exceptions from queries that should have failed before but "worked" due to bad validation.
 
-##### Improved JOINs
+#### Changes to `order by entity` behavior
 
-`Linq To DB` generates more effective SQL in many places by:
+Previously for queries with code like `.OrderBy(entity => entity)` we produced `ORDER BY` over primary keys. From now on it will generate sort over all entity columns. If you used such ordering code, we would recommend to replace it with explicit ordering over specific fields.
 
-- using `LATERAL`/`APPLY` joins
-- using Window functions
-- more effectively optimize existing joins and sub-queries
+Note that such code is higly discouraged anyways as column order (for entities with more than one column or composite primary key) in `ORDER BY` expression here is not defined in general and could depend on column order in your source code or even on version of used runtime.
 
-`LATERAL`/`APPLY` joins now could be used with:
-- MySQL 8
-- SAP HANA 2
-- Firebird 4
-- Oracle
-- PostgreSQL 9.3
-- SQL CE
-- SQL Server
+#### Column nullability tracing
 
-Window functions not supported by:
-- SAP/Sybase ASE
-- MySQL 5.7
-- Firebird 2.5
-- Access
+We greatly improved tracing of nullability for translated code which could result in some rare cases in removal of unnecessary `IS [NOT] NULL` predicates (or addition of missing before).
 
-##### Avoid parameters with implicit paging
+#### Imrovements to sub-queries and JOINs
 
-Previously we always generated parameters by default for all paged queries if database supported parameters in paging clause. This makes sense for user-defined paging, but doesn't add any value for queries with paging generated as part of query translation logic where it always has same values.
+##### Ineffective ORDER BY removal
 
-Now we will use literals for such queries to avoid unnecessary parameters use:
-- `(First|Single)[OrDefault][Async]` queries
-- `(First|Single)[OrDefault]` sub-queries
-- queries with constant values used for paging
+`ORDER BY` clause is not generated on sorted sub-query if it doesn't use it actually:
 
-```cs
-var result = db.Table.Select(r => r.Field).Single();
-```
+- sub-query has no paging options
+- sub-query don't use window functions
 
-```sql
--- OLD
-SELECT t.Field FROM Table t LIMIT :take
+##### Better JOINs optimization
 
--- NEW
-SELECT t.Field FROM Table t LIMIT 2
-```
+We've made some improvements to JOIN optimization logic which helps to detect and remove more unused JOIN clauses.
 
-##### Avoid pushing client-side values in final projection to server
+##### Wider LATERAL/APPLY JOINs use
 
-If final query projection contains column which doesn't use server values/code, we don't try to convert it to query parameter anymore and set it's value on client during materialization. This has several benefints:
-- we don't roundtrip column value to server and back
-- we don't need to generate column typing code for databases that have issues with literals and parameters typing when they don't used in context where type could infered
-- we don't risk to fail/loose data for types which doesn't support lossless round-tripping for some or all values
+`Linq To DB` uses `LATERAL`/`APPLY` joins and window functions to generate more effective SQL in many places for databases that support such functionality. E.g. of such code could be translation of `First/Single|OrDefault` subqueries in projections.
 
-##### INSERT improvements
+Required functionality is enabled for supporting databases where it was missing. For more details check notes on specific database support changes below.
 
-- multiple improvements to SQL generation for INSERTs which reference other tables
-- [SQLite] improve `InsertOrUpdate` queries to generate single `INSERT ... ON CONFLICT ...` query
+#### Parameters translation changes
 
-##### UPDATE improvements
+We revisited logic for query parameters generation to prefer literals for constant values and parameters for dynamic values:
 
-- don't generate unnecessary `FROM` clause in some cases, where it was generated before
+- when value is not constant (comes from variable, parameter, field, property or method result) we generate parameters
+- when value is hardcoded constant we try to generate literal
+- when value is fixed for query we also use literal. Good example of such values are paging options for `First/Single|OrDefault` queries
 
-##### Other minor changes and improvements
+#### INSERT improvements
 
-- [ALL] capitalized some SQL keywords and functions that used lower-case or pascale-case for more uniform SQL generation
-- [ClickHouse] integer literals not typed explicitly anymore using `toInt32(x)`
-- [DB2, Firebird] wrap parameters into type casts in places where database could fail to type parameter and report typing error
-- [PostgreSQL] use `::` type cast instead of `CAST(...)` in more places
-- [SQL Server] use `CAST` instead `CONVERT` where it is possible
-- [SQLite] use proper `INTEGER` storage type instead of `Int` in type conversions: `CAST(smth AS INTEGER)`
-- [SQL Server, Firebird, PostgreSQL, Oracle, Informix, SAP HANA] generate `CROSS JOIN` instead of non-ANSI join syntax `FROM Table1 t1, Table2 t2` for databases that support `CROSS JOIN`
-- [SQL CE, ClickHouse, Oracle] generate column aliases in some places where it could confuse database otherwise
-- [SQL CE, SAP HANA, Firebird, DB2] Simplify SET clause for simple INSERT to not mention target table `UPDATE table SET table.field = value` -> `UPDATE table SET field = value`
-- [SAP HANA] enable support for paging in sub-queries
-- [SQLite] enable SQL row support in update queries
-- avoid removal of sub-queries with complex columns if those columns used multiple times by outer query to avoid multiple expression evaluations
-- improved optimization of predicates
-- [SQLite] extend `DateTime` precision to standard 3 digits (milliseconds) from 1 digit
+Improved generated SQL for INSERTs which reference other tables for some databases.
 
-Fixed issue when `Delete` applied to query with `SelectMany` to select association could delete from wrong table:
+#### UPDATE improvements
+
+- don't generate unnecessary `FROM` clause in some cases, where it was generated before.
+- simplify SET clause for simple INSERT to not mention target table `UPDATE table SET table.field = value` -> `UPDATE table SET field = value`
+
+#### DELETE improvements
+
+Fixed issue when `Delete` applied to query with `SelectMany` to select association could delete data from wrong table:
 
 ```cs
 // previously this query would generate DELETE for Parent table instead of GrandChildren table
@@ -318,17 +348,30 @@ db.GetTable<Parent>()
     .Delete();
 ```
 
+#### Other  parser improvements and fixes
+
+Improved parsing LINQ methods allowed to fix several issues with LINQ generated by other compilers (e.g. VB.NET and F#):
+
+- [#417](https://github.com/linq2db/linq2db/issues/417): support F# `leftOuterJoin` LINQ operator translation
+- [#649](https://github.com/linq2db/linq2db/issues/649): support VB.NET `Group By` LINQ operator translation
+- [#3699](https://github.com/linq2db/linq2db/issues/3699): `NotImplementedException` translating expressions with `Invoke` calls. Such expressions could be generated by F# compiler
+
+Some other fixed issues with parser:
+
+- [#3586](https://github.com/linq2db/linq2db/issues/3586): `cannot be converted to SQL` exception for complex query used as filter with `Any` LINQ method
+- [#4284](https://github.com/linq2db/linq2db/issues/4284): `InvalidCastException` when parse complex query
+
 ### F# Support Changes
 
-**(Preview 1)** [PR](https://github.com/linq2db/linq2db/pull/4362)
+[PR #4362](https://github.com/linq2db/linq2db/pull/4362)
 
 As a part of query parser refactoring we decided to move F# support code to separate library which has following benefits:
 
-- support is not enabled by default for all users meaning it doesn't affect performance of non-F# code;
-- new library use F# code instead of old approach with reflection and dynamic code where we need to access F#-specific functionality;
+- support is not enabled by default, meaning it doesn't affect performance of non-F# projects
+- new library use F# code instead of old approach with reflection and dynamic code where we need to access F#-specific functionality
 - it will allow us to extend F# support in future more easily.
 
-For this release there is no functional changes to F# support, we just moved support code to separate library.
+For this release there is no functional changes to F# support except some general fixes to query parsing. We just moved support code to separate library.
 
 If you use `Linq To DB` with F# code, you shold add reference to `linq2db.FSharp` nuget and enable F# support in your database context:
 
@@ -342,16 +385,17 @@ using var db = new DataConnection(
 
 ### Unification of Database Configuration API
 
-**(Preview 1)** [PR](https://github.com/linq2db/linq2db/pull/4002)
+[PR 4002](https://github.com/linq2db/linq2db/pull/4002)
 
-#### Changes to `DataOptions` Configuration API
+#### Changes to `DataOptions` configuration API
 
 To configure database provider for connection context using `DataOption` we had a set of methods like `Use<DB_NAME>(...)` with naming and set of parameters and overloads vary per database without any system. To address this issue we:
+
 - introduced 4 overloads for databases with versioning support (per-provider or/and per-dialect)
 - 2 overloads for databases without versioning (currently it is only `SQL CE`)
-- added versioning support for databases that lacked it
+- added versioning support for databases that lacked it (and plan to add some more before final release)
 
-API with 4 overloads:
+New API with 4 overloads:
 
 ```cs
 // DB here is database provider name, e.g. MySql
@@ -382,48 +426,48 @@ UseSqlCe(this DataOptions options, Func<DBOptions, DBOptions>? optionSetter = nu
 UseSqlCe(this DataOptions options, string connectionString, Func<DBOptions, DBOptions>? optionSetter = null);
 ```
 
-For most of cases migration to new API will not require changes to code, but if you used removed overload, you will need to update call to use new one.
+For most of cases migration to new API will not require changes to code as we already had required overloads, but if you used removed method, you will need to update call to use new one.
 
-#### Changes to Version Configuration
+#### Changes to database/provider version configuration
 
 We adding provider/dialect versioning support for many providers that lacked it before.
 
 New dialect configuration enums:
 
-- `FirebirdVersion`
-- `MySqlVersion`
+- FirebirdVersion
+- MySqlVersion
 
 New provider configuration enums:
 
-- `AccessProvider`
-- `InformixProvider`
-- `MySqlProvider`
-- `SQLiteProvider`
-- `SapHanaProvider`
-- `SybaseProvider`
+- AccessProvider
+- InformixProvider
+- MySqlProvider
+- SQLiteProvider
+- SapHanaProvider
+- SybaseProvider
 
 We are open for adding more dialects and providers in future. If you want to propose dialect/provider, please fill-in corresponding feature request to issues.
 
-#### Changes to `DBTools` Classes
+#### Changes to `DBTools` classes
 
 Each database provider has utility class `<DB>Tools` where `DB` is provider name.
 
 ##### Obsoleted members removal
 
-In previous releases we obsoleted bunch of methods and properties in those classes (e.g. global provider configuration options and `BulkCopy` methods) that duplicate existing functionality. In this release we are removing those APIs.
+We are removing bunch of obsoleted methods and properties in those classes (e.g. global provider configuration options and `BulkCopy` methods) that duplicate existing functionality.
 
 ##### Unification of `*Tools` API
 
-- all `Tools` classes now expose `AutoDetectProvider` option to globally enable or disable provider/dialect detection logic. This option is missing for SQL CE provider as it doesn't have versioning and thus detection logic. Note that we always recommend to specify provider and dialect explicitly to avoid incorrect detection if you don't need to work with dynamic environments.
+- all `Tools` classes now expose `AutoDetectProvider` option to globally enable or disable provider/dialect detection logic. This option is missing for SQL CE provider as it doesn't have versioning and thus detection logic. Note that we always recommend to specify provider and dialect explicitly to avoid incorrect detection if you don't need to work with dynamic environment.
 - `*Tools.GetDataProvider` API signature changed to accept provider version/dialect enumerations where applicable.
 - `*Tools.CreateDataConnection` API refactored to be 3 methods with
-  - connection string or `DbConnection` or `DbTransaction` as first parameter
-  - provider version/dialect enumerations as second parameter where applicable
+  - `string connectionstring`/`DbConnection`/`DbTransaction` as first parameter
+  - provider version/dialect enumerations as second/third parameter where applicable
 
 Example (for SQL Server):
 
 ```cs
-static class SqlServerTools
+public static class SqlServerTools
 {
     // AutoDetectProvider property
     public static bool AutoDetectProvider { get; set; }
@@ -452,22 +496,36 @@ static class SqlServerTools
 
 #### Other Changes
 
-- `MappingSchema.AddScalarType` and `MappingSchema.SetDataType` methods for value types (structs) now automatically add mapping for nullable version of type so you don't need to use two calls to map both nullable and non-nullable type. You still can do it if for some reason you want completely different mapping for nullable type (highly discouraged), but call for nullable type should go after call for non-nullable type to avoid it being overwritten
-- database dialect detection now works with configuration that use external `DbConnection` or `DbTransaction` instance without connection string specified in configuration
+- `MappingSchema.AddScalarType` and `MappingSchema.SetDataType` methods for value types (structs) now automatically add mapping for nullable version of type so you don't need to use two calls to map both nullable and non-nullable value type. You still can do it if for some reason you want completely different mapping for nullable and non-nullable types (highly discouraged and not supported), but call for nullable type should go after call for non-nullable type to avoid it being overwritten
+- database dialect detection now works without error with configuration that use external `DbConnection` or `DbTransaction` instance without connection string specified in configuration
+- various predicate optimization improvements
+- avoid removal of sub-queries with complex columns if those columns used multiple times by outer query to avoid multiple evaluations
+- generate column aliases in final projection where it could confuse database otherwise for some databases
+- prefer to generate `CROSS JOIN` instead of non-ANSI join syntax `FROM Table1 t1, Table2 t2` for databases that support `CROSS JOIN` for clarity and to avoid unnecessary sub-queries when database doesn't support mixed JOINs in single FROM clause
 
 ## Database-specific Changes
 
+### Access
+
+Not yet
+
 ### ClickHouse
 
-**(Preview 1)** [PR](https://github.com/linq2db/linq2db/pull/4452)
+[PR #4452](https://github.com/linq2db/linq2db/pull/4452)
 
-Dropped support for old versions (pre-`2.2.10`) of Octonica provider for TCP protocol. In any case we recommend to use latest version (currently `3.1.3`) as one having less compatibility issues with `Linq To DB`.
+- dropped support for old versions (pre-`2.2.10`) of Octonica provider for TCP protocol. In any case we recommend to use latest version (currently `3.1.3`) as one having less compatibility issues with `Linq To DB`.
+- integer literal not typed explicitly anymore using `toInt32(x)`
+
+### DB2
+
+- add/improve parameters wrapping into type casts in places where database could fail to type parameter and report typing error
 
 ### Firebird
 
-**(Preview 1)** [PR](https://github.com/linq2db/linq2db/pull/4002), [#1024](https://github.com/linq2db/linq2db/issue/1024)
+- [PR #4002](https://github.com/linq2db/linq2db/pull/4002)
+- [#1024](https://github.com/linq2db/linq2db/issues/1024) : `BOOLEAN` type support
 
-#### Dialect Selection
+#### Firebird Dialect selection
 
 For a long time we generated Firebird SQL to be compatible with 2.5 release. To improve this situation we introduce `FirebirdVersion` dialect configuration enumeration which has 4 dialects currently:
 
@@ -476,23 +534,31 @@ For a long time we generated Firebird SQL to be compatible with 2.5 release. To 
 - Firebird 4.0
 - Firebird 5.0
 
-Please inform use if you need to use older Firebird version (e.g. 2.1) or Dialect 1 databases, so we can add support for them.
+Please inform us if you need to use older Firebird version (e.g. 2.1) or Dialect 1 databases, so we can add support for them.
 
-#### Dialect-specific SQL Changes
+#### Firebird dialect-specific SQL changes
 
 - `3.0`+ : `bool` type mapped to `BOOLEAN` type by default. To use old mapping to `1`/`0` characters, use `2.5` dialect version or specify `DataType.Char` data type for boolean in your mapping
 - `3.0`+ : instead of `TAKE/SKIP` paging clause `Linq To DB` will generate `OFFSET/FETCH` clause
 - `3.0`+ : batch size for `BulkCopy` rised to 10Mb of generated SQL per batch instead of 64Kb for older versions
-- `4.0`+ : enabled generation of `LATERAL` joins where applicable for better SQL
+- `4.0`+ : enabled support for `LATERAL` JOINs
 - `5.0`+ : rised limit of items in single `IN` predicate from 1 500 to 65 535 items
 - `5.0`+ : added support for `WHEN NOT MATCHED BY SOURCE` `MERGE` operations
 - `5.0`+ : added support for native `QUARTER` qualifier in `DatePart` functions
 
+#### Other Firebird support changes
+
+- improve parameters wrapping into type casts in places where database could fail to type parameter and report typing error
+
+### Informix
+
+Not yet
+
 ### MySQL/MariaDB
 
-**(Preview 1)** [PR](https://github.com/linq2db/linq2db/pull/4002)
+[PR #4002](https://github.com/linq2db/linq2db/pull/4002)
 
-#### Dialect Selection
+#### MySQL Dialect selection
 
 To improve SQL generation for modern MySQL and MariaDB we introduce `MySqlVersion` dialect configuration enumeration which has 3 dialects currently:
 
@@ -502,18 +568,45 @@ To improve SQL generation for modern MySQL and MariaDB we introduce `MySqlVersio
 
 As side-effect it could result in unsupported SQL generation for older MySql versions (pre-5.7). If you need to work with older MySql servers, please inform us, so we can (re)add support for them.
 
-#### Dialect-specific SQL Changes
+#### MySQL dialect-specific SQL changes
 
 - `MySQL8`/`MariaDB` : for those dialects we don't generate `FROM DUAL` fake source anymore for table-less queries with filter
 - `MySQL8`/`MariaDB` : conversion to float/double now generates `CAST(? as DOUBLE/FLOAT)` instead of `CAST(? as DECIMAL(..))`
-- `MySQL8` : enabled generation of `LATERAL` joins where applicable for better SQL
+- `MySQL8` : enabled support for `LATERAL` JOINs
 - `MySQL8`/`MariaDB` : enabled generation of `EXCEPT/INTERSECT ALL/DISTINCT` set operators instead of emulated SQL
-- ALL: generation of non-standard `FLOAT(N)` type for column table creation removed. If you need such type for some reason you can create feature request and use `DbType="FLOAT(5)"` column mapping as workaround
+- `ALL`: generation of non-standard `FLOAT(N)` type for column table creation removed. If you need such type for some reason you can create feature request and use `DbType="FLOAT(5)"` column mapping as workaround
+
+### Oracle
+
+Not yet
+
+### PostgreSQL
+
+- prefer to use `::` type cast instead of `CAST(...)`
 
 ### SAP HANA
 
-**(Preview 1)** [PR](https://github.com/linq2db/linq2db/pull/4002), [#3154](https://github.com/linq2db/linq2db/issue/3154)
+- [PR #4002](https://github.com/linq2db/linq2db/pull/4002)
+- [#3154](https://github.com/linq2db/linq2db/issues/3154) : `LATERAL` JOIN support
 
-`LATERAL` joins generation enabled for provider to produce better SQL where applicable.
+- enabled support for `LATERAL` JOINs
+- enabled paging support in sub-queries
 
-Please inform use if you need to use older (pre-HANA 2 SPS04) versions of SAP HANA, so we can add support for older versions.
+### SQL CE
+
+Not yet
+
+### SQLite
+
+- updated `InsertOrUpdate` API to generate single `INSERT .. ON CONFLICT UPDATE/IGNORE` query instead of two separate queries
+- use proper `INTEGER` storage type instead of `Int` in type conversions: `CAST(smth AS INTEGER)`
+- fix `DateTime` string literal milliseconds generation to emit 3 digits always, even if they are trailing zeroes
+- enable SQL row support in update queries
+
+### SQL Server
+
+- prefer to use `CAST` over `CONVERT` where it is possible
+
+### SAP/Sybase ASE
+
+Not yet.
