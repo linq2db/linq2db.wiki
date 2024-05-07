@@ -35,6 +35,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
     - [UPDATE improvements](#update-improvements)
     - [DELETE improvements](#delete-improvements)
     - [Other  parser improvements and fixes](#other--parser-improvements-and-fixes)
+  - [Member Translators](#member-translators)
   - [F# Support Changes](#f-support-changes)
   - [Unification of Database Configuration API](#unification-of-database-configuration-api)
     - [Changes to `DataOptions` configuration API](#changes-to-dataoptions-configuration-api)
@@ -70,7 +71,8 @@ As part of work on this release we removed or changed some of existing APIs, whi
 - [[PR #4332](https://github.com/linq2db/linq2db/pull/4332)] We removed context cloning functionality, which includes `IDataContext.Clone(bool)` and `IAsyncDbConnection.TryClone()` interface methods alongside with `ICloneable` interface implementation on `DataConnection`. This code was used by previous versions of `Linq To DB` as quite ugly workaround for complex queries translation. It was never intended for use by users and we don't plan to introduce any replacements.
 - [[PR #4002](https://github.com/linq2db/linq2db/pull/4002)] We replaced some provider configuration extension methods for `DataOptions` with extensions having better name and/or parameters. For more details see [Unification of Database Configuration API](#unification-of-database-configuration-api) below.
 - [[PR #4002](https://github.com/linq2db/linq2db/pull/4002)] We removed obsoleted APIs from `<DB>Tools` classes and unified `GetDataProvider`/`CreateDataConnection` APIs in those. For more details see [Changes to `DBTools` Classes](#changes-to-dbtools-classes) below.
-- Removed obsoleted T4 scaffold template property `GenerateLinqToDBConnectionOptionsConstructors`. It was replaced with `GenerateDataOptionsConstructors` property some time ago.
+- Removed obsoleted T4 scaffold template property `GenerateLinqToDBConnectionOptionsConstructors`. It was replaced with `GenerateDataOptionsConstructors` property some time ago
+- fix return type of some Window functions in `Sql.*` to return nullable value: `Corr`, `CovarSamp`, `StdDev`, `StdDevSamp` and `VarSamp`
 
 ### Changes to GroupBy extensions
 
@@ -360,6 +362,57 @@ Some other fixed issues with parser:
 
 - [#3586](https://github.com/linq2db/linq2db/issues/3586): `cannot be converted to SQL` exception for complex query used as filter with `Any` LINQ method
 - [#4284](https://github.com/linq2db/linq2db/issues/4284): `InvalidCastException` when parse complex query
+
+### Member Translators
+
+We introduce new mechanism to map .NET code to SQL, which should replace some other ways in future:
+
+- `Expressions.MapBinary` and `Expressions.MapMember` APIs
+- `IExtensionCallBuilder` API
+
+`Expressions.Map*` API's problem is that it doesn't provide direct support for mapping to SQL and just allow you to replace one member (operator, property, field or method call) in expression with some other expression (simple or complex) which should be translatable to SQL by `Linq To DB` without need of addtional such mappings as we don't do recursion here. This could lead to hard to debug issues with mappings working in one place and not working in another.
+
+`IExtensionCallBuilder` is similar to new API, but less powerful.
+
+New API consists of `IMemberTranslator` interface which you need to implement and then register in data provider. `IMemberTranslator` performs direct translation of member to SQL in form of `Linq To DB` SQL AST expression.
+
+```cs
+// we recommend to use MemberTranslatorBase
+// instead of interface for your own translators
+// as it already contains some useful low-level logic
+interface IMemberTranslator
+{
+    Expression? Translate(
+        ITranslationContext translationContext,
+        Expression          memberExpression,
+        TranslationFlags    translationFlags);
+}
+
+// add new member translator to
+// SQL Server 2022 provider
+// for Microsoft.Data.SqlClient
+
+// get provider instance
+var provider = SqlServerTools.GetDataProvider(SqlServerVersion.v2022, SqlServerProvider.MicrosoftDataSqlClient);
+
+// register member translator
+provider.ServiceProvider.AddService(myTranslatorInstance);
+```
+
+With this release we also migrated some of existings mappings to new API:
+
+- `Guid.NewGuid()`/`Sql.NewGuid()` methods
+- `Sql.Convert()` methods
+- `Convert.To*()` methods
+- `Nullable<>.GetValueOrDefault()` method
+- `.ToString()` method
+- `System.Math.*` methods
+- `Sql.Types.*` properties
+- `DateOnly`, `DateTime`, `DateTimeOffset` types members
+- `Sql.MakeDateOnly()`, `Sql.MakeDateTime()`, `Sql.GetDate()`, `Sql.DateAdd()`, `Sql.DateDiff()` methods
+- `Sql.CurrentTimeStamp`, `Sql.CurrentTimeStampUtc` and `Sql.CurrentTimeStamp2` properties
+
+Mainly this feature intended for internal use to improve `Linq To DB` predefined mappings, but if you want to implement your own translator we recommend to look at existings translators for examples.
 
 ### F# Support Changes
 
