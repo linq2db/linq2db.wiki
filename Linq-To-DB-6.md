@@ -389,15 +389,9 @@ interface IMemberTranslator
         TranslationFlags    translationFlags);
 }
 
-// add new member translator to
-// SQL Server 2022 provider
-// for Microsoft.Data.SqlClient
-
-// get provider instance
-var provider = SqlServerTools.GetDataProvider(SqlServerVersion.v2022, SqlServerProvider.MicrosoftDataSqlClient);
-
-// register member translator
-provider.ServiceProvider.AddService(myTranslatorInstance);
+// add new member translator to context data options
+new DataOptons()
+    .UseMemberTranslator(translatorInstance)
 ```
 
 With this release we also migrated some of existings mappings to new API:
