@@ -518,7 +518,17 @@ Not yet
 
 ### DB2
 
+We are bumping lowest supported versions for:
+
+- DB2 LUW - to 11.1
+- DB2 z/OS - to 12
+
+If you still need to work with older versions, please inform us so we can enable older versions support.
+
 - add/improve parameters wrapping into type casts in places where database could fail to type parameter and report typing error
+- added support for `OFFSET` paging clause
+- added support for `FETCH`, `OFFSET` and `ORDER BY` clauses for `DELETE` and `UPDATE` queries for DB2 LUW
+- added support for `FETCH` clause for `DELETE` queries for DB2 z/OS
 
 ### Firebird
 
@@ -575,6 +585,7 @@ As side-effect it could result in unsupported SQL generation for older MySql ver
 - `MySQL8` : enabled support for `LATERAL` JOINs
 - `MySQL8`/`MariaDB` : enabled generation of `EXCEPT/INTERSECT ALL/DISTINCT` set operators instead of emulated SQL
 - `ALL`: generation of non-standard `FLOAT(N)` type for column table creation removed. If you need such type for some reason you can create feature request and use `DbType="FLOAT(5)"` column mapping as workaround
+- added support for `LIMIT` and `TOP` clauses for `DELETE` and `UPDATE` queries
 
 ### Oracle
 
@@ -602,11 +613,13 @@ Not yet
 - use proper `INTEGER` storage type instead of `Int` in type conversions: `CAST(smth AS INTEGER)`
 - fix `DateTime` string literal milliseconds generation to emit 3 digits always, even if they are trailing zeroes
 - enable SQL row support in update queries
+- added support for `LIMIT` and `ORDER BY` clauses for `UPDATE` and `DELETE` queries for `System.Data.Sqlite` provider (`Microsoft.Data.SQLite` provider uses runtime build without this feature, see [here](https://github.com/ericsink/SQLitePCL.raw/issues/377))
 
 ### SQL Server
 
 - prefer to use `CAST` over `CONVERT` where it is possible
+- added support for `TOP` clause for `UPDATE` and `DELETE` queries
 
 ### SAP/Sybase ASE
 
-Not yet.
+- added support for `TOP` clause for `UPDATE` query (support for same clause in `DELETE` query was already here)
