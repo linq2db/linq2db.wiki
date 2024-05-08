@@ -1,4 +1,5 @@
 - [Dataprovider Changes](#Dataprovider-changes)
+- [IDynamicProviderAdapter Changes](#IDynamicProviderAdapter-changes)
 
 # Dataprovider-changes
 
@@ -22,3 +23,14 @@ if you had code like this:
 switch to
 
      SQLiteTools.GetDataProvider(SQLiteProvider.System);
+
+# IDynamicProviderAdapter-changes
+
+the interface now also needs to return a db connection.
+
+for eaxample a implementation can look like:
+
+        public DbConnection CreateConnection(string connectionString)
+        {
+            return new IngresConnection(connectionString);
+        }
