@@ -74,7 +74,8 @@ As part of work on this release we removed or changed some of existing APIs, whi
 - [[PR #4002](https://github.com/linq2db/linq2db/pull/4002)] We removed obsoleted APIs from `<DB>Tools` classes and unified `GetDataProvider`/`CreateDataConnection` APIs in those. For more details see [Changes to `DBTools` Classes](#changes-to-dbtools-classes) below.
 - Removed obsoleted T4 scaffold template property `GenerateLinqToDBConnectionOptionsConstructors`. It was replaced with `GenerateDataOptionsConstructors` property some time ago
 - fix return type of some Window functions in `Sql.*` to return nullable value: `Corr`, `CovarSamp`, `StdDev`, `StdDevSamp` and `VarSamp`
-- signature of `Sql.ExpressionAttribute`'s `GetExpression` method changed
+- signature of `Sql.ExpressionAttribute`'s `GetExpression` method updated with extra prameters
+- signature of `Sql.TableFunctionAttribute`'s `SetTable` method updated slightly
 
 ### Changes to GroupBy extensions
 
