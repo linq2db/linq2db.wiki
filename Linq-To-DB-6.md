@@ -16,6 +16,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
 - [Target Frameworks Review](#target-frameworks-review)
 - [New features](#new-features)
   - [Helper For Table Functions and Expressions Mapping](#helper-for-table-functions-and-expressions-mapping)
+  - [Ordinal Generation API](#ordinal-generation-api)
   - [New Query Parser](#new-query-parser)
     - [Projection handling improvements](#projection-handling-improvements)
     - [Aggregation functions improvements](#aggregation-functions-improvements)
@@ -155,6 +156,26 @@ public static ITable<T> WithTabLock<T>(IDataContext ctx)
 ```
 
 We also update table functions scaffolding using CLI and T4 templates to use this new extension (not available in Preview 1).
+
+### Ordinal Generation API
+
+New API to generate column ordinal (1-based ondex of column in select clause) added. Currently it could be used only with `order-by` expressions, but we can add support for more places on request if you will find it useful (e.g. to `group-by`).
+
+```cs
+from q in query
+    orderby Sql.Ordinal(q.Field2), q.Field1
+    select q;
+```
+
+```sql
+SELECT
+        t.Field1,
+        t.Field2
+    FROM SomeTable t
+    ORDER BY 2, t.Field1
+```
+
+Mainly it is useful when you have complex expression for column and don't want it being duplicated in `ORDER BY`.
 
 ### New Query Parser
 
