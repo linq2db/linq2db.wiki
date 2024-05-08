@@ -3,8 +3,15 @@
 # Dataprovider-changes
 
 ## Oracle
-OracleTools.DefaultBulkCopyType = BulkCopyType.ProviderSpecific;
-OracleTools.DontEscapeLowercaseIdentifiers = true;
+
+replace
+
+    OracleTools.DefaultBulkCopyType = BulkCopyType.ProviderSpecific;
+    OracleTools.DontEscapeLowercaseIdentifiers = true;
+
+with
+
+    OracleOptions.Default = new OracleOptions() { DontEscapeLowercaseIdentifiers = true, BulkCopyType = BulkCopyType.ProviderSpecific };
 
 ##SQLite
 
