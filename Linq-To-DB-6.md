@@ -225,7 +225,7 @@ from r in db.Address
      {
         r.City,
         // this will be converterted to subquery in linq2db 5
-        // and to COUNT(BuildingNumber = 1) in this release
+        // and to COUNT(CASE WHEN BuildingNumber = 1 THEN 1 ELSE NULL END) in this release
         Count1 = r.Count(r => r.BuildingNumber == 1),
         // workaround with linq2db-provided aggregate mapping
         Count2 = r.CountExt(r => r.BuildingNumber == 1)
