@@ -632,7 +632,7 @@ Please inform us if you need to use older Firebird version (e.g. 2.1) or Dialect
 
 ### Informix
 
-Not yet
+- enabled CROSS JOIN support
 
 ### MySQL/MariaDB
 
