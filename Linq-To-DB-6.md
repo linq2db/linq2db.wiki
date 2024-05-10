@@ -704,4 +704,4 @@ Not yet
 
 - added support for `TOP` clause for `UPDATE` query (support for same clause in `DELETE` query was already here)
 - added support for paging clause in sub-queries
-- `default(DateTime)` mapped to `DateTime(1753, 1, 1)` to avoid out-of-range errors from server
+- `default(DateTime)` mapped to `DateTime(1753, 1, 1)` to avoid out-of-range errors from server in scenarios with default value used
