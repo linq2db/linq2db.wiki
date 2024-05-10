@@ -698,6 +698,7 @@ Not yet
 
 - prefer to use `CAST` over `CONVERT` where it is possible
 - added support for `TOP` clause for `UPDATE` and `DELETE` queries
+- added support for legacy `SqlChars` type
 
 ### SAP/Sybase ASE
 
