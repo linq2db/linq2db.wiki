@@ -697,3 +697,4 @@ Not yet
 ### SAP/Sybase ASE
 
 - added support for `TOP` clause for `UPDATE` query (support for same clause in `DELETE` query was already here)
+- added support for paging clause in sub-queries
