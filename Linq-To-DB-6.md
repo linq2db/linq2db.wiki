@@ -17,6 +17,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
 - [New features](#new-features)
   - [Helper For Table Functions and Expressions Mapping](#helper-for-table-functions-and-expressions-mapping)
   - [Ordinal Generation API](#ordinal-generation-api)
+  - [Mapping Changes](#mapping-changes)
   - [New Query Parser](#new-query-parser)
     - [Projection handling improvements](#projection-handling-improvements)
     - [Aggregation functions improvements](#aggregation-functions-improvements)
@@ -177,6 +178,10 @@ SELECT
 ```
 
 Mainly it is useful when you have complex expression for column and don't want it being duplicated in `ORDER BY`.
+
+### Mapping Changes
+
+Attribute `ExprParameterAttribute`, used to annotate mapped method parameters with additional metadata, was extended with `bool DoNotParametrize` property. It tells `Linq To DB` to emit parameter always as literal. This is useful when database function doesn't allow query parameter as input, e.g. `path` parameter for `OPENJSON` function in SQL Server 2016.
 
 ### New Query Parser
 
