@@ -582,7 +582,7 @@ public static class SqlServerTools
 
 ### Access
 
-Not yet
+General improvements to SQL generation
 
 ### ClickHouse
 
@@ -637,7 +637,7 @@ Please inform us if you need to use older Firebird version (e.g. 2.1) or Dialect
 
 ### Informix
 
-- enabled CROSS JOIN support
+General improvements to SQL generation.
 
 ### MySQL/MariaDB
 
@@ -664,7 +664,7 @@ As side-effect it could result in unsupported SQL generation for older MySql ver
 
 ### Oracle
 
-Not yet
+General SQL generation improvements. More Oracle-specific changes planned for next previews.
 
 ### PostgreSQL
 
@@ -676,11 +676,10 @@ Not yet
 - [#3154](https://github.com/linq2db/linq2db/issues/3154) : `LATERAL` JOIN support
 
 - enabled support for `LATERAL` JOINs
-- enabled paging support in sub-queries
 
 ### SQL CE
 
-Not yet
+General improvements to SQL generation.
 
 ### SQLite
 
@@ -705,5 +704,4 @@ Lowest supported version of SQLite engine bumped to 3.33.0. If you still need to
 ### SAP/Sybase ASE
 
 - added support for `TOP` clause for `UPDATE` query (support for same clause in `DELETE` query was already here)
-- added support for paging clause in sub-queries
 - `default(DateTime)` mapped to `DateTime(1753, 1, 1)` to avoid out-of-range errors from server in scenarios with default value used
