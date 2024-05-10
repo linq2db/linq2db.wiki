@@ -686,6 +686,8 @@ Not yet
 - added support for `LIMIT` and `ORDER BY` clauses for `UPDATE` and `DELETE` queries for `System.Data.Sqlite` provider (`Microsoft.Data.SQLite` provider uses runtime build without this feature, see [here](https://github.com/ericsink/SQLitePCL.raw/issues/377))
 - enable support for `DISTINCT` modifier for `COUNT()` aggregate
 - enable support for `UPDATE FROM` queries
+- enable support of equality and comparison operators for `ROW` type
+- enable support of `ROW` type in `UPDATE` query `SET` clause
 
 ### SQL Server
 
