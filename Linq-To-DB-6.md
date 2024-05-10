@@ -684,6 +684,8 @@ Not yet
 
 ### SQLite
 
+Lowest supported version of SQLite engine bumped to 3.33.0. If you still need to support older engine versions - you should create feature request.
+
 - updated `InsertOrUpdate` API to generate single `INSERT .. ON CONFLICT UPDATE/IGNORE` query instead of two separate queries
 - use proper `INTEGER` storage type instead of `Int` in type conversions: `CAST(smth AS INTEGER)`
 - fix `DateTime` string literal milliseconds generation to emit 3 digits always, even if they are trailing zeroes
