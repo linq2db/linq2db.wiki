@@ -15,6 +15,9 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
   - [Changes to GroupBy extensions](#changes-to-groupby-extensions)
 - [Target Frameworks Review](#target-frameworks-review)
 - [New features](#new-features)
+  - [More `IAsyncEnumerable` Support](#more-iasyncenumerable-support)
+    - [New SQL-based IAsyncEnumerable APIs](#new-sql-based-iasyncenumerable-apis)
+    - [New \*OutputAsync APIs](#new-outputasync-apis)
   - [Helper For Table Functions and Expressions Mapping](#helper-for-table-functions-and-expressions-mapping)
   - [Ordinal Generation API](#ordinal-generation-api)
   - [Mapping Changes](#mapping-changes)
@@ -110,6 +113,133 @@ We performed some cleanup to list of supported frameworks to remove some that ar
 All listed above TFMs added to all binary nugets except `linq2db.Remote.Wcf`, which currently supports only .NET Framework.
 
 ## New features
+
+### More `IAsyncEnumerable` Support
+
+[PR #4486](https://github.com/linq2db/linq2db/pull/4486)
+
+We add:
+
+- several new arbitrary SQL query helpers that return `IAsyncEnumerable`
+- add new `[Delete/Insert/Update]WithOutputAsync` APIs with `IAsyncEnumerable` return type and obsolete old `Task`-based APIs.
+
+#### New SQL-based IAsyncEnumerable APIs
+
+```cs
+// DataConnection extensions to execute arbitrary SQL with custom mapper delegate
+public static IAsyncEnumerable<T> QueryToAsyncEnumerable<T>(
+    this DataConnection   connection,
+    Func<DbDataReader, T> objectReader,
+    string                sql)
+
+public static IAsyncEnumerable<T> QueryToAsyncEnumerable<T>(
+    this DataConnection    connection,
+    Func<DbDataReader, T>  objectReader,
+    string                 sql,
+    params DataParameter[] parameters)
+
+public static IAsyncEnumerable<T> QueryToAsyncEnumerable<T>(
+    this DataConnection   connection,
+    Func<DbDataReader, T> objectReader,
+    string                sql,
+    object?               parameters)
+
+// DataConnection extensions to execute arbitrary SQL with Linq To DB mapping
+public static IAsyncEnumerable<T> QueryToAsyncEnumerable<T>(
+    this DataConnection connection,
+    string sql)
+
+public static IAsyncEnumerable<T> QueryToAsyncEnumerable<T>(
+    this DataConnection    connection,
+    string                 sql,
+    params DataParameter[] parameters)
+
+public static IAsyncEnumerable<T> QueryToAsyncEnumerable<T>(
+    this DataConnection connection,
+    string              sql,
+    DataParameter       parameter)
+
+public static IAsyncEnumerable<T> QueryToAsyncEnumerable<T>(
+    this DataConnection connection,
+    string              sql,
+    object?             parameters)
+
+// DataConnection extensions to execute arbitrary SQL with Linq To DB mapping
+// with parameter-sourced type specification (e.g. for mapping to anonymous type)
+public static IAsyncEnumerable<T> QueryToAsyncEnumerable<T>(
+    this DataConnection    connection,
+    T                      template,
+    string                 sql,
+    params DataParameter[] parameters)
+
+public static IAsyncEnumerable<T> QueryToAsyncEnumerable<T>(
+    this DataConnection connection,
+    T                   template,
+    string              sql,
+    object?             parameters)
+```
+
+#### New *OutputAsync APIs
+
+```cs
+// DeleteWithOutputAsync
+public static IAsyncEnumerable<TSource> DeleteWithOutputAsync<TSource>(
+    this IQueryable<TSource> source);
+
+public static IAsyncEnumerable<TOutput> DeleteWithOutputAsync<TSource,TOutput>(
+    Expression<Func<TSource, TOutput>> outputExpression);
+
+// InsertWithOutputAsync
+public static IAsyncEnumerable<TTarget> InsertWithOutputAsync<TSource, TTarget>(
+    this IQueryable<TSource>           source,
+	ITable<TTarget>                    target,
+    Expression<Func<TSource, TTarget>> setter)
+
+public static IAsyncEnumerable<TOutput> InsertWithOutputAsync<TSource, TTarget, TOutput>(
+    this IQueryable<TSource>           source,
+    ITable<TTarget>                    target,
+    Expression<Func<TSource, TTarget>> setter,
+    Expression<Func<TTarget, TOutput>> outputExpression)
+
+// UpdateWithOutputAsync
+public static IAsyncEnumerable<UpdateOutput<TTarget>> UpdateWithOutputAsync<TSource, TTarget>(
+    this IQueryable<TSource>           source,
+    ITable<TTarget>                    target,
+    Expression<Func<TSource, TTarget>> setter)
+
+public static IAsyncEnumerable<TOutput> UpdateWithOutputAsync<TSource, TTarget, TOutput>(
+    this IQueryable<TSource>                             source,
+    ITable<TTarget>                                      target,
+    Expression<Func<TSource, TTarget>>                   setter,
+    Expression<Func<TSource, TTarget, TTarget, TOutput>> outputExpression)
+
+public static IAsyncEnumerable<UpdateOutput<TTarget>> UpdateWithOutputAsync<TSource, TTarget>(
+    this IQueryable<TSource>           source,
+    Expression<Func<TSource, TTarget>> target,
+    Expression<Func<TSource, TTarget>> setter)
+
+public static IAsyncEnumerable<TOutput> UpdateWithOutputAsync<TSource, TTarget, TOutput>(
+    this IQueryable<TSource>                             source,
+    Expression<Func<TSource, TTarget>>                   target,
+    Expression<Func<TSource, TTarget>>                   setter,
+    Expression<Func<TSource, TTarget, TTarget, TOutput>> outputExpression)
+
+public static IAsyncEnumerable<UpdateOutput<T>> UpdateWithOutputAsync<T>(
+    this IQueryable<T>     source,
+    Expression<Func<T, T>> setter)
+
+public static IAsyncEnumerable<TOutput> UpdateWithOutputAsync<T, TOutput>(
+    this IQueryable<T>              source,
+    Expression<Func<T, T>>          setter,
+    Expression<Func<T, T, TOutput>> outputExpression)
+
+public static IAsyncEnumerable<UpdateOutput<T>> UpdateWithOutputAsync<T>(
+    this IUpdatable<T> source)
+
+public static IAsyncEnumerable<TOutput> UpdateWithOutputAsync<T, TOutput>(
+    this IUpdatable<T>              source,
+    Expression<Func<T, T, TOutput>> outputExpression)
+```
 
 ### Helper For Table Functions and Expressions Mapping
 
