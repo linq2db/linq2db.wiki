@@ -13,6 +13,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
 - [About This Release](#about-this-release)
 - [API Removals/Changes](#api-removalschanges)
   - [Changes to GroupBy extensions](#changes-to-groupby-extensions)
+  - [linq2db.AspNet NuGet Rename](#linq2dbaspnet-nuget-rename)
 - [Target Frameworks Review](#target-frameworks-review)
 - [New features](#new-features)
   - [More `IAsyncEnumerable` Support](#more-iasyncenumerable-support)
@@ -98,6 +99,14 @@ var grouped = from q in query
         Count = g.Count()
     };
 ```
+
+### linq2db.AspNet NuGet Rename
+
+[PR #4503](https://github.com/linq2db/linq2db/pull/4503)
+
+`linq2db.AspNet` nuget was renamed to `linq2db.Extensions` to better reflect it's purpose as it contains extensions for integration with `Microsoft.Extensions.DependencyInjection` and `Microsoft.Extensions.Logging`, not limited by ASP.NET applications only.
+
+Also we renamed namespace for extensions to `LinqToDB.Extensions.DependencyInjection` and `LinqToDB.Extensions.Logging`.
 
 ## Target Frameworks Review
 
