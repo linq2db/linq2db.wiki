@@ -14,7 +14,7 @@ with
 
     OracleOptions.Default = new OracleOptions() { DontEscapeLowercaseIdentifiers = true, BulkCopyType = BulkCopyType.ProviderSpecific };
 
-##SQLite
+## SQLite
 
 if you had code like this:
 
@@ -28,7 +28,7 @@ switch to
 
 the interface now also needs to return a db connection.
 
-for eaxample a implementation can look like:
+for example a implementation can look like:
 
         public DbConnection CreateConnection(string connectionString)
         {
