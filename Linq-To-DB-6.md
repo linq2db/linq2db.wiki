@@ -30,7 +30,6 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
     - [Improvements to CTE (Common Table Expression) clause](#improvements-to-cte-common-table-expression-clause)
     - [Improvements to SET operators translation](#improvements-to-set-operators-translation)
     - [Better non-SQL `GroupBy` handling](#better-non-sql-groupby-handling)
-    - [Changes to `order by entity` behavior](#changes-to-order-by-entity-behavior)
     - [Column nullability tracing](#column-nullability-tracing)
     - [Imrovements to sub-queries and JOINs](#imrovements-to-sub-queries-and-joins)
       - [Ineffective ORDER BY removal](#ineffective-order-by-removal)
@@ -52,6 +51,8 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
     - [Other Changes](#other-changes)
 - [Scaffold Changes](#scaffold-changes)
   - [Simplify table function mappings](#simplify-table-function-mappings)
+  - [Other Changes](#other-changes-1)
+  - [Provider-specific Scaffold Changes](#provider-specific-scaffold-changes)
 - [Database-specific Changes](#database-specific-changes)
   - [Access](#access)
   - [ClickHouse](#clickhouse)
@@ -467,12 +468,6 @@ There are couple of side-effects:
 
 - as mentioned above we removed connection cloning API used only by old `GroupBy` implementation
 - there is a behavior change to `GuardGrouping` guard. We still have it in place in cases you don't want to have unexpected eager load from your queries, but we discovered that old guard implementation was actually faulty and failed to fire in some cases. This means you could start getting exceptions from queries that should have failed before but "worked" due to bad validation.
-
-#### Changes to `order by entity` behavior
-
-Previously for queries with code like `.OrderBy(entity => entity)` we produced `ORDER BY` over primary keys. From now on it will generate sort over all entity columns. If you used such ordering code, we would recommend to replace it with explicit ordering over specific fields.
-
-Note that such code is higly discouraged anyways as column order (for entities with more than one column or composite primary key) in `ORDER BY` expression here is not defined in general and could depend on column order in your source code or even on version of used runtime.
 
 #### Column nullability tracing
 
