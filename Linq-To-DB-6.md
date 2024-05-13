@@ -50,6 +50,8 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
       - [Obsoleted members removal](#obsoleted-members-removal)
       - [Unification of `*Tools` API](#unification-of-tools-api)
     - [Other Changes](#other-changes)
+- [Scaffold Changes](#scaffold-changes)
+  - [Simplify table function mappings](#simplify-table-function-mappings)
 - [Database-specific Changes](#database-specific-changes)
   - [Access](#access)
   - [ClickHouse](#clickhouse)
@@ -279,7 +281,7 @@ public static ITable<T> WithTabLock<T>(IDataContext ctx)
 }
 ```
 
-To make this code easier we added new `IDataContext` extenstion method `TableFromExpression`, which could be used instead:
+To make this code easier we added new `IDataContext` extenstion methods `TableFromExpression` and `QueryFromExpression`, which could be used instead:
 
 ```cs
 [Sql.TableFunction(Name="GetParentByID")]
@@ -294,9 +296,17 @@ public static ITable<T> WithTabLock<T>(IDataContext ctx)
 {
     return ctx.TableFromExpression(() => ctx.WithTabLock<T>());
 }
+
+// or as IQyeryable
+[Sql.TableExpression("{0} {1} WITH (TABLOCK)")]
+public static ITable<T> WithTabLock<T>(IDataContext ctx)
+    where T : class
+{
+    return ctx.QueryFromExpression(() => ctx.WithTabLock<T>());
+}
 ```
 
-We also update table functions scaffolding using CLI and T4 templates to use this new extension (not available in Preview 1).
+We also updated table functions scaffolding using CLI and T4 templates to use those new extensions.
 
 ### Ordinal Generation API
 
@@ -716,6 +726,45 @@ public static class SqlServerTools
 - avoid removal of sub-queries with complex columns if those columns used multiple times by outer query to avoid multiple evaluations
 - generate column aliases in final projection where it could confuse database otherwise for some databases
 - prefer to generate `CROSS JOIN` instead of non-ANSI join syntax `FROM Table1 t1, Table2 t2` for databases that support `CROSS JOIN` for clarity and to avoid unnecessary sub-queries when database doesn't support mixed JOINs in single FROM clause
+
+## Scaffold Changes
+
+[PR #4506](https://github.com/linq2db/linq2db/pull/4506)
+
+### Simplify table function mappings
+
+Both T4 and CLI scaffold updated to generate table function mappings using new `TableFromExpression` and `QueryFromExpression` APIs.
+
+```cs
+// old mapping
+private static readonly MethodInfo _testTableFunction = MemberHelper.MethodOf<TestDataDB>(ctx => ctx.TestTableFunction(default));
+
+[Sql.TableFunction("TEST_TABLE_FUNCTION")]
+public IQueryable<TestTableFunctionResult> TestTableFunction(OracleDecimal? i)
+{
+    return this.GetTable<TestTableFunctionResult>(this, _testTableFunction, i);
+}
+
+// new mapping
+[Sql.TableFunction("TEST_TABLE_FUNCTION")]
+public IQueryable<TestTableFunctionResult> TestTableFunction(OracleDecimal? i)
+{
+    return this.QueryFromExpression<TestTableFunctionResult>(() => TestTableFunction(i));
+}
+```
+
+### Other Changes
+
+- [CLI] removed `table-function-methodinfo-field-name` naming option as we don't generate `MethodInfo` fields for table functions anymore
+
+### Provider-specific Scaffold Changes
+
+- [Firebird] Support generation of `DataType.Boolean` mapping property for `BOOLEAN` type
+- [T4][Access] Removed `LoadAccessMetadataByProvider` method, use `LoadAccessMetadata` method instead
+- [T4][Informix] Replaced `string providerName` optional parameter with `InformixProvider provider` optional parameter for `LoadInformixMetadata` method
+- [T4][SQL Server] Removed optional `SqlServerProvider provider` parameter from `LoadSqlServerMetadata` method
+- [T4][SAP HANA] Removed `string providerName` optional parameter from `LoadSapHanaMetadata` method
+- [T4][PostgreSQL] Fixed issue with excessive quotation generated for table function name that require quotation
 
 ## Database-specific Changes
 
