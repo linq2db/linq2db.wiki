@@ -1,3 +1,4 @@
+- [Release 6.0.0 Preview 1](#release-600-preview-1)
 - [Release 5.4.1](#release-541)
 - [Release 5.4.0](#release-540)
 - [Release 5.3.2](#release-532)
@@ -27,6 +28,14 @@
 - [Release 4.0.0 Preview 1](#release-400-preview-1)
 - [Releases 3.x](https://github.com/linq2db/linq2db/wiki/Release-Notes-3.0.0)
 - [Older Versions](https://github.com/linq2db/linq2db/wiki/Archived-Release-Notes)
+
+***
+
+### Release 6.0.0 Preview 1
+
+<a name='release-600-preview1'></a>
+
+Fore release notes and migration notes see [page](https://github.com/linq2db/linq2db/wiki/Linq-To-DB-6).
 
 ***
 
