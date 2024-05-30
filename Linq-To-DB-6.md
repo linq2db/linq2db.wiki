@@ -11,6 +11,8 @@ In Linq To DB 6 we concentrated on refactoring of existing query parser, which a
 Doing such refactorings could introduce regressions, so we urge you to try it early and report any issues you discovered.
 
 - [About This Release](#about-this-release)
+- [Important Migration Notes](#important-migration-notes)
+  - [`Sql.Expression` Parameterization](#sqlexpression-parameterization)
 - [API Removals/Changes](#api-removalschanges)
   - [Changes to GroupBy extensions](#changes-to-groupby-extensions)
   - [linq2db.AspNet NuGet Rename](#linq2dbaspnet-nuget-rename)
@@ -72,6 +74,34 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
   - [SQLite](#sqlite)
   - [SQL Server](#sql-server)
   - [SAP/Sybase ASE](#sapsybase-ase)
+
+## Important Migration Notes
+
+### `Sql.Expression` Parameterization
+
+This release improves parameterization of custom extensions which could result in parameter generation in extension instead of literal generated before. Usually it doesn't matter, but in come cases it could result in error if database doesn't support parameter is specific context. You should review your custom extensions if you have any and mark such parameters with `[ExprParameter(DoNotParameterize = true)]` attribute to tell `Linq To DB` that it should always generate parameter value as SQL literal.
+
+```cs
+[Sql.Expression("CAST({0} AS DECIMAL(38, {1}))", ServerSideOnly = true)]
+public static decimal MyCustomExtension(decimal value, [ExprParameter(DoNotParameterize = true)] byte scale)
+{
+    throw new InvalidOperationException("This method cannot be called from C# code");
+}
+```
+
+Example below will will produce following SQL if there is no `ExprParameter` set
+
+```sql
+CAST(@p1 AS DECIMAL(38, @p2))
+```
+
+which is not valid, because SQL Server doesn't support parameters in type specification.
+
+With attribute applied to second parameter, it will be always generated as literal as it should:
+
+```sql
+CAST(@p1 AS DECIMAL(38, 6))
+```
 
 ## API Removals/Changes
 
