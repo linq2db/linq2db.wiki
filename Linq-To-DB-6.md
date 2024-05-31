@@ -81,7 +81,11 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
 
 This release improves parameterization of custom extensions which could result in parameter generation in extension instead of literal generated before. Usually it doesn't matter, but in come cases it could result in error if database doesn't support parameter is specific context. You should review your custom extensions if you have any and mark such parameters with `[ExprParameter(DoNotParameterize = true)]` attribute to tell `Linq To DB` that it should always generate parameter value as SQL literal.
 
-Same also applies to `Sql.Expression`-based attributes like `Sql.Extension` and `Sql.TableExpression`.
+Same also applies to `Sql.ExpressionAttribute`-related attributes:
+- `Sql.TableExpressionAttribute`
+- `Sql.FunctionAttribute`
+- `Sql.TableFunctionAttribute`
+- `Sql.ExtensionAttribute`
 
 ```cs
 [Sql.Expression("CAST({0} AS DECIMAL(38, {1}))", ServerSideOnly = true)]
