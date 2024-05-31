@@ -51,6 +51,8 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
       - [Obsoleted members removal](#obsoleted-members-removal)
       - [Unification of `*Tools` API](#unification-of-tools-api)
     - [Other Changes](#other-changes)
+- [Other Improvements](#other-improvements)
+  - [Associations over interfaces](#associations-over-interfaces)
 - [Scaffold Changes](#scaffold-changes)
   - [Simplify table function mappings](#simplify-table-function-mappings)
   - [Other Changes](#other-changes-1)
@@ -758,6 +760,27 @@ public static class SqlServerTools
 - avoid removal of sub-queries with complex columns if those columns used multiple times by outer query to avoid multiple evaluations
 - generate column aliases in final projection where it could confuse database otherwise for some databases
 - prefer to generate `CROSS JOIN` instead of non-ANSI join syntax `FROM Table1 t1, Table2 t2` for databases that support `CROSS JOIN` for clarity and to avoid unnecessary sub-queries when database doesn't support mixed JOINs in single FROM clause
+
+## Other Improvements
+
+### Associations over interfaces
+
+[Issue #4509](https://github.com/linq2db/linq2db/issues/4509)
+
+Improved support for queries to interfaces with associations.
+
+```cs
+db.GetTable<MainEntity>()
+    // convert to IQueryable<interface>, e.g. for generic helper
+    .OfType<IHasSubentities>()
+    .Select(x => new
+    {
+        // access to association, defined in interface
+        x.SubEntities.Count
+    });
+```
+
+Note that association load using eager load API (e.g. `LoadWith`) is not supported yet for interfaces.
 
 ## Scaffold Changes
 
