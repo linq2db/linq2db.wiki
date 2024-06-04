@@ -874,6 +874,7 @@ Please inform us if you need to use older Firebird version (e.g. 2.1) or Dialect
 - `5.0`+ : rised limit of items in single `IN` predicate from 1 500 to 65 535 items
 - `5.0`+ : added support for `WHEN NOT MATCHED BY SOURCE` `MERGE` operations
 - `5.0`+ : added support for native `QUARTER` qualifier in `DatePart` functions
+- improve `DataType.VarBinary`/`byte[]` mapping to use `VARBINARY(n)` database type instead of `BLOB` type for `n <= 32_765` (blob min size)
 
 #### Other Firebird support changes
 
