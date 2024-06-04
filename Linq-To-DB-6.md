@@ -870,6 +870,7 @@ Please inform us if you need to use older Firebird version (e.g. 2.1) or Dialect
 - `3.0`+ : instead of `TAKE/SKIP` paging clause `Linq To DB` will generate `OFFSET/FETCH` clause
 - `3.0`+ : batch size for `BulkCopy` rised to 10Mb of generated SQL per batch instead of 64Kb for older versions
 - `4.0`+ : enabled support for `LATERAL` JOINs
+- `4.0`+ : use `BINARY(n)`/`VARBINARY(n)` type aliases
 - `5.0`+ : rised limit of items in single `IN` predicate from 1 500 to 65 535 items
 - `5.0`+ : added support for `WHEN NOT MATCHED BY SOURCE` `MERGE` operations
 - `5.0`+ : added support for native `QUARTER` qualifier in `DatePart` functions
