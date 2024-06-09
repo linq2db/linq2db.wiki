@@ -786,6 +786,7 @@ Note that association load using eager load API (e.g. `LoadWith`) is not support
 ### Miscellaneous minor fixes/changes
 
 - [#3650](https://github.com/linq2db/linq2db/issues/3650) : avoid thread contention/deadlocks by generating object factories on request
+- [#4476](https://github.com/linq2db/linq2db/issues/4476) : fix issue where `DataOptions` could loose values
 
 ## Scaffold Changes
 
