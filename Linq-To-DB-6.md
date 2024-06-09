@@ -53,6 +53,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
     - [Other Changes](#other-changes)
 - [Other Improvements](#other-improvements)
   - [Associations over interfaces](#associations-over-interfaces)
+  - [Miscellaneous minor fixes/changes](#miscellaneous-minor-fixeschanges)
 - [Scaffold Changes](#scaffold-changes)
   - [Simplify table function mappings](#simplify-table-function-mappings)
   - [Other Changes](#other-changes-1)
@@ -781,6 +782,10 @@ db.GetTable<MainEntity>()
 ```
 
 Note that association load using eager load API (e.g. `LoadWith`) is not supported yet for interfaces.
+
+### Miscellaneous minor fixes/changes
+
+- [#3650](https://github.com/linq2db/linq2db/issues/3650) : avoid thread contention/deadlocks by generating object factories on request
 
 ## Scaffold Changes
 
