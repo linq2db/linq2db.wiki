@@ -917,6 +917,7 @@ As side-effect it could result in unsupported SQL generation for older MySql ver
 ### Oracle
 
 - [#2798](https://github.com/linq2db/linq2db/issues/2798) : fixed issue with generated aliases being too long
+- [#2990](https://github.com/linq2db/linq2db/issues/2990) : fixed issue with complex joins in multi-insert queries
 
 ### PostgreSQL
 
