@@ -916,7 +916,8 @@ As side-effect it could result in unsupported SQL generation for older MySql ver
 
 ### Oracle
 
-General SQL generation improvements. More Oracle-specific changes planned for next previews.
+- [#2798](https://github.com/linq2db/linq2db/issues/2798) : fixed issue with generated aliases being too long
+
 
 ### PostgreSQL
 
