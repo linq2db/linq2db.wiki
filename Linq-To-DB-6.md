@@ -831,7 +831,7 @@ public IQueryable<TestTableFunctionResult> TestTableFunction(OracleDecimal? i)
 
 ### Access
 
-General improvements to SQL generation
+- [#2421](https://github.com/linq2db/linq2db/issues/2421) : improved SQL generation for JOINs
 
 ### ClickHouse
 
@@ -917,7 +917,6 @@ As side-effect it could result in unsupported SQL generation for older MySql ver
 ### Oracle
 
 - [#2798](https://github.com/linq2db/linq2db/issues/2798) : fixed issue with generated aliases being too long
-
 
 ### PostgreSQL
 
