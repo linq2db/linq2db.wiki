@@ -378,6 +378,10 @@ This is a huge piece of work that took us (mostly [@sdanyliv](https://github.com
 
 #### Projection handling improvements
 
+Related issues:
+
+- [#2926](https://github.com/linq2db/linq2db/issues/2926) : ternary expression with intermediate sub-projections handling
+
 A lot improvements made to to track columns in intermediate projections. Some examples are:
 
 - we now can track `Tuple<>` instances in projections
