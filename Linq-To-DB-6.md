@@ -447,6 +447,7 @@ Related issues:
 
 - [#1644](https://github.com/linq2db/linq2db/issues/1644): `Expression is not a table` error in CTE
 - [#2264](https://github.com/linq2db/linq2db/issues/2264): circular reference errors in CTE
+- [#3407](https://github.com/linq2db/linq2db/issues/3407): eager load support in CTE
 
 Some improvements are:
 
