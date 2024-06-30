@@ -433,6 +433,10 @@ from r in db.Address
 
 #### Improvements to DML queries with OUTPUT/RETURNING clause
 
+Related issues:
+
+- [#3581](https://github.com/linq2db/linq2db/issues/3581): `InsertWithOutput` produce invalid SQL for entities with composite properties
+
 Old implementation of this feature had a lot of issues when user tried to return data from complex DML queries resulting in wrong data or even invalid SQL generation. New parser fix them all making this feature first-class citizen.
 
 Note that this doesn't include support for querying to DML outputs, supported by some databases like PostgreSQL. This is a separate feature we didn't implemented yet.
