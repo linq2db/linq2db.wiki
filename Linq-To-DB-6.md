@@ -381,6 +381,7 @@ This is a huge piece of work that took us (mostly [@sdanyliv](https://github.com
 Related issues:
 
 - [#2926](https://github.com/linq2db/linq2db/issues/2926) : ternary expression with intermediate sub-projections handling
+- [#3372](https://github.com/linq2db/linq2db/issues/3372) : all table columns could be selected when only specific one required
 
 A lot improvements made to to track columns in intermediate projections. Some examples are:
 
