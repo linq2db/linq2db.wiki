@@ -443,6 +443,10 @@ Note that this doesn't include support for querying to DML outputs, supported by
 
 #### Improvements to MERGE queries
 
+Related issues:
+
+- [#3589](https://github.com/linq2db/linq2db/issues/3589): constant condition missing from `ON` clause
+
 Not many noticable changes here as it already worked quite well. We've made improvements to associations handling to offload them to source query in more cases instead of using sub-queries in operations clause (which was not supported by some databases too).
 
 #### Improvements to CTE (Common Table Expression) clause
