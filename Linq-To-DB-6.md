@@ -11,8 +11,11 @@ In Linq To DB 6 we concentrated on refactoring of existing query parser, which a
 Doing such refactorings could introduce regressions, so we urge you to try it early and report any issues you discovered.
 
 - [About This Release](#about-this-release)
+- [Changes Since Preview 1 Release](#changes-since-preview-1-release)
+  - [Preview 2](#preview-2)
 - [Important Migration Notes](#important-migration-notes)
   - [`Sql.Expression` Parameterization](#sqlexpression-parameterization)
+  - [Changes to `MappingSchema.SetConvertExpression<?, DataParameter>` calls](#changes-to-mappingschemasetconvertexpression-dataparameter-calls)
 - [API Removals/Changes](#api-removalschanges)
   - [Changes to GroupBy extensions](#changes-to-groupby-extensions)
   - [linq2db.AspNet NuGet Rename](#linq2dbaspnet-nuget-rename)
@@ -52,6 +55,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
       - [Unification of `*Tools` API](#unification-of-tools-api)
     - [Other Changes](#other-changes)
 - [Other Improvements](#other-improvements)
+  - [Apply custom type conversion mappings to `In`/`Contains` client-side collections](#apply-custom-type-conversion-mappings-to-incontains-client-side-collections)
   - [Associations over interfaces](#associations-over-interfaces)
   - [Miscellaneous minor fixes/changes](#miscellaneous-minor-fixeschanges)
 - [Scaffold Changes](#scaffold-changes)
@@ -78,6 +82,16 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
   - [SQL Server](#sql-server)
   - [SAP/Sybase ASE](#sapsybase-ase)
 
+## Changes Since Preview 1 Release
+
+### Preview 2
+
+- [#4533](https://github.com/linq2db/linq2db/issues/4533) : improve SQL generation for conditional/ternary expressions (partial regression in Preview 1)
+- [#4534](https://github.com/linq2db/linq2db/issues/4534) : add missing `CancellationToken` parameter to `SelectAsync` scalar query API 
+- [Fix value conversion for `In`/`Contains` client-side collection values](#apply-custom-type-conversion-mappings-to-incontains-client-side-collections)
+- [Minor breaking change to `MappingSchema.SetConvertExpression<?, DataParameter>` conversion](#changes-to-mappingschemasetconvertexpression-dataparameter-calls)
+
+
 ## Important Migration Notes
 
 ### `Sql.Expression` Parameterization
@@ -85,6 +99,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
 This release improves parameterization of custom extensions which could result in parameter generation in extension instead of literal generated before. Usually it doesn't matter, but in come cases it could result in error if database doesn't support parameter is specific context. You should review your custom extensions if you have any and mark such parameters with `[ExprParameter(DoNotParameterize = true)]` attribute to tell `Linq To DB` that it should always generate parameter value as SQL literal.
 
 Same also applies to `Sql.ExpressionAttribute`-related attributes:
+
 - `Sql.TableExpressionAttribute`
 - `Sql.FunctionAttribute`
 - `Sql.TableFunctionAttribute`
@@ -111,6 +126,30 @@ With attribute applied to second parameter, it will be always generated as liter
 ```sql
 CAST(@p1 AS DECIMAL(38, 6))
 ```
+
+### Changes to `MappingSchema.SetConvertExpression<?, DataParameter>` calls
+
+(**Preview 2**)
+
+Mapping schema API `SetConvertExpression` now ignores `addNullCheck` parameter for convertsion to `DataParameter` type and never wraps configured conversion expression in null check. Note that it doesn't apply to `SetConverter` API as it never had such functionality.
+
+```cs
+ms.SetConvertExpression<string, DataParameter>(value => new DataParameter(value.Length));
+
+// final expreesion
+// old behavior:
+value => value == null ? null : new DataParameter(value.Length)
+// new behavior:
+value => new DataParameter(value.Length) // as-is
+```
+
+It means that your conversion expression for `DataParameter` should support `null` values handling as input for nullable types.
+
+```cs
+ms.SetConvertExpression<string, DataParameter>(value => new DataParameter(value == null ? null : value.Length));
+```
+
+Note that this is minor breaking change as `addNullCheck: true` never worked properly with `DataParameter` conversions anyways and crashed with `NullReferenceException` for `null` values.
 
 ## API Removals/Changes
 
@@ -243,7 +282,7 @@ public static IAsyncEnumerable<TOutput> DeleteWithOutputAsync<TSource,TOutput>(
 // InsertWithOutputAsync
 public static IAsyncEnumerable<TTarget> InsertWithOutputAsync<TSource, TTarget>(
     this IQueryable<TSource>           source,
-	ITable<TTarget>                    target,
+    ITable<TTarget>                    target,
     Expression<Func<TSource, TTarget>> setter)
 
 public static IAsyncEnumerable<TOutput> InsertWithOutputAsync<TSource, TTarget, TOutput>(
@@ -378,12 +417,6 @@ This is a huge piece of work that took us (mostly [@sdanyliv](https://github.com
 
 #### Projection handling improvements
 
-Related issues:
-
-- [#2926](https://github.com/linq2db/linq2db/issues/2926) : ternary expression with intermediate sub-projections handling
-- [#3295](https://github.com/linq2db/linq2db/issues/3295) : filtering on projection field
-- [#3372](https://github.com/linq2db/linq2db/issues/3372) : all table columns could be selected when only specific one required
-
 A lot improvements made to to track columns in intermediate projections. Some examples are:
 
 - we now can track `Tuple<>` instances in projections
@@ -434,19 +467,11 @@ from r in db.Address
 
 #### Improvements to DML queries with OUTPUT/RETURNING clause
 
-Related issues:
-
-- [#3581](https://github.com/linq2db/linq2db/issues/3581): `InsertWithOutput` produce invalid SQL for entities with composite properties
-
 Old implementation of this feature had a lot of issues when user tried to return data from complex DML queries resulting in wrong data or even invalid SQL generation. New parser fix them all making this feature first-class citizen.
 
 Note that this doesn't include support for querying to DML outputs, supported by some databases like PostgreSQL. This is a separate feature we didn't implemented yet.
 
 #### Improvements to MERGE queries
-
-Related issues:
-
-- [#3589](https://github.com/linq2db/linq2db/issues/3589): constant condition missing from `ON` clause
 
 Not many noticable changes here as it already worked quite well. We've made improvements to associations handling to offload them to source query in more cases instead of using sub-queries in operations clause (which was not supported by some databases too).
 
@@ -456,7 +481,6 @@ Related issues:
 
 - [#1644](https://github.com/linq2db/linq2db/issues/1644): `Expression is not a table` error in CTE
 - [#2264](https://github.com/linq2db/linq2db/issues/2264): circular reference errors in CTE
-- [#3407](https://github.com/linq2db/linq2db/issues/3407): eager load support in CTE
 
 Some improvements are:
 
@@ -583,15 +607,11 @@ Improved parsing LINQ methods allowed to fix several issues with LINQ generated 
 - [#417](https://github.com/linq2db/linq2db/issues/417): support F# `leftOuterJoin` LINQ operator translation
 - [#649](https://github.com/linq2db/linq2db/issues/649): support VB.NET `Group By` LINQ operator translation
 - [#3699](https://github.com/linq2db/linq2db/issues/3699): `NotImplementedException` translating expressions with `Invoke` calls. Such expressions could be generated by F# compiler
-- [#3757](https://github.com/linq2db/linq2db/issues/3757): cannot parse odata-generated filter expression
 
 Some other fixed issues with parser:
 
-- [#3334](https://github.com/linq2db/linq2db/issues/3334): `NullReferenceException` parsing complex query
-- [#3365](https://github.com/linq2db/linq2db/issues/3365): extra columns generated in scalar subquery
 - [#3586](https://github.com/linq2db/linq2db/issues/3586): `cannot be converted to SQL` exception for complex query used as filter with `Any` LINQ method
 - [#4284](https://github.com/linq2db/linq2db/issues/4284): `InvalidCastException` when parse complex query
-- [#4336](https://github.com/linq2db/linq2db/issues/4336): table alias used with wrong sub-query
 - [#4390](https://github.com/linq2db/linq2db/issues/4390): `InvalidCastException : Converted FuncLikePredicate expression is not a Predicate expression` exception
 
 ### Member Translators
@@ -783,6 +803,20 @@ public static class SqlServerTools
 
 ## Other Improvements
 
+### Apply custom type conversion mappings to `In`/`Contains` client-side collections
+
+[PR #4546](https://github.com/linq2db/linq2db/pull/4546) (**Preview 2**)
+
+This PR fixes issue where type conversions, configured in mapping schema, were not applied in some cases to client-side values, passed to `On`/`Contains` predicates.
+
+```cs
+ms.SetConvertExpression<CustomType, DataParameter>(value => new DataParameter(value.Value));
+
+var ids = new CustomType[] { new CustomType(1), new CustomType(4) };
+
+db.Table.Select(e => ids.Contains(e.Id))...
+```
+
 ### Associations over interfaces
 
 [Issue #4509](https://github.com/linq2db/linq2db/issues/4509)
@@ -805,7 +839,7 @@ Note that association load using eager load API (e.g. `LoadWith`) is not support
 ### Miscellaneous minor fixes/changes
 
 - [#3650](https://github.com/linq2db/linq2db/issues/3650) : avoid thread contention/deadlocks by generating object factories on request
-- [#4476](https://github.com/linq2db/linq2db/issues/4476) : fix issue where `DataOptions` could loose values
+- [#4534](https://github.com/linq2db/linq2db/issues/4534) : add missing `CancellationToken` parameter to `SelectAsync` scalar query API (**Preview 2**)
 
 ## Scaffold Changes
 
@@ -850,7 +884,7 @@ public IQueryable<TestTableFunctionResult> TestTableFunction(OracleDecimal? i)
 
 ### Access
 
-- [#2421](https://github.com/linq2db/linq2db/issues/2421) : improved SQL generation for JOINs
+General improvements to SQL generation
 
 ### ClickHouse
 
@@ -935,8 +969,7 @@ As side-effect it could result in unsupported SQL generation for older MySql ver
 
 ### Oracle
 
-- [#2798](https://github.com/linq2db/linq2db/issues/2798) : fixed issue with generated aliases being too long
-- [#2990](https://github.com/linq2db/linq2db/issues/2990) : fixed issue with complex joins in multi-insert queries
+General SQL generation improvements. More Oracle-specific changes planned for next previews.
 
 ### PostgreSQL
 
