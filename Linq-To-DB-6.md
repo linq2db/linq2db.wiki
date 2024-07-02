@@ -88,6 +88,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
 
 - [#4533](https://github.com/linq2db/linq2db/issues/4533) : improve SQL generation for conditional/ternary expressions (partial regression in Preview 1)
 - [#4534](https://github.com/linq2db/linq2db/issues/4534) : add missing `CancellationToken` parameter to `SelectAsync` scalar query API 
+- [#4542](https://github.com/linq2db/linq2db/issues/4542) : improve performance of query builders dispatching
 - [Fix value conversion for `In`/`Contains` client-side collection values](#apply-custom-type-conversion-mappings-to-incontains-client-side-collections)
 - [Minor breaking change to `MappingSchema.SetConvertExpression<?, DataParameter>` conversion](#changes-to-mappingschemasetconvertexpression-dataparameter-calls)
 
