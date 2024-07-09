@@ -48,6 +48,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
   - [Member Translators](#member-translators)
   - [F# Support Changes](#f-support-changes)
   - [`IExceptionInterceptor` exception interceptor](#iexceptioninterceptor-exception-interceptor)
+  - [Improve `COALESCE` function optimizations](#improve-coalesce-function-optimizations)
   - [Unification of Database Configuration API](#unification-of-database-configuration-api)
     - [Changes to `DataOptions` configuration API](#changes-to-dataoptions-configuration-api)
     - [Changes to database/provider version configuration](#changes-to-databaseprovider-version-configuration)
@@ -76,6 +77,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
     - [MySQL Dialect selection](#mysql-dialect-selection)
     - [MySQL dialect-specific SQL changes](#mysql-dialect-specific-sql-changes)
   - [Oracle](#oracle)
+    - [Oracle Preview 2 changes](#oracle-preview-2-changes)
   - [PostgreSQL](#postgresql)
   - [SAP HANA](#sap-hana)
   - [SQL CE](#sql-ce)
@@ -94,7 +96,8 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
 - [Fix value conversion for `In`/`Contains` client-side collection values](#apply-custom-type-conversion-mappings-to-incontains-client-side-collections)
 - [Minor breaking change to `MappingSchema.SetConvertExpression<?, DataParameter>` conversion](#changes-to-mappingschemasetconvertexpression-dataparameter-calls)
 - [`IExceptionInterceptor` exception interceptor](#iexceptioninterceptor-exception-interceptor)
-
+- [Improve `COALESCE` function optimizations](#improve-coalesce-function-optimizations)
+- [Oracle Preview 2 changes](#oracle-preview-2-changes)
 
 ## Important Migration Notes
 
@@ -718,6 +721,12 @@ catch (MyDatabaseException mdex)
 
 ```
 
+### Improve `COALESCE` function optimizations
+
+[PR 4548](https://github.com/linq2db/linq2db/pull/4548) (**Preview 2**)
+
+This PRs adds additional optimizations for `COALESCE`-like expressions to avoid unnecessary SQL generation.
+
 ### Unification of Database Configuration API
 
 [PR 4002](https://github.com/linq2db/linq2db/pull/4002)
@@ -1007,6 +1016,10 @@ As side-effect it could result in unsupported SQL generation for older MySql ver
 ### Oracle
 
 General SQL generation improvements. More Oracle-specific changes planned for next previews.
+
+#### Oracle Preview 2 changes
+
+- Use standard `Coalesce` function instead of `Nvl` in generated SQL
 
 ### PostgreSQL
 
