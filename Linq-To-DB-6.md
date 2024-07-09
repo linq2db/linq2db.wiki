@@ -47,6 +47,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
     - [Other  parser improvements and fixes](#other--parser-improvements-and-fixes)
   - [Member Translators](#member-translators)
   - [F# Support Changes](#f-support-changes)
+  - [`IExceptionInterceptor` exception interceptor](#iexceptioninterceptor-exception-interceptor)
   - [Unification of Database Configuration API](#unification-of-database-configuration-api)
     - [Changes to `DataOptions` configuration API](#changes-to-dataoptions-configuration-api)
     - [Changes to database/provider version configuration](#changes-to-databaseprovider-version-configuration)
@@ -92,6 +93,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
 - [#4554](https://github.com/linq2db/linq2db/issues/4554) : sql generation improvements for constant conditions
 - [Fix value conversion for `In`/`Contains` client-side collection values](#apply-custom-type-conversion-mappings-to-incontains-client-side-collections)
 - [Minor breaking change to `MappingSchema.SetConvertExpression<?, DataParameter>` conversion](#changes-to-mappingschemasetconvertexpression-dataparameter-calls)
+- [`IExceptionInterceptor` exception interceptor](#iexceptioninterceptor-exception-interceptor)
 
 
 ## Important Migration Notes
@@ -681,6 +683,39 @@ using var db = new DataConnection(
     .UseSqlServer(@"Server=.\;Database=Northwind;Trusted_Connection=True;")
     // enables F# Services for connection
     .UseFSharp());
+```
+
+### `IExceptionInterceptor` exception interceptor
+
+[PR 4552](https://github.com/linq2db/linq2db/pull/4552) (**Preview 2**)
+
+This PR adds new interceptor to observe and replace exceptions, thrown on query execution.
+
+```cs
+class MyExceptionInterceptor : ExceptionInterceptor
+{
+    // as we don't have state, we don't need to spawn multiple interceptor instances
+    public static IExceptionInterceptor Instance = new MyExceptionInterceptor();
+
+    public override void ProcessException(ExceptionEventData eventData, Exception exception)
+    {
+        // throw custom exception and place original one to InnerException
+        throw new MyDatabaseException(exception);
+    }
+}
+
+
+db.AddInterceptor(MyExceptionInterceptor.Instance);
+
+try
+{
+    return db.Entities.Where(e => e.Id == id).SingleOrDefault();
+}
+catch (MyDatabaseException mdex)
+{
+    // process exception
+}
+
 ```
 
 ### Unification of Database Configuration API
