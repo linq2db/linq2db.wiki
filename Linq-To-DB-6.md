@@ -1015,8 +1015,6 @@ As side-effect it could result in unsupported SQL generation for older MySql ver
 
 ### Oracle
 
-General SQL generation improvements. More Oracle-specific changes planned for next previews.
-
 #### Oracle Preview 2 changes
 
 - Use standard `Coalesce` function instead of `Nvl` in generated SQL
