@@ -57,6 +57,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
       - [Unification of `*Tools` API](#unification-of-tools-api)
     - [Other Changes](#other-changes)
 - [Other Improvements](#other-improvements)
+  - [Enhance telemetry events with command and connection details in tags](#enhance-telemetry-events-with-command-and-connection-details-in-tags)
   - [Apply custom type conversion mappings to `In`/`Contains` client-side collections](#apply-custom-type-conversion-mappings-to-incontains-client-side-collections)
   - [Associations over interfaces](#associations-over-interfaces)
   - [Miscellaneous minor fixes/changes](#miscellaneous-minor-fixeschanges)
@@ -98,6 +99,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
 - [`IExceptionInterceptor` exception interceptor](#iexceptioninterceptor-exception-interceptor)
 - [Improve `COALESCE` function optimizations](#improve-coalesce-function-optimizations)
 - [Oracle Preview 2 changes](#oracle-preview-2-changes)
+- [Enhance telemetry events with command and connection details in tags](#enhance-telemetry-events-with-command-and-connection-details-in-tags)
 
 ## Important Migration Notes
 
@@ -848,6 +850,18 @@ public static class SqlServerTools
 - prefer to generate `CROSS JOIN` instead of non-ANSI join syntax `FROM Table1 t1, Table2 t2` for databases that support `CROSS JOIN` for clarity and to avoid unnecessary sub-queries when database doesn't support mixed JOINs in single FROM clause
 
 ## Other Improvements
+
+### Enhance telemetry events with command and connection details in tags
+
+[Iuuse #4561](https://github.com/linq2db/linq2db/issues/4561) (**Preview 2**)
+
+Telemetry events were enhanced with addtional information using tags (see `LinqToDB.Tools.ActivityTagID` enumeration):
+
+- ConfigurationString
+- DataProviderName
+- DataSourceName
+- DatabaseName
+- CommandText
 
 ### Apply custom type conversion mappings to `In`/`Contains` client-side collections
 
