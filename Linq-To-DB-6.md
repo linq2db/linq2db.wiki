@@ -853,7 +853,7 @@ public static class SqlServerTools
 
 ### Enhance telemetry events with command and connection details in tags
 
-[Iuuse #4561](https://github.com/linq2db/linq2db/issues/4561) (**Preview 2**)
+[Issue #4561](https://github.com/linq2db/linq2db/issues/4561) (**Preview 2**)
 
 Telemetry events were enhanced with addtional information using tags (see `LinqToDB.Tools.ActivityTagID` enumeration):
 
