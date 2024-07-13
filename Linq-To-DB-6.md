@@ -619,6 +619,7 @@ Improved parsing LINQ methods allowed to fix several issues with LINQ generated 
 
 Some other fixed issues with parser:
 
+- [#2912](https://github.com/linq2db/linq2db/issues/2912): `let` support issues in complex queries
 - [#3586](https://github.com/linq2db/linq2db/issues/3586): `cannot be converted to SQL` exception for complex query used as filter with `Any` LINQ method
 - [#4284](https://github.com/linq2db/linq2db/issues/4284): `InvalidCastException` when parse complex query
 - [#4390](https://github.com/linq2db/linq2db/issues/4390): `InvalidCastException : Converted FuncLikePredicate expression is not a Predicate expression` exception
