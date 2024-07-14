@@ -523,6 +523,7 @@ Some fixed issues:
 
 - [#4135](https://github.com/linq2db/linq2db/issues/4135): `UpdateWithOutput` works incorrectly
 - [#4193](https://github.com/linq2db/linq2db/issues/4193): [Postgres] Wrong SQL generated of `UPDATE FROM RETURNING` clause having 2 levels chain of inner items
+- [#4213](https://github.com/linq2db/linq2db/issues/4213): Outputed columns not inferred into Merge CTE
 - [#4414](https://github.com/linq2db/linq2db/issues/4414): `UpdateWithOutputAsync` with `Where`, `OrderBy` and `Take`
 
 #### Improvements to MERGE queries
