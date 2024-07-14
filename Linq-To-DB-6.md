@@ -675,6 +675,7 @@ Some other fixed issues with parser:
 - [#4390](https://github.com/linq2db/linq2db/issues/4390): `InvalidCastException : Converted FuncLikePredicate expression is not a Predicate expression` exception
 - [#4454](https://github.com/linq2db/linq2db/issues/4454): `NotImplementedException` when filtering on a sub-query
 - [#4458](https://github.com/linq2db/linq2db/issues/4458): Association with `QueryExpressionMethod` does not honor `CanBeNull` property
+- [#4497](https://github.com/linq2db/linq2db/issues/4497): Fix left join nullability tracking issues
 
 ### Member Translators
 
