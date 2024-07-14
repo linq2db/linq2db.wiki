@@ -576,6 +576,7 @@ Related issues:
 - [#2948](https://github.com/linq2db/linq2db/issues/2948): support complex sub-queries in SET queries
 - [#3150](https://github.com/linq2db/linq2db/issues/3150): support contant columns in SET sub-queries
 - [#3346](https://github.com/linq2db/linq2db/issues/3346): support projection of composite properties in SET sub-queries
+- [#4366](https://github.com/linq2db/linq2db/issues/4366): CTE with custom mapping class not working
 
 SET operators (UNION, EXCEPT, INTERSECT) support was a big pain point in previous versions of `Linq To DB` (you can check issues above for some examples) having very limited functionality and a lot of issues with existing functionality.
 
