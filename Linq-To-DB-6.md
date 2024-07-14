@@ -522,6 +522,7 @@ Note that this doesn't include support for querying to DML outputs, supported by
 Some fixed issues:
 
 - [#4135](https://github.com/linq2db/linq2db/issues/4135): `UpdateWithOutput` works incorrectly
+- [#4193](https://github.com/linq2db/linq2db/issues/4193): [Postgres] Wrong SQL generated of `UPDATE FROM RETURNING` clause having 2 levels chain of inner items
 
 #### Improvements to MERGE queries
 
