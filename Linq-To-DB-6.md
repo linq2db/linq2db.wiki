@@ -519,6 +519,10 @@ Old implementation of this feature had a lot of issues when user tried to return
 
 Note that this doesn't include support for querying to DML outputs, supported by some databases like PostgreSQL. This is a separate feature we didn't implemented yet.
 
+Some fixed issues:
+
+- [#4135](https://github.com/linq2db/linq2db/issues/4135): `UpdateWithOutput` works incorrectly
+
 #### Improvements to MERGE queries
 
 Not many noticable changes here as it already worked quite well. We've made improvements to associations handling to offload them to source query in more cases instead of using sub-queries in operations clause (which was not supported by some databases too).
