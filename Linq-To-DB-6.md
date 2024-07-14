@@ -28,7 +28,6 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
   - [Ordinal Generation API](#ordinal-generation-api)
   - [Mapping Changes](#mapping-changes)
   - [New Query Parser](#new-query-parser)
-    - [Composite properties tracking improvemens](#composite-properties-tracking-improvemens)
     - [Projection handling improvements](#projection-handling-improvements)
     - [Aggregation functions improvements](#aggregation-functions-improvements)
     - [Improvements to DML queries with OUTPUT/RETURNING clause](#improvements-to-dml-queries-with-outputreturning-clause)
@@ -424,44 +423,6 @@ Attribute `ExprParameterAttribute`, used to annotate mapped method parameters wi
 ### New Query Parser
 
 This is a huge piece of work that took us (mostly [@sdanyliv](https://github.com/sdanyliv)) couple of years to complete. It introduces a lot of improvements to LINQ handling and query generation and below we will try to mention most of the changes. This work contributes to wast majority of issues, fixed with this release and probably more as we need some time to verify and close issues, reported over years.
-
-#### Composite properties tracking improvemens
-
-You can now select composite properties in subquery without need to specify each child column explicitly in query.
-
-```cs
-class User
-{
-    public int UserId { get;set; }
-
-    [Column("street", ".Street")]
-    [Column("city", ".City")]
-    public Address? Address { get;set; }
-}
-
-class Address
-{
-    public string? Street { get;set; }
-    public string? City   { get;set; }
-    //...
-}
-
-// now you can select composite property directly in sub-query and it will be mapped without errors
-db.Users
-    .Where(u => u.UserId == useId)
-    .Select(u => u.Address)
-    // adding additional query instruction(s) after select lead to exception in previous releases
-    .Distinct()
-    .FirstOrDefault();
-
-// before you need to map each child field explicitly to avoid parser error
-db.Users
-    .Where(u => u.UserId == useId)
-    .Select(u => new Address() { City = u.Address.City, Street = u.Address.Street })
-    .Distinct()
-    .FirstOrDefault();
-```
-
 
 #### Projection handling improvements
 
