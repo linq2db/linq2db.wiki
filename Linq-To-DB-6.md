@@ -28,6 +28,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
   - [Ordinal Generation API](#ordinal-generation-api)
   - [Mapping Changes](#mapping-changes)
   - [New Query Parser](#new-query-parser)
+    - [Composite properties mapping improvemens](#composite-properties-mapping-improvemens)
     - [Projection handling improvements](#projection-handling-improvements)
     - [Aggregation functions improvements](#aggregation-functions-improvements)
     - [Improvements to DML queries with OUTPUT/RETURNING clause](#improvements-to-dml-queries-with-outputreturning-clause)
@@ -424,6 +425,41 @@ Attribute `ExprParameterAttribute`, used to annotate mapped method parameters wi
 
 This is a huge piece of work that took us (mostly [@sdanyliv](https://github.com/sdanyliv)) couple of years to complete. It introduces a lot of improvements to LINQ handling and query generation and below we will try to mention most of the changes. This work contributes to wast majority of issues, fixed with this release and probably more as we need some time to verify and close issues, reported over years.
 
+#### Composite properties mapping improvemens
+
+You can now select composite properties without need to specify each child column explicitly in query.
+
+```cs
+class User
+{
+    public int UserId { get;set; }
+    
+    [Column("street", ".Street")]
+    [Column("city", ".City")]
+    public Address? Address { get;set; }
+}
+
+class Address
+{
+    public string? Street { get;set; }
+    public string? City   { get;set; }
+    //...
+}
+
+// now you can select composite property directly and it will be mapped without errors
+db.Users
+    .Where(u => u.UserId == useId)
+    .Select(u => u.Address)
+    .FirstOrDefault();
+
+// before you need to map each child field explicitly to avoid parser error
+db.Users
+    .Where(u => u.UserId == useId)
+    .Select(u => new Address() { City = u.Address.City, Street = u.Address.Street })
+    .FirstOrDefault();
+```
+
+
 #### Projection handling improvements
 
 A lot improvements made to to track columns in intermediate projections. Some examples are:
@@ -619,7 +655,6 @@ Improved parsing LINQ methods allowed to fix several issues with LINQ generated 
 
 Some other fixed issues with parser:
 
-- [#2912](https://github.com/linq2db/linq2db/issues/2912): `let` support issues in complex queries
 - [#3586](https://github.com/linq2db/linq2db/issues/3586): `cannot be converted to SQL` exception for complex query used as filter with `Any` LINQ method
 - [#4284](https://github.com/linq2db/linq2db/issues/4284): `InvalidCastException` when parse complex query
 - [#4390](https://github.com/linq2db/linq2db/issues/4390): `InvalidCastException : Converted FuncLikePredicate expression is not a Predicate expression` exception
@@ -854,7 +889,7 @@ public static class SqlServerTools
 
 ### Enhance telemetry events with command and connection details in tags
 
-[Issue #4561](https://github.com/linq2db/linq2db/issues/4561) (**Preview 2**)
+[Iuuse #4561](https://github.com/linq2db/linq2db/issues/4561) (**Preview 2**)
 
 Telemetry events were enhanced with addtional information using tags (see `LinqToDB.Tools.ActivityTagID` enumeration):
 
