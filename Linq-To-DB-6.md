@@ -952,6 +952,7 @@ Note that association load using eager load API (e.g. `LoadWith`) is not support
 
 ### Miscellaneous minor fixes/changes
 
+- [#2022](https://github.com/linq2db/linq2db/issues/2022) : better sanitize generated aliases to avoid invalid indentifiers generated
 - [#3650](https://github.com/linq2db/linq2db/issues/3650) : avoid thread contention/deadlocks by generating object factories on request
 - [#4136](https://github.com/linq2db/linq2db/issues/4136) : fix issues with reduced to constant boolean expression translation
 - [#4534](https://github.com/linq2db/linq2db/issues/4534) : add missing `CancellationToken` parameter to `SelectAsync` scalar query API (**Preview 2**)
