@@ -682,6 +682,7 @@ Some other fixed issues with parser:
 - [#4454](https://github.com/linq2db/linq2db/issues/4454): `NotImplementedException` when filtering on a sub-query
 - [#4458](https://github.com/linq2db/linq2db/issues/4458): Association with `QueryExpressionMethod` does not honor `CanBeNull` property
 - [#4483](https://github.com/linq2db/linq2db/issues/4483): fix `VerificationException` with some dynamic column mappings
+- [#4496](https://github.com/linq2db/linq2db/issues/4496): stack overflow on second query execution from query cache
 - [#4497](https://github.com/linq2db/linq2db/issues/4497): fix left join nullability tracking issues
 
 ### Member Translators
