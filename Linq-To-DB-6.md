@@ -684,6 +684,7 @@ Some other fixed issues with parser:
 - [#4483](https://github.com/linq2db/linq2db/issues/4483): fix `VerificationException` with some dynamic column mappings
 - [#4496](https://github.com/linq2db/linq2db/issues/4496): stack overflow on second query execution from query cache
 - [#4497](https://github.com/linq2db/linq2db/issues/4497): fix left join nullability tracking issues
+- [#4508](https://github.com/linq2db/linq2db/issues/4508): fix dynamic query filter caching
 
 ### Member Translators
 
