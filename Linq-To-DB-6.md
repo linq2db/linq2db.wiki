@@ -678,6 +678,7 @@ Some other fixed issues with parser:
 
 - [#3486](https://github.com/linq2db/linq2db/issues/3486): `let` changes generated SQL unnecessary
 - [#3586](https://github.com/linq2db/linq2db/issues/3586): `cannot be converted to SQL` exception for complex query used as filter with `Any` LINQ method
+- [#4184](https://github.com/linq2db/linq2db/issues/4184): detect issues when constructor parameter name doesn't match property/field name in intermediate projection
 - [#4198](https://github.com/linq2db/linq2db/issues/4198): `NullReferenceException` in projection expression parsing
 - [#4200](https://github.com/linq2db/linq2db/issues/4200): fixed exception on value-typed property nullability change in projection
 - [#4274](https://github.com/linq2db/linq2db/issues/4274): support associations on entities from intermediate projections
