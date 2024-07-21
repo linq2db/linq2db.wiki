@@ -676,6 +676,7 @@ Improved parsing LINQ methods allowed to fix several issues with LINQ generated 
 
 Some other fixed issues with parser:
 
+- [#2494](https://github.com/linq2db/linq2db/issues/2494): fix lazy evaluation of conditional expressions in final projection
 - [#3486](https://github.com/linq2db/linq2db/issues/3486): `let` changes generated SQL unnecessary
 - [#3586](https://github.com/linq2db/linq2db/issues/3586): `cannot be converted to SQL` exception for complex query used as filter with `Any` LINQ method
 - [#4184](https://github.com/linq2db/linq2db/issues/4184): detect issues when constructor parameter name doesn't match property/field name in intermediate projection
