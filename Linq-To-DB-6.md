@@ -682,6 +682,7 @@ Some other fixed issues with parser:
 - [#4274](https://github.com/linq2db/linq2db/issues/4274): support associations on entities from intermediate projections
 - [#4284](https://github.com/linq2db/linq2db/issues/4284): `InvalidCastException` when parse complex query
 - [#4300](https://github.com/linq2db/linq2db/issues/4300): fixed issue with caching of queries with `LambdaExpression.Compile` calls
+- [#4348](https://github.com/linq2db/linq2db/issues/4348): `Sql.ExpressionAtribute.InlineParameters` ignored in some cases
 - [#4390](https://github.com/linq2db/linq2db/issues/4390): `InvalidCastException : Converted FuncLikePredicate expression is not a Predicate expression` exception
 - [#4454](https://github.com/linq2db/linq2db/issues/4454): `NotImplementedException` when filtering on a sub-query
 - [#4458](https://github.com/linq2db/linq2db/issues/4458): Association with `QueryExpressionMethod` does not honor `CanBeNull` property
