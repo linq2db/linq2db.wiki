@@ -94,6 +94,8 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
 
 ### Preview 2
 
+- [#3311](https://github.com/linq2db/linq2db/issues/3311) : improvements to conversion of subqueries to APPLY joins
+- [#3665](https://github.com/linq2db/linq2db/issues/3665) : fix `Enum.GetValues` translation
 - [#4349](https://github.com/linq2db/linq2db/issues/4349) : fixed `ORDER BY` generation over constant values
 - [#4533](https://github.com/linq2db/linq2db/issues/4533) : improve SQL generation for conditional/ternary expressions (partial regression in Preview 1)
 - [#4534](https://github.com/linq2db/linq2db/issues/4534) : add missing `CancellationToken` parameter to `SelectAsync` scalar query API 
