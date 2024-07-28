@@ -20,6 +20,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
   - [Changes to GroupBy extensions](#changes-to-groupby-extensions)
   - [linq2db.AspNet NuGet Rename](#linq2dbaspnet-nuget-rename)
 - [Target Frameworks Review](#target-frameworks-review)
+- [Performance Improvements](#performance-improvements)
 - [New features](#new-features)
   - [More `IAsyncEnumerable` Support](#more-iasyncenumerable-support)
     - [New SQL-based IAsyncEnumerable APIs](#new-sql-based-iasyncenumerable-apis)
