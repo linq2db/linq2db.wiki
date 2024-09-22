@@ -114,7 +114,8 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
 - [Async Code Changes](#async-code-changes)
 - [Null Comparison Improvements](#null-comparison-improvements)
 
-Some EF.Core integreation issues were fixed by migration to `Linq To DB` 6:
+Some EF.Core integration issues were fixed by migration to `Linq To DB` 6:
+
 - [#4629](https://github.com/linq2db/linq2db/issues/4629): `ORDER BY` clause lost for complex query
 - [#4630](https://github.com/linq2db/linq2db/issues/4630): bad subquery optimization for sub-query with analytic function column
 
