@@ -105,6 +105,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
 - [#4542](https://github.com/linq2db/linq2db/issues/4542) : improve performance of query builders dispatching
 - [#4554](https://github.com/linq2db/linq2db/issues/4554) : sql generation improvements for constant conditions
 - [#4602](https://github.com/linq2db/linq2db/issues/4602) : suppport reference to dynamic columns from association mappings. Thanks to [Bogi Napoleon Wennerstrøm](https://github.com/boginw) for PR
+- Fixed issue with `MySql` provider dialect detection logic being ignored in some setups. `MySql` dialects support was introduced in preview 1
 - [Fix value conversion for `In`/`Contains` client-side collection values](#apply-custom-type-conversion-mappings-to-incontains-client-side-collections)
 - [Minor breaking change to `MappingSchema.SetConvertExpression<?, DataParameter>` conversion](#changes-to-mappingschemasetconvertexpression-dataparameter-calls)
 - [`IExceptionInterceptor` exception interceptor](#iexceptioninterceptor-exception-interceptor)
@@ -114,7 +115,11 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
 - [Async Code Changes](#async-code-changes)
 - [Null Comparison Improvements](#null-comparison-improvements)
 
-Some EF.Core integration issues were fixed by migration to `Linq To DB` 6:
+#### Entity Framework Core Integration
+
+As part of task to move all projects under same repository and release them syncronously, we are moving [linq2db.EntityFrameworkCore](https://github.com/linq2db/linq2db.EntityFrameworkCore) project to main repository in preview 2. Old repository will be archived after version 6 release.
+
+Fixes:
 
 - [#4629](https://github.com/linq2db/linq2db/issues/4629): `ORDER BY` clause lost for complex query
 - [#4630](https://github.com/linq2db/linq2db/issues/4630): bad subquery optimization for sub-query with analytic function column
