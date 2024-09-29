@@ -123,6 +123,8 @@ Fixes:
 
 - [#4629](https://github.com/linq2db/linq2db/issues/4629): `ORDER BY` clause lost for complex query
 - [#4630](https://github.com/linq2db/linq2db/issues/4630): bad subquery optimization for sub-query with analytic function column
+- [#4638](https://github.com/linq2db/linq2db/issues/4638): ineffective eager load query for client-side `GroupBy`
+- [#4642](https://github.com/linq2db/linq2db/issues/4642): stack overflow in `MergeWithOutput` query
 
 ## Important Migration Notes
 
