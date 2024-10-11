@@ -106,6 +106,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
 - [#4542](https://github.com/linq2db/linq2db/issues/4542) : improve performance of query builders dispatching
 - [#4554](https://github.com/linq2db/linq2db/issues/4554) : sql generation improvements for constant conditions
 - [#4602](https://github.com/linq2db/linq2db/issues/4602) : suppport reference to dynamic columns from association mappings. Thanks to [Bogi Napoleon Wennerstrøm](https://github.com/boginw) for PR
+- [#4631](https://github.com/linq2db/linq2db/issues/4631) : [SQL Server] fix schema load error for table functions and procedures with `(n)varchar(max)` parameters. Thanks to [@cal-tlabwest](https://github.com/cal-tlabwest) for PR
 - Fixed issue with `MySql` provider dialect detection logic being ignored in some setups. `MySql` dialects support was introduced in preview 1
 - [Fix value conversion for `In`/`Contains` client-side collection values](#apply-custom-type-conversion-mappings-to-incontains-client-side-collections)
 - [Minor breaking change to `MappingSchema.SetConvertExpression<?, DataParameter>` conversion](#changes-to-mappingschemasetconvertexpression-dataparameter-calls)
