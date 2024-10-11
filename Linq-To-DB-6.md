@@ -100,6 +100,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
 - [#3665](https://github.com/linq2db/linq2db/issues/3665) : fix `Enum.GetValues` translation
 - [#4349](https://github.com/linq2db/linq2db/issues/4349) : fixed `ORDER BY` generation over constant values
 - [#4487](https://github.com/linq2db/linq2db/issues/4487) : [PostgreSQL] fixed issues with enum array parameters
+- [#4528](https://github.com/linq2db/linq2db/issues/4528) : add `Sql.Power(decimal?, decimal?)` overload for `POW` function/operation with decimal arguments. Thanks to [Riktim Mondal](https://github.com/riktimmondal) for PR
 - [#4533](https://github.com/linq2db/linq2db/issues/4533) : improve SQL generation for conditional/ternary expressions (partial regression in Preview 1)
 - [#4534](https://github.com/linq2db/linq2db/issues/4534) : add missing `CancellationToken` parameter to `SelectAsync` scalar query API 
 - [#4542](https://github.com/linq2db/linq2db/issues/4542) : improve performance of query builders dispatching
