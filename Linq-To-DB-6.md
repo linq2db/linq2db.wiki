@@ -13,6 +13,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
 - [About This Release](#about-this-release)
 - [Changes Since Preview 1 Release](#changes-since-preview-1-release)
   - [Preview 2](#preview-2)
+    - [Entity Framework Core Integration](#entity-framework-core-integration)
 - [Important Migration Notes](#important-migration-notes)
   - [`Sql.Expression` Parameterization](#sqlexpression-parameterization)
   - [Changes to `MappingSchema.SetConvertExpression<?, DataParameter>` calls](#changes-to-mappingschemasetconvertexpression-dataparameter-calls)
@@ -57,10 +58,10 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
     - [Changes to `DBTools` classes](#changes-to-dbtools-classes)
       - [Obsoleted members removal](#obsoleted-members-removal)
       - [Unification of `*Tools` API](#unification-of-tools-api)
-    - [Other Changes](#other-changes)
+    - [Other Mapping Changes](#other-mapping-changes)
 - [Async Code Changes](#async-code-changes)
   - [Obsolete `ContinueOnCapturedContext` option](#obsolete-continueoncapturedcontext-option)
-  - [Other changes](#other-changes-1)
+  - [Other changes](#other-changes)
 - [Null Comparison Improvements](#null-comparison-improvements)
 - [Other Improvements](#other-improvements)
   - [Enhance telemetry events with command and connection details in tags](#enhance-telemetry-events-with-command-and-connection-details-in-tags)
@@ -69,7 +70,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
   - [Miscellaneous minor fixes/changes](#miscellaneous-minor-fixeschanges)
 - [Scaffold Changes](#scaffold-changes)
   - [Simplify table function mappings](#simplify-table-function-mappings)
-  - [Other Changes](#other-changes-2)
+  - [Other Changes](#other-changes-1)
   - [Provider-specific Scaffold Changes](#provider-specific-scaffold-changes)
 - [Database-specific Changes](#database-specific-changes)
   - [Access](#access)
@@ -86,6 +87,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
   - [Oracle](#oracle)
     - [Oracle Preview 2 changes](#oracle-preview-2-changes)
   - [PostgreSQL](#postgresql)
+    - [PostgreSQL Preview 2 changes](#postgresql-preview-2-changes)
   - [SAP HANA](#sap-hana)
   - [SQL CE](#sql-ce)
   - [SQLite](#sqlite)
@@ -102,7 +104,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
 - [#4487](https://github.com/linq2db/linq2db/issues/4487) : [PostgreSQL] fixed issues with enum array parameters
 - [#4528](https://github.com/linq2db/linq2db/issues/4528) : add `Sql.Power(decimal?, decimal?)` overload for `POW` function/operation with decimal arguments. Thanks to [Riktim Mondal](https://github.com/riktimmondal) for PR
 - [#4533](https://github.com/linq2db/linq2db/issues/4533) : improve SQL generation for conditional/ternary expressions (partial regression in Preview 1)
-- [#4534](https://github.com/linq2db/linq2db/issues/4534) : add missing `CancellationToken` parameter to `SelectAsync` scalar query API 
+- [#4534](https://github.com/linq2db/linq2db/issues/4534) : add missing `CancellationToken` parameter to `SelectAsync` scalar query API
 - [#4542](https://github.com/linq2db/linq2db/issues/4542) : improve performance of query builders dispatching
 - [#4554](https://github.com/linq2db/linq2db/issues/4554) : sql generation improvements for constant conditions
 - [#4602](https://github.com/linq2db/linq2db/issues/4602) : suppport reference to dynamic columns from association mappings. Thanks to [Bogi Napoleon Wennerstrøm](https://github.com/boginw) for PR
@@ -113,6 +115,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
 - [`IExceptionInterceptor` exception interceptor](#iexceptioninterceptor-exception-interceptor)
 - [Improve `COALESCE` function optimizations](#improve-coalesce-function-optimizations)
 - [Oracle Preview 2 changes](#oracle-preview-2-changes)
+- [PosgtreSQL Preview 2 changes](#postgresql-preview-2-changes)
 - [Enhance telemetry events with command and connection details in tags](#enhance-telemetry-events-with-command-and-connection-details-in-tags)
 - [Async Code Changes](#async-code-changes)
 - [Null Comparison Improvements](#null-comparison-improvements)
@@ -941,7 +944,7 @@ public static class SqlServerTools
 }
 ```
 
-#### Other Changes
+#### Other Mapping Changes
 
 - `MappingSchema.AddScalarType` and `MappingSchema.SetDataType` methods for value types (structs) now automatically add mapping for nullable version of type so you don't need to use two calls to map both nullable and non-nullable value type. You still can do it if for some reason you want completely different mapping for nullable and non-nullable types (highly discouraged and not supported), but call for nullable type should go after call for non-nullable type to avoid it being overwritten
 - database dialect detection now works without error with configuration that use external `DbConnection` or `DbTransaction` instance without connection string specified in configuration
@@ -1195,6 +1198,11 @@ As side-effect it could result in unsupported SQL generation for older MySql ver
 ### PostgreSQL
 
 - prefer to use `::` type cast instead of `CAST(...)`
+
+#### PostgreSQL Preview 2 changes
+
+- [#4655](https://github.com/linq2db/linq2db/issues/4655): [PG17] add support for `WHEN NOT MATCHED BY SOURCE` `MERGE` operations
+- [#4670](https://github.com/linq2db/linq2db/issues/4670): [PG17] add support for `RETURNING` clause for `MERGE` operations
 
 ### SAP HANA
 
