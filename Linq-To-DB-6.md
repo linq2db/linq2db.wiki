@@ -89,6 +89,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
   - [PostgreSQL](#postgresql)
     - [PostgreSQL Preview 2 changes](#postgresql-preview-2-changes)
   - [SAP HANA](#sap-hana)
+    - [SAP HANA Preview 2 changes](#sap-hana-preview-2-changes)
   - [SQL CE](#sql-ce)
   - [SQLite](#sqlite)
   - [SQL Server](#sql-server)
@@ -116,6 +117,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
 - [Improve `COALESCE` function optimizations](#improve-coalesce-function-optimizations)
 - [Oracle Preview 2 changes](#oracle-preview-2-changes)
 - [PosgtreSQL Preview 2 changes](#postgresql-preview-2-changes)
+- [SAP HANA Preview 2 changes](#sap-hana-preview-2-changes)
 - [Enhance telemetry events with command and connection details in tags](#enhance-telemetry-events-with-command-and-connection-details-in-tags)
 - [Async Code Changes](#async-code-changes)
 - [Null Comparison Improvements](#null-comparison-improvements)
@@ -1210,6 +1212,10 @@ As side-effect it could result in unsupported SQL generation for older MySql ver
 - [#3154](https://github.com/linq2db/linq2db/issues/3154) : `LATERAL` JOIN support
 
 - enabled support for `LATERAL` JOINs
+
+#### SAP HANA Preview 2 changes
+
+- [#3099](https://github.com/linq2db/linq2db/issues/3099): Enable support for CTE clause
 
 ### SQL CE
 
