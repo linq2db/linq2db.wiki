@@ -13,13 +13,16 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
 - [About This Release](#about-this-release)
 - [Changes Since Preview 1 Release](#changes-since-preview-1-release)
   - [Preview 2](#preview-2)
+    - [Fixed Preview 1 Regressions](#fixed-preview-1-regressions)
     - [Entity Framework Core Integration](#entity-framework-core-integration)
 - [Important Migration Notes](#important-migration-notes)
   - [`Sql.Expression` Parameterization](#sqlexpression-parameterization)
   - [Changes to `MappingSchema.SetConvertExpression<?, DataParameter>` calls](#changes-to-mappingschemasetconvertexpression-dataparameter-calls)
+  - [Changes to `query.ToString()` Behavior (including EF.Core Integration)](#changes-to-querytostring-behavior-including-efcore-integration)
 - [API Removals/Changes](#api-removalschanges)
   - [Changes to GroupBy extensions](#changes-to-groupby-extensions)
   - [linq2db.AspNet NuGet Rename](#linq2dbaspnet-nuget-rename)
+  - [Preview 2 Obsoletions](#preview-2-obsoletions)
 - [Target Frameworks Review](#target-frameworks-review)
 - [Performance Improvements](#performance-improvements)
 - [New features](#new-features)
@@ -63,6 +66,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
   - [Obsolete `ContinueOnCapturedContext` option](#obsolete-continueoncapturedcontext-option)
   - [Other changes](#other-changes)
 - [Null Comparison Improvements](#null-comparison-improvements)
+- [Better Assertion of Database Features](#better-assertion-of-database-features)
 - [Other Improvements](#other-improvements)
   - [Enhance telemetry events with command and connection details in tags](#enhance-telemetry-events-with-command-and-connection-details-in-tags)
   - [Apply custom type conversion mappings to `In`/`Contains` client-side collections](#apply-custom-type-conversion-mappings-to-incontains-client-side-collections)
@@ -74,7 +78,9 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
   - [Provider-specific Scaffold Changes](#provider-specific-scaffold-changes)
 - [Database-specific Changes](#database-specific-changes)
   - [Access](#access)
+    - [Access Preview 2 changes](#access-preview-2-changes)
   - [ClickHouse](#clickhouse)
+    - [ClickHouse Preview 2 changes](#clickhouse-preview-2-changes)
   - [DB2](#db2)
   - [Firebird](#firebird)
     - [Firebird Dialect selection](#firebird-dialect-selection)
@@ -84,6 +90,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
   - [MySQL/MariaDB](#mysqlmariadb)
     - [MySQL Dialect selection](#mysql-dialect-selection)
     - [MySQL dialect-specific SQL changes](#mysql-dialect-specific-sql-changes)
+    - [MySQL/MariaDB Preview 2 changes](#mysqlmariadb-preview-2-changes)
   - [Oracle](#oracle)
     - [Oracle Preview 2 changes](#oracle-preview-2-changes)
   - [PostgreSQL](#postgresql)
@@ -99,28 +106,60 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
 
 ### Preview 2
 
-- [#3311](https://github.com/linq2db/linq2db/issues/3311) : improvements to conversion of subqueries to APPLY joins
+- [#940](https://github.com/linq2db/linq2db/issues/940) : fix translation of equality for composite properties
+- [#2787](https://github.com/linq2db/linq2db/issues/2787) : fixes to ternary expressions translation
+- [#2897](https://github.com/linq2db/linq2db/issues/2897) : cleanup generated SQL from unnecessary brackets in predicates
+- [#2943](https://github.com/linq2db/linq2db/issues/2943) : fixed discovered issues in translation of queries with various combinations of ordering, distinct and paging options
+- [#3311](https://github.com/linq2db/linq2db/issues/3311) : improvements to conversion of subqueries to APPLY/LATERAL joins
+- [#3663](https://github.com/linq2db/linq2db/issues/3663) : fix `ObjectDisposedException` from trace logging
 - [#3665](https://github.com/linq2db/linq2db/issues/3665) : fix `Enum.GetValues` translation
+- [#3807](https://github.com/linq2db/linq2db/issues/3807) : fix issue with tracking of intermediate projection members in complex queries
+- [#4060](https://github.com/linq2db/linq2db/issues/4060) : fix `ArgumentOutOfRangeException` when eager load used in SET queries
+- [#4163](https://github.com/linq2db/linq2db/issues/4163) : [Oracle] fix nullability support for empty string as enum value
+- [#4253](https://github.com/linq2db/linq2db/issues/4253) : `UpdateWithOutput` query generates empty `RETURNING` clause
+- [#4322](https://github.com/linq2db/linq2db/issues/4322) : fix `ArgumentException` from test-case generator when query expression use single-character identifiers
+- [#4347](https://github.com/linq2db/linq2db/issues/4347) : better support for complex queries translation
 - [#4349](https://github.com/linq2db/linq2db/issues/4349) : fixed `ORDER BY` generation over constant values
+- [#4431](https://github.com/linq2db/linq2db/issues/4431), [#4729](https://github.com/linq2db/linq2db/issues/4729) : fix `CloseAfterUse` context flag support by `Query*` APIs
 - [#4487](https://github.com/linq2db/linq2db/issues/4487) : [PostgreSQL] fixed issues with enum array parameters
 - [#4528](https://github.com/linq2db/linq2db/issues/4528) : add `Sql.Power(decimal?, decimal?)` overload for `POW` function/operation with decimal arguments. Thanks to [Riktim Mondal](https://github.com/riktimmondal) for PR
-- [#4533](https://github.com/linq2db/linq2db/issues/4533) : improve SQL generation for conditional/ternary expressions (partial regression in Preview 1)
 - [#4534](https://github.com/linq2db/linq2db/issues/4534) : add missing `CancellationToken` parameter to `SelectAsync` scalar query API
 - [#4542](https://github.com/linq2db/linq2db/issues/4542) : improve performance of query builders dispatching
 - [#4554](https://github.com/linq2db/linq2db/issues/4554) : sql generation improvements for constant conditions
+- [#4556](https://github.com/linq2db/linq2db/issues/4556) : [PostgreSQL] `JSON`/`JSONB` values support in client-side `Merge` sources
+- [#4586](https://github.com/linq2db/linq2db/issues/4586) : fix issue with ordering disappering from query with paging for old dialects: `Oracle 11` and `SQL Server 2005/2008`
 - [#4602](https://github.com/linq2db/linq2db/issues/4602) : suppport reference to dynamic columns from association mappings. Thanks to [Bogi Napoleon Wennerstrøm](https://github.com/boginw) for PR
 - [#4631](https://github.com/linq2db/linq2db/issues/4631) : [SQL Server] fix schema load error for table functions and procedures with `(n)varchar(max)` parameters. Thanks to [@cal-tlabwest](https://github.com/cal-tlabwest) for PR
+- [#4654](https://github.com/linq2db/linq2db/issues/4654) : fix `InvalidOperationException: No coercion operator is defined between ...` exception
+- [#4723](https://github.com/linq2db/linq2db/issues/4723) : fix query-based association for `string`-typed property
+- [#4728](https://github.com/linq2db/linq2db/issues/4728) : fix `RuntimeBinderException` from `QueryMultipleAsync` API
 - Fixed issue with `MySql` provider dialect detection logic being ignored in some setups. `MySql` dialects support was introduced in preview 1
 - [Fix value conversion for `In`/`Contains` client-side collection values](#apply-custom-type-conversion-mappings-to-incontains-client-side-collections)
 - [Minor breaking change to `MappingSchema.SetConvertExpression<?, DataParameter>` conversion](#changes-to-mappingschemasetconvertexpression-dataparameter-calls)
 - [`IExceptionInterceptor` exception interceptor](#iexceptioninterceptor-exception-interceptor)
 - [Improve `COALESCE` function optimizations](#improve-coalesce-function-optimizations)
+- [Access Preview 2 changes](#access-preview-2-changes)
+- [ClickHouse Preview 2 changes](#clickhouse-preview-2-changes)
+- [MySQL/MariaDB Preview 2 changes](#mysqlmariadb-preview-2-changes)
 - [Oracle Preview 2 changes](#oracle-preview-2-changes)
 - [PosgtreSQL Preview 2 changes](#postgresql-preview-2-changes)
 - [SAP HANA Preview 2 changes](#sap-hana-preview-2-changes)
 - [Enhance telemetry events with command and connection details in tags](#enhance-telemetry-events-with-command-and-connection-details-in-tags)
 - [Async Code Changes](#async-code-changes)
 - [Null Comparison Improvements](#null-comparison-improvements)
+- [Changes to `query.ToString()` Behavior (including EF.Core Integration)](#changes-to-querytostring-behavior-including-efcore-integration)
+- [Better Assertion of Database Features](#better-assertion-of-database-features)
+- [.NET 9 support](https://github.com/linq2db/linq2db/pull/4693)
+- [Preview 2 Obsoletions](#preview-2-obsoletions)
+
+#### Fixed Preview 1 Regressions
+
+- [#4520](https://github.com/linq2db/linq2db/issues/4520) : fix ternary expressions translation regression
+- [#4533](https://github.com/linq2db/linq2db/issues/4533) : improve SQL generation for conditional/ternary expressions (partial regression in Preview 1)
+- [#4596](https://github.com/linq2db/linq2db/issues/4596) : fix regression in eager load support for expression-based associations
+- [#4607](https://github.com/linq2db/linq2db/issues/4607) : fix regression in mapping of interface members
+- [#4626](https://github.com/linq2db/linq2db/issues/4626) : fix issues with unexpected client-side function evaluation
+- [#4714](https://github.com/linq2db/linq2db/issues/4714), [#4717](https://github.com/linq2db/linq2db/issues/4717) : query with `CROSS JOIN` could produce invalid SQL
 
 #### Entity Framework Core Integration
 
@@ -128,11 +167,19 @@ As part of task to move all projects under same repository and release them sync
 
 Fixes:
 
+- [#4570](https://github.com/linq2db/linq2db/issues/4570) : fix issue with EF.Core context replacement in complex queries
 - [#4629](https://github.com/linq2db/linq2db/issues/4629): `ORDER BY` clause lost for complex query
 - [#4630](https://github.com/linq2db/linq2db/issues/4630): bad subquery optimization for sub-query with analytic function column
 - [#4638](https://github.com/linq2db/linq2db/issues/4638): ineffective eager load query for client-side `GroupBy`
 - [#4642](https://github.com/linq2db/linq2db/issues/4642): stack overflow in `MergeWithOutput` query
 - [#4657](https://github.com/linq2db/linq2db/issues/4657): fix incorrect column names for `MERGE OUTPUT`
+- [#4667](https://github.com/linq2db/linq2db/issues/4667) : [PostgreSQL] `JSON`/`JSONB` values support in client-side `Merge` sources
+- [#4669](https://github.com/linq2db/linq2db/issues/4669) : fix `UnreachableException` for Pomelo MySql provider
+
+Other changes:
+
+- Default dialect for `SQL Server` changed to `AutoDetect` from `2008`
+- Default dialect for `PostgreSQL` changed to `AutoDetect` from `9.3`
 
 ## Important Migration Notes
 
@@ -193,6 +240,48 @@ ms.SetConvertExpression<string, DataParameter>(value => new DataParameter(value 
 
 Note that this is minor breaking change as `addNullCheck: true` never worked properly with `DataParameter` conversions anyways and crashed with `NullReferenceException` for `null` values.
 
+### Changes to `query.ToString()` Behavior (including EF.Core Integration)
+
+(**Preview 2**) [[PR #4734](https://github.com/linq2db/linq2db/pull/4734)]
+
+Previously it was possible to generate query SQL text with parameters (declared using `DECLARE xxx` SQL Server syntax) using `ToString()` call on query.
+
+This approach had several downsides:
+
+- query generation is relatively expensive operation, but it could be called a lot by IDE during debugging to visualize variables using `ToString` calls
+- current implementation was implemented for debugging purposes and it wasn't easy to use it with parameters for non-SQL Server databases
+- not all types of LINQ queries vere covered (e.g. `Merge` and Oracle-specific `InsertAll` APIs didn't implemented this functionality)
+
+In new version we are removing SQL generation from `ToString` calls and introduce new API:
+
+```cs
+// QueryType is one of:
+// - IQueryable<T> for SELECT queries
+// - IUpdatable<T> for UPDATE queries
+// - IValueInsertable<T> for INSERT queries
+// - ISelectInsertable<TSource, TTarget> for INSERT queries
+// - IMultiInsertInto<T> for INSERT ALL queries
+// - IMultiInsertElse<T> for INSERT ALL queries
+// - IMergeable<TSource, TTarget> for MERGE queries
+public static QuerySql ToSqlQuery<...>(this [QueryType] query, SqlGenerationOptions? options = null);
+
+public sealed class QuerySql(string sql, IReadOnlyList<DataParameter> parameters)
+{
+    // command SQL
+    public string                       Sql        => sql;
+    // parameters with values
+    public IReadOnlyList<DataParameter> Parameters => parameters;
+}
+
+public sealed class SqlGenerationOptions
+{
+    // Enforce parameters inlining into SQL as literals.
+    public bool? InlineParameters { get; set; }
+}
+```
+
+You can see usage examples for all API types in our [tests](https://github.com/linq2db/linq2db/blob/master/Tests/Linq/Linq/QueryGenerationTests.cs), but general idea is that instead of final call to execute query you call `ToSqlQuery` extension and receive SQL instead of query being executed.
+
 ## API Removals/Changes
 
 As part of work on this release we removed or changed some of existing APIs, which could require changes from you to use new version of `Linq To DB`.
@@ -230,6 +319,12 @@ var grouped = from q in query
 `linq2db.AspNet` nuget was renamed to `linq2db.Extensions` to better reflect it's purpose as it contains extensions for integration with `Microsoft.Extensions.DependencyInjection` and `Microsoft.Extensions.Logging`, not limited by ASP.NET applications only.
 
 Also we renamed namespace for extensions to `LinqToDB.Extensions.DependencyInjection` and `LinqToDB.Extensions.Logging`.
+
+### Preview 2 Obsoletions
+
+- [Obsolete `ContinueOnCapturedContext` option](#obsolete-continueoncapturedcontext-option)
+- `Update[Async]` overloads with table as first parameter were obsoleted in favor of overloads, which allow user to specify target table explicitly from update query
+- `LinqException` and `SqlException` obsoleted and replaced with `LinqToDBException` use (there is no need for 3 exception types)
 
 ## Target Frameworks Review
 
@@ -1011,13 +1106,26 @@ enum CompareNulls
 }
 ```
 
+## Better Assertion of Database Features
+
+(**Preview 2**)
+
+Starting from now `Linq To DB` will throw exception for complex queries that require features, not supported by database. E.g.:
+
+- `CROSS`/`LATERAL`/`APPLY` joins
+- ordered subqueries with top/limit
+
+Previously we tried sometimes to translate such queries and it produced invalid SQL or multiple queries to database.
+
+Now you will get error like `LinqToDBException` (`Provider does not support xxx` or `Feature not supported by database: yyy`) and you need to rewrite your query in a way it supported by your database.
+
 ## Other Improvements
 
 ### Enhance telemetry events with command and connection details in tags
 
 [Issue #4561](https://github.com/linq2db/linq2db/issues/4561) (**Preview 2**)
 
-Telemetry events were enhanced with addtional information using tags (see `LinqToDB.Tools.ActivityTagID` enumeration):
+Telemetry events were enhanced with additional information using tags (see `LinqToDB.Tools.ActivityTagID` enumeration):
 
 - ConfigurationString
 - DataProviderName
@@ -1110,12 +1218,21 @@ public IQueryable<TestTableFunctionResult> TestTableFunction(OracleDecimal? i)
 
 General improvements to SQL generation
 
+#### Access Preview 2 changes
+
+- add provider versioning to allow engine-specific functionality. Currently we support only JET and ACE engines
+
 ### ClickHouse
 
 [PR #4452](https://github.com/linq2db/linq2db/pull/4452)
 
 - dropped support for old versions (pre-`2.2.10`) of Octonica provider for TCP protocol. In any case we recommend to use latest version (currently `3.1.3`) as one having less compatibility issues with `Linq To DB`.
 - integer literal not typed explicitly anymore using `toInt32(x)`
+
+#### ClickHouse Preview 2 changes
+
+- Enable `RECURSIVE` CTE keyword generation
+- Enable `RESPECT NULLS` modifier generation for `FIRST_VALUE`/`LAST_VALUE`
 
 ### DB2
 
@@ -1191,6 +1308,10 @@ As side-effect it could result in unsupported SQL generation for older MySql ver
 - `ALL`: generation of non-standard `FLOAT(N)` type for column table creation removed. If you need such type for some reason you can create feature request and use `DbType="FLOAT(5)"` column mapping as workaround
 - added support for `LIMIT` and `TOP` clauses for `DELETE` and `UPDATE` queries
 
+#### MySQL/MariaDB Preview 2 changes
+
+- change default mapping for `System.Decimal` from `decimal(10, 0)` to `decimal(29,10)`
+
 ### Oracle
 
 #### Oracle Preview 2 changes
@@ -1215,7 +1336,7 @@ As side-effect it could result in unsupported SQL generation for older MySql ver
 
 #### SAP HANA Preview 2 changes
 
-- [#3099](https://github.com/linq2db/linq2db/issues/3099): Enable support for CTE clause
+- [#3099](https://github.com/linq2db/linq2db/issues/3099): Enable support for CTE queries (`WITH`)
 
 ### SQL CE
 
