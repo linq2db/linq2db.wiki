@@ -156,8 +156,10 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
 
 - [#4520](https://github.com/linq2db/linq2db/issues/4520) : fix ternary expressions translation regression
 - [#4533](https://github.com/linq2db/linq2db/issues/4533) : improve SQL generation for conditional/ternary expressions (partial regression in Preview 1)
+- [#4539](https://github.com/linq2db/linq2db/issues/4539) : fix regression in custom types mapping
 - [#4596](https://github.com/linq2db/linq2db/issues/4596) : fix regression in eager load support for expression-based associations
 - [#4607](https://github.com/linq2db/linq2db/issues/4607) : fix regression in mapping of interface members
+- [#4613](https://github.com/linq2db/linq2db/issues/4613) : fix exception translating `ExpressionMethod` call
 - [#4626](https://github.com/linq2db/linq2db/issues/4626) : fix issues with unexpected client-side function evaluation
 - [#4714](https://github.com/linq2db/linq2db/issues/4714), [#4717](https://github.com/linq2db/linq2db/issues/4717) : query with `CROSS JOIN` could produce invalid SQL
 
