@@ -82,11 +82,14 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
   - [ClickHouse](#clickhouse)
     - [ClickHouse Preview 2 changes](#clickhouse-preview-2-changes)
   - [DB2](#db2)
+    - [DB2 Preview 2 changes](#db2-preview-2-changes)
   - [Firebird](#firebird)
     - [Firebird Dialect selection](#firebird-dialect-selection)
     - [Firebird dialect-specific SQL changes](#firebird-dialect-specific-sql-changes)
     - [Other Firebird support changes](#other-firebird-support-changes)
+    - [Firebird Preview 2 changes](#firebird-preview-2-changes)
   - [Informix](#informix)
+    - [Informix Preview 2 changes](#informix-preview-2-changes)
   - [MySQL/MariaDB](#mysqlmariadb)
     - [MySQL Dialect selection](#mysql-dialect-selection)
     - [MySQL dialect-specific SQL changes](#mysql-dialect-specific-sql-changes)
@@ -98,8 +101,11 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
   - [SAP HANA](#sap-hana)
     - [SAP HANA Preview 2 changes](#sap-hana-preview-2-changes)
   - [SQL CE](#sql-ce)
+    - [SQL CE Preview 2 changes](#sql-ce-preview-2-changes)
   - [SQLite](#sqlite)
+    - [SQLite Preview 2 changes](#sqlite-preview-2-changes)
   - [SQL Server](#sql-server)
+    - [SQL Server Preview 2 changes](#sql-server-preview-2-changes)
   - [SAP/Sybase ASE](#sapsybase-ase)
 
 ## Changes Since Preview 1 Release
@@ -140,15 +146,23 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
 - [Improve `COALESCE` function optimizations](#improve-coalesce-function-optimizations)
 - [Access Preview 2 changes](#access-preview-2-changes)
 - [ClickHouse Preview 2 changes](#clickhouse-preview-2-changes)
+- [DB2 Preview 2 changes](#db2-preview-2-changes)
+- [Firebird Preview 2 changes](#firebird-preview-2-changes)
+- [Informix Preview 2 changes](#informix-preview-2-changes)
 - [MySQL/MariaDB Preview 2 changes](#mysqlmariadb-preview-2-changes)
 - [Oracle Preview 2 changes](#oracle-preview-2-changes)
 - [PosgtreSQL Preview 2 changes](#postgresql-preview-2-changes)
 - [SAP HANA Preview 2 changes](#sap-hana-preview-2-changes)
+- [SQL CE Preview 2 changes](#sql-ce-preview-2-changes)
+- [SQLite Preview 2 changes](#sqlite-preview-2-changes)
+- [SQL Server Preview 2 changes](#sql-server-preview-2-changes)
 - [Enhance telemetry events with command and connection details in tags](#enhance-telemetry-events-with-command-and-connection-details-in-tags)
 - [Async Code Changes](#async-code-changes)
 - [Null Comparison Improvements](#null-comparison-improvements)
 - [Changes to `query.ToString()` Behavior (including EF.Core Integration)](#changes-to-querytostring-behavior-including-efcore-integration)
 - [Better Assertion of Database Features](#better-assertion-of-database-features)
+- Improve stack use by queries with a lot of AND/OR conditions in query expression
+- Add `WithCommandTimeout`/`UseCommandTimeout` configuration extensions to simplify setup of command timeout for context
 - [.NET 9 support](https://github.com/linq2db/linq2db/pull/4693)
 - [Preview 2 Obsoletions](#preview-2-obsoletions)
 
@@ -327,6 +341,9 @@ Also we renamed namespace for extensions to `LinqToDB.Extensions.DependencyInjec
 - [Obsolete `ContinueOnCapturedContext` option](#obsolete-continueoncapturedcontext-option)
 - `Update[Async]` overloads with table as first parameter were obsoleted in favor of overloads, which allow user to specify target table explicitly from update query
 - `LinqException` and `SqlException` obsoleted and replaced with `LinqToDBException` use (there is no need for 3 exception types)
+- `PreferApply` configuration option obsoleted and does not affect query generation
+- `KeepDistinctOrdered` configuration option obsoleted and does not affect query generation
+- `PreloadGroups` configuration option obsoleted and does not affect query generation
 
 ## Target Frameworks Review
 
@@ -1250,6 +1267,10 @@ If you still need to work with older versions, please inform us so we can enable
 - added support for `FETCH`, `OFFSET` and `ORDER BY` clauses for `DELETE` and `UPDATE` queries for DB2 LUW
 - added support for `FETCH` clause for `DELETE` queries for DB2 z/OS
 
+#### DB2 Preview 2 changes
+
+- enabled support for `DISTINCT FROM`
+
 ### Firebird
 
 - [PR #4002](https://github.com/linq2db/linq2db/pull/4002)
@@ -1283,9 +1304,19 @@ Please inform us if you need to use older Firebird version (e.g. 2.1) or Dialect
 
 - improve parameters wrapping into type casts in places where database could fail to type parameter and report typing error
 
+#### Firebird Preview 2 changes
+
+- implemented generated identifiers trimming to fit in database limits: 31 character for Firebird <= 3.0 and 63 characters for Firebird >= 4.0
+- enabled support for `DISTINCT FROM`
+
 ### Informix
 
 General improvements to SQL generation.
+
+#### Informix Preview 2 changes
+
+- improved detection of cases, where query parameter requires wrap into type cast
+- implemented fix in SQL to workaround incorrect nullability calculation by Informix for SET queries
 
 ### MySQL/MariaDB
 
@@ -1328,6 +1359,7 @@ As side-effect it could result in unsupported SQL generation for older MySql ver
 
 - [#4655](https://github.com/linq2db/linq2db/issues/4655): [PG17] add support for `WHEN NOT MATCHED BY SOURCE` `MERGE` operations
 - [#4670](https://github.com/linq2db/linq2db/issues/4670): [PG17] add support for `RETURNING` clause for `MERGE` operations
+- enabled support for `DISTINCT FROM`
 
 ### SAP HANA
 
@@ -1344,6 +1376,10 @@ As side-effect it could result in unsupported SQL generation for older MySql ver
 
 General improvements to SQL generation.
 
+#### SQL CE Preview 2 changes
+
+- improved SQL generation for `DISTINCT` subqueries without `ORDER BY`
+
 ### SQLite
 
 Lowest supported version of SQLite engine bumped to 3.33.0. If you still need to support older engine versions - you should create feature request.
@@ -1358,11 +1394,20 @@ Lowest supported version of SQLite engine bumped to 3.33.0. If you still need to
 - enable support of equality and comparison operators for `ROW` type
 - enable support of `ROW` type in `UPDATE` query `SET` clause
 
+#### SQLite Preview 2 changes
+
+- enabled support for `DISTINCT FROM`
+- fix clauses order for `UPDATE` with `RETURNING` queries
+
 ### SQL Server
 
 - prefer to use `CAST` over `CONVERT` where it is possible
 - added support for `TOP` clause for `UPDATE` and `DELETE` queries
 - added support for legacy `SqlChars` type
+
+#### SQL Server Preview 2 changes
+
+- enabled support for `DISTINCT FROM` for `SQL Server 2022` dialect
 
 ### SAP/Sybase ASE
 
