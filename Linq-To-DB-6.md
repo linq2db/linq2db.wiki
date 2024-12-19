@@ -166,6 +166,8 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
 - Add `WithCommandTimeout`/`UseCommandTimeout` configuration extensions to simplify setup of command timeout for context
 - [.NET 9 support](https://github.com/linq2db/linq2db/pull/4693)
 - [Preview 2 Obsoletions](#preview-2-obsoletions)
+- Improvements to boolean type handling in predicates for databases with `BOOLEAN` type
+- Improvements to constant parameters detection, e.g. for values, taken from `readonly` fields
 
 #### Fixed Preview 1 Regressions
 
