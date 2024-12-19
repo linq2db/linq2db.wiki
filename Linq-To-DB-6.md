@@ -1309,6 +1309,7 @@ Please inform us if you need to use older Firebird version (e.g. 2.1) or Dialect
 
 - implemented generated identifiers trimming to fit in database limits: 31 character for Firebird <= 3.0 and 63 characters for Firebird >= 4.0
 - enabled/updated support for `Sql.Is[Not]DistinctFrom` API
+- added default max batch size for `BulkCopy` API in `MultipleRows` mode to avoid errors on large inserts without limit set by user
 
 ### Informix
 
