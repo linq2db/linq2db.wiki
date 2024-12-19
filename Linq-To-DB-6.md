@@ -1243,6 +1243,9 @@ General improvements to SQL generation
 #### Access Preview 2 changes
 
 - add provider versioning to allow engine-specific functionality. Currently we support only JET and ACE engines
+- [OleDB] added support for GUID literal
+- [ODBC] enforce parameters for GUID literal
+- enforce parameters for `DateTime` with milliseconds
 
 ### ClickHouse
 
