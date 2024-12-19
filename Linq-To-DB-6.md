@@ -117,6 +117,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
 - [#2897](https://github.com/linq2db/linq2db/issues/2897) : cleanup generated SQL from unnecessary brackets in predicates
 - [#2943](https://github.com/linq2db/linq2db/issues/2943) : fixed discovered issues in translation of queries with various combinations of ordering, distinct and paging options
 - [#3311](https://github.com/linq2db/linq2db/issues/3311) : improvements to conversion of subqueries to APPLY/LATERAL joins
+- [#3599](https://github.com/linq2db/linq2db/issues/3599) : [PostgreSQL] support partitioned tables in Schema API and scaffold
 - [#3663](https://github.com/linq2db/linq2db/issues/3663) : fix `ObjectDisposedException` from trace logging
 - [#3665](https://github.com/linq2db/linq2db/issues/3665) : fix `Enum.GetValues` translation
 - [#3807](https://github.com/linq2db/linq2db/issues/3807) : fix issue with tracking of intermediate projection members in complex queries
@@ -1269,7 +1270,7 @@ If you still need to work with older versions, please inform us so we can enable
 
 #### DB2 Preview 2 changes
 
-- enabled support for `DISTINCT FROM`
+- enabled/updated support for `Sql.Is[Not]DistinctFrom` API
 
 ### Firebird
 
@@ -1307,7 +1308,7 @@ Please inform us if you need to use older Firebird version (e.g. 2.1) or Dialect
 #### Firebird Preview 2 changes
 
 - implemented generated identifiers trimming to fit in database limits: 31 character for Firebird <= 3.0 and 63 characters for Firebird >= 4.0
-- enabled support for `DISTINCT FROM`
+- enabled/updated support for `Sql.Is[Not]DistinctFrom` API
 
 ### Informix
 
@@ -1317,6 +1318,7 @@ General improvements to SQL generation.
 
 - improved detection of cases, where query parameter requires wrap into type cast
 - implemented fix in SQL to workaround incorrect nullability calculation by Informix for SET queries
+- enabled support for `Sql.Is[Not]DistinctFrom` API
 
 ### MySQL/MariaDB
 
@@ -1344,12 +1346,14 @@ As side-effect it could result in unsupported SQL generation for older MySql ver
 #### MySQL/MariaDB Preview 2 changes
 
 - change default mapping for `System.Decimal` from `decimal(10, 0)` to `decimal(29,10)`
+- enabled/updated support for `Sql.Is[Not]DistinctFrom` API
 
 ### Oracle
 
 #### Oracle Preview 2 changes
 
 - Use standard `Coalesce` function instead of `Nvl` in generated SQL
+- enabled/updated support for `Sql.Is[Not]DistinctFrom` API
 
 ### PostgreSQL
 
@@ -1359,7 +1363,7 @@ As side-effect it could result in unsupported SQL generation for older MySql ver
 
 - [#4655](https://github.com/linq2db/linq2db/issues/4655): [PG17] add support for `WHEN NOT MATCHED BY SOURCE` `MERGE` operations
 - [#4670](https://github.com/linq2db/linq2db/issues/4670): [PG17] add support for `RETURNING` clause for `MERGE` operations
-- enabled support for `DISTINCT FROM`
+- enabled/updated support for `Sql.Is[Not]DistinctFrom` API
 
 ### SAP HANA
 
@@ -1371,6 +1375,7 @@ As side-effect it could result in unsupported SQL generation for older MySql ver
 #### SAP HANA Preview 2 changes
 
 - [#3099](https://github.com/linq2db/linq2db/issues/3099): Enable support for CTE queries (`WITH`)
+- enabled support for `Sql.Is[Not]DistinctFrom` API
 
 ### SQL CE
 
@@ -1396,7 +1401,7 @@ Lowest supported version of SQLite engine bumped to 3.33.0. If you still need to
 
 #### SQLite Preview 2 changes
 
-- enabled support for `DISTINCT FROM`
+- enabled/updated support for `Sql.Is[Not]DistinctFrom` API
 - fix clauses order for `UPDATE` with `RETURNING` queries
 
 ### SQL Server
@@ -1407,7 +1412,7 @@ Lowest supported version of SQLite engine bumped to 3.33.0. If you still need to
 
 #### SQL Server Preview 2 changes
 
-- enabled support for `DISTINCT FROM` for `SQL Server 2022` dialect
+- enabled/updated support for `Sql.Is[Not]DistinctFrom` API
 
 ### SAP/Sybase ASE
 
