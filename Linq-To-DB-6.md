@@ -31,6 +31,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
     - [New \*OutputAsync APIs](#new-outputasync-apis)
   - [Helper For Table Functions and Expressions Mapping](#helper-for-table-functions-and-expressions-mapping)
   - [Ordinal Generation API](#ordinal-generation-api)
+  - [Support Select With Indexer Overload](#support-select-with-indexer-overload)
   - [Mapping Changes](#mapping-changes)
   - [New Query Parser](#new-query-parser)
     - [Composite properties tracking improvemens](#composite-properties-tracking-improvemens)
@@ -145,6 +146,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
 - [Minor breaking change to `MappingSchema.SetConvertExpression<?, DataParameter>` conversion](#changes-to-mappingschemasetconvertexpression-dataparameter-calls)
 - [`IExceptionInterceptor` exception interceptor](#iexceptioninterceptor-exception-interceptor)
 - [Improve `COALESCE` function optimizations](#improve-coalesce-function-optimizations)
+- [Support Select With Indexer Overload](#support-select-with-indexer-overload)
 - [Access Preview 2 changes](#access-preview-2-changes)
 - [ClickHouse Preview 2 changes](#clickhouse-preview-2-changes)
 - [DB2 Preview 2 changes](#db2-preview-2-changes)
@@ -573,6 +575,35 @@ SELECT
 ```
 
 Mainly it is useful when you have complex expression for column and don't want it being duplicated in `ORDER BY`.
+
+### Support Select With Indexer Overload
+
+[PR 4759](https://github.com/linq2db/linq2db/pull/4759) (**Preview 2**)
+
+This PR adds support for SQL translation of `Select` queryable API with indexer parameter:
+
+```cs
+IQueryable<TResult> Select<TSource, TResult>(this IQueryable<TSource> source, Expression<Func<TSource, int, TResult>> selector)
+```
+
+It has two prerequisites:
+
+- database should support `ROW_NUMBER` window function (not available for MS Access, Firebird 2.5, SQL CE, MySQL 5.7 and Sybase/SAP ASE)
+- `source` parameter should have ordering
+
+```cs
+// this will work
+db.Person
+    .OrderByDescending(p => p.ID)
+    .Select((p, idx) => new { p.FirstName, p.LastName, Index = idx })
+    .Where(x => x.Index > 5);
+
+// this will not work, as db.Person is not ordered explicitly
+db.Person
+    .Select((p, idx) => new { p.FirstName, p.LastName, Index = idx })
+    .Where(x => x.Index > 5);
+```
+
 
 ### Mapping Changes
 
