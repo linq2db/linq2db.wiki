@@ -75,6 +75,8 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
   - [Miscellaneous minor fixes/changes](#miscellaneous-minor-fixeschanges)
 - [Scaffold Changes](#scaffold-changes)
   - [Simplify table function mappings](#simplify-table-function-mappings)
+  - [T4 Nugets Refactoring and New Scaffold Nuget](#t4-nugets-refactoring-and-new-scaffold-nuget)
+    - [T4 Nuget Changes](#t4-nuget-changes)
   - [Other Changes](#other-changes-1)
   - [Provider-specific Scaffold Changes](#provider-specific-scaffold-changes)
 - [Database-specific Changes](#database-specific-changes)
@@ -108,6 +110,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
   - [SQL Server](#sql-server)
     - [SQL Server Preview 2 changes](#sql-server-preview-2-changes)
   - [SAP/Sybase ASE](#sapsybase-ase)
+    - [SAP/Sybase ASE Preview 2 changes](#sapsybase-ase-preview-2-changes)
 
 ## Changes Since Preview 1 Release
 
@@ -168,6 +171,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
 - Add `WithCommandTimeout`/`UseCommandTimeout` configuration extensions to simplify setup of command timeout for context
 - [.NET 9 support](https://github.com/linq2db/linq2db/pull/4693)
 - [Preview 2 Obsoletions](#preview-2-obsoletions)
+- [T4 Nugets Refactoring and New Scaffold Nuget](#t4-nugets-refactoring-and-new-scaffold-nuget)
 - Improvements to boolean type handling in predicates for databases with `BOOLEAN` type
 - Improvements to constant parameters detection, e.g. for values, taken from `readonly` fields
 
@@ -1252,6 +1256,47 @@ public IQueryable<TestTableFunctionResult> TestTableFunction(OracleDecimal? i)
 }
 ```
 
+### T4 Nugets Refactoring and New Scaffold Nuget
+
+(**Preview 2**)
+
+[PR #4161](https://github.com/linq2db/linq2db/pull/4161)
+
+For a long time we had many database-specific T4 nugets with two functions:
+
+- provide T4 scaffolding templates for database, supported by specific nuget
+- optionally add nuget reference to database provider when provider is hosted on nuget
+- add reference to `linq2db` nuget
+
+This often lead to confusion where people were adding T4 nuget reference just for database access support and had unnecessary templates added to their projects. Another issue was addition of database provider nuget reference which could be undesirable or have too high version.
+
+As part of working on those issues we've made following changes:
+
+- reduced number of T4 nugets (see [table](#t4-nuget-changes) below) to have one nuget per database
+- added T4 nuget for `ClickHouse` with support for `MySql` and `HTTP` protocols for scaffold connection
+- remove references to `linq2db` and database provider from those nugets. Now user should add those references explicitly to their projects and free to choose required versions of them (at some sane extent)
+- move most of scaffold logic from hard-to-maintain T4 templates to C# code in new `linq2db.Scaffold` library
+- also move `linq2db.cli` scaffold code from `linq2db.Tools` to new `linq2db.Scaffold` library
+- added new T4 scaffold option: `bool GenerateModelOnly = false` to disable data context generation
+- added new T4 scaffold option: `bool GenerateModelInterface = false` to generate data context as interface with default members implementation, inherited from `LinqToDB.IDataContext`
+- [cli][ClickHouse] changed default mapping type for `FixedString` from `byte[]` to `char`/`string`
+
+#### T4 Nuget Changes
+
+Table mention only changed/deprecated nugets.
+
+|Old Nuget Name|New Nuget Name|
+|:---------|:----------|
+|linq2db.DB2.Core|linq2db.DB2|
+|linq2db.Informix.Core|linq2db.Informix|
+|linq2db.MySqlConnector|linq2db.MySql|
+|linq2db.Oracle.Managed|linq2db.Oracle|
+|linq2db.Oracle.Unmanaged|linq2db.Oracle|
+|linq2db.SQLite.MS|linq2db.SQLite|
+|linq2db.SqlServer.MS|linq2db.SqlServer|
+|linq2db.Sybase.DataAction|linq2db.Sybase|
+||linq2db.ClickHouse|
+
 ### Other Changes
 
 - [CLI] removed `table-function-methodinfo-field-name` naming option as we don't generate `MethodInfo` fields for table functions anymore
@@ -1289,6 +1334,7 @@ General improvements to SQL generation
 
 - Enable `RECURSIVE` CTE keyword generation
 - Enable `RESPECT NULLS` modifier generation for `FIRST_VALUE`/`LAST_VALUE`
+- [cli] changed default mapping type for `FixedString` from `byte[]` to `char`/`string`
 
 ### DB2
 
@@ -1455,3 +1501,7 @@ Lowest supported version of SQLite engine bumped to 3.33.0. If you still need to
 
 - added support for `TOP` clause for `UPDATE` query (support for same clause in `DELETE` query was already here)
 - `default(DateTime)` mapped to `DateTime(1753, 1, 1)` to avoid out-of-range errors from server in scenarios with default value used
+
+#### SAP/Sybase ASE Preview 2 changes
+
+- fixed schema provider issue, where `uni(var)char` and `n(var)char` types reported with incorrect length
