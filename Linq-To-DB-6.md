@@ -142,6 +142,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
 - [#4602](https://github.com/linq2db/linq2db/issues/4602) : suppport reference to dynamic columns from association mappings. Thanks to [Bogi Napoleon Wennerstrøm](https://github.com/boginw) for PR
 - [#4631](https://github.com/linq2db/linq2db/issues/4631) : [SQL Server] fix schema load error for table functions and procedures with `(n)varchar(max)` parameters. Thanks to [@cal-tlabwest](https://github.com/cal-tlabwest) for PR
 - [#4654](https://github.com/linq2db/linq2db/issues/4654) : fix `InvalidOperationException: No coercion operator is defined between ...` exception
+- [#4689](https://github.com/linq2db/linq2db/issues/4689) : add `ToLookupAsync` `IQueryable<T>` extensions
 - [#4723](https://github.com/linq2db/linq2db/issues/4723) : fix query-based association for `string`-typed property
 - [#4728](https://github.com/linq2db/linq2db/issues/4728) : fix `RuntimeBinderException` from `QueryMultipleAsync` API
 - Fixed issue with `MySql` provider dialect detection logic being ignored in some setups. `MySql` dialects support was introduced in preview 1
