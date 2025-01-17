@@ -145,6 +145,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
 - [#4689](https://github.com/linq2db/linq2db/issues/4689) : add `ToLookupAsync` `IQueryable<T>` extensions
 - [#4723](https://github.com/linq2db/linq2db/issues/4723) : fix query-based association for `string`-typed property
 - [#4728](https://github.com/linq2db/linq2db/issues/4728) : fix `RuntimeBinderException` from `QueryMultipleAsync` API
+- [#4776](https://github.com/linq2db/linq2db/issues/4776) : [cli] add support for property setter access modifiers. Thanks to [@johnjuuljensen](https://github.com/johnjuuljensen) for PR
 - Fixed issue with `MySql` provider dialect detection logic being ignored in some setups. `MySql` dialects support was introduced in preview 1
 - [Fix value conversion for `In`/`Contains` client-side collection values](#apply-custom-type-conversion-mappings-to-incontains-client-side-collections)
 - [Minor breaking change to `MappingSchema.SetConvertExpression<?, DataParameter>` conversion](#changes-to-mappingschemasetconvertexpression-dataparameter-calls)
@@ -1301,6 +1302,7 @@ Table mention only changed/deprecated nugets.
 ### Other Changes
 
 - [CLI] removed `table-function-methodinfo-field-name` naming option as we don't generate `MethodInfo` fields for table functions anymore
+- [CLI][**Preview 2**] added `PropertyModel.SetterModifiers` model property to specify setter access modifier using scaffold interceptors
 
 ### Provider-specific Scaffold Changes
 
