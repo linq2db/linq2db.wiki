@@ -208,6 +208,12 @@ Other changes:
 - Default dialect for `SQL Server` changed to `AutoDetect` from `2008`
 - Default dialect for `PostgreSQL` changed to `AutoDetect` from `9.3`
 
+### Preview 3
+
+- [#4785](https://github.com/linq2db/linq2db/issues/4785) : fix issue with `IgnoreFilters` not applied to associations
+- [#4786](https://github.com/linq2db/linq2db/pull/4786) : [cli][scaffold] add new scaffold option `context-modifier` to change generated data context class access modifier
+- [#4789](https://github.com/linq2db/linq2db/pull/4789) : fixed Preview 2 regression with interface member projection throwing exception
+
 ## Important Migration Notes
 
 ### `Sql.Expression` Parameterization
