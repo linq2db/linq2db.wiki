@@ -220,6 +220,7 @@ Other changes:
 
 - [#4785](https://github.com/linq2db/linq2db/issues/4785) : fix issue with query filter not disabled on associations by `IgnoreFilters` calls
 - [#4791](https://github.com/linq2db/linq2db/pull/4791) : [SQL Server] JSON type support (expected in SQL Server 2025)
+- [#4803](https://github.com/linq2db/linq2db/pull/4803) : fix preview 2 regression with too aggressive optimization of unused columns in sub-query with `GROUP BY`
 
 
 ## Important Migration Notes
