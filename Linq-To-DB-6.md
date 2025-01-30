@@ -15,6 +15,8 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
   - [Preview 2](#preview-2)
     - [Fixed Preview 1 Regressions](#fixed-preview-1-regressions)
     - [Entity Framework Core Integration](#entity-framework-core-integration)
+  - [Preview 3](#preview-3)
+  - [Release Candidate 1](#release-candidate-1)
 - [Important Migration Notes](#important-migration-notes)
   - [`Sql.Expression` Parameterization](#sqlexpression-parameterization)
   - [Changes to `MappingSchema.SetConvertExpression<?, DataParameter>` calls](#changes-to-mappingschemasetconvertexpression-dataparameter-calls)
@@ -109,6 +111,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
     - [SQLite Preview 2 changes](#sqlite-preview-2-changes)
   - [SQL Server](#sql-server)
     - [SQL Server Preview 2 changes](#sql-server-preview-2-changes)
+    - [SQL Server RC 1 changes](#sql-server-rc-1-changes)
   - [SAP/Sybase ASE](#sapsybase-ase)
     - [SAP/Sybase ASE Preview 2 changes](#sapsybase-ase-preview-2-changes)
 
@@ -212,6 +215,11 @@ Other changes:
 
 - [#4786](https://github.com/linq2db/linq2db/pull/4786) : [cli][scaffold] add new scaffold option `context-modifier` to change generated data context class access modifier
 - [#4789](https://github.com/linq2db/linq2db/pull/4789) : fixed Preview 2 regression with interface member projection throwing exception
+
+### Release Candidate 1
+
+- [#4791](https://github.com/linq2db/linq2db/pull/4791) : [SQL Server] JSON type support (expected in SQL Server 2025)
+
 
 ## Important Migration Notes
 
@@ -1504,6 +1512,10 @@ Lowest supported version of SQLite engine bumped to 3.33.0. If you still need to
 #### SQL Server Preview 2 changes
 
 - enabled/updated support for `Sql.Is[Not]DistinctFrom` API
+
+#### SQL Server RC 1 changes
+
+- new JSON type support
 
 ### SAP/Sybase ASE
 
