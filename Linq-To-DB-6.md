@@ -216,6 +216,10 @@ Other changes:
 - [#4786](https://github.com/linq2db/linq2db/pull/4786) : [cli][scaffold] add new scaffold option `context-modifier` to change generated data context class access modifier
 - [#4789](https://github.com/linq2db/linq2db/pull/4789) : fixed Preview 2 regression with interface member projection throwing exception
 
+#### Entity Framework Core Integration
+
+- [#274](https://github.com/linq2db/linq2db.EntityFrameworkCore/pull/274) : fix translation of `PropertySaveBehavior` EF property mapping as `Linq To DB` `SkipOnInsert/SkipOnUpdate` mappings
+
 ### Release Candidate 1
 
 - [#4785](https://github.com/linq2db/linq2db/issues/4785) : fix issue with query filter not disabled on associations by `IgnoreFilters` calls
