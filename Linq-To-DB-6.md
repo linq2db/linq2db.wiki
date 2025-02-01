@@ -17,7 +17,6 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
     - [Entity Framework Core Integration](#entity-framework-core-integration)
   - [Preview 3](#preview-3)
   - [Release Candidate 1](#release-candidate-1)
-    - [Entity Framework Core Integration](#entity-framework-core-integration-1)
 - [Important Migration Notes](#important-migration-notes)
   - [`Sql.Expression` Parameterization](#sqlexpression-parameterization)
   - [Changes to `MappingSchema.SetConvertExpression<?, DataParameter>` calls](#changes-to-mappingschemasetconvertexpression-dataparameter-calls)
@@ -214,16 +213,23 @@ Other changes:
 
 ### Preview 3
 
-- [#4786](https://github.com/linq2db/linq2db/pull/4786) : [cli][scaffold] add new scaffold option `context-modifier` to change generated data context class access modifier
+*Linq To DB*
+
 - [#4789](https://github.com/linq2db/linq2db/pull/4789) : fixed Preview 2 regression with interface member projection throwing exception
 
+*Linq To DB CLI Scaffold*
+
+- [#4786](https://github.com/linq2db/linq2db/pull/4786) : [cli][scaffold] add new scaffold option `context-modifier` to change generated data context class access modifier
+
 ### Release Candidate 1
+
+*Linq To DB*
 
 - [#4785](https://github.com/linq2db/linq2db/issues/4785) : fix issue with query filter not disabled on associations by `IgnoreFilters` calls
 - [#4791](https://github.com/linq2db/linq2db/pull/4791) : [SQL Server] JSON type support (expected in SQL Server 2025)
 - [#4803](https://github.com/linq2db/linq2db/pull/4803) : fix preview 2 regression with too aggressive optimization of unused columns in sub-query with `GROUP BY`
 
-#### Entity Framework Core Integration
+*linq2db.EntityFrameworkCore*
 
 - [#274](https://github.com/linq2db/linq2db.EntityFrameworkCore/pull/274) : fix translation of `PropertySaveBehavior` EF property mapping as `Linq To DB` `SkipOnInsert/SkipOnUpdate` mappings
 
