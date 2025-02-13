@@ -216,6 +216,7 @@ Other changes:
 *Linq To DB*
 
 - [#4789](https://github.com/linq2db/linq2db/pull/4789) : fixed Preview 2 regression with interface member projection throwing exception
+- [#4813](https://github.com/linq2db/linq2db/pull/4813) : fixed regression since version 5, when selection of joined subquery in projection could return wrong result
 
 *Linq To DB CLI Scaffold*
 
