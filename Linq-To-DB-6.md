@@ -84,10 +84,12 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
 - [Database-specific Changes](#database-specific-changes)
   - [Access](#access)
     - [Access Preview 2 changes](#access-preview-2-changes)
+    - [Access RC 1 changes](#access-rc-1-changes)
   - [ClickHouse](#clickhouse)
     - [ClickHouse Preview 2 changes](#clickhouse-preview-2-changes)
   - [DB2](#db2)
     - [DB2 Preview 2 changes](#db2-preview-2-changes)
+    - [DB2 RC 1 changes](#db2-rc-1-changes)
   - [Firebird](#firebird)
     - [Firebird Dialect selection](#firebird-dialect-selection)
     - [Firebird dialect-specific SQL changes](#firebird-dialect-specific-sql-changes)
@@ -107,6 +109,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
     - [SAP HANA Preview 2 changes](#sap-hana-preview-2-changes)
   - [SQL CE](#sql-ce)
     - [SQL CE Preview 2 changes](#sql-ce-preview-2-changes)
+    - [SQL CE RC 1 changes](#sql-ce-rc-1-changes)
   - [SQLite](#sqlite)
     - [SQLite Preview 2 changes](#sqlite-preview-2-changes)
   - [SQL Server](#sql-server)
@@ -114,6 +117,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
     - [SQL Server RC 1 changes](#sql-server-rc-1-changes)
   - [SAP/Sybase ASE](#sapsybase-ase)
     - [SAP/Sybase ASE Preview 2 changes](#sapsybase-ase-preview-2-changes)
+    - [SAP/Sybase ASE RC 1 changes](#sapsybase-ase-rc-1-changes)
 
 ## Changes Since Preview 1 Release
 
@@ -229,7 +233,13 @@ Other changes:
 - [#4785](https://github.com/linq2db/linq2db/issues/4785) : fix issue with query filter not disabled on associations by `IgnoreFilters` calls
 - [#4791](https://github.com/linq2db/linq2db/pull/4791) : [SQL Server] JSON type support (expected in SQL Server 2025)
 - [#4798](https://github.com/linq2db/linq2db/pull/4798) : fix issue with handling of custom-typed parameters
+- [#4800](https://github.com/linq2db/linq2db/issues/4800) : fix wrong table reference in generated SQL for LEFT JOIN with aggregate in condition
 - [#4803](https://github.com/linq2db/linq2db/pull/4803) : fix preview 2 regression with too aggressive optimization of unused columns in sub-query with `GROUP BY`
+- [#4827](https://github.com/linq2db/linq2db/pull/4827) : add missing explicit decimal precision/scale defaults for DB2, SQL Server, SQL CE, Access and ASE providers (set to `DECIMAL(18, 10)` instead of `DECIMAL`)
+
+*Linq To DB T4 Scaffold*
+
+- [#4840](https://github.com/linq2db/linq2db/pull/4840) : remove `linq2db` nuget dependency from `linq2db.t4models` package
 
 *linq2db.EntityFrameworkCore*
 
@@ -1353,6 +1363,10 @@ General improvements to SQL generation
 - [ODBC] enforce parameters for GUID literal
 - enforce parameters for `DateTime` with milliseconds
 
+#### Access RC 1 changes
+
+- default decimal type mapping set to `DECIMAL(18, 10)` instead of `DECIMAL`
+
 ### ClickHouse
 
 [PR #4452](https://github.com/linq2db/linq2db/pull/4452)
@@ -1383,6 +1397,10 @@ If you still need to work with older versions, please inform us so we can enable
 #### DB2 Preview 2 changes
 
 - enabled/updated support for `Sql.Is[Not]DistinctFrom` API
+
+#### DB2 RC 1 changes
+
+- default decimal type mapping set to `DECIMAL(18, 10)` instead of `DECIMAL`
 
 ### Firebird
 
@@ -1498,6 +1516,12 @@ General improvements to SQL generation.
 
 - improved SQL generation for `DISTINCT` subqueries without `ORDER BY`
 
+#### SQL CE RC 1 changes
+
+- default decimal type mapping set to `DECIMAL(18, 10)` instead of `DECIMAL`
+- fix overflow exception from provider for `decimal` value, when database value has too many digits in fractional part
+- fix incorrect type name for `MONEY` type when precision/scale specified in mapping
+
 ### SQLite
 
 Lowest supported version of SQLite engine bumped to 3.33.0. If you still need to support older engine versions - you should create feature request.
@@ -1530,6 +1554,8 @@ Lowest supported version of SQLite engine bumped to 3.33.0. If you still need to
 #### SQL Server RC 1 changes
 
 - new JSON type support
+- default decimal type mapping set to `DECIMAL(18, 10)` instead of `DECIMAL`
+- fix incorrect type name for `MONEY`/`SMALLMONEY` type when precision/scale specified in mapping
 
 ### SAP/Sybase ASE
 
@@ -1539,3 +1565,8 @@ Lowest supported version of SQLite engine bumped to 3.33.0. If you still need to
 #### SAP/Sybase ASE Preview 2 changes
 
 - fixed schema provider issue, where `uni(var)char` and `n(var)char` types reported with incorrect length
+
+#### SAP/Sybase ASE RC 1 changes
+
+- default decimal type mapping set to `DECIMAL(18, 10)` instead of `DECIMAL`
+- fix incorrect type name for `MONEY`/`SMALLMONEY` type when precision/scale specified in mapping
