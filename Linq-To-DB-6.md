@@ -237,6 +237,10 @@ Other changes:
 - [#4803](https://github.com/linq2db/linq2db/pull/4803) : fix preview 2 regression with too aggressive optimization of unused columns in sub-query with `GROUP BY`
 - [#4827](https://github.com/linq2db/linq2db/pull/4827) : add missing explicit decimal precision/scale defaults for DB2, SQL Server, SQL CE, Access and ASE providers (set to `DECIMAL(18, 10)` instead of `DECIMAL`)
 
+*Linq To DB CLI Scaffold*
+
+- [#4792](https://github.com/linq2db/linq2db/pull/4792) : add new scaffold boolean option `add-static-init-context` to generate `StaticInitDataContext` partial method on context, called from last line of static constructor (generated always when option enabled). Thanks to [@johnjuuljensen](https://github.com/johnjuuljensen) for PR
+
 *Linq To DB T4 Scaffold*
 
 - [#4840](https://github.com/linq2db/linq2db/pull/4840) : remove `linq2db` nuget dependency from `linq2db.t4models` package
