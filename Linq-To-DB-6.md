@@ -240,6 +240,7 @@ Other changes:
 *Linq To DB CLI Scaffold*
 
 - [#4792](https://github.com/linq2db/linq2db/pull/4792) : add new scaffold boolean option `add-static-init-context` to generate `StaticInitDataContext` partial method on context, called from last line of static constructor (generated always when option enabled). Thanks to [@johnjuuljensen](https://github.com/johnjuuljensen) for PR
+- [#4794](https://github.com/linq2db/linq2db/pull/4794) : add new scaffold option `fluent-entity-type-helpers` accepting list of extension methods (by name) that will be called on each fluent entity mapping builder to allow user setup additional mappings for entity. Thanks to [@johnjuuljensen](https://github.com/johnjuuljensen) for PR
 
 *Linq To DB T4 Scaffold*
 
