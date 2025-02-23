@@ -236,6 +236,7 @@ Other changes:
 - [#4800](https://github.com/linq2db/linq2db/issues/4800) : fix wrong table reference in generated SQL for LEFT JOIN with aggregate in condition
 - [#4803](https://github.com/linq2db/linq2db/pull/4803) : fix preview 2 regression with too aggressive optimization of unused columns in sub-query with `GROUP BY`
 - [#4827](https://github.com/linq2db/linq2db/pull/4827) : add missing explicit decimal precision/scale defaults for DB2, SQL Server, SQL CE, Access and ASE providers (set to `DECIMAL(18, 10)` instead of `DECIMAL`)
+- [#4835](https://github.com/linq2db/linq2db/pull/4835) : fix support for custom reference types as scalars
 
 *Linq To DB CLI Scaffold*
 
