@@ -250,6 +250,7 @@ Other changes:
 *linq2db.EntityFrameworkCore*
 
 - [#274](https://github.com/linq2db/linq2db.EntityFrameworkCore/pull/274) : fix translation of `PropertySaveBehavior` EF property mapping as `Linq To DB` `SkipOnInsert/SkipOnUpdate` mappings. Thanks to [@CryptKat](https://github.com/CryptKat) for PR
+- [#4847](https://github.com/linq2db/linq2db/pull/4847) : fix EF 8 and 9 nuget packaging issues
 
 ## Important Migration Notes
 
