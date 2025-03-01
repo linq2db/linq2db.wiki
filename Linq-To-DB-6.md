@@ -260,7 +260,7 @@ Other changes:
 
 *Linq To DB for F#*
 
-- [#4853](https://github.com/linq2db/linq2db/pull/4853) : fix use of `UseFSharp` extension from F# code
+- [#4853](https://github.com/linq2db/linq2db/pull/4853) : fix use of `UseFSharp` extension from F# code. Thanks to [@gubser](https://github.com/gubser) for PR
 
 ## Important Migration Notes
 
