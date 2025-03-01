@@ -258,6 +258,10 @@ Other changes:
 
 - [#4821](https://github.com/linq2db/linq2db/pull/4821) : add new nuget package `linq2db.Compat` to provide support for code migration from .NET Framework
 
+*Linq To DB for F#*
+
+- [#4853](https://github.com/linq2db/linq2db/pull/4853) : fix use of `UseFSharp` extension from F# code
+
 ## Important Migration Notes
 
 ### `Sql.Expression` Parameterization
