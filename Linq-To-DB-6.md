@@ -239,6 +239,7 @@ Other changes:
 - [#4835](https://github.com/linq2db/linq2db/pull/4835) : fix support for custom reference types as scalars
 - [#4839](https://github.com/linq2db/linq2db/pull/4839) : fixed regression in support of sub-queries by `InsertOrUpdate` queries
 - [#4848](https://github.com/linq2db/linq2db/pull/4848) : fix issue with `DISTINCT` column list containing extra columns when selected record comes from left join
+- [#4852](https://github.com/linq2db/linq2db/pull/4852) : fix issue with ordered limited subquery loosing ordering
 - [#4855](https://github.com/linq2db/linq2db/pull/4855) : fix regression in INSERT operation for temporary tables
 
 *Linq To DB CLI Scaffold*
