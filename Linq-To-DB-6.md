@@ -243,6 +243,7 @@ Other changes:
 - [#4855](https://github.com/linq2db/linq2db/pull/4855) : fix regression in INSERT operation for temporary tables
 - [#4859](https://github.com/linq2db/linq2db/pull/4859) : set `AllowMultiple=true` for mapping attributes that was missing it: `EnumAttribute`, `ValueConverterAttribute`, `QueryFilterAttribute`, `NotNullAttribute`, `DynamicColumnsStoreAttribute`, `AssociationAttribute` and `OptimisticLockProperty*Attribute`
 - [#4860](https://github.com/linq2db/linq2db/pull/4860) : fix issue with remote context client initialization when it could call server from contructor while client initialization is not completed
+- [#4864](https://github.com/linq2db/linq2db/pull/4864) : fix collation name validation to allow `-` character in `Sql.Collation` API
 
 *Linq To DB CLI Scaffold*
 
