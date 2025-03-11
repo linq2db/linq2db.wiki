@@ -240,7 +240,7 @@ Other changes:
 - [#4839](https://github.com/linq2db/linq2db/pull/4839) : fixed regression in support of sub-queries by `InsertOrUpdate` queries
 - [#4848](https://github.com/linq2db/linq2db/pull/4848) : fix issue with `DISTINCT` column list containing extra columns when selected record comes from left join
 - [#4852](https://github.com/linq2db/linq2db/pull/4852) : fix issue with ordered limited subquery loosing `ORDER BY` clause when ordered by aggregate
-- [#4855](https://github.com/linq2db/linq2db/pull/4855) : fix regression in INSERT operation for temporary tables
+- [#4788](https://github.com/linq2db/linq2db/issues/4788), [#4855](https://github.com/linq2db/linq2db/pull/4855) : fix regression in INSERT operation for temporary tables
 - [#4859](https://github.com/linq2db/linq2db/pull/4859) : set `AllowMultiple=true` for mapping attributes that was missing it: `EnumAttribute`, `ValueConverterAttribute`, `QueryFilterAttribute`, `NotNullAttribute`, `DynamicColumnsStoreAttribute`, `AssociationAttribute` and `OptimisticLockProperty*Attribute`
 - [#4860](https://github.com/linq2db/linq2db/pull/4860) : fix issue with remote context client initialization when it could call server from contructor while client initialization is not completed
 - [#4864](https://github.com/linq2db/linq2db/pull/4864) : fix collation name validation to allow `-` character in `Sql.Collation` API
