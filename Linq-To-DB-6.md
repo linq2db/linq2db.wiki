@@ -246,6 +246,7 @@ Other changes:
 - [#4860](https://github.com/linq2db/linq2db/pull/4860) : fix issue with remote context client initialization when it could call server from contructor while client initialization is not completed
 - [#4864](https://github.com/linq2db/linq2db/pull/4864) : fix collation name validation to allow `-` character in `Sql.Collation` API
 - [#4870](https://github.com/linq2db/linq2db/issues/4870) : fix parameter index remapping for `Sql.ExpressionAttribute` with `ArgIndices` specified
+- [#4884](https://github.com/linq2db/linq2db/pull/4884) : fix regression in parameters deduplication, when Linq To DB could incorrectly merge parameters with same value from different sources into single parameter
 
 *Linq To DB CLI Scaffold*
 
