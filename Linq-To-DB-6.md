@@ -231,6 +231,7 @@ Other changes:
 *Linq To DB*
 
 - [#4317](https://github.com/linq2db/linq2db/issues/4317) : fix issue where multiple client-side conditions in `||` or `&&` expression could lead to errors due to out-of-order evaluation
+- [#4439](https://github.com/linq2db/linq2db/issues/4439) : [MySQL] Use `DROP TEMPORARY TABLE` instead of `DROP TABLE` for temp tables
 - [#4785](https://github.com/linq2db/linq2db/issues/4785) : fix issue with query filter not disabled on associations by `IgnoreFilters` calls
 - [#4791](https://github.com/linq2db/linq2db/pull/4791) : [SQL Server] JSON type support (expected in SQL Server 2025)
 - [#4798](https://github.com/linq2db/linq2db/pull/4798) : fix issue with handling of custom-typed parameters
