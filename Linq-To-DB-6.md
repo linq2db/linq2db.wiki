@@ -250,6 +250,10 @@ Other changes:
 - [#4864](https://github.com/linq2db/linq2db/pull/4864) : fix collation name validation to allow `-` character in `Sql.Collation` API
 - [#4870](https://github.com/linq2db/linq2db/issues/4870) : fix parameter index remapping for `Sql.ExpressionAttribute` with `ArgIndices` specified
 - [#4884](https://github.com/linq2db/linq2db/pull/4884) : fix regression in parameters deduplication, when Linq To DB could incorrectly merge parameters with same value from different sources into single parameter
+- [#4886](https://github.com/linq2db/linq2db/issues/4886) : [SAP HANA] add support for `Sap.Data.Hana.Net.v6.0.dll` and `Sap.Data.Hana.Net.v8.0.dll` providers
+- [#4887](https://github.com/linq2db/linq2db/pull/4887) : [SAP HANA] improve support for `DECIMAL`/`SMALLDECIMAL`/`DECIMAL(P,S)` types; add `HanaDecimal` client type support; try to add `REAL_VECTOR` type support (untested due to type availability only for cloud HANA version)
+- [#4889](https://github.com/linq2db/linq2db/pull/4889) : fix regression in group-by subquery used as source for DML queries
+- [#4890](https://github.com/linq2db/linq2db/pull/4890) : fix regression in client method call conversion to query parameter
 - [#4891](https://github.com/linq2db/linq2db/issues/4891) : fix issues with mapped properties, accessed through overrides/generics
 
 *Linq To DB CLI Scaffold*
@@ -1536,6 +1540,14 @@ As side-effect it could result in unsupported SQL generation for older MySql ver
 
 - [#3099](https://github.com/linq2db/linq2db/issues/3099): Enable support for CTE queries (`WITH`)
 - enabled support for `Sql.Is[Not]DistinctFrom` API
+
+#### SAP/Sybase ASE Preview 4 changes
+
+- add support for `HanaDecimal` type
+- better support for `DECIMAL`, `DECIMAL(p, s)` and `SMALLDECIMAL` types, new `DataType.SmallDecFloat` type enum value to map `SMALLDECIMAL` type
+- distinguish `DECIMAL` and `DECIMAL(p, s)` in schema API and scaffold
+- experimental `REAL_VECTOR` type mapping support
+- log provider-specific types for query parameters for both `ODBC` and `Sap.Data.Hana.*` providers
 
 ### SQL CE
 
