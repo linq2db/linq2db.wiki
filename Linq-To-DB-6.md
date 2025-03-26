@@ -230,6 +230,7 @@ Other changes:
 
 *Linq To DB*
 
+- [#3940](https://github.com/linq2db/linq2db/issues/3940) : obsolete `DataConnection` and `DataContext` constructors except those with `.ctor()`, `.ctor(string configuration)` and `.ctor(DataOptions)` signatures. We recommend to use constructor with `DataOptions` parameter for connection configuration
 - [#4317](https://github.com/linq2db/linq2db/issues/4317) : fix issue where multiple client-side conditions in `||` or `&&` expression could lead to errors due to out-of-order evaluation
 - [#4439](https://github.com/linq2db/linq2db/issues/4439) : [MySQL] Use `DROP TEMPORARY TABLE` instead of `DROP TABLE` for temp tables
 - [#4449](https://github.com/linq2db/linq2db/issues/4449) : [SQLite] Don't mark column with type token `timespan` as read-only column in schema
