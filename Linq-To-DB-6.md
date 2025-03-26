@@ -16,7 +16,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
     - [Fixed Preview 1 Regressions](#fixed-preview-1-regressions)
     - [Entity Framework Core Integration](#entity-framework-core-integration)
   - [Preview 3](#preview-3)
-  - [Release Candidate 1](#release-candidate-1)
+  - [Preview 4](#preview-4)
 - [Important Migration Notes](#important-migration-notes)
   - [`Sql.Expression` Parameterization](#sqlexpression-parameterization)
   - [Changes to `MappingSchema.SetConvertExpression<?, DataParameter>` calls](#changes-to-mappingschemasetconvertexpression-dataparameter-calls)
@@ -84,12 +84,12 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
 - [Database-specific Changes](#database-specific-changes)
   - [Access](#access)
     - [Access Preview 2 changes](#access-preview-2-changes)
-    - [Access RC 1 changes](#access-rc-1-changes)
+    - [Access Preview 4 changes](#access-preview-4-changes)
   - [ClickHouse](#clickhouse)
     - [ClickHouse Preview 2 changes](#clickhouse-preview-2-changes)
   - [DB2](#db2)
     - [DB2 Preview 2 changes](#db2-preview-2-changes)
-    - [DB2 RC 1 changes](#db2-rc-1-changes)
+    - [DB2 Preview 4 changes](#db2-preview-4-changes)
   - [Firebird](#firebird)
     - [Firebird Dialect selection](#firebird-dialect-selection)
     - [Firebird dialect-specific SQL changes](#firebird-dialect-specific-sql-changes)
@@ -109,15 +109,15 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
     - [SAP HANA Preview 2 changes](#sap-hana-preview-2-changes)
   - [SQL CE](#sql-ce)
     - [SQL CE Preview 2 changes](#sql-ce-preview-2-changes)
-    - [SQL CE RC 1 changes](#sql-ce-rc-1-changes)
+    - [SQL CE Preview 4 changes](#sql-ce-preview-4-changes)
   - [SQLite](#sqlite)
     - [SQLite Preview 2 changes](#sqlite-preview-2-changes)
   - [SQL Server](#sql-server)
     - [SQL Server Preview 2 changes](#sql-server-preview-2-changes)
-    - [SQL Server RC 1 changes](#sql-server-rc-1-changes)
+    - [SQL Server Preview 4 changes](#sql-server-preview-4-changes)
   - [SAP/Sybase ASE](#sapsybase-ase)
     - [SAP/Sybase ASE Preview 2 changes](#sapsybase-ase-preview-2-changes)
-    - [SAP/Sybase ASE RC 1 changes](#sapsybase-ase-rc-1-changes)
+    - [SAP/Sybase ASE Preview 4 changes](#sapsybase-ase-preview-4-changes)
 
 ## Changes Since Preview 1 Release
 
@@ -226,7 +226,7 @@ Other changes:
 
 - [#4786](https://github.com/linq2db/linq2db/pull/4786) : add new scaffold option `context-modifier` to change generated data context class access modifier. Thanks to [@johnjuuljensen](https://github.com/johnjuuljensen) for PR
 
-### Release Candidate 1
+### Preview 4
 
 *Linq To DB*
 
@@ -250,6 +250,7 @@ Other changes:
 - [#4864](https://github.com/linq2db/linq2db/pull/4864) : fix collation name validation to allow `-` character in `Sql.Collation` API
 - [#4870](https://github.com/linq2db/linq2db/issues/4870) : fix parameter index remapping for `Sql.ExpressionAttribute` with `ArgIndices` specified
 - [#4884](https://github.com/linq2db/linq2db/pull/4884) : fix regression in parameters deduplication, when Linq To DB could incorrectly merge parameters with same value from different sources into single parameter
+- [#4891](https://github.com/linq2db/linq2db/issues/4891) : fix issues with mapped properties, accessed through overrides/generics
 
 *Linq To DB CLI Scaffold*
 
@@ -1391,7 +1392,7 @@ General improvements to SQL generation
 - [ODBC] enforce parameters for GUID literal
 - enforce parameters for `DateTime` with milliseconds
 
-#### Access RC 1 changes
+#### Access Preview 4 changes
 
 - default decimal type mapping set to `DECIMAL(18, 10)` instead of `DECIMAL`
 
@@ -1426,7 +1427,7 @@ If you still need to work with older versions, please inform us so we can enable
 
 - enabled/updated support for `Sql.Is[Not]DistinctFrom` API
 
-#### DB2 RC 1 changes
+#### DB2 Preview 4 changes
 
 - default decimal type mapping set to `DECIMAL(18, 10)` instead of `DECIMAL`
 
@@ -1544,7 +1545,7 @@ General improvements to SQL generation.
 
 - improved SQL generation for `DISTINCT` subqueries without `ORDER BY`
 
-#### SQL CE RC 1 changes
+#### SQL CE Preview 4 changes
 
 - default decimal type mapping set to `DECIMAL(18, 10)` instead of `DECIMAL`
 - fix overflow exception from provider for `decimal` value, when database value has too many digits in fractional part
@@ -1579,7 +1580,7 @@ Lowest supported version of SQLite engine bumped to 3.33.0. If you still need to
 
 - enabled/updated support for `Sql.Is[Not]DistinctFrom` API
 
-#### SQL Server RC 1 changes
+#### SQL Server Preview 4 changes
 
 - new JSON type support
 - default decimal type mapping set to `DECIMAL(18, 10)` instead of `DECIMAL`
@@ -1594,7 +1595,7 @@ Lowest supported version of SQLite engine bumped to 3.33.0. If you still need to
 
 - fixed schema provider issue, where `uni(var)char` and `n(var)char` types reported with incorrect length
 
-#### SAP/Sybase ASE RC 1 changes
+#### SAP/Sybase ASE Preview 4 changes
 
 - default decimal type mapping set to `DECIMAL(18, 10)` instead of `DECIMAL`
 - fix incorrect type name for `MONEY`/`SMALLMONEY` type when precision/scale specified in mapping
