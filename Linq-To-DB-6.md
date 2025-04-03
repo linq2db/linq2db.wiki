@@ -17,6 +17,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
     - [Entity Framework Core Integration](#entity-framework-core-integration)
   - [Preview 3](#preview-3)
   - [Preview 4](#preview-4)
+  - [Release Candidate 1](#release-candidate-1)
 - [Important Migration Notes](#important-migration-notes)
   - [`Sql.Expression` Parameterization](#sqlexpression-parameterization)
   - [Changes to `MappingSchema.SetConvertExpression<?, DataParameter>` calls](#changes-to-mappingschemasetconvertexpression-dataparameter-calls)
@@ -107,6 +108,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
     - [PostgreSQL Preview 2 changes](#postgresql-preview-2-changes)
   - [SAP HANA](#sap-hana)
     - [SAP HANA Preview 2 changes](#sap-hana-preview-2-changes)
+    - [SAP HANA Preview 4 changes](#sap-hana-preview-4-changes)
   - [SQL CE](#sql-ce)
     - [SQL CE Preview 2 changes](#sql-ce-preview-2-changes)
     - [SQL CE Preview 4 changes](#sql-ce-preview-4-changes)
@@ -278,6 +280,12 @@ Other changes:
 *Linq To DB for F#*
 
 - [#4853](https://github.com/linq2db/linq2db/pull/4853) : fix use of `UseFSharp` extension from F# code. Thanks to [@gubser](https://github.com/gubser) for PR
+
+### Release Candidate 1
+
+*Linq To DB*
+
+- [#4899](https://github.com/linq2db/linq2db/issues/4899) : fix invalid optimization of constant `ORDER BY`
 
 ## Important Migration Notes
 
@@ -1542,7 +1550,7 @@ As side-effect it could result in unsupported SQL generation for older MySql ver
 - [#3099](https://github.com/linq2db/linq2db/issues/3099): Enable support for CTE queries (`WITH`)
 - enabled support for `Sql.Is[Not]DistinctFrom` API
 
-#### SAP/Sybase ASE Preview 4 changes
+#### SAP HANA Preview 4 changes
 
 - add support for `HanaDecimal` type
 - better support for `DECIMAL`, `DECIMAL(p, s)` and `SMALLDECIMAL` types, new `DataType.SmallDecFloat` type enum value to map `SMALLDECIMAL` type
