@@ -285,7 +285,9 @@ Other changes:
 
 *Linq To DB*
 
+- [#4897](https://github.com/linq2db/linq2db/issues/4897) : fix parameters generation for `FromSql` APIs
 - [#4899](https://github.com/linq2db/linq2db/issues/4899) : fix invalid optimization of constant `ORDER BY`
+- [#4907](https://github.com/linq2db/linq2db/pull/4907) : add `Sql.Parameter` and `Sql.Constant` APIs to explicitly convert argument to query parameter or literal
 
 ## Important Migration Notes
 
