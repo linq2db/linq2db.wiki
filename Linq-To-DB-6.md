@@ -71,6 +71,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
   - [Other changes](#other-changes)
 - [Null Comparison Improvements](#null-comparison-improvements)
 - [Better Assertion of Database Features](#better-assertion-of-database-features)
+- [Context API Review](#context-api-review)
 - [Other Improvements](#other-improvements)
   - [Enhance telemetry events with command and connection details in tags](#enhance-telemetry-events-with-command-and-connection-details-in-tags)
   - [Apply custom type conversion mappings to `In`/`Contains` client-side collections](#apply-custom-type-conversion-mappings-to-incontains-client-side-collections)
@@ -285,8 +286,10 @@ Other changes:
 
 *Linq To DB*
 
+- [#4320](https://github.com/linq2db/linq2db/issues/4320) : add missing context disposed checks to `DataConnection`, `DataContext` and `RemoteDataContextBase` APIs to prevent accidental context use after disposal
 - [#4897](https://github.com/linq2db/linq2db/issues/4897) : fix parameters generation for `FromSql` APIs
 - [#4899](https://github.com/linq2db/linq2db/issues/4899) : fix invalid optimization of constant `ORDER BY`
+- [#4900](https://github.com/linq2db/linq2db/pull/4900) : multiple fixes to context public APIs. See [here](#context-api-review) for more details
 - [#4907](https://github.com/linq2db/linq2db/pull/4907) : add `Sql.Parameter` and `Sql.Constant` APIs to explicitly convert argument to query parameter or literal
 
 ## Important Migration Notes
@@ -1258,6 +1261,65 @@ Starting from now `Linq To DB` will throw exception for complex queries that req
 Previously we tried sometimes to translate such queries and it produced invalid SQL or multiple queries to database.
 
 Now you will get error like `LinqToDBException` (`Provider does not support xxx` or `Feature not supported by database: yyy`) and you need to rewrite your query in a way it supported by your database.
+
+## Context API Review
+
+(**RC 1**) [PR](https://github.com/linq2db/linq2db/pull/4900)
+
+This PR address multiple issues in public APIs for context classes (`DataContext`, `DataConnection` and `RemoteDataContextBase`) such as:
+
+- APIs for internal use being public
+- sync-over-async calls
+- some other changes
+
+For most of API changes we leave old API in place till next major release (v7) and just obsolete it for v6 to give users time to adapt to changes, but there are also couple of breaking changes too.
+
+`DataConnection` changes:
+
+- obsolete public setter for `IRetryPolicy? RetryPolicy` property to encourage use of `UseRetryPolicy` method of `DataOptions` configuration APIs
+- obsolete `bool IsMarsEnabled` property: this is provider-specific (SQL Server) property which is not actually adds any value for users
+- obsolete public setter for `Action<TraceInfo> OnTraceConnection` property to encourage use of `UseTracing` method of `DataOptions` configuration APIs
+- obsolete public setter for `TraceSwitch TraceSwitchConnection` property and introduce new `UseTraceSwitch` method of `DataOptions` configuration APIs
+- obsolete public setter for `Action<string,string,TraceLevel> WriteTraceLineConnection` property to encourage use of `UseTraceWith` method of `DataOptions` configuration APIs
+- obsolete `DbConnection Connection` property as it performs sync connection `Open` call internally if connection is not opened yet. Instead we introduce more predictable API as replacement:
+  - `DbConnection? TryGetDbConnection()` to return current connection object if it is created already
+  - `DbConnection OpenDbConnection[Async]()` to return current connection object or open new connection explicitly
+- **BREAKING CHANGE** change behavior of setter for `int CommandTimeout` property to not accept negative values to reset timeout as it could lead to sync-over-async blocking calls and introduces `ResetCommandTimeout[Async]` methods instead
+- obsolete `DbCommand CreateCommand()` internal API method. As a replacement, user could use `OpenDbConnection().CreateCommand()` calls
+- obsolete `DisposeCommand[Async]()` internal API methods
+- obsolete `void ClearObjectReaderCache()` method (`CommandInfo.ClearObjectReaderCache()` should be used instead)
+- **BREAKING CHANGE** change unexpected behavior of `BeginTransaction[Async]` methods when transaction already opened. Previously it silently rolled back existing transaction and started new. Now it will throw `InvalidOperationException` if transaction already opened
+- obsolete `bool? ThrowOnDisposed` property to disable `ObjectDisposedException` from disposed `DataConnection`
+- obsolete `Task EnsureConnectionAsync()` internal API method, exposed by mistake
+
+`DataContext` changes:
+
+- hide implementation details `int ConfigurationID` property behind explicit interface implementation
+- obsolete public setter for `string? LastQuery` property
+- obsolete `bool IsMarsEnabled` property: this is provider-specific (SQL Server) property which is not actually adds any value for users
+- obsolete setter for `bool KeepConnectionAlive` property as it could lead to sync-over-async blocking calls and introduced `SetKeepConnectionAlive[Async](bool)` methods instead
+- **BREAKING CHANGE** change behavior of setter for `int CommandTimeout` property to not accept negative values to reset timeout as it could lead to sync-over-async blocking calls and introduces `ResetCommandTimeout[Async]` methods instead
+
+`RemoteDataContextBase` changes:
+
+- obsolete public setter for `string? ConfigurationString` property
+- obsolete public setter for `MappingSchema MappingSchema` property
+- add optional `CancellationToken` parameter to `Task CommitBatchAsync()` method
+- **BREAKING CHANGE** change visibility from `public` to `protected` for `virtual Type SqlProviderType` property
+- **BREAKING CHANGE** change visibility from `public` to `protected` for `virtual Type SqlOptimizerType` property
+- fix discovered sync-over-async code pieces
+
+Except API changes PR also fixes some discovered issues:
+
+- context instance caching inside of cached mapping expression
+- crashes in activity logging if database connection object throws exception from `DataSource` or `Database` property
+- database connection being opened on command creation: postpone connection open till first `Execute*` call
+- implement `IAsyncDisposable` for `KeepConnectionAliveScope`
+- add `UseTraceSwitch` method to `DataOptions` configuration API to use instead of obsoleted property setter
+- fix potential sync-over-async connection open in provider-specific `BulkCopyAsync` implementations (ASE, SQL Server, SAP HANA, PostgreSQL, MySql, Informix, DB2, ClickHouse)
+- obsolete `IDataProvider.GetConnectionInfo` method, used only in one place, which is now obsoleted by this PR
+- obsolete `bool Configuration.Data.ThrowOnDisposed` option, used to disable `ObjectDisposedException` from disposed `DataConnection`
+- fix discovered issues with query tracing when query could be executed without being logging
 
 ## Other Improvements
 
