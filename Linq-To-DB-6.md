@@ -1319,13 +1319,7 @@ Except API changes PR also fixes some discovered issues:
 - fix potential sync-over-async connection open in provider-specific `BulkCopyAsync` implementations (ASE, SQL Server, SAP HANA, PostgreSQL, MySql, Informix, DB2, ClickHouse)
 - obsolete `IDataProvider.GetConnectionInfo` method, used only in one place, which is now obsoleted by this PR
 - obsolete `bool Configuration.Data.ThrowOnDisposed` option, used to disable `ObjectDisposedException` from disposed `DataConnection`
-- fix discovered issues with query tracing when query could be executed without being logging. At lest following queries were not logged properly:
- - async `SELECT`
- - async DML queries with `OUTPUT`/`RETURNING`
- - async `CREATE TABLE`
- - async `DROP TABLE`
- - async `INSERT` queries
- - async `InsertOrReplace` queries
+- fix discovered issues with query tracing when query could be executed without being logging (most of async queries were not traced properly)
 
 ## Other Improvements
 
