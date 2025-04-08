@@ -287,6 +287,8 @@ Other changes:
 *Linq To DB*
 
 - [#4320](https://github.com/linq2db/linq2db/issues/4320) : add missing context disposed checks to `DataConnection`, `DataContext` and `RemoteDataContextBase` APIs to prevent accidental context use after disposal
+- [#4797](https://github.com/linq2db/linq2db/issues/4797) : fix regression in support of nested `LoadWith` eager load calls inside `LoadWith`
+- [#4858](https://github.com/linq2db/linq2db/pull/4858) : fix `Equals` method mapping for enums
 - [#4897](https://github.com/linq2db/linq2db/issues/4897) : fix parameters generation for `FromSql` APIs
 - [#4899](https://github.com/linq2db/linq2db/issues/4899) : fix invalid optimization of constant `ORDER BY`
 - [#4900](https://github.com/linq2db/linq2db/pull/4900) : multiple fixes to context public APIs. See [here](#context-api-review) for more details
