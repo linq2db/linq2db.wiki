@@ -294,6 +294,7 @@ Other changes:
 - [#4900](https://github.com/linq2db/linq2db/pull/4900) : multiple fixes to context public APIs. See [here](#context-api-review) for more details
 - [#4907](https://github.com/linq2db/linq2db/pull/4907) : add `Sql.Parameter` and `Sql.Constant` APIs to explicitly convert argument to query parameter or literal
 - [#4911](https://github.com/linq2db/linq2db/pull/4911) : fix `Sql.FunctionAttribute` mapping nullability calculation when user don't specify nullability explicitly
+- [#4912](https://github.com/linq2db/linq2db/pull/4912) : fix `Insert` for entity with entity filter
 
 ## Important Migration Notes
 
