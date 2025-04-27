@@ -295,6 +295,7 @@ Other changes:
 - [#4907](https://github.com/linq2db/linq2db/pull/4907) : add `Sql.Parameter` and `Sql.Constant` APIs to explicitly convert argument to query parameter or literal
 - [#4911](https://github.com/linq2db/linq2db/pull/4911) : fix `Sql.FunctionAttribute` mapping nullability calculation when user don't specify nullability explicitly
 - [#4912](https://github.com/linq2db/linq2db/pull/4912) : fix `Insert` for entity with entity filter
+- [#4918](https://github.com/linq2db/linq2db/pull/4918) : mark `WithIgnoreEmptyUpdate` and `UseIgnoreEmptyUpdate` context options configuration methods as extensions. Thanks to [@rameel](https://github.com/rameel) for PR
 
 ## Important Migration Notes
 
