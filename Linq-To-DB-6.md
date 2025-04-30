@@ -297,6 +297,7 @@ Other changes:
 - [#4912](https://github.com/linq2db/linq2db/pull/4912) : fix `Insert` for entity with entity filter
 - [#4918](https://github.com/linq2db/linq2db/pull/4918) : mark `WithIgnoreEmptyUpdate` and `UseIgnoreEmptyUpdate` context options configuration methods as extensions. Thanks to [@rameel](https://github.com/rameel) for PR
 - [#4923](https://github.com/linq2db/linq2db/issues/4923) : fix exception when enumerable source in `MERGE` used to lookup data from joined tables
+- [#4935](https://github.com/linq2db/linq2db/pull/4935) : fix `ArgumentOutOfRangeException` error during optimization of complex predicates
 
 ## Important Migration Notes
 
