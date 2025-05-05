@@ -287,6 +287,9 @@ Other changes:
 *Linq To DB*
 
 - [#4320](https://github.com/linq2db/linq2db/issues/4320) : add missing context disposed checks to `DataConnection`, `DataContext` and `RemoteDataContextBase` APIs to prevent accidental context use after disposal
+- [#4775](https://github.com/linq2db/linq2db/pull/4775) :
+ - add ASP.NET Core SignalR remote context transport support using new packages `linq2db.Remote.SignalR.Client` and `linq2db.Remote.SignalR.Server`
+ - add HTTP remote context transport support using new packages `linq2db.Remote.HttpClient.Client` and `linq2db.Remote.HttpClient.Server` (server implementation required .NET8+)
 - [#4797](https://github.com/linq2db/linq2db/issues/4797) : fix regression in support of nested `LoadWith` eager load calls inside `LoadWith`
 - [#4828](https://github.com/linq2db/linq2db/pull/4828) : map `Guid.ToString()` to SQL for all databases
 - [#4842](https://github.com/linq2db/linq2db/pull/4842) :
