@@ -307,6 +307,7 @@ Other changes:
 - [#4923](https://github.com/linq2db/linq2db/issues/4923) : fix exception when enumerable source in `MERGE` used to lookup data from joined tables
 - [#4935](https://github.com/linq2db/linq2db/pull/4935) : fix `ArgumentOutOfRangeException` error during optimization of complex predicates
 - [#4937](https://github.com/linq2db/linq2db/pull/4937) : drop support for .NET 6 and EF.Core 6
+- [#4943](https://github.com/linq2db/linq2db/pull/4943) : improve support for client-side (enumereable) tables
 
 ## Important Migration Notes
 
