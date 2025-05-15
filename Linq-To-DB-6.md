@@ -286,6 +286,7 @@ Other changes:
 
 *Linq To DB*
 
+- [#1294](https://github.com/linq2db/linq2db/issues/1294) : fix parameter rendering options for table function mappings
 - [#4320](https://github.com/linq2db/linq2db/issues/4320) : add missing context disposed checks to `DataConnection`, `DataContext` and `RemoteDataContextBase` APIs to prevent accidental context use after disposal
 - [#4775](https://github.com/linq2db/linq2db/pull/4775) :
  - add ASP.NET Core SignalR remote context transport support using new packages `linq2db.Remote.SignalR.Client` and `linq2db.Remote.SignalR.Server`
