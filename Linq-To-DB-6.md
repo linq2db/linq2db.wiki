@@ -310,6 +310,10 @@ Other changes:
 - [#4935](https://github.com/linq2db/linq2db/pull/4935) : fix `ArgumentOutOfRangeException` error during optimization of complex predicates
 - [#4937](https://github.com/linq2db/linq2db/pull/4937) : drop support for .NET 6 and EF.Core 6
 - [#4943](https://github.com/linq2db/linq2db/pull/4943) : improve support for client-side (enumereable) tables
+- [#4963](https://github.com/linq2db/linq2db/pull/4963) : fix issue, when parameter with smaller range than original value could be created (e.g. `tinyint` parameter for 'int' client value) leading to overflow exceptions
+- [#4964](https://github.com/linq2db/linq2db/pull/4964) :
+ - [Firebird] Apply parameter type hints in binary operations
+ - [SAP HANA] Map `uint` parameters to `DbType.Int64`
 
 ## Important Migration Notes
 
@@ -1566,6 +1570,10 @@ Please inform us if you need to use older Firebird version (e.g. 2.1) or Dialect
 - enabled/updated support for `Sql.Is[Not]DistinctFrom` API
 - added default max batch size for `BulkCopy` API in `MultipleRows` mode to avoid errors on large inserts without limit set by user
 
+#### Firebird RC 1 changes
+
+- apply type hints to parameters in binary operations
+
 ### Informix
 
 General improvements to SQL generation.
@@ -1703,3 +1711,7 @@ Lowest supported version of SQLite engine bumped to 3.33.0. If you still need to
 
 - default decimal type mapping set to `DECIMAL(18, 10)` instead of `DECIMAL`
 - fix incorrect type name for `MONEY`/`SMALLMONEY` type when precision/scale specified in mapping
+
+#### SAP/Sybase ASE RC 1 changes
+
+- handle `uint` parameters
