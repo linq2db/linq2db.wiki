@@ -315,6 +315,10 @@ Other changes:
  - [Firebird] Apply parameter type hints in binary operations
  - [SAP HANA] Map `uint` parameters to `DbType.Int64`
 
+*linq2db.EntityFrameworkCore*
+
+- [#4957](https://github.com/linq2db/linq2db/pull/4957) : support custom `QueryCompiler`s. Thanks to [Florian Friedrich](https://github.com/ffried) for PR
+
 ## Important Migration Notes
 
 ### `Sql.Expression` Parameterization
