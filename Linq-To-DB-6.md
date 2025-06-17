@@ -291,22 +291,22 @@ Other changes:
 - [#2779](https://github.com/linq2db/linq2db/issues/2779) : improve `FromSqlScalar` API. Now it assigns name `value` to query column for databases that support `alias(column)` syntax. For other databases used should still define alias with `value` name on column manually (MS Access, MySQL less 8 and MariaDB, SQL CE, SQLite, ClickHouse, SAP HANA and Oracle require column alias).
 - [#4320](https://github.com/linq2db/linq2db/issues/4320) : add missing context disposed checks to `DataConnection`, `DataContext` and `RemoteDataContextBase` APIs to prevent accidental context use after disposal
 - [#4748](https://github.com/linq2db/linq2db/pull/4748) : multiple improvements and fixes in predicates generation
- - fix recognition of `Sql.Expression(IsPredicate=true)` as predicate
- - simplify SQL generation for databases with `BOOLEAN` type support
- - simplify SQL generation for databases with predicates comparison support
- - improve `IS [NOT] NULL` check argument reduction
- - fix issues with `string.Compare` translation
- - properly eliminate `UNKNOWN` values from nested predicates if they are not expected
- - many other small fixes to predicates
+  - fix recognition of `Sql.Expression(IsPredicate=true)` as predicate
+  - simplify SQL generation for databases with `BOOLEAN` type support
+  - simplify SQL generation for databases with predicates comparison support
+  - improve `IS [NOT] NULL` check argument reduction
+  - fix issues with `string.Compare` translation
+  - properly eliminate `UNKNOWN` values from nested predicates if they are not expected
+  - many other small fixes to predicates
 - [#4775](https://github.com/linq2db/linq2db/pull/4775) :
- - add ASP.NET Core SignalR remote context transport support using new packages `linq2db.Remote.SignalR.Client` and `linq2db.Remote.SignalR.Server`
- - add HTTP remote context transport support using new packages `linq2db.Remote.HttpClient.Client` and `linq2db.Remote.HttpClient.Server` (server implementation required .NET8+)
+  - add ASP.NET Core SignalR remote context transport support using new packages `linq2db.Remote.SignalR.Client` and `linq2db.Remote.SignalR.Server`
+  - add HTTP remote context transport support using new packages `linq2db.Remote.HttpClient.Client` and `linq2db.Remote.HttpClient.Server` (server implementation required .NET8+)
 - [#4797](https://github.com/linq2db/linq2db/issues/4797) : fix regression in support of nested `LoadWith` eager load calls inside `LoadWith`
 - [#4828](https://github.com/linq2db/linq2db/pull/4828) : map `Guid.ToString()` to SQL for all databases
 - [#4842](https://github.com/linq2db/linq2db/pull/4842) :
- - fix fluent mapping compatibility with temporary tables
- - add support for `RowByRow` bulk copy to remote context
- - add `UseAdditionalMappingSchema` `DataOptions` configuration API to allow user specify multiple mapping schemas during context configuration
+  - fix fluent mapping compatibility with temporary tables
+  - add support for `RowByRow` bulk copy to remote context
+  - add `UseAdditionalMappingSchema` `DataOptions` configuration API to allow user specify multiple mapping schemas during context configuration
 - [#4858](https://github.com/linq2db/linq2db/pull/4858) : fix `Equals` method mapping for enums
 - [#4868](https://github.com/linq2db/linq2db/pull/4868) : improve/fix translation of `string.PadLeft` and `string.Length` to SQL for all providers
 - [#4897](https://github.com/linq2db/linq2db/issues/4897) : fix parameters generation for `FromSql` APIs
@@ -322,8 +322,8 @@ Other changes:
 - [#4943](https://github.com/linq2db/linq2db/pull/4943) : improve support for client-side (enumereable) tables
 - [#4963](https://github.com/linq2db/linq2db/pull/4963) : fix issue, when parameter with smaller range than original value could be created (e.g. `tinyint` parameter for 'int' client value) leading to overflow exceptions
 - [#4964](https://github.com/linq2db/linq2db/pull/4964) :
- - [Firebird] Apply parameter type hints in binary operations
- - [SAP HANA] Map `uint` parameters to `DbType.Int64`
+  - [Firebird] Apply parameter type hints in binary operations
+  - [SAP HANA] Map `uint` parameters to `DbType.Int64`
 
 *linq2db.EntityFrameworkCore*
 
