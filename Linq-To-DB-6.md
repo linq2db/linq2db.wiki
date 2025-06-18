@@ -330,6 +330,11 @@ Other changes:
 - [#4940](https://github.com/linq2db/linq2db/pull/4940) : [PostgreSQL] support enum mappings, defined in EF model. Thanks to [Denis](https://github.com/denis-tsv) for PR
 - [#4957](https://github.com/linq2db/linq2db/pull/4957) : support custom `QueryCompiler`s. Thanks to [Florian Friedrich](https://github.com/ffried) for PR
 
+*Linq To DB Scaffold*
+
+- [#4974](https://github.com/linq2db/linq2db/pull/4974) : fix `linq2db.Tools` dependency version for `linq2db.Scaffold` nuget package
+
+
 ## Important Migration Notes
 
 ### `Sql.Expression` Parameterization
