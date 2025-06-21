@@ -324,6 +324,7 @@ Other changes:
 - [#4964](https://github.com/linq2db/linq2db/pull/4964) :
   - [Firebird] Apply parameter type hints in binary operations
   - [SAP HANA] Map `uint` parameters to `DbType.Int64`
+- [#4977](https://github.com/linq2db/linq2db/issues/4977) : fix issue with support of interface member implementation mapped to expression
 
 *linq2db.EntityFrameworkCore*
 
