@@ -309,6 +309,10 @@ Other changes:
   - add support for `RowByRow` bulk copy to remote context
   - add `UseAdditionalMappingSchema` `DataOptions` configuration API to allow user specify multiple mapping schemas during context configuration
 - [#4858](https://github.com/linq2db/linq2db/pull/4858) : fix `Equals` method mapping for enums
+- [#4861](https://github.com/linq2db/linq2db/pull/4861) : introduce new API to manage existing context options:
+  - `IDisposable IDataContext.Use*Options(...)` : this API applies specified changes to context options and reverts them on dispose of returned disposable object. Note that some fundamental options like provider or connection string options cannot be changed here and will throw exception if you try to modify them
+  - add `IDataContext.SetMappingSchema(MappingSchema)` API to replace (instead of add) of context's `MappingSchema`. It's mostly intended for use by `LinqToDB` itself and we don't recommend it for users, because you shouldn't forget to restore provider-specific mappings when use this call
+  - add `IDisposable IDataContext.UseMappingSchema(MappingSchema)` API with same as `SetMappingSchema` behavior, but it could be reverted to old schema by disposing returning disposable object
 - [#4868](https://github.com/linq2db/linq2db/pull/4868) : improve/fix translation of `string.PadLeft` and `string.Length` to SQL for all providers
 - [#4875](https://github.com/linq2db/linq2db/pull/4875) : multiple fixes and improvements to nullability tracking and predicates optmization
 - [#4897](https://github.com/linq2db/linq2db/issues/4897) : fix parameters generation for `FromSql` APIs
