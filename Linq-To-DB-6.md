@@ -327,12 +327,17 @@ Other changes:
   - [SAP HANA] Map `uint` parameters to `DbType.Int64`
 - [#4971](https://github.com/linq2db/linq2db/issues/4971) : fix issue when `MERGE` query could generate unbound source alias duplicate
 - [#4977](https://github.com/linq2db/linq2db/issues/4977) : fix issue with support of interface member implementation mapped to expression
+- [#5008](https://github.com/linq2db/linq2db/pull/5008) : avoid throw-and-catch type load in `SystemDataSqlServerAttributeReader`
 
 *linq2db.EntityFrameworkCore*
 
 - [#4940](https://github.com/linq2db/linq2db/pull/4940) : [PostgreSQL] support enum mappings, defined in EF model. Thanks to [Denis](https://github.com/denis-tsv) for PR
 - [#4917](https://github.com/linq2db/linq2db/pull/4917) : use existing connection to detect database dialect version. Thanks to [Denis](https://github.com/denis-tsv) for PR
 - [#4957](https://github.com/linq2db/linq2db/pull/4957) : support custom `QueryCompiler`s. Thanks to [Florian Friedrich](https://github.com/ffried) for PR
+
+*Linq To DB Tools*
+
+- [#4949](https://github.com/linq2db/linq2db/pull/4949) : [SQL Server] refresh SQL Server system schema mappings
 
 *Linq To DB Scaffold*
 
