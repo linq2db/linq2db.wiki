@@ -309,6 +309,7 @@ Other changes:
   - add `UseAdditionalMappingSchema` `DataOptions` configuration API to allow user specify multiple mapping schemas during context configuration
 - [#4858](https://github.com/linq2db/linq2db/pull/4858) : fix `Equals` method mapping for enums
 - [#4868](https://github.com/linq2db/linq2db/pull/4868) : improve/fix translation of `string.PadLeft` and `string.Length` to SQL for all providers
+- [#4875](https://github.com/linq2db/linq2db/pull/4875) : multiple fixes and improvements to nullability tracking and predicates optmization
 - [#4897](https://github.com/linq2db/linq2db/issues/4897) : fix parameters generation for `FromSql` APIs
 - [#4899](https://github.com/linq2db/linq2db/issues/4899) : fix invalid optimization of constant `ORDER BY`
 - [#4900](https://github.com/linq2db/linq2db/pull/4900) : multiple fixes to context public APIs. See [here](#context-api-review) for more details
