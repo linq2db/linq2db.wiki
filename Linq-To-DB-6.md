@@ -287,8 +287,9 @@ Other changes:
 *Linq To DB*
 
 - [#1294](https://github.com/linq2db/linq2db/issues/1294) : fix parameter rendering options for table function mappings
-- [#1767](https://github.com/linq2db/linq2db/issues/1767) : fix duplicate `IS [NOT] NULL` checks generation in some cases 
+- [#1767](https://github.com/linq2db/linq2db/issues/1767) : fix duplicate `IS [NOT] NULL` checks generation in some cases
 - [#2779](https://github.com/linq2db/linq2db/issues/2779) : improve `FromSqlScalar` API. Now it assigns name `value` to query column for databases that support `alias(column)` syntax. For other databases used should still define alias with `value` name on column manually (MS Access, MySQL less 8 and MariaDB, SQL CE, SQLite, ClickHouse, SAP HANA and Oracle require column alias).
+- [#3503](https://github.com/linq2db/linq2db/issues/3503) : async LINQ extensions moved from `LinqToDB` to `LinqToDB.Async` to avoid conflicts with similar extensions in other libraries (including upcoming .NET 10 async extensions)
 - [#4320](https://github.com/linq2db/linq2db/issues/4320) : add missing context disposed checks to `DataConnection`, `DataContext` and `RemoteDataContextBase` APIs to prevent accidental context use after disposal
 - [#4748](https://github.com/linq2db/linq2db/pull/4748) : multiple improvements and fixes in predicates generation
   - fix recognition of `Sql.Expression(IsPredicate=true)` as predicate
