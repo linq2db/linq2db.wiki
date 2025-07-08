@@ -332,6 +332,11 @@ Other changes:
   - [SAP HANA] Map `uint` parameters to `DbType.Int64`
 - [#4971](https://github.com/linq2db/linq2db/issues/4971) : fix issue when `MERGE` query could generate unbound source alias duplicate
 - [#4977](https://github.com/linq2db/linq2db/issues/4977) : fix issue with support of interface member implementation mapped to expression
+- [#5000](https://github.com/linq2db/linq2db/pull/5000) : add SQL Server 2025 dialect
+  - improve `JSON` type support
+  - add `VECTOR` type support
+- [#5001](https://github.com/linq2db/linq2db/pull/5001) : add PostgreSQL 18 dialect
+  - support `OLD` and `NEW` tables in `RETURNING` clause for `INSERT`, `UPDATE`, `DELETE` and `MERGE`
 - [#5008](https://github.com/linq2db/linq2db/pull/5008) : avoid throw-and-catch type load in `SystemDataSqlServerAttributeReader`
 
 *linq2db.EntityFrameworkCore*
@@ -1663,6 +1668,11 @@ As side-effect it could result in unsupported SQL generation for older MySql ver
 - [#4670](https://github.com/linq2db/linq2db/issues/4670): [PG17] add support for `RETURNING` clause for `MERGE` operations
 - enabled/updated support for `Sql.Is[Not]DistinctFrom` API
 
+#### PostgreSQL RC1 changes
+
+- add PostgreSQL 18 dialect
+- add `OLD` and `NEW` tables support in `RETURNING` clause for `INSERT`, `UPDATE`, `DELETE` and `MERGE` queries
+
 ### SAP HANA
 
 - [PR #4002](https://github.com/linq2db/linq2db/pull/4002)
@@ -1731,6 +1741,12 @@ Lowest supported version of SQLite engine bumped to 3.33.0. If you still need to
 - new JSON type support
 - default decimal type mapping set to `DECIMAL(18, 10)` instead of `DECIMAL`
 - fix incorrect type name for `MONEY`/`SMALLMONEY` type when precision/scale specified in mapping
+
+#### SQL Server RC1 changes
+
+- add SQL Server 2025 dialect
+- update `JSON` type support
+- add `VECTOR` type support
 
 ### SAP/Sybase ASE
 
