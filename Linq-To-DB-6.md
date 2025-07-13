@@ -340,7 +340,7 @@ Other changes:
 - [#5001](https://github.com/linq2db/linq2db/pull/5001) : add PostgreSQL 18 dialect
   - support `OLD` and `NEW` tables in `RETURNING` clause for `INSERT`, `UPDATE`, `DELETE` and `MERGE`
 - [#5008](https://github.com/linq2db/linq2db/pull/5008) : avoid throw-and-catch type load in `SystemDataSqlServerAttributeReader`
-- [#5011](https://github.com/linq2db/linq2db/pull/5011) : convert `LEFT JOIN`s with hard non-nullable filters to `INNER`
+- [#5004](https://github.com/linq2db/linq2db/issues/5004) : convert `LEFT JOIN`s with hard non-nullable filters to `INNER`
 
 *linq2db.EntityFrameworkCore*
 
