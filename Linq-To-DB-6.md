@@ -328,10 +328,12 @@ Other changes:
 - [#4935](https://github.com/linq2db/linq2db/pull/4935) : fix `ArgumentOutOfRangeException` error during optimization of complex predicates
 - [#4937](https://github.com/linq2db/linq2db/pull/4937) : drop support for .NET 6 and EF.Core 6
 - [#4943](https://github.com/linq2db/linq2db/pull/4943) : improve support for client-side (enumereable) tables
+- [#4558](https://github.com/linq2db/linq2db/pull/4558) : improve generation of joins with complex conditions
 - [#4963](https://github.com/linq2db/linq2db/pull/4963) : fix issue, when parameter with smaller range than original value could be created (e.g. `tinyint` parameter for 'int' client value) leading to overflow exceptions
 - [#4964](https://github.com/linq2db/linq2db/pull/4964) :
   - [Firebird] Apply parameter type hints in binary operations
   - [SAP HANA] Map `uint` parameters to `DbType.Int64`
+- [#4968](https://github.com/linq2db/linq2db/issues/4968) : fix issues with tuples handling in CTE
 - [#4971](https://github.com/linq2db/linq2db/issues/4971) : fix issue when `MERGE` query could generate unbound source alias duplicate
 - [#4977](https://github.com/linq2db/linq2db/issues/4977) : fix issue with support of interface member implementation mapped to expression
 - [#5000](https://github.com/linq2db/linq2db/pull/5000) : add SQL Server 2025 dialect
