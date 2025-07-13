@@ -299,6 +299,7 @@ Other changes:
   - fix issues with `string.Compare` translation
   - properly eliminate `UNKNOWN` values from nested predicates if they are not expected
   - many other small fixes to predicates
+- [#4754](https://github.com/linq2db/linq2db/pull/4754) : introduce `LinqToDB.Internal` namespace for code, not intented for use by users to avoid situations when internal APIs used by users unintentionally. Public code is this namespace mostly intended for use by external database provider implementations, so if your code need anything from this namespace - probably you are doing something wrong or you need to use some advanced functiononality and know what are you doing.
 - [#4775](https://github.com/linq2db/linq2db/pull/4775) :
   - add ASP.NET Core SignalR remote context transport support using new packages `linq2db.Remote.SignalR.Client` and `linq2db.Remote.SignalR.Server`
   - add HTTP remote context transport support using new packages `linq2db.Remote.HttpClient.Client` and `linq2db.Remote.HttpClient.Server` (server implementation required .NET8+)
