@@ -1,4 +1,4 @@
-- [Release 6.0.0 Preview 1](#release-600-preview-1)
+- [Release 6.0.0](#release-600)
 - [Release 5.4.1](#release-541)
 - [Release 5.4.0](#release-540)
 - [Release 5.3.2](#release-532)
@@ -31,9 +31,13 @@
 
 ***
 
-### Release 6.0.0 Preview 1
+### Release 6.0.0
 
 <a name='release-600-preview1'></a>
+<a name='release-600-preview2'></a>
+<a name='release-600-preview3'></a>
+<a name='release-600-preview4'></a>
+<a name='release-600-rc1'></a>
 
 Fore release notes and migration notes see [page](https://github.com/linq2db/linq2db/wiki/Linq-To-DB-6).
 
