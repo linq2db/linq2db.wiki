@@ -358,6 +358,11 @@ Other changes:
 
 - [#4974](https://github.com/linq2db/linq2db/pull/4974) : fix `linq2db.Tools` dependency version for `linq2db.Scaffold` nuget package
 
+### Final Release
+
+*Linq To DB*
+
+- [#5026](https://github.com/linq2db/linq2db/issues/5026) : restore debug property `DebugView` on query, mistakenly removed in previous release
 
 ## Important Migration Notes
 
