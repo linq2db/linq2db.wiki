@@ -18,6 +18,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
   - [Preview 3](#preview-3)
   - [Preview 4](#preview-4)
   - [Release Candidate 1](#release-candidate-1)
+  - [Final Release](#final-release)
 - [Important Migration Notes](#important-migration-notes)
   - [`Sql.Expression` Parameterization](#sqlexpression-parameterization)
   - [Changes to `MappingSchema.SetConvertExpression<?, DataParameter>` calls](#changes-to-mappingschemasetconvertexpression-dataparameter-calls)
@@ -97,6 +98,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
     - [Firebird dialect-specific SQL changes](#firebird-dialect-specific-sql-changes)
     - [Other Firebird support changes](#other-firebird-support-changes)
     - [Firebird Preview 2 changes](#firebird-preview-2-changes)
+    - [Firebird RC 1 changes](#firebird-rc-1-changes)
   - [Informix](#informix)
     - [Informix Preview 2 changes](#informix-preview-2-changes)
   - [MySQL/MariaDB](#mysqlmariadb)
@@ -107,6 +109,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
     - [Oracle Preview 2 changes](#oracle-preview-2-changes)
   - [PostgreSQL](#postgresql)
     - [PostgreSQL Preview 2 changes](#postgresql-preview-2-changes)
+    - [PostgreSQL RC1 changes](#postgresql-rc1-changes)
   - [SAP HANA](#sap-hana)
     - [SAP HANA Preview 2 changes](#sap-hana-preview-2-changes)
     - [SAP HANA Preview 4 changes](#sap-hana-preview-4-changes)
@@ -118,9 +121,11 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
   - [SQL Server](#sql-server)
     - [SQL Server Preview 2 changes](#sql-server-preview-2-changes)
     - [SQL Server Preview 4 changes](#sql-server-preview-4-changes)
+    - [SQL Server RC1 changes](#sql-server-rc1-changes)
   - [SAP/Sybase ASE](#sapsybase-ase)
     - [SAP/Sybase ASE Preview 2 changes](#sapsybase-ase-preview-2-changes)
     - [SAP/Sybase ASE Preview 4 changes](#sapsybase-ase-preview-4-changes)
+    - [SAP/Sybase ASE RC 1 changes](#sapsybase-ase-rc-1-changes)
 
 ## Changes Since Preview 1 Release
 
