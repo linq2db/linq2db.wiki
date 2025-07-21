@@ -18,7 +18,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
   - [Preview 3](#preview-3)
   - [Preview 4](#preview-4)
   - [Release Candidate 1](#release-candidate-1)
-  - [Final Release](#final-release)
+  - [Release Candidate 2](#release-candidate-2)
 - [Important Migration Notes](#important-migration-notes)
   - [`Sql.Expression` Parameterization](#sqlexpression-parameterization)
   - [Changes to `MappingSchema.SetConvertExpression<?, DataParameter>` calls](#changes-to-mappingschemasetconvertexpression-dataparameter-calls)
@@ -363,11 +363,12 @@ Other changes:
 
 - [#4974](https://github.com/linq2db/linq2db/pull/4974) : fix `linq2db.Tools` dependency version for `linq2db.Scaffold` nuget package
 
-### Final Release
+### Release Candidate 2
 
 *Linq To DB*
 
 - [#5026](https://github.com/linq2db/linq2db/issues/5026) : restore debug property `DebugView` on query, mistakenly removed in previous release
+- [#5031](https://github.com/linq2db/linq2db/issues/5031) : obsolete mappings, exposed on `Expressions` class as they never intended for use by users
 
 ## Important Migration Notes
 
