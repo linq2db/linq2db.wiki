@@ -369,6 +369,7 @@ Other changes:
 
 - [#5026](https://github.com/linq2db/linq2db/issues/5026) : restore debug property `DebugView` on query, mistakenly removed in previous release
 - [#5031](https://github.com/linq2db/linq2db/issues/5031) : obsolete mappings, exposed on `Expressions` class as they never intended for use by users
+- [#5036](https://github.com/linq2db/linq2db/issues/5036) : fix cases where nested `LoadWith` could be ignored
 - [#5039](https://github.com/linq2db/linq2db/issues/5039) : `BulkCopyUseConnectionCommandTimeout` option used connection timeout instead of command timeout
 
 ## Important Migration Notes
