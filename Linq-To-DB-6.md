@@ -371,6 +371,10 @@ Other changes:
 - [#5031](https://github.com/linq2db/linq2db/issues/5031) : obsolete mappings, exposed on `Expressions` class as they never intended for use by users
 - [#5036](https://github.com/linq2db/linq2db/issues/5036) : fix cases where nested `LoadWith` could be ignored
 - [#5039](https://github.com/linq2db/linq2db/issues/5039) : `BulkCopyUseConnectionCommandTimeout` option used connection timeout instead of command timeout
+- [#5042](https://github.com/linq2db/linq2db/issues/5042) : fix usings in T4 templates, broken by RC1 changes
+- [#5045](https://github.com/linq2db/linq2db/pull/5045):
+ - fix regression with SAP HANA procedure schema load
+ - fix obsoletion error messages during T4 scaffold template run for Informix and Oracle
 
 ## Important Migration Notes
 
