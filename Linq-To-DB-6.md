@@ -1469,6 +1469,7 @@ Note that association load using eager load API (e.g. `LoadWith`) is not support
 - [#3650](https://github.com/linq2db/linq2db/issues/3650) : avoid thread contention/deadlocks by generating object factories on request
 - [#4136](https://github.com/linq2db/linq2db/issues/4136) : fix issues with reduced to constant boolean expression translation
 - [#4534](https://github.com/linq2db/linq2db/issues/4534) : add missing `CancellationToken` parameter to `SelectAsync` scalar query API (**Preview 2**)
+- [#4929](https://github.com/linq2db/linq2db/issues/4929) : adding empty maping schema to context could break mapping
 
 ## Scaffold Changes
 
@@ -1753,6 +1754,7 @@ Lowest supported version of SQLite engine bumped to 3.33.0. If you still need to
 - enable support for `UPDATE FROM` queries
 - enable support of equality and comparison operators for `ROW` type
 - enable support of `ROW` type in `UPDATE` query `SET` clause
+- [#4904](https://github.com/linq2db/linq2db/issues/4904) : fix comparison with `DateTime.MaxValue`
 
 #### SQLite Preview 2 changes
 
