@@ -367,6 +367,7 @@ Other changes:
 
 *Linq To DB*
 
+- [#4913](https://github.com/linq2db/linq2db/issues/4913) : fix `RetryPolicy`s `ExponentialBase` parameter validation to not allow values in `[0, 1)` range
 - [#5026](https://github.com/linq2db/linq2db/issues/5026) : restore debug property `DebugView` on query, mistakenly removed in previous release
 - [#5031](https://github.com/linq2db/linq2db/issues/5031) : obsolete mappings, exposed on `Expressions` class as they never intended for use by users
 - [#5035](https://github.com/linq2db/linq2db/issues/5035) : handle missing `string.Format` overload and ensure that nulls in string interpolation translated as empty strings
