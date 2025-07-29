@@ -369,12 +369,12 @@ Other changes:
 
 - [#4913](https://github.com/linq2db/linq2db/issues/4913) : fix `RetryPolicy`s `ExponentialBase` parameter validation to not allow values in `[0, 1)` range
 - [#4991](https://github.com/linq2db/linq2db/pull/4991): improve numeric literals and parameters typing in columns:
- - [#4955](https://github.com/linq2db/linq2db/issues/4955) : fix incorrect mapping expression generation due to wrong numeric type assigned to column from literal expression
- - improve numeric constants handling as colum values (for `uint`, `long`, `ulong`, `decimal`, `float` and `double` types)
- - [MySQL] avoid use of casts to `FLOAT` type as it has artifically lowered precision
- - [SAP HANA] fix `ulong` type support in parameters
- - [Access] fix precision loss in casts to `Single` type
- - fix issue where decimal parameters with explicit typing could have wrong precision and/or scale
+  - [#4955](https://github.com/linq2db/linq2db/issues/4955) : fix incorrect mapping expression generation due to wrong numeric type assigned to column from literal expression
+  - improve numeric constants handling as colum values (for `uint`, `long`, `ulong`, `decimal`, `float` and `double` types)
+  - [MySQL] avoid use of casts to `FLOAT` type as it has artifically lowered precision
+  - [SAP HANA] fix `ulong` type support in parameters
+  - [Access] fix precision loss in casts to `Single` type
+  - fix issue where decimal parameters with explicit typing could have wrong precision and/or scale
 - [#5026](https://github.com/linq2db/linq2db/issues/5026) : restore debug property `DebugView` on query, mistakenly removed in previous release
 - [#5031](https://github.com/linq2db/linq2db/issues/5031) : obsolete mappings, exposed on `Expressions` class as they never intended for use by users
 - [#5035](https://github.com/linq2db/linq2db/issues/5035) : handle missing `string.Format` overload and ensure that nulls in string interpolation translated as empty strings
@@ -384,8 +384,8 @@ Other changes:
 - [#5041](https://github.com/linq2db/linq2db/issues/5041) : fix `ObjectDisposedException` on double dispose of `DataConnection`
 - [#5042](https://github.com/linq2db/linq2db/issues/5042) : fix usings in T4 templates, broken by RC1 changes
 - [#5045](https://github.com/linq2db/linq2db/pull/5045):
- - fix regression with SAP HANA procedure schema load
- - fix obsoletion error messages during T4 scaffold template run for Informix and Oracle
+  - fix regression with SAP HANA procedure schema load
+  - fix obsoletion error messages during T4 scaffold template run for Informix and Oracle
 
 ## Important Migration Notes
 
