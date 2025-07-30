@@ -386,6 +386,8 @@ Other changes:
 - [#5045](https://github.com/linq2db/linq2db/pull/5045):
   - fix regression with SAP HANA procedure schema load
   - fix obsoletion error messages during T4 scaffold template run for Informix and Oracle
+- [#5049](https://github.com/linq2db/linq2db/issues/5049) : fix regression in eager load handling of aggregated sub-queries
+- [#5052](https://github.com/linq2db/linq2db/issues/5052) : fix regression in eager load projection mapping
 
 ## Important Migration Notes
 
