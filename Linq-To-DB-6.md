@@ -376,6 +376,9 @@ Other changes:
   - [Access] fix precision loss in casts to `Single` type
   - fix issue where decimal parameters with explicit typing could have wrong precision and/or scale
 - [#5026](https://github.com/linq2db/linq2db/issues/5026) : restore debug property `DebugView` on query, mistakenly removed in previous release
+- [#4572](https://github.com/linq2db/linq2db/issues/4572), [#5027](https://github.com/linq2db/linq2db/pull/5027) : cleanup `LinqToDB.Internal.*` code
+  - make sure implementation classes for data providers available and could be inherited
+  - mark as private some internal implementation code, not intended for use by library consumers
 - [#5031](https://github.com/linq2db/linq2db/issues/5031) : obsolete mappings, exposed on `Expressions` class as they never intended for use by users
 - [#5035](https://github.com/linq2db/linq2db/issues/5035) : handle missing `string.Format` overload and ensure that nulls in string interpolation translated as empty strings
 - [#5036](https://github.com/linq2db/linq2db/issues/5036) : fix cases where nested `LoadWith` could be ignored
