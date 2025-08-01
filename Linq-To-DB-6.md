@@ -19,6 +19,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
   - [Preview 4](#preview-4)
   - [Release Candidate 1](#release-candidate-1)
   - [Release Candidate 2](#release-candidate-2)
+  - [Release Candidate 3](#release-candidate-3)
 - [Important Migration Notes](#important-migration-notes)
   - [`Sql.Expression` Parameterization](#sqlexpression-parameterization)
   - [Changes to `MappingSchema.SetConvertExpression<?, DataParameter>` calls](#changes-to-mappingschemasetconvertexpression-dataparameter-calls)
@@ -391,6 +392,13 @@ Other changes:
   - fix obsoletion error messages during T4 scaffold template run for Informix and Oracle
 - [#5049](https://github.com/linq2db/linq2db/issues/5049) : fix regression in eager load handling of aggregated sub-queries
 - [#5052](https://github.com/linq2db/linq2db/issues/5052) : fix regression in eager load projection mapping
+
+### Release Candidate 3
+
+*Linq To DB*
+
+- [#5058](https://github.com/linq2db/linq2db/pull/5058): don't try to translate `string.Length` in final projection, if it is not required for SQL generation
+
 
 ## Important Migration Notes
 
