@@ -399,7 +399,7 @@ Other changes:
 
 - [#5058](https://github.com/linq2db/linq2db/pull/5058): don't try to translate `string.Length` in final projection, if it is not required for SQL generation
 - [#5066](https://github.com/linq2db/linq2db/pull/5066): fix client collections support in grouped queries
-
+- [#5074](https://github.com/linq2db/linq2db/pull/5074): temporary disabled one of predicate optimizations due to incorrect implementation
 
 ## Important Migration Notes
 
