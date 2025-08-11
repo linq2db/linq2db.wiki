@@ -397,6 +397,7 @@ Other changes:
 
 *Linq To DB*
 
+- [#5012](https://github.com/linq2db/linq2db/issues/5012): fix support for enum value conversion to `System.Enum` in mapper expression
 - [#5058](https://github.com/linq2db/linq2db/pull/5058): don't try to translate `string.Length` in final projection, if it is not required for SQL generation
 - [#5066](https://github.com/linq2db/linq2db/pull/5066): fix client collections support in grouped queries
 - [#5071](https://github.com/linq2db/linq2db/pull/5071): [ClickHouse] drop support for [`ClickHouse.Client`](https://github.com/DarkWanderer/ClickHouse.Client) provider and switch to it's fork [`ClickHouse.Driver`](https://github.com/ClickHouse/clickhouse-cs)
