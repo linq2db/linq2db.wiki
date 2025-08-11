@@ -399,8 +399,14 @@ Other changes:
 
 - [#5058](https://github.com/linq2db/linq2db/pull/5058): don't try to translate `string.Length` in final projection, if it is not required for SQL generation
 - [#5066](https://github.com/linq2db/linq2db/pull/5066): fix client collections support in grouped queries
+- [#5071](https://github.com/linq2db/linq2db/pull/5071): [ClickHouse] drop support for [`ClickHouse.Client`](https://github.com/DarkWanderer/ClickHouse.Client) provider and switch to it's fork [`ClickHouse.Driver`](https://github.com/ClickHouse/clickhouse-cs)
 - [#5074](https://github.com/linq2db/linq2db/pull/5074): temporary disabled one of predicate optimizations due to incorrect implementation
+- [#5075](https://github.com/linq2db/linq2db/issues/5075): fix `IValueConverter` use with nullable struct values
 - [#5077](https://github.com/linq2db/linq2db/pull/5077): [PostgreSQL] fix read of `+/-infinity` `timestamptz` values into `DateTimeOffset`
+
+*linq2db.EntityFrameworkCore*
+
+- [#4625](https://github.com/linq2db/linq2db/issues/4625): fix use of converters with nullable struct values
 
 ## Important Migration Notes
 
@@ -1596,6 +1602,11 @@ General improvements to SQL generation
 - Enable `RECURSIVE` CTE keyword generation
 - Enable `RESPECT NULLS` modifier generation for `FIRST_VALUE`/`LAST_VALUE`
 - [cli] changed default mapping type for `FixedString` from `byte[]` to `char`/`string`
+
+#### ClickHouse Preview 3 changes
+
+- Drop support for [`ClickHouse.Client`](https://github.com/DarkWanderer/ClickHouse.Client) provider and switch to it's fork [`ClickHouse.Driver`](https://github.com/ClickHouse/clickhouse-cs)
+
 
 ### DB2
 
