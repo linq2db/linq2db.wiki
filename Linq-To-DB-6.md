@@ -24,6 +24,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
   - [`Sql.Expression` Parameterization](#sqlexpression-parameterization)
   - [Changes to `MappingSchema.SetConvertExpression<?, DataParameter>` calls](#changes-to-mappingschemasetconvertexpression-dataparameter-calls)
   - [Changes to `query.ToString()` Behavior (including EF.Core Integration)](#changes-to-querytostring-behavior-including-efcore-integration)
+  - [Changes to Scalar Types Detection](#changes-to-scalar-types-detection)
 - [API Removals/Changes](#api-removalschanges)
   - [Changes to GroupBy extensions](#changes-to-groupby-extensions)
   - [linq2db.AspNet NuGet Rename](#linq2dbaspnet-nuget-rename)
@@ -91,6 +92,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
     - [Access Preview 4 changes](#access-preview-4-changes)
   - [ClickHouse](#clickhouse)
     - [ClickHouse Preview 2 changes](#clickhouse-preview-2-changes)
+    - [ClickHouse Preview 3 changes](#clickhouse-preview-3-changes)
   - [DB2](#db2)
     - [DB2 Preview 2 changes](#db2-preview-2-changes)
     - [DB2 Preview 4 changes](#db2-preview-4-changes)
@@ -108,6 +110,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
     - [MySQL/MariaDB Preview 2 changes](#mysqlmariadb-preview-2-changes)
   - [Oracle](#oracle)
     - [Oracle Preview 2 changes](#oracle-preview-2-changes)
+    - [Oracle Preview 3 changes](#oracle-preview-3-changes)
   - [PostgreSQL](#postgresql)
     - [PostgreSQL Preview 2 changes](#postgresql-preview-2-changes)
     - [PostgreSQL RC1 changes](#postgresql-rc1-changes)
@@ -400,6 +403,8 @@ Other changes:
 - [#5012](https://github.com/linq2db/linq2db/issues/5012): fix support for enum value conversion to `System.Enum` in mapper expression
 - [#5057](https://github.com/linq2db/linq2db/issues/5057): fix regression in mapping of collection of custom-typed values
 - [#5058](https://github.com/linq2db/linq2db/pull/5058): don't try to translate `string.Length` in final projection, if it is not required for SQL generation
+- [#5065](https://github.com/linq2db/linq2db/pull/5065): change default value of `Configuration.IsStructIsScalarType` option to `false`. Read more [here](#changes-to-scalar-types-detection)
+  - [#5056](https://github.com/linq2db/linq2db/issues/5056): fix discovered issues in mapping of custom scalar and non-scalar types
 - [#5066](https://github.com/linq2db/linq2db/pull/5066): fix client collections support in grouped queries
 - [#5069](https://github.com/linq2db/linq2db/issues/5069): fix discovery issue for association on interface member implementation
 - [#5070](https://github.com/linq2db/linq2db/issues/5070): fix issue with duplicate column generation for group by query over constant column from nested query
@@ -516,6 +521,42 @@ public sealed class SqlGenerationOptions
 ```
 
 You can see usage examples for all API types in our [tests](https://github.com/linq2db/linq2db/blob/master/Tests/Linq/Linq/QueryGenerationTests.cs), but general idea is that instead of final call to execute query you call `ToSqlQuery` extension and receive SQL instead of query being executed.
+
+### Changes to Scalar Types Detection
+
+(**RC 3**) [[PR #5065](https://github.com/linq2db/linq2db/pull/5065)] and new parser changes
+
+To distinguish regular type/entity types from scalar types (types, mapped to single database value) during query translation and data mapping, `Linq To DB` used following configuration prior to version 6:
+
+- all reference types (e.g. classes and interfaces) are not scalars by default
+- all value types (structs) are scalars by default (this could be changed by turing off `Configuration.IsStructIsScalarType`)
+- well-known scalar types (e.g. `string`, integer types, `DateTime(Offset)` etc) types recognized as scalar types
+- provider-specific data types recognized as scalar types too (e.g. `SqlBoolean` for SQL CE/SQL Server or `NpgsqlTime` from `Npgsql`)
+
+Additionally, user could enable/disable scalar flag for specific type using `ScalarTypeAttribute` or methods on mapping schema.
+
+Version 6 brings following changes to this behavior:
+
+- we are turning off `Configuration.IsStructIsScalarType` option by default and will remove it in version 7
+- new parser use information about scalar types more consistently and in more places
+
+Who could be affected by those changes: any user who use custom-defined type (either class or struct) to map scalar value.
+
+How to address those changes: if you use custom-defined type as scalar type - you must explicitly annotate it as scalar type using attribute or mapping schema registration to avoid errors.
+
+```cs
+// use attribute
+[ScalarType]
+public class MyCustomType
+{
+    ...
+}
+
+// or register in mapping schema directly
+mappingSchema.AddScalarType(typeof(MyCustomType), DataType.Json);
+```
+
+Note that scalar types registration functionality available in older versions too and it is recommended to register them even before version 6 of `Linq To DB`.
 
 ## API Removals/Changes
 
