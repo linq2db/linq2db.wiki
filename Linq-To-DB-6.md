@@ -407,6 +407,8 @@ Other changes:
 - [#5075](https://github.com/linq2db/linq2db/issues/5075): fix `IValueConverter` use with nullable struct values
 - [#5077](https://github.com/linq2db/linq2db/pull/5077): [PostgreSQL] fix read of `+/-infinity` `timestamptz` values into `DateTimeOffset`
 - [#5087](https://github.com/linq2db/linq2db/pull/5087): fix stack overflow exception optimizing nested `NOT(conditional)` predicate and in SQLLite predicate with `DateTime` subquery
+- [#5090](https://github.com/linq2db/linq2db/issues/5090): fix `COALESCE` translation for boolean type for databases without native boolean type
+- [#5091](https://github.com/linq2db/linq2db/issues/5091): [Oracle] correct `bool` mapping for `CreateTable` to use `NUMBER(1)` instead of `CHAR(1)` by default (as it works everywhere else)
 
 *linq2db.EntityFrameworkCore*
 
@@ -1721,6 +1723,10 @@ As side-effect it could result in unsupported SQL generation for older MySql ver
 
 - Use standard `Coalesce` function instead of `Nvl` in generated SQL
 - enabled/updated support for `Sql.Is[Not]DistinctFrom` API
+
+#### Oracle Preview 3 changes
+
+- Correct `bool` mapping for `CreateTable` to use `NUMBER(1)` instead of `CHAR(1)` by default (as it works everywhere else)
 
 ### PostgreSQL
 
