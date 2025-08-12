@@ -407,6 +407,7 @@ Other changes:
 - [#5074](https://github.com/linq2db/linq2db/pull/5074): temporary disabled one of predicate optimizations due to incorrect implementation
 - [#5075](https://github.com/linq2db/linq2db/issues/5075): fix `IValueConverter` use with nullable struct values
 - [#5077](https://github.com/linq2db/linq2db/pull/5077): [PostgreSQL] fix read of `+/-infinity` `timestamptz` values into `DateTimeOffset`
+- [#5080](https://github.com/linq2db/linq2db/pull/5080): fix `RemoteContext.HttpClient` not working properly
 - [#5087](https://github.com/linq2db/linq2db/pull/5087): fix stack overflow exception optimizing nested `NOT(conditional)` predicate and in SQLLite predicate with `DateTime` subquery
 - [#5090](https://github.com/linq2db/linq2db/issues/5090): fix `COALESCE` translation for boolean type for databases without native boolean type
 - [#5091](https://github.com/linq2db/linq2db/issues/5091): [Oracle] correct `bool` mapping for `CreateTable` to use `NUMBER(1)` instead of `CHAR(1)` by default (as it works everywhere else)
