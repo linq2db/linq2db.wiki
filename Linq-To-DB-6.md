@@ -404,6 +404,7 @@ Other changes:
 - [#5074](https://github.com/linq2db/linq2db/pull/5074): temporary disabled one of predicate optimizations due to incorrect implementation
 - [#5075](https://github.com/linq2db/linq2db/issues/5075): fix `IValueConverter` use with nullable struct values
 - [#5077](https://github.com/linq2db/linq2db/pull/5077): [PostgreSQL] fix read of `+/-infinity` `timestamptz` values into `DateTimeOffset`
+- [#5087](https://github.com/linq2db/linq2db/pull/5087): fix stack overflow exception optimizing nested `NOT(conditional)` predicate and in SQLLite predicate with `DateTime` subquery
 
 *linq2db.EntityFrameworkCore*
 
