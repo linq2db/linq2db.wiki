@@ -400,6 +400,8 @@ Other changes:
 - [#5012](https://github.com/linq2db/linq2db/issues/5012): fix support for enum value conversion to `System.Enum` in mapper expression
 - [#5058](https://github.com/linq2db/linq2db/pull/5058): don't try to translate `string.Length` in final projection, if it is not required for SQL generation
 - [#5066](https://github.com/linq2db/linq2db/pull/5066): fix client collections support in grouped queries
+- [#5069](https://github.com/linq2db/linq2db/issues/5069): fix discovery issue for association on interface member implementation
+- [#5070](https://github.com/linq2db/linq2db/issues/5070): fix issue with duplicate column generation for group by query over constant column from nested query
 - [#5071](https://github.com/linq2db/linq2db/pull/5071): [ClickHouse] drop support for [`ClickHouse.Client`](https://github.com/DarkWanderer/ClickHouse.Client) provider and switch to it's fork [`ClickHouse.Driver`](https://github.com/ClickHouse/clickhouse-cs)
 - [#5074](https://github.com/linq2db/linq2db/pull/5074): temporary disabled one of predicate optimizations due to incorrect implementation
 - [#5075](https://github.com/linq2db/linq2db/issues/5075): fix `IValueConverter` use with nullable struct values
