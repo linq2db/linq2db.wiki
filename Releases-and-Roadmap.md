@@ -38,6 +38,8 @@
 <a name='release-600-preview3'></a>
 <a name='release-600-preview4'></a>
 <a name='release-600-rc1'></a>
+<a name='release-600-rc2'></a>
+<a name='release-600-rc3'></a>
 
 Fore release notes and migration notes see [page](https://github.com/linq2db/linq2db/wiki/Linq-To-DB-6).
 
