@@ -20,6 +20,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
   - [Release Candidate 1](#release-candidate-1)
   - [Release Candidate 2](#release-candidate-2)
   - [Release Candidate 3](#release-candidate-3)
+  - [Final Release](#final-release)
 - [Important Migration Notes](#important-migration-notes)
   - [`Sql.Expression` Parameterization](#sqlexpression-parameterization)
   - [Changes to `MappingSchema.SetConvertExpression<?, DataParameter>` calls](#changes-to-mappingschemasetconvertexpression-dataparameter-calls)
@@ -420,6 +421,12 @@ Other changes:
 *linq2db.EntityFrameworkCore*
 
 - [#4625](https://github.com/linq2db/linq2db/issues/4625): fix use of converters with nullable struct values
+
+### Final Release
+
+*Linq To DB*
+
+- [#5097](https://github.com/linq2db/linq2db/issues/5097): avoid expanding `LambdaExpression` when it is not a part of query
 
 ## Important Migration Notes
 
