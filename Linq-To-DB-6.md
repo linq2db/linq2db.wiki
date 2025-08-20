@@ -427,10 +427,15 @@ Other changes:
 *Linq To DB*
 
 - [#5097](https://github.com/linq2db/linq2db/issues/5097): avoid expanding `LambdaExpression` when it is not a part of query
+- [#5104](https://github.com/linq2db/linq2db/pull/5104): obsolete setter for `DataContext.OnTraceConnection` property
 - [#5109](https://github.com/linq2db/linq2db/pull/5109):
   - rename `DoNotClearOrderBys` option to `ConcatenateOrderBy` to better reflect its functionality
   - [#5108](https://github.com/linq2db/linq2db/issues/5108): fix regression in handing of `RemoveOrderBy` API and `ConcatenateOrderBy` option
   - [#5111](https://github.com/linq2db/linq2db/issues/5111): fix `InvalidOperationException` error when `ConcatenateOrderBy` option enabled
+
+*Linq To DB LINQPad Driver*
+
+- [#5102](https://github.com/linq2db/linq2db/issues/5102): `LINQPad` driver project moved to main repository
 
 ## Important Migration Notes
 
