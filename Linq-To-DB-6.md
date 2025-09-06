@@ -426,7 +426,7 @@ Other changes:
 
 *Linq To DB*
 
-- [#5014](https://github.com/linq2db/linq2db/issues/5014), [#5116](https://github.com/linq2db/linq2db/issues/5116): [SQLite] fix support for constrains information in schema for tables with `WITHOUT ROWID` option
+- [#5014](https://github.com/linq2db/linq2db/issues/5014), [#5116](https://github.com/linq2db/linq2db/issues/5116): [SQLite] fix support for constrains information in schema for tables with `WITHOUT ROWID` option. Thanks to [Joonatan Uusväli](https://github.com/Seramis) for PR
 - [#5097](https://github.com/linq2db/linq2db/issues/5097): avoid expanding `LambdaExpression` when it is not a part of query
 - [#5104](https://github.com/linq2db/linq2db/pull/5104): obsolete setter for `DataContext.OnTraceConnection` property
 - [#5109](https://github.com/linq2db/linq2db/pull/5109):
@@ -1856,6 +1856,10 @@ Lowest supported version of SQLite engine bumped to 3.33.0. If you still need to
 
 - enabled/updated support for `Sql.Is[Not]DistinctFrom` API
 - fix clauses order for `UPDATE` with `RETURNING` queries
+
+#### SQLite Final Release changes
+
+- fix support for constrains information in schema for tables with `WITHOUT ROWID` option
 
 ### SQL Server
 
