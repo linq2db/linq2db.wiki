@@ -426,6 +426,7 @@ Other changes:
 
 *Linq To DB*
 
+- [#5014](https://github.com/linq2db/linq2db/issues/5014): [SQLite] fix support for constrains information in schema for tables with `WITHOUT ROWID` option
 - [#5097](https://github.com/linq2db/linq2db/issues/5097): avoid expanding `LambdaExpression` when it is not a part of query
 - [#5104](https://github.com/linq2db/linq2db/pull/5104): obsolete setter for `DataContext.OnTraceConnection` property
 - [#5109](https://github.com/linq2db/linq2db/pull/5109):
