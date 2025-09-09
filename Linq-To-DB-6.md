@@ -123,6 +123,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
     - [SQL CE Preview 4 changes](#sql-ce-preview-4-changes)
   - [SQLite](#sqlite)
     - [SQLite Preview 2 changes](#sqlite-preview-2-changes)
+    - [SQLite Final Release changes](#sqlite-final-release-changes)
   - [SQL Server](#sql-server)
     - [SQL Server Preview 2 changes](#sql-server-preview-2-changes)
     - [SQL Server Preview 4 changes](#sql-server-preview-4-changes)
@@ -433,10 +434,21 @@ Other changes:
   - rename `DoNotClearOrderBys` option to `ConcatenateOrderBy` to better reflect its functionality
   - [#5108](https://github.com/linq2db/linq2db/issues/5108): fix regression in handing of `RemoveOrderBy` API and `ConcatenateOrderBy` option
   - [#5111](https://github.com/linq2db/linq2db/issues/5111): fix `InvalidOperationException` error when `ConcatenateOrderBy` option enabled
+- [#5122](https://github.com/linq2db/linq2db/pull/5122): [SQLite] rewrite SQLite database schema provider to SQL queries. Thanks to [Joonatan Uusväli](https://github.com/Seramis) for PR
+  - [#3330](https://github.com/linq2db/linq2db/issues/3330), [#4117](https://github.com/linq2db/linq2db/issues/4117): implement database schema provider for `Microsoft.Data.Sqlite` provider
+  - [#1269](https://github.com/linq2db/linq2db/issues/1269): support non-default (`temp`) schemas by schema provider
+  - [#2099](https://github.com/linq2db/linq2db/issues/2099): generate `INTEGER` type for `DataType.Int64`/`long` mappings instead of `BigInt` to support `rowid` primary keys creation
+  - [#934](https://github.com/linq2db/linq2db/issues/934): fix detection of `rowid`-based primary keys as identity fields
+  - [#4736](https://github.com/linq2db/linq2db/issues/4736): fix composite foreign keys detection as single key instead of separate FK for each key column
+
+*Linq To DB Scaffold*
+
+- switch CLI tool to use `Microsoft.Data.Sqlite` provider for SQLite. This change will add support for more platforms and improve scaffold for views with expression columns
 
 *Linq To DB LINQPad Driver*
 
 - [#5102](https://github.com/linq2db/linq2db/issues/5102): `LINQPad` driver project moved to main repository
+- add support for `Microsoft.Data.Sqlite` provider
 
 ## Important Migration Notes
 
@@ -1860,6 +1872,13 @@ Lowest supported version of SQLite engine bumped to 3.33.0. If you still need to
 #### SQLite Final Release changes
 
 - fix support for constrains information in schema for tables with `WITHOUT ROWID` option
+- complete rewrite of schema provider with a lot of improvements and bug fixes ([#5122](https://github.com/linq2db/linq2db/pull/5122)):
+  - support `Microsoft.Data.Sqlite` provider
+  - support non-default (`temp`) schemas
+  - generate `INTEGER` type for `DataType.Int64`/`long` mappings instead of `BigInt` to support `rowid` primary keys creation
+  - fix detection of `rowid`-based primary keys as identity fields
+  - fix composite foreign keys detection as single key instead of separate FK for each key column
+
 
 ### SQL Server
 
