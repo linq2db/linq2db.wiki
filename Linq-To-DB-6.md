@@ -430,10 +430,21 @@ Other changes:
 - [#5014](https://github.com/linq2db/linq2db/issues/5014), [#5116](https://github.com/linq2db/linq2db/issues/5116): [SQLite] fix support for constrains information in schema for tables with `WITHOUT ROWID` option. Thanks to [Joonatan Uusväli](https://github.com/Seramis) for PR
 - [#5097](https://github.com/linq2db/linq2db/issues/5097): avoid expanding `LambdaExpression` when it is not a part of query
 - [#5104](https://github.com/linq2db/linq2db/pull/5104): obsolete setter for `DataContext.OnTraceConnection` property
+- [#5106](https://github.com/linq2db/linq2db/pull/5106): remove internal blocking APIs from remote contexts
+  - [#4618](https://github.com/linq2db/linq2db/issues/4618): avoid blocking network calls from `WASM` client
+- [#5107](https://github.com/linq2db/linq2db/pull/5107): refactoring of `DataConnection` extensions
+  - [#1987](https://github.com/linq2db/linq2db/issues/1987), [#2904](https://github.com/linq2db/linq2db/issues/2904): update `DataConnection` extensions to work with `DataContext` too (by extending `this IDataContext` interface)
+  - [#3171](https://github.com/linq2db/linq2db/issues/3171): add missing async overloads for `Query` and `ExecuteReader` APIs
+  - respect `DataContext.KeepConnectionAlive` flag in `BulkCopy` and other places where it could have been handled incorrectly
+  - add `DataContext` support to `RetrieveIdentity` API and add `RetrieveIdentityAsync` overload
+  - [**BREAKING**] switch order of `object? parameters` and `CancellationToken cancellationToken` parameters to have token as last parameter for some APIs: `QueryToArrayAsync`, `QueryProcMultipleAsync`, `QueryToListAsync`, `ExecuteAsync`, `ExecuteProcAsync`
+  - add `ExecuteReaderProc[Async]` extension APIs
+  - update SQLite FTS extensions to work with `DataContext` too and add async overloads
 - [#5109](https://github.com/linq2db/linq2db/pull/5109):
   - rename `DoNotClearOrderBys` option to `ConcatenateOrderBy` to better reflect its functionality
   - [#5108](https://github.com/linq2db/linq2db/issues/5108): fix regression in handing of `RemoveOrderBy` API and `ConcatenateOrderBy` option
   - [#5111](https://github.com/linq2db/linq2db/issues/5111): fix `InvalidOperationException` error when `ConcatenateOrderBy` option enabled
+- [#5114](https://github.com/linq2db/linq2db/issues/5114): fix translation of `Sql.NullIf` helpers to SQL
 - [#5122](https://github.com/linq2db/linq2db/pull/5122): [SQLite] rewrite SQLite database schema provider to SQL queries. Thanks to [Joonatan Uusväli](https://github.com/Seramis) for PR
   - [#3330](https://github.com/linq2db/linq2db/issues/3330), [#4117](https://github.com/linq2db/linq2db/issues/4117): implement database schema provider for `Microsoft.Data.Sqlite` provider
   - [#1269](https://github.com/linq2db/linq2db/issues/1269): support non-default (`temp`) schemas by schema provider
@@ -444,6 +455,7 @@ Other changes:
 *Linq To DB Scaffold*
 
 - switch CLI tool to use `Microsoft.Data.Sqlite` provider for SQLite. This change will add support for more platforms and improve scaffold for views with expression columns
+- [#5107](https://github.com/linq2db/linq2db/pull/5107): update stored procedure mappings generation to support `DataContext`-based contexts too
 
 *Linq To DB LINQPad Driver*
 
