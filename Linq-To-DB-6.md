@@ -455,6 +455,7 @@ Other changes:
 - [#5130](https://github.com/linq2db/linq2db/pull/5130): improve constant expressions detection for well-known types
 - [#5134](https://github.com/linq2db/linq2db/pull/5134): fix CTE generation regression
 - [#5135](https://github.com/linq2db/linq2db/pull/5135): fix issue with unused columns optimization regression removing all columns from `SET` queries if they are not used
+- [#5144](https://github.com/linq2db/linq2db/pull/5144): fix issue with client-side `as` expression translation
 - [#5146](https://github.com/linq2db/linq2db/pull/5146): make sure aliases, generated for query, doesn't match the name of any table, used in query (case-insensitive) to not confuse some databases
 
 *Linq To DB Scaffold*
