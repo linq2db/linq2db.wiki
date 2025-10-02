@@ -456,6 +456,7 @@ Other changes:
 - [#5134](https://github.com/linq2db/linq2db/pull/5134): fix CTE generation regression
 - [#5135](https://github.com/linq2db/linq2db/pull/5135): fix issue with unused columns optimization regression removing all columns from `SET` queries if they are not used
 - [#5138](https://github.com/linq2db/linq2db/pull/5138): [SQL Server 2025] fix issue with `VECTOR` parameters configuration
+- [#5139](https://github.com/linq2db/linq2db/pull/5139): add additional field `SameAsFirstOrSecondParameter` to parameters nullability configuration enum for functions and expressions mappings
 - [#5144](https://github.com/linq2db/linq2db/pull/5144): fix issue with client-side `as` expression translation
 - [#5146](https://github.com/linq2db/linq2db/pull/5146): make sure aliases, generated for query, doesn't match the name of any table, used in query (case-insensitive) to not confuse some databases
 
