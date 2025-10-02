@@ -452,6 +452,7 @@ Other changes:
   - [#2099](https://github.com/linq2db/linq2db/issues/2099): generate `INTEGER` type for `DataType.Int64`/`long` mappings instead of `BigInt` to support `rowid` primary keys creation
   - [#934](https://github.com/linq2db/linq2db/issues/934): fix detection of `rowid`-based primary keys as identity fields
   - [#4736](https://github.com/linq2db/linq2db/issues/4736): fix composite foreign keys detection as single key instead of separate FK for each key column
+- [#5146](https://github.com/linq2db/linq2db/pull/5146): make sure aliases, generated for query, doesn't match the name of any table, used in query (case-insensitive) to not confuse some databases
 
 *Linq To DB Scaffold*
 
