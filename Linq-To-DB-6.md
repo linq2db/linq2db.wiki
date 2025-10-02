@@ -454,6 +454,7 @@ Other changes:
   - [#4736](https://github.com/linq2db/linq2db/issues/4736): fix composite foreign keys detection as single key instead of separate FK for each key column
 - [#5130](https://github.com/linq2db/linq2db/pull/5130): improve constant expressions detection for well-known types
 - [#5134](https://github.com/linq2db/linq2db/pull/5134): fix CTE generation regression
+- [#5135](https://github.com/linq2db/linq2db/pull/5135): fix issue with unused columns optimization regression removing all columns from `SET` queries if they are not used
 - [#5146](https://github.com/linq2db/linq2db/pull/5146): make sure aliases, generated for query, doesn't match the name of any table, used in query (case-insensitive) to not confuse some databases
 
 *Linq To DB Scaffold*
