@@ -452,7 +452,9 @@ Other changes:
   - [#2099](https://github.com/linq2db/linq2db/issues/2099): generate `INTEGER` type for `DataType.Int64`/`long` mappings instead of `BigInt` to support `rowid` primary keys creation
   - [#934](https://github.com/linq2db/linq2db/issues/934): fix detection of `rowid`-based primary keys as identity fields
   - [#4736](https://github.com/linq2db/linq2db/issues/4736): fix composite foreign keys detection as single key instead of separate FK for each key column
+- [#5125](https://github.com/linq2db/linq2db/issues/5125): fix string interpolation handling regression in calculated expressions
 - [#5130](https://github.com/linq2db/linq2db/pull/5130): improve constant expressions detection for well-known types
+- [#5132](https://github.com/linq2db/linq2db/pull/5132): fixed issue with composite properties equality translation when table has primary key defined on main class
 - [#5134](https://github.com/linq2db/linq2db/pull/5134): fix CTE generation regression
 - [#5135](https://github.com/linq2db/linq2db/pull/5135): fix issue with unused columns optimization regression removing all columns from `SET` queries if they are not used
 - [#5138](https://github.com/linq2db/linq2db/pull/5138): [SQL Server 2025] fix issue with `VECTOR` parameters configuration
