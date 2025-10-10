@@ -454,6 +454,7 @@ Other changes:
   - [#4736](https://github.com/linq2db/linq2db/issues/4736): fix composite foreign keys detection as single key instead of separate FK for each key column
 - [#5125](https://github.com/linq2db/linq2db/issues/5125): fix string interpolation handling regression in calculated expressions
 - [#5130](https://github.com/linq2db/linq2db/pull/5130): improve constant expressions detection for well-known types
+- [#5131](https://github.com/linq2db/linq2db/pull/5131): fixed join optimization to not apply to joins between non-table sources
 - [#5132](https://github.com/linq2db/linq2db/pull/5132): fixed issue with composite properties equality translation when table has primary key defined on main class
 - [#5134](https://github.com/linq2db/linq2db/pull/5134): fix CTE generation regression
 - [#5135](https://github.com/linq2db/linq2db/pull/5135): fix issue with unused columns optimization regression removing all columns from `SET` queries if they are not used
@@ -462,6 +463,7 @@ Other changes:
 - [#5143](https://github.com/linq2db/linq2db/pull/5143): fix type configuration for binary (blob) parameters
 - [#5144](https://github.com/linq2db/linq2db/pull/5144): fix issue with client-side `as` expression translation
 - [#5146](https://github.com/linq2db/linq2db/pull/5146): make sure aliases, generated for query, doesn't match the name of any table, used in query (case-insensitive) to not confuse some databases
+- [#5156](https://github.com/linq2db/linq2db/pull/5156): eager load API interface `ILoadWithQueryable` doesn't inherit `IAsyncEnumerable<T>` anymore
 
 *Linq To DB Scaffold*
 
