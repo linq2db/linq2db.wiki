@@ -48,7 +48,7 @@ Fore release notes and migration notes see [page](https://github.com/linq2db/lin
 
 ### Release 5.4.1.9
 
-This maintenance release contains **no functional changes, improvements, or bug fixes**.
+This [#5161](https://github.com/linq2db/linq2db/pull/5161) maintenance release contains **no functional changes, improvements, or bug fixes**.
 Only third-party NuGet dependencies have been updated to their latest compatible versions.
 
 - Updated third-party dependencies to improve long-term compatibility and security.
