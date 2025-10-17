@@ -48,11 +48,11 @@ Fore release notes and migration notes see [page](https://github.com/linq2db/lin
 
 ### Release 5.4.1.9
 
-This maintenance release contains *no functional changes, improvements, or bug fixes*.
+This maintenance release contains **no functional changes, improvements, or bug fixes**.
 Only third-party NuGet dependencies have been updated to their latest compatible versions.
 
 - Updated third-party dependencies to improve long-term compatibility and security.
-- Most Microsoft packages have been upgraded to *version 9.0.10*.
+- Most Microsoft packages have been upgraded to **version 9.0.10**.
 - No modifications were made to LINQ to DB core libraries or behavior.
 - Intended for users who continue to rely on the stable 5.x branch in production environments.
 
