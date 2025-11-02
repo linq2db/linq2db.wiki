@@ -456,6 +456,11 @@ Other changes:
 - [#5130](https://github.com/linq2db/linq2db/pull/5130): improve constant expressions detection for well-known types
 - [#5131](https://github.com/linq2db/linq2db/pull/5131): fixed join optimization to not apply to joins between non-table sources
 - [#5132](https://github.com/linq2db/linq2db/pull/5132): fixed issue with composite properties equality translation when table has primary key defined on main class
+- [#5133](https://github.com/linq2db/linq2db/pull/5133):
+  - add support for `System.Data.SQLite` 2
+  - [SQLite] use more standard functions, available everywhere, instead of extended functions available only with `System.Data.SQLite` v1.x (e.g. `PadR`, `Replicate`, `CharIndex`, `Left`, `Right`, `Space`, `Cot`, `Log` have new translation)
+  - fix compatibility with `Npgsql` 10, remove support for obsoleted `NpgsqlCidr` type in scaffold and use `IPNetwork` type
+  - [MySQL/MariaDB] add support for `VECTOR` type
 - [#5134](https://github.com/linq2db/linq2db/pull/5134): fix CTE generation regression
 - [#5135](https://github.com/linq2db/linq2db/pull/5135): fix issue with unused columns optimization regression removing all columns from `SET` queries if they are not used
 - [#5138](https://github.com/linq2db/linq2db/pull/5138): [SQL Server 2025] fix issue with `VECTOR` parameters configuration
@@ -1815,6 +1820,10 @@ As side-effect it could result in unsupported SQL generation for older MySql ver
 - change default mapping for `System.Decimal` from `decimal(10, 0)` to `decimal(29,10)`
 - enabled/updated support for `Sql.Is[Not]DistinctFrom` API
 
+#### MySQL/MariaDB Final Release changes
+
+- add support for `VECTOR` type
+
 ### Oracle
 
 #### Oracle Preview 2 changes
@@ -1840,6 +1849,10 @@ As side-effect it could result in unsupported SQL generation for older MySql ver
 
 - add PostgreSQL 18 dialect
 - add `OLD` and `NEW` tables support in `RETURNING` clause for `INSERT`, `UPDATE`, `DELETE` and `MERGE` queries
+
+#### PostgreSQL Final Release changes
+
+- fix compatibility with `Npgsql` 10, remove support for obsoleted `NpgsqlCidr` type in scaffold and use `IPNetwork` type
 
 ### SAP HANA
 
@@ -1904,7 +1917,8 @@ Lowest supported version of SQLite engine bumped to 3.33.0. If you still need to
   - generate `INTEGER` type for `DataType.Int64`/`long` mappings instead of `BigInt` to support `rowid` primary keys creation
   - fix detection of `rowid`-based primary keys as identity fields
   - fix composite foreign keys detection as single key instead of separate FK for each key column
-
+  - add support for `System.Data.SQLite` 2
+  - use more standard functions, available everywhere, instead of extended functions available only with `System.Data.SQLite` v1.x (e.g. `PadR`, `Replicate`, `CharIndex`, `Left`, `Right`, `Space`, `Cot`, `Log` have new translation)
 
 ### SQL Server
 
