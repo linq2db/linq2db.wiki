@@ -470,6 +470,7 @@ Other changes:
 - [#5144](https://github.com/linq2db/linq2db/pull/5144): fix issue with client-side `as` expression translation
 - [#5146](https://github.com/linq2db/linq2db/pull/5146): make sure aliases, generated for query, doesn't match the name of any table, used in query (case-insensitive) to not confuse some databases
 - [#5147](https://github.com/linq2db/linq2db/issues/5147): more aggresively generate type casts for `NULL` columns in table-less queries. Thanks to [Aiden Fuller](https://github.com/AidenFuller) for PR
+- [#5155](https://github.com/linq2db/linq2db/pull/5155): [ClickHouse] Fix generation of `FINAL` hint
 - [#5156](https://github.com/linq2db/linq2db/pull/5156): eager load API interface `ILoadWithQueryable` doesn't inherit `IAsyncEnumerable<T>` anymore
 
 *Linq To DB Scaffold*
@@ -1717,6 +1718,9 @@ General improvements to SQL generation
 
 - Drop support for [`ClickHouse.Client`](https://github.com/DarkWanderer/ClickHouse.Client) provider and switch to it's fork [`ClickHouse.Driver`](https://github.com/ClickHouse/clickhouse-cs)
 
+#### ClickHouse Final Release changes
+
+- Fix generation of `FINAL` hint
 
 ### DB2
 
