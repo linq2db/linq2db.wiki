@@ -17,6 +17,7 @@
 - [Connection Management](Managing-data-connection)
 - [Tutorials](Tutorials)
 - [SQL Features](SQL-Features)
+- [linq2db.EntityFrameworkCore](https://github.com/linq2db/linq2db/blob/master/Source/LinqToDB.EntityFrameworkCore/README.md)
 
 ## Development
 
