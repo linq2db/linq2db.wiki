@@ -473,6 +473,13 @@ Other changes:
 - [#5152](https://github.com/linq2db/linq2db/issues/5152): fix some cases when `CAST` generated for conversion between same database types
 - [#5155](https://github.com/linq2db/linq2db/pull/5155): [ClickHouse] Fix generation of `FINAL` hint
 - [#5156](https://github.com/linq2db/linq2db/pull/5156): eager load API interface `ILoadWithQueryable` doesn't inherit `IAsyncEnumerable<T>` anymore
+- [#5168](https://github.com/linq2db/linq2db/pull/5168): improvements to aggregates translation
+ - [#3816](https://github.com/linq2db/linq2db/issues/3816): `DistinctBy` translation
+ - translate `string.Join` overloads to SQL
+ - improve `Sql.ConcatStrings` and `Sql.StringAggregate` translation to SQL
+ - improve translation of aggregates with filter
+ - [PostgreSQL] use `FILTER` clause for filtered aggregates
+ - [Firebird] fix incorrect use of `FLOAT` type instead of `DOUBLE PRECISION` for casts to `double`
 - [#5196](https://github.com/linq2db/linq2db/pull/5196): fix `IDataContext` handling in queryable associations
 
 *Linq To DB Scaffold*
@@ -1789,6 +1796,10 @@ Please inform us if you need to use older Firebird version (e.g. 2.1) or Dialect
 
 - apply type hints to parameters in binary operations
 
+#### Firebird Final Release changes
+
+- fix incorrect use of `FLOAT` type instead of `DOUBLE PRECISION` for casts to `double`
+
 ### Informix
 
 General improvements to SQL generation.
@@ -1860,6 +1871,7 @@ As side-effect it could result in unsupported SQL generation for older MySql ver
 #### PostgreSQL Final Release changes
 
 - fix compatibility with `Npgsql` 10, remove support for obsoleted `NpgsqlCidr` type in scaffold and use `IPNetwork` type
+- use `FILTER` clause for filtered aggregates
 
 ### SAP HANA
 
