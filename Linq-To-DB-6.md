@@ -473,6 +473,7 @@ Other changes:
 - [#5152](https://github.com/linq2db/linq2db/issues/5152): fix some cases when `CAST` generated for conversion between same database types
 - [#5155](https://github.com/linq2db/linq2db/pull/5155): [ClickHouse] Fix generation of `FINAL` hint
 - [#5156](https://github.com/linq2db/linq2db/pull/5156): eager load API interface `ILoadWithQueryable` doesn't inherit `IAsyncEnumerable<T>` anymore
+- [#5196](https://github.com/linq2db/linq2db/pull/5196): fix `IDataContext` handling in queryable associations
 
 *Linq To DB Scaffold*
 
