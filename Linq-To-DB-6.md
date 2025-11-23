@@ -480,6 +480,8 @@ Other changes:
  - improve translation of aggregates with filter
  - [PostgreSQL] use `FILTER` clause for filtered aggregates
  - [Firebird] fix incorrect use of `FLOAT` type instead of `DOUBLE PRECISION` for casts to `double`
+- [#5177](https://github.com/linq2db/linq2db/issues/5177): fix issue with use of struct converters with nullable struct values
+- [#5189](https://github.com/linq2db/linq2db/issues/5189): [PostgreSQL 13+] add support for translation of `Sql.NewGuid` and `Guid.NewGuid`
 - [#5196](https://github.com/linq2db/linq2db/pull/5196): fix `IDataContext` handling in queryable associations
 
 *Linq To DB Scaffold*
@@ -1872,6 +1874,7 @@ As side-effect it could result in unsupported SQL generation for older MySql ver
 
 - fix compatibility with `Npgsql` 10, remove support for obsoleted `NpgsqlCidr` type in scaffold and use `IPNetwork` type
 - use `FILTER` clause for filtered aggregates
+- add support for translation of `Sql.NewGuid` and `Guid.NewGuid` (PostgreSQL 13+)
 
 ### SAP HANA
 
