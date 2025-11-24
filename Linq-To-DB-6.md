@@ -470,6 +470,7 @@ Other changes:
 - [#5144](https://github.com/linq2db/linq2db/pull/5144): fix issue with client-side `as` expression translation
 - [#5146](https://github.com/linq2db/linq2db/pull/5146): make sure aliases, generated for query, doesn't match the name of any table, used in query (case-insensitive) to not confuse some databases
 - [#5147](https://github.com/linq2db/linq2db/issues/5147): more aggresively generate type casts for `NULL` columns in table-less queries. Thanks to [Aiden Fuller](https://github.com/AidenFuller) for PR
+- [#5151](https://github.com/linq2db/linq2db/issues/5151): .NET 10 support. Fixes [#5164](https://github.com/linq2db/linq2db/issues/5164) and [#5186](https://github.com/linq2db/linq2db/issues/5186)
 - [#5152](https://github.com/linq2db/linq2db/issues/5152): fix some cases when `CAST` generated for conversion between same database types
 - [#5155](https://github.com/linq2db/linq2db/pull/5155): [ClickHouse] Fix generation of `FINAL` hint
 - [#5156](https://github.com/linq2db/linq2db/pull/5156): eager load API interface `ILoadWithQueryable` doesn't inherit `IAsyncEnumerable<T>` anymore
@@ -487,6 +488,10 @@ Other changes:
  - [#4661](https://github.com/linq2db/linq2db/issues/4661), [#5010](https://github.com/linq2db/linq2db/issues/5010): fix `ORA-01704 string literal too long` errors when generating string literals for LOB types (e.g. in `MultiRow` bulk copy mode and `Merge`). Now literals with more that 4000 bytes will be replaced with parameters
  - explicitly type `(N)CLOB` string literals to avoid typing errors
  - use `NULL` literal instead of parameter for `N(CLOB)` null values in `MultiRow` bulk copy
+
+*linq2db.EntityFrameworkCore*
+
+- [#5184](https://github.com/linq2db/linq2db/issues/5184): EF.Core 10 support
 
 *Linq To DB Scaffold*
 
