@@ -483,6 +483,10 @@ Other changes:
 - [#5177](https://github.com/linq2db/linq2db/issues/5177): fix issue with use of struct converters with nullable struct values
 - [#5189](https://github.com/linq2db/linq2db/issues/5189): [PostgreSQL 13+] add support for translation of `Sql.NewGuid` and `Guid.NewGuid`
 - [#5196](https://github.com/linq2db/linq2db/pull/5196): fix `IDataContext` handling in queryable associations
+- [#5200](https://github.com/linq2db/linq2db/pull/5200): [Oracle] improve LOB types handing
+ - [#4661](https://github.com/linq2db/linq2db/issues/4661), [#5010](https://github.com/linq2db/linq2db/issues/5010): fix `ORA-01704 string literal too long` errors when generating string literals for LOB types (e.g. in `MultiRow` bulk copy mode and `Merge`). Now literals with more that 4000 bytes will be replaced with parameters
+ - explicitly type `(N)CLOB` string literals to avoid typing errors
+ - use `NULL` literal instead of parameter for `N(CLOB)` null values in `MultiRow` bulk copy
 
 *Linq To DB Scaffold*
 
@@ -1854,6 +1858,12 @@ As side-effect it could result in unsupported SQL generation for older MySql ver
 #### Oracle Preview 3 changes
 
 - Correct `bool` mapping for `CreateTable` to use `NUMBER(1)` instead of `CHAR(1)` by default (as it works everywhere else)
+
+#### Oracle Final Release changes
+
+- fix `ORA-01704 string literal too long` errors when generating string literals for LOB types (e.g. in `MultiRow` bulk copy mode and `Merge`). Now literals with more that 4000 bytes will be replaced with parameters
+- explicitly type `(N)CLOB` string literals to avoid typing errors
+- use `NULL` literal instead of parameter for `N(CLOB)` null values in `MultiRow` bulk copy
 
 ### PostgreSQL
 
