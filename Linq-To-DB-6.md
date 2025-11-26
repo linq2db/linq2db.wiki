@@ -485,6 +485,7 @@ Other changes:
 - [#5177](https://github.com/linq2db/linq2db/issues/5177): fix issue with use of struct converters with nullable struct values
 - [#5188](https://github.com/linq2db/linq2db/issues/5188): fix issues when using `Linq To DB` with some cultures
 - [#5189](https://github.com/linq2db/linq2db/issues/5189): [PostgreSQL 13+] add support for translation of `Sql.NewGuid` and `Guid.NewGuid`
+- [#5191](https://github.com/linq2db/linq2db/issues/5191): fix issue with use of joined tables by extensions
 - [#5194](https://github.com/linq2db/linq2db/issues/5194): fix regression in v6 preview releases failing to translate `Tuple<>` in output clauses
 - [#5196](https://github.com/linq2db/linq2db/pull/5196): fix `IDataContext` handling in queryable associations
 - [#5200](https://github.com/linq2db/linq2db/pull/5200): [Oracle] improve LOB types handing
