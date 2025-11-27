@@ -509,6 +509,10 @@ Other changes:
 
 - [#5102](https://github.com/linq2db/linq2db/issues/5102): `LINQPad` driver project moved to main repository
 - add support for `Microsoft.Data.Sqlite` provider
+- add Firebird versioning
+- add SQL Server 2025 dialect
+- add PostgreSQL 13 and 18 dialects
+- [LINQPad 5] add notes to SQL Server provider how to resolve issues with types from `Microsoft.SqlServer.Types`assembly
 
 ## Important Migration Notes
 
