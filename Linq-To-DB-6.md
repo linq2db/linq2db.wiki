@@ -474,6 +474,7 @@ Other changes:
 - [#5152](https://github.com/linq2db/linq2db/issues/5152): fix some cases when `CAST` generated for conversion between same database types
 - [#5155](https://github.com/linq2db/linq2db/pull/5155): [ClickHouse] Fix generation of `FINAL` hint
 - [#5156](https://github.com/linq2db/linq2db/pull/5156): eager load API interface `ILoadWithQueryable` doesn't inherit `IAsyncEnumerable<T>` anymore
+- [#5158](https://github.com/linq2db/linq2db/pull/5158): fix provider-specific configuration issues for remote context use in WASM applications
 - [#5166](https://github.com/linq2db/linq2db/issues/5166): fix detection of `Pure` expression with type cast
 - [#5168](https://github.com/linq2db/linq2db/pull/5168): improvements to aggregates translation
  - [#3816](https://github.com/linq2db/linq2db/issues/3816): `DistinctBy` translation
