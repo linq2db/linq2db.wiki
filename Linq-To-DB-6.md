@@ -477,6 +477,7 @@ Other changes:
 - [#5166](https://github.com/linq2db/linq2db/issues/5166): fix detection of `Pure` expression with type cast
 - [#5168](https://github.com/linq2db/linq2db/pull/5168): improvements to aggregates translation
  - [#3816](https://github.com/linq2db/linq2db/issues/3816): `DistinctBy` translation
+ - [#5173](https://github.com/linq2db/linq2db/issues/5173): incorrect separator parameter handling for `Sql.StringAggregate` call
  - translate `string.Join` overloads to SQL
  - improve `Sql.ConcatStrings` and `Sql.StringAggregate` translation to SQL
  - improve translation of aggregates with filter
