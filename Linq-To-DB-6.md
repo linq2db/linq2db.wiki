@@ -483,6 +483,7 @@ Other changes:
  - improve translation of aggregates with filter
  - [PostgreSQL] use `FILTER` clause for filtered aggregates
  - [Firebird] fix incorrect use of `FLOAT` type instead of `DOUBLE PRECISION` for casts to `double`
+- [#5176](https://github.com/linq2db/linq2db/issues/5176): fix issue with referencing field of `FromSql<T>` subquery
 - [#5177](https://github.com/linq2db/linq2db/issues/5177): fix issue with use of struct converters with nullable struct values
 - [#5181](https://github.com/linq2db/linq2db/issues/5181): fix `MERGE` SQL generation for queries without source columns used and for empty client-side source
 - [#5188](https://github.com/linq2db/linq2db/issues/5188): fix issues when using `Linq To DB` with some cultures
