@@ -498,6 +498,7 @@ Other changes:
  - [#4661](https://github.com/linq2db/linq2db/issues/4661), [#5010](https://github.com/linq2db/linq2db/issues/5010): fix `ORA-01704 string literal too long` errors when generating string literals for LOB types (e.g. in `MultiRow` bulk copy mode and `Merge`). Now literals with more that 4000 bytes will be replaced with parameters
  - explicitly type `(N)CLOB` string literals to avoid typing errors
  - use `NULL` literal instead of parameter for `N(CLOB)` null values in `MultiRow` bulk copy
+- [#5216](https://github.com/linq2db/linq2db/pull/5216): fix issue with column type detection in complex queries with nested projection subqueries
 
 *linq2db.EntityFrameworkCore*
 
