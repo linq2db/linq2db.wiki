@@ -498,6 +498,9 @@ Other changes:
  - [#4661](https://github.com/linq2db/linq2db/issues/4661), [#5010](https://github.com/linq2db/linq2db/issues/5010): fix `ORA-01704 string literal too long` errors when generating string literals for LOB types (e.g. in `MultiRow` bulk copy mode and `Merge`). Now literals with more that 4000 bytes will be replaced with parameters
  - explicitly type `(N)CLOB` string literals to avoid typing errors
  - use `NULL` literal instead of parameter for `N(CLOB)` null values in `MultiRow` bulk copy
+- [#5215](https://github.com/linq2db/linq2db/pull/5215): [SQL Server 20225] improve `VECTOR` type support:
+ - support `float[]` mappings (and `half[]` in future, requires `SqlClient` support)
+ - add vector functions mappings in `SqlFn.*` class (`*VectorDistance`, `VectorNorm*`)
 - [#5216](https://github.com/linq2db/linq2db/pull/5216): fix issue with column type detection in complex queries with nested projection subqueries
 
 *linq2db.EntityFrameworkCore*
@@ -1993,6 +1996,12 @@ Lowest supported version of SQLite engine bumped to 3.33.0. If you still need to
 - add SQL Server 2025 dialect
 - update `JSON` type support
 - add `VECTOR` type support
+
+#### SQL Server Final Release changes
+
+- [SQL2025] improve `VECTOR` type support:
+ - support `float[]` mappings (and `half[]` in future, requires `SqlClient` support)
+ - add vector functions mappings in `SqlFn.*` class (`*VectorDistance`, `VectorNorm*`)
 
 ### SAP/Sybase ASE
 
