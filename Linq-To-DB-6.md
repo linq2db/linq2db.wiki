@@ -427,6 +427,7 @@ Other changes:
 
 *Linq To DB*
 
+- [#4132](https://github.com/linq2db/linq2db/issues/4132): fix F# support for `INSERT/UPDATE` API with expressions
 - [#4998](https://github.com/linq2db/linq2db/issues/4998): add overloads with `Create[Temp]TableOptions` parameter to `CreateTable[Async]/CreateTempTable[Async]/IntoTempTable[Async]`. This will allow user to specify custom header/footer clauses for `CREATE TABLE` statements for temporary tables. Thanks to [Aiden Fuller](https://github.com/AidenFuller) for PR
 - [#5014](https://github.com/linq2db/linq2db/issues/5014), [#5116](https://github.com/linq2db/linq2db/issues/5116): [SQLite] fix support for constrains information in schema for tables with `WITHOUT ROWID` option. Thanks to [Joonatan Uusväli](https://github.com/Seramis) for PR
 - [#5097](https://github.com/linq2db/linq2db/issues/5097): avoid expanding `LambdaExpression` when it is not a part of query
