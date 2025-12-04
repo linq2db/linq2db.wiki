@@ -94,6 +94,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
   - [ClickHouse](#clickhouse)
     - [ClickHouse Preview 2 changes](#clickhouse-preview-2-changes)
     - [ClickHouse Preview 3 changes](#clickhouse-preview-3-changes)
+    - [ClickHouse Final Release changes](#clickhouse-final-release-changes)
   - [DB2](#db2)
     - [DB2 Preview 2 changes](#db2-preview-2-changes)
     - [DB2 Preview 4 changes](#db2-preview-4-changes)
@@ -103,18 +104,22 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
     - [Other Firebird support changes](#other-firebird-support-changes)
     - [Firebird Preview 2 changes](#firebird-preview-2-changes)
     - [Firebird RC 1 changes](#firebird-rc-1-changes)
+    - [Firebird Final Release changes](#firebird-final-release-changes)
   - [Informix](#informix)
     - [Informix Preview 2 changes](#informix-preview-2-changes)
   - [MySQL/MariaDB](#mysqlmariadb)
     - [MySQL Dialect selection](#mysql-dialect-selection)
     - [MySQL dialect-specific SQL changes](#mysql-dialect-specific-sql-changes)
     - [MySQL/MariaDB Preview 2 changes](#mysqlmariadb-preview-2-changes)
+    - [MySQL/MariaDB Final Release changes](#mysqlmariadb-final-release-changes)
   - [Oracle](#oracle)
     - [Oracle Preview 2 changes](#oracle-preview-2-changes)
     - [Oracle Preview 3 changes](#oracle-preview-3-changes)
+    - [Oracle Final Release changes](#oracle-final-release-changes)
   - [PostgreSQL](#postgresql)
     - [PostgreSQL Preview 2 changes](#postgresql-preview-2-changes)
     - [PostgreSQL RC1 changes](#postgresql-rc1-changes)
+    - [PostgreSQL Final Release changes](#postgresql-final-release-changes)
   - [SAP HANA](#sap-hana)
     - [SAP HANA Preview 2 changes](#sap-hana-preview-2-changes)
     - [SAP HANA Preview 4 changes](#sap-hana-preview-4-changes)
@@ -128,6 +133,7 @@ Doing such refactorings could introduce regressions, so we urge you to try it ea
     - [SQL Server Preview 2 changes](#sql-server-preview-2-changes)
     - [SQL Server Preview 4 changes](#sql-server-preview-4-changes)
     - [SQL Server RC1 changes](#sql-server-rc1-changes)
+    - [SQL Server Final Release changes](#sql-server-final-release-changes)
   - [SAP/Sybase ASE](#sapsybase-ase)
     - [SAP/Sybase ASE Preview 2 changes](#sapsybase-ase-preview-2-changes)
     - [SAP/Sybase ASE Preview 4 changes](#sapsybase-ase-preview-4-changes)
@@ -500,9 +506,12 @@ Other changes:
  - explicitly type `(N)CLOB` string literals to avoid typing errors
  - use `NULL` literal instead of parameter for `N(CLOB)` null values in `MultiRow` bulk copy
 - [#5215](https://github.com/linq2db/linq2db/pull/5215): [SQL Server 20225] improve `VECTOR` type support:
- - support `float[]` mappings (and `half[]` in future, requires `SqlClient` support)
+ - support `float[]` mappings (and `Half[]` in future, requires `SqlClient` support)
  - add vector functions mappings in `SqlFn.*` class (`*VectorDistance`, `VectorNorm*`)
 - [#5216](https://github.com/linq2db/linq2db/pull/5216): fix issue with column type detection in complex queries with nested projection subqueries
+- [#5218](https://github.com/linq2db/linq2db/pull/5218): early preview version of new database provider for YDB database. It is still in development and implementation will be updated in next releases. For now it doesn't include Schema API and scaffold functionality and could miss some other query functionality.
+- [#5225](https://github.com/linq2db/linq2db/issues/5225): fix provider detection using connection with open transaction
+- [#5228](https://github.com/linq2db/linq2db/pull/5228): improve provider detection logic
 
 *linq2db.EntityFrameworkCore*
 
@@ -2001,7 +2010,7 @@ Lowest supported version of SQLite engine bumped to 3.33.0. If you still need to
 #### SQL Server Final Release changes
 
 - [SQL2025] improve `VECTOR` type support:
- - support `float[]` mappings (and `half[]` in future, requires `SqlClient` support)
+ - support `float[]` mappings (and `Half[]` in future, requires `SqlClient` support)
  - add vector functions mappings in `SqlFn.*` class (`*VectorDistance`, `VectorNorm*`)
 
 ### SAP/Sybase ASE
