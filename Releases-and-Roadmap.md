@@ -38,6 +38,7 @@
 **LinqToDB**
 
 - [#5233](https://github.com/linq2db/linq2db/pull/5233): add support for .NET 10 `LeftJoin` and `RightJoin` operators
+- [#5236](https://github.com/linq2db/linq2db/pull/5236): fix exception converting null value of `Nullable<T>` type to another type using non-nullable converter
 - [#5237](https://github.com/linq2db/linq2db/pull/5237): fix nuget explorer warings for packages (non-functional change)
 - [#5240](https://github.com/linq2db/linq2db/pull/5240): [SQL Server < 2025] fix v5 compatibility by mapping `DataType.Json` to `NVARCHAR(MAX)`
 
