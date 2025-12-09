@@ -37,8 +37,9 @@
 
 **LinqToDB**
 
+- [#5233](https://github.com/linq2db/linq2db/pull/5233): add support for .NET 10 `LeftJoin` and `RightJoin` operators
 - [#5237](https://github.com/linq2db/linq2db/pull/5237): fix nuget explorer warings for packages (non-functional change)
-- [#5240](https://github.com/linq2db/linq2db/pull/5240): [SQL Server <= 2022] fix v5 compatibility by mapping `DataType.Json` to `NVARCHAR(MAX)`
+- [#5240](https://github.com/linq2db/linq2db/pull/5240): [SQL Server < 2025] fix v5 compatibility by mapping `DataType.Json` to `NVARCHAR(MAX)`
 
 **LinqToDB LINQPad Driver**
 
