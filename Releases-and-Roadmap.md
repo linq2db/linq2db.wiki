@@ -1,3 +1,4 @@
+- [Release 6.1.0](#release-610)
 - [Release 6.0.0](#release-600)
 - [Release 5.4.1.9](#release-5419)
 - [Release 5.4.1](#release-541)
@@ -29,6 +30,19 @@
 - [Release 4.0.0 Preview 1](#release-400-preview-1)
 - [Releases 3.x](https://github.com/linq2db/linq2db/wiki/Release-Notes-3.0.0)
 - [Older Versions](https://github.com/linq2db/linq2db/wiki/Archived-Release-Notes)
+
+***
+
+### Release 6.1.0
+
+**LinqToDB**
+
+- [#5237](https://github.com/linq2db/linq2db/pull/5237): fix nuget explorer warings for packages (non-functional change)
+- [#5240](https://github.com/linq2db/linq2db/pull/5240): [SQL Server <= 2022] fix v5 compatibility by mapping `DataType.Json` to `NVARCHAR(MAX)`
+
+**LinqToDB LINQPad Driver**
+
+- [#5237](https://github.com/linq2db/linq2db/pull/5237): fix issue with settings dialog crashing on opening
 
 ***
 
