@@ -37,6 +37,7 @@
 
 **LinqToDB**
 
+- [#4816](https://github.com/linq2db/linq2db/pull/4816): [SQL Server] fix separator parameter type for `STRING_AGG` to be based on type of first argument
 - [#5233](https://github.com/linq2db/linq2db/pull/5233): add support for .NET 10 `LeftJoin` and `RightJoin` operators
 - [#5236](https://github.com/linq2db/linq2db/pull/5236): fix exception converting null value of `Nullable<T>` type to another type using non-nullable converter
 - [#5237](https://github.com/linq2db/linq2db/pull/5237): fix nuget explorer warings for packages (non-functional change)
