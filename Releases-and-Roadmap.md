@@ -47,6 +47,7 @@
 **LinqToDB LINQPad Driver**
 
 - [#5237](https://github.com/linq2db/linq2db/pull/5237): fix issue with settings dialog crashing on opening
+- [#5247](https://github.com/linq2db/linq2db/pull/5247): re-enable DB2 iSeries support
 
 ***
 
