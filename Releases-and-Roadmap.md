@@ -43,6 +43,7 @@
 - [#5237](https://github.com/linq2db/linq2db/pull/5237): fix nuget explorer warings for packages (non-functional change)
 - [#5239](https://github.com/linq2db/linq2db/pull/5239): fix incorrect update translation with `string.Join` setter expression
 - [#5240](https://github.com/linq2db/linq2db/pull/5240): [SQL Server < 2025] fix v5 compatibility by mapping `DataType.Json` to `NVARCHAR(MAX)`
+- [#5244](https://github.com/linq2db/linq2db/pull/5244): fix support for non-array collection parameters
 
 **LinqToDB LINQPad Driver**
 
