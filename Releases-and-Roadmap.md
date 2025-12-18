@@ -1,3 +1,4 @@
+- [Release 6.2.0](#release-620)
 - [Release 6.1.0](#release-610)
 - [Release 6.0.0](#release-600)
 - [Release 5.4.1.9](#release-5419)
@@ -30,6 +31,14 @@
 - [Release 4.0.0 Preview 1](#release-400-preview-1)
 - [Releases 3.x](https://github.com/linq2db/linq2db/wiki/Release-Notes-3.0.0)
 - [Older Versions](https://github.com/linq2db/linq2db/wiki/Archived-Release-Notes)
+
+***
+
+### Release 6.2.0
+
+**LinqToDB**
+
+- [#5263](https://github.com/linq2db/linq2db/pull/5263): fix `Sql.CurrentTimestamp2` translation regression
 
 ***
 
