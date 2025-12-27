@@ -41,6 +41,7 @@
 - [#5263](https://github.com/linq2db/linq2db/pull/5263): fix `Sql.CurrentTimestamp2` translation regression
 - [#5266](https://github.com/linq2db/linq2db/pull/5266): fix mapping of composite properties with overlapping names
 - [#5269](https://github.com/linq2db/linq2db/pull/5269): don't force translated methods conversion to SQL if they could be evaluated on client as parameters or literals
+- [#5273](https://github.com/linq2db/linq2db/pull/5273): implement improvements to visitor classes to reduce stack use
 - [#5274](https://github.com/linq2db/linq2db/pull/5274): fix support for inhertance mapping of hierarchies wth 16+ types
 
 **Scaffold T4**
