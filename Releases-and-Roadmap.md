@@ -43,6 +43,13 @@
 - [#5269](https://github.com/linq2db/linq2db/pull/5269): don't force translated methods conversion to SQL if they could be evaluated on client as parameters or literals
 - [#5274](https://github.com/linq2db/linq2db/pull/5274): fix support for inhertance mapping of hierarchies wth 16+ types
 
+**Scaffold T4**
+
+- [#5252](https://github.com/linq2db/linq2db/pull/5252): [SQL Server 2025] `JSON` and `VECTOR` types support
+
+**Scaffold CLI**
+
+
 ***
 
 ### Release 6.1.0
