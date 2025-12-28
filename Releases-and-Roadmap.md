@@ -38,6 +38,7 @@
 
 **LinqToDB**
 
+- [#5256](https://github.com/linq2db/linq2db/pull/5256): fix invalid SQL generation for nested aggregations
 - [#5263](https://github.com/linq2db/linq2db/pull/5263): fix `Sql.CurrentTimestamp2` translation regression
 - [#5266](https://github.com/linq2db/linq2db/pull/5266): fix mapping of composite properties with overlapping names
 - [#5269](https://github.com/linq2db/linq2db/pull/5269): don't force translated methods conversion to SQL if they could be evaluated on client as parameters or literals
