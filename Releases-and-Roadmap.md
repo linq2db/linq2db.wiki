@@ -50,6 +50,8 @@
 
 **Scaffold CLI**
 
+- [#5281](https://github.com/linq2db/linq2db/pull/5281): [SQL Server 2025] `JSON` and `VECTOR` types support
+
 
 ***
 
