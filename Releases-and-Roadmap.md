@@ -44,8 +44,23 @@
 - [#5268](https://github.com/linq2db/linq2db/pull/5268): remove unnecessary subquery nesting for `IN` predicate query
 - [#5269](https://github.com/linq2db/linq2db/pull/5269): don't force translated methods conversion to SQL if they could be evaluated on client as parameters or literals
 - [#5272](https://github.com/linq2db/linq2db/pull/5272): [DB2][Firebird] add decimal type facets population from value
-- [#5273](https://github.com/linq2db/linq2db/pull/5273): implement improvements to visitor classes to reduce stack use
 - [#5274](https://github.com/linq2db/linq2db/pull/5274): fix support for inhertance mapping of hierarchies wth 16+ types
+
+#### Introduce several improvements around stack use
+
+Related issues: [#5261](https://github.com/linq2db/linq2db/pull/5261), [#5265](https://github.com/linq2db/linq2db/pull/5265)
+
+- [#5273](https://github.com/linq2db/linq2db/pull/5273): significantly reduce stack use by expression and query visitors
+- [#5270](https://github.com/linq2db/linq2db/pull/5270): support switching to additional thread(s) by visitors if there is not enough stack on current thread.
+
+Number of additional threads to use configured using `int LinqToDB.Common.Configuration.TranslationThreadMaxHopCount` option:
+- default value is set to `5`
+- negative values (e.g. `-1`) will disable feature and `StackOverflowException` will be generated in case of stack end
+- `0` will not use additional threads, but still test remaining stack space and generate `InsufficientExecutionStackException`, which could be intercepted
+- values greater than `0` will use up to N threads before throwing `InsufficientExecutionStackException` exception if this amount is still not enough
+
+We don't recommend to set this option to bigger values as it could lead to performance issues and thread pool starvation if you hit some bug with infinite recursion.
+
 
 **Scaffold T4**
 
