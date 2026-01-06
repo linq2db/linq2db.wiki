@@ -45,6 +45,7 @@
 - [#5269](https://github.com/linq2db/linq2db/pull/5269): don't force translated methods conversion to SQL if they could be evaluated on client as parameters or literals
 - [#5272](https://github.com/linq2db/linq2db/pull/5272): [DB2][Firebird] add decimal type facets population from value
 - [#5274](https://github.com/linq2db/linq2db/pull/5274): fix support for inhertance mapping of hierarchies wth 16+ types
+- [#5289](https://github.com/linq2db/linq2db/pull/5289): fix `InsertOrUpdate` API use for tables with query filter
 
 #### Introduce several improvements around stack use
 
