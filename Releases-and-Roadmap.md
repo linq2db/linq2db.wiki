@@ -68,6 +68,7 @@ We don't recommend to set this option to bigger values as it could lead to perfo
 **Scaffold T4**
 
 - [#5252](https://github.com/linq2db/linq2db/pull/5252): [SQL Server 2025] `JSON` and `VECTOR` types support
+- [#5255](https://github.com/linq2db/linq2db/pull/5255): fix issues when `NotifyPropertyChanged` template used with scaffold
 
 **Scaffold CLI**
 
