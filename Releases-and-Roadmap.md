@@ -42,12 +42,28 @@
 - [#5256](https://github.com/linq2db/linq2db/pull/5256): fix invalid SQL generation for nested aggregations
 - [#5259](https://github.com/linq2db/linq2db/pull/5259): adding conversion to `DataParameter` to mapping schema for struct type will automatically add it also for nullable struct type if such conversion is not registered already
 - [#5263](https://github.com/linq2db/linq2db/pull/5263): fix `Sql.CurrentTimestamp2` translation regression
+- [#5264](https://github.com/linq2db/linq2db/pull/5264):
+ - fix `ToString` implementation for string-based enums
+ - obsolete `bool Configuration.UseEnumValueNameForStringColumns` option as it doesn't have any effect
+ - improve performance of enum mapping
+ - [Oracle] map `DataType.NVarChar` to ``NVARCHAR2` type and fix discovered issues with `NVARCHAR2` handling
 - [#5266](https://github.com/linq2db/linq2db/pull/5266): fix mapping of composite properties with overlapping names
 - [#5268](https://github.com/linq2db/linq2db/pull/5268): remove unnecessary subquery nesting for `IN` predicate query
 - [#5269](https://github.com/linq2db/linq2db/pull/5269): don't force translated methods conversion to SQL if they could be evaluated on client as parameters or literals
 - [#5272](https://github.com/linq2db/linq2db/pull/5272): [DB2][Firebird] add decimal type facets population from value
 - [#5274](https://github.com/linq2db/linq2db/pull/5274): fix support for inhertance mapping of hierarchies wth 16+ types
 - [#5289](https://github.com/linq2db/linq2db/pull/5289): fix `InsertOrUpdate` API use for tables with query filter
+- [#5291](https://github.com/linq2db/linq2db/pull/5291):
+ - [#5286](https://github.com/linq2db/linq2db/pull/5286): implement bitwise not (`~`) translation for all providers
+ - improve parameter database type inference for unmapped types with mapped underlying type (e.g. enums or nullable structs)
+ - [Access][MySQL] fix bitwise OR (`|`) operator precedence
+ - fix/improve some binary operation optimizations
+
+#### YDB provider updates
+
+- implement `string.Join` translation
+- fix `ORDER BY` over aliased column
+- fix translation of some string-related APIs: padding, replace, indexof, substring
 
 #### Introduce several improvements around stack use
 
