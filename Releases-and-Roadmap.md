@@ -61,6 +61,7 @@
  - fix/improve some binary operation optimizations
 - [#5297](https://github.com/linq2db/linq2db/pull/5297): `Sql.DateAdd` will not accept `DayOfYear` and `WeekDay` date part argument values anymore. Before they were treated in same way as `Day` date part value
 - [#5301](https://github.com/linq2db/linq2db/pull/5301): fix `ArgumentException : must be reducible node` error
+- [#5304](https://github.com/linq2db/linq2db/pull/5304): fix handling of entites that implement `Enity : IEnumerable<Entity>` interface
 
 #### YDB provider updates
 
