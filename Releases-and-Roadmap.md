@@ -41,6 +41,7 @@
 - [#5227](https://github.com/linq2db/linq2db/pull/5227): [ClickHouse] fix compatibility with `ClickHouse.Driver` `0.9.0`
 - [#5256](https://github.com/linq2db/linq2db/pull/5256): fix invalid SQL generation for nested aggregations
 - [#5259](https://github.com/linq2db/linq2db/pull/5259): adding conversion to `DataParameter` to mapping schema for struct type will automatically add it also for nullable struct type if such conversion is not registered already
+- [#5262](https://github.com/linq2db/linq2db/pull/5262): some internal optimizations
 - [#5263](https://github.com/linq2db/linq2db/pull/5263): fix `Sql.CurrentTimestamp2` translation regression
 - [#5264](https://github.com/linq2db/linq2db/pull/5264):
  - fix `ToString` implementation for string-based enums
