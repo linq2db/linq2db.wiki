@@ -41,16 +41,16 @@
 - [#5227](https://github.com/linq2db/linq2db/pull/5227): [ClickHouse] fix compatibility with `ClickHouse.Driver` `0.9.0`
 - [#5256](https://github.com/linq2db/linq2db/pull/5256): fix invalid SQL generation for nested aggregations
 - [#5258](https://github.com/linq2db/linq2db/pull/5258): binary/unary operators mapping improvements
- - [#5254](https://github.com/linq2db/linq2db/pull/5254), [#5259](https://github.com/linq2db/linq2db/pull/5259): fix regressions in handling of custom operators in mapping
- - add/fix support for custom operators mapping. Now you can map them using `Sql.ExpressionAttribute`, `MethodExpressionAttribute` or `IMemberTranslator` (you can see mapping examples in [tests](https://github.com/linq2db/linq2db/blob/master/Tests/Linq/Linq/OperatorsTests.cs)). Note that in general you don't need to map custom operators if their logic follow logic of mapped binary or unary operation. But if it implements non-standard behavior, which you want to reproduce n SQL, then you must provde corresponding mapping for `LINQ to DB`
+  - [#5254](https://github.com/linq2db/linq2db/pull/5254), [#5259](https://github.com/linq2db/linq2db/pull/5259): fix regressions in handling of custom operators in mapping
+  - add/fix support for custom operators mapping. Now you can map them using `Sql.ExpressionAttribute`, `MethodExpressionAttribute` or `IMemberTranslator` (you can see mapping examples in [tests](https://github.com/linq2db/linq2db/blob/master/Tests/Linq/Linq/OperatorsTests.cs)). Note that in general you don't need to map custom operators if their logic follow logic of mapped binary or unary operation. But if it implements non-standard behavior, which you want to reproduce n SQL, then you must provde corresponding mapping for `LINQ to DB`
 - [#5259](https://github.com/linq2db/linq2db/pull/5259): adding conversion to `DataParameter` to mapping schema for struct type will automatically add it also for nullable struct type if such conversion is not registered already
 - [#5262](https://github.com/linq2db/linq2db/pull/5262): some internal optimizations
 - [#5263](https://github.com/linq2db/linq2db/pull/5263): fix `Sql.CurrentTimestamp2` translation regression
 - [#5264](https://github.com/linq2db/linq2db/pull/5264):
- - fix `ToString` implementation for string-based enums
- - obsolete `bool Configuration.UseEnumValueNameForStringColumns` option as it doesn't have any effect
- - improve performance of enum mapping
- - [Oracle] map `DataType.NVarChar` to ``NVARCHAR2` type and fix discovered issues with `NVARCHAR2` handling
+  - fix `ToString` implementation for string-based enums
+  - obsolete `bool Configuration.UseEnumValueNameForStringColumns` option as it doesn't have any effect
+  - improve performance of enum mapping
+  - [Oracle] map `DataType.NVarChar` to ``NVARCHAR2` type and fix discovered issues with `NVARCHAR2` handling
 - [#5266](https://github.com/linq2db/linq2db/pull/5266): fix mapping of composite properties with overlapping names
 - [#5268](https://github.com/linq2db/linq2db/pull/5268): remove unnecessary subquery nesting for `IN` predicate query
 - [#5269](https://github.com/linq2db/linq2db/pull/5269): don't force translated methods conversion to SQL if they could be evaluated on client as parameters or literals
@@ -58,10 +58,10 @@
 - [#5274](https://github.com/linq2db/linq2db/pull/5274): fix support for inhertance mapping of hierarchies wth 16+ types
 - [#5289](https://github.com/linq2db/linq2db/pull/5289): fix `InsertOrUpdate` API use for tables with query filter
 - [#5291](https://github.com/linq2db/linq2db/pull/5291):
- - [#5286](https://github.com/linq2db/linq2db/pull/5286): implement bitwise not (`~`) translation for all providers
- - improve parameter database type inference for unmapped types with mapped underlying type (e.g. enums or nullable structs)
- - [Access][MySQL] fix bitwise OR (`|`) operator precedence
- - fix/improve some binary operation optimizations
+  - [#5286](https://github.com/linq2db/linq2db/pull/5286): implement bitwise not (`~`) translation for all providers
+  - improve parameter database type inference for unmapped types with mapped underlying type (e.g. enums or nullable structs)
+  - [Access][MySQL] fix bitwise OR (`|`) operator precedence
+  - fix/improve some binary operation optimizations
 - [#5297](https://github.com/linq2db/linq2db/pull/5297): `Sql.DateAdd` will not accept `DayOfYear` and `WeekDay` date part argument values anymore. Before they were treated in same way as `Day` date part value
 - [#5301](https://github.com/linq2db/linq2db/pull/5301): fix `ArgumentException : must be reducible node` error
 - [#5304](https://github.com/linq2db/linq2db/pull/5304): fix handling of entites that implement `Enity : IEnumerable<Entity>` interface
