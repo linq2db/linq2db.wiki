@@ -40,6 +40,9 @@
 
 - [#5227](https://github.com/linq2db/linq2db/pull/5227): [ClickHouse] fix compatibility with `ClickHouse.Driver` `0.9.0`
 - [#5256](https://github.com/linq2db/linq2db/pull/5256): fix invalid SQL generation for nested aggregations
+- [#5258](https://github.com/linq2db/linq2db/pull/5258): binary/unary operators mapping improvements
+ - [#5254](https://github.com/linq2db/linq2db/pull/5254), [#5259](https://github.com/linq2db/linq2db/pull/5259): fix regressions in handling of custom operators in mapping
+ - add/fix support for custom operators mapping. Now you can map them using `Sql.ExpressionAttribute`, `MethodExpressionAttribute` or `IMemberTranslator` (you can see mapping examples in [tests](https://github.com/linq2db/linq2db/blob/master/Tests/Linq/Linq/OperatorsTests.cs)). Note that in general you don't need to map custom operators if their logic follow logic of mapped binary or unary operation. But if it implements non-standard behavior, which you want to reproduce n SQL, then you must provde corresponding mapping for `LINQ to DB`
 - [#5259](https://github.com/linq2db/linq2db/pull/5259): adding conversion to `DataParameter` to mapping schema for struct type will automatically add it also for nullable struct type if such conversion is not registered already
 - [#5262](https://github.com/linq2db/linq2db/pull/5262): some internal optimizations
 - [#5263](https://github.com/linq2db/linq2db/pull/5263): fix `Sql.CurrentTimestamp2` translation regression
