@@ -66,6 +66,10 @@
 - [#5301](https://github.com/linq2db/linq2db/pull/5301): fix `ArgumentException : must be reducible node` error
 - [#5304](https://github.com/linq2db/linq2db/pull/5304): fix handling of entites that implement `Enity : IEnumerable<Entity>` interface
 
+**LinqToDB for EntityFramework**
+
+- [#4668](https://github.com/linq2db/linq2db/issues/4668): fix too aggressive inheritance detection
+
 #### YDB provider updates
 
 - implement `string.Join` translation
