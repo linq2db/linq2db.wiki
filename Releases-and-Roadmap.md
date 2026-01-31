@@ -93,7 +93,7 @@ We don't recommend to set this option to bigger values as it could lead to perfo
 **LinqToDB for EntityFramework**
 
 - [#4668](https://github.com/linq2db/linq2db/issues/4668): fix too aggressive inheritance detection
-- [#5318](https://github.com/linq2db/linq2db/issues/5318): fix mapping of `PostgreSQL` enums when nullable enum type used (`SomeEnum?`)
+- [#5318](https://github.com/linq2db/linq2db/issues/5318): fix mapping of `PostgreSQL` enums when nullable enum type used (`SomeEnum?`). Thanks to [@denis-tsv](https://github.com/denis-tsv) for PR
 
 **Scaffold T4**
 
