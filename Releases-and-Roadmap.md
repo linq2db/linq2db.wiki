@@ -69,10 +69,6 @@
 - [#5310](https://github.com/linq2db/linq2db/pull/5310): fix column mappings discovery for `OUTPUT/RETURNING` special tables
 - [#5314](https://github.com/linq2db/linq2db/pull/5314): fix merge if `IgnoreFilters` calls
 
-**LinqToDB for EntityFramework**
-
-- [#4668](https://github.com/linq2db/linq2db/issues/4668): fix too aggressive inheritance detection
-
 #### YDB provider updates
 
 - implement `string.Join` translation
@@ -94,6 +90,10 @@ Number of additional threads to use configured using `int LinqToDB.Common.Config
 
 We don't recommend to set this option to bigger values as it could lead to performance issues and thread pool starvation if you hit some bug with infinite recursion.
 
+**LinqToDB for EntityFramework**
+
+- [#4668](https://github.com/linq2db/linq2db/issues/4668): fix too aggressive inheritance detection
+- [#5318](https://github.com/linq2db/linq2db/issues/5318): fix mapping of `PostgreSQL` enums when nullable enum type used (`SomeEnum?`)
 
 **Scaffold T4**
 
