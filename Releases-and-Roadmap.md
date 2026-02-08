@@ -68,6 +68,7 @@
 - [#5304](https://github.com/linq2db/linq2db/pull/5304): fix handling of entites that implement `Enity : IEnumerable<Entity>` interface
 - [#5310](https://github.com/linq2db/linq2db/pull/5310): fix column mappings discovery for `OUTPUT/RETURNING` special tables
 - [#5314](https://github.com/linq2db/linq2db/pull/5314): fix merge if `IgnoreFilters` calls
+- [#5317](https://github.com/linq2db/linq2db/pull/5317): fix association handling regression
 - [#5320](https://github.com/linq2db/linq2db/pull/5320): [SQL Server] fix non-ASCII descriptions load by Schema API
 - [#5321](https://github.com/linq2db/linq2db/pull/5321): improve/fix translation of `Convert.To*/Sql.Convert` APIs to SQL
   - [#5298](https://github.com/linq2db/linq2db/pull/5298): fix `Convert.To*` calls with dynamic properties
