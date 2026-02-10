@@ -66,6 +66,9 @@
 - [#5297](https://github.com/linq2db/linq2db/pull/5297): `Sql.DateAdd` will not accept `DayOfYear` and `WeekDay` date part argument values anymore. Before they were treated in same way as `Day` date part value
 - [#5301](https://github.com/linq2db/linq2db/pull/5301): fix `ArgumentException : must be reducible node` error
 - [#5304](https://github.com/linq2db/linq2db/pull/5304): fix handling of entites that implement `Enity : IEnumerable<Entity>` interface
+- [#5307](https://github.com/linq2db/linq2db/pull/5307): improvements to SQL generation for complex queries
+  - fix issues with unused columns detection and removal
+  - [#5103](https://github.com/linq2db/linq2db/pull/5103), [#5327](https://github.com/linq2db/linq2db/pull/5327): fix issues with missing `ORDER BY` clause for some queries with `GROUP BY/DISTINCT` clauses
 - [#5310](https://github.com/linq2db/linq2db/pull/5310): fix column mappings discovery for `OUTPUT/RETURNING` special tables
 - [#5314](https://github.com/linq2db/linq2db/pull/5314): fix merge if `IgnoreFilters` calls
 - [#5317](https://github.com/linq2db/linq2db/pull/5317): fix association handling regression
