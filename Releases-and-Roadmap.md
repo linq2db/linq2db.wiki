@@ -75,6 +75,7 @@
 - [#5320](https://github.com/linq2db/linq2db/pull/5320): [SQL Server] fix non-ASCII descriptions load by Schema API
 - [#5321](https://github.com/linq2db/linq2db/pull/5321): improve/fix translation of `Convert.To*/Sql.Convert` APIs to SQL
   - [#5298](https://github.com/linq2db/linq2db/pull/5298): fix `Convert.To*` calls with dynamic properties
+- [#5341](https://github.com/linq2db/linq2db/pull/5341): fix nullability of join conditions for optional associations sequence
 
 #### YDB provider updates
 
