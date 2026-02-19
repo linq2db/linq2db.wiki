@@ -75,6 +75,7 @@
 - [#5320](https://github.com/linq2db/linq2db/pull/5320): [SQL Server] fix non-ASCII descriptions load by Schema API
 - [#5321](https://github.com/linq2db/linq2db/pull/5321): improve/fix translation of `Convert.To*/Sql.Convert` APIs to SQL
   - [#5298](https://github.com/linq2db/linq2db/pull/5298): fix `Convert.To*` calls with dynamic properties
+- [#5328](https://github.com/linq2db/linq2db/pull/5328): fix nullability calculation for aggregate in subqueries
 - [#5340](https://github.com/linq2db/linq2db/pull/5340): fix issue with subqueries handling in `UPDATE`
 - [#5341](https://github.com/linq2db/linq2db/pull/5341): fix nullability of join conditions for optional associations sequence
 - [#5344](https://github.com/linq2db/linq2db/pull/5344): fix found issues with complex CTE translations, improve CTE aliases generation for `ClickHouse`
