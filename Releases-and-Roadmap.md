@@ -79,6 +79,7 @@
 - [#5340](https://github.com/linq2db/linq2db/pull/5340): fix issue with subqueries handling in `UPDATE`
 - [#5341](https://github.com/linq2db/linq2db/pull/5341): fix nullability of join conditions for optional associations sequence
 - [#5344](https://github.com/linq2db/linq2db/pull/5344): fix found issues with complex CTE translations, improve CTE aliases generation for `ClickHouse`
+- [#5356](https://github.com/linq2db/linq2db/pull/5356): fix unused joins detection issues for nested joins
 
 #### YDB provider updates
 
