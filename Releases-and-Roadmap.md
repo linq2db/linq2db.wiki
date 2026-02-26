@@ -82,6 +82,7 @@
 - [#5351](https://github.com/linq2db/linq2db/pull/5351): fix `ValueConverter` support in `UPDATE` queries, improve associations/subqueries translation for `UPDATE`
 - [#5356](https://github.com/linq2db/linq2db/pull/5356): fix unused joins detection issues for nested joins
 - [#5362](https://github.com/linq2db/linq2db/pull/5362): fix `GroupBy` translation
+- [#5366](https://github.com/linq2db/linq2db/pull/5366): fix SQL generation for queries with `DISTINCT` and `ORDER BY` over expression
 - [#5371](https://github.com/linq2db/linq2db/pull/5371): fix issue with name of parameter ignored when provided by `DataParameter`
 
 #### YDB provider updates
