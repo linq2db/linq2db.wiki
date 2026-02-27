@@ -79,6 +79,7 @@
 - [#5340](https://github.com/linq2db/linq2db/pull/5340): fix issue with subqueries handling in `UPDATE`
 - [#5341](https://github.com/linq2db/linq2db/pull/5341): fix nullability of join conditions for optional associations sequence
 - [#5344](https://github.com/linq2db/linq2db/pull/5344): fix found issues with complex CTE translations, improve CTE aliases generation for `ClickHouse`
+- [#5350](https://github.com/linq2db/linq2db/pull/5350): correct return value database type for some date diff operations, fix typo in SQL for diff in months for `PostgreSQL`
 - [#5351](https://github.com/linq2db/linq2db/pull/5351): fix `ValueConverter` support in `UPDATE` queries, improve associations/subqueries translation for `UPDATE`
 - [#5356](https://github.com/linq2db/linq2db/pull/5356): fix unused joins detection issues for nested joins
 - [#5357](https://github.com/linq2db/linq2db/pull/5357): [PostgreSQL] add timeout option support for native bulk copy
