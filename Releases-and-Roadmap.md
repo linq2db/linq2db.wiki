@@ -90,6 +90,7 @@
 - [#5366](https://github.com/linq2db/linq2db/pull/5366): fix SQL generation for queries with `DISTINCT` and `ORDER BY` over expression
 - [#5371](https://github.com/linq2db/linq2db/pull/5371): fix issue with name of parameter ignored when provided by `DataParameter`
 - [#5382](https://github.com/linq2db/linq2db/pull/5382): fix `CTE` support for `DELETE` and `UPDATE` queries
+- [#5383](https://github.com/linq2db/linq2db/pull/5383): fix hint API use with `ToSqlQuery` helper
 
 #### YDB provider updates
 
