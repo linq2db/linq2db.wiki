@@ -93,6 +93,9 @@
 - [#5379](https://github.com/linq2db/linq2db/pull/5379): [SQLite] don't generate `CAST` to guid as it mess with SQLite affinity inference
 - [#5382](https://github.com/linq2db/linq2db/pull/5382): fix `CTE` support for `DELETE` and `UPDATE` queries
 - [#5383](https://github.com/linq2db/linq2db/pull/5383): fix hint API use with `ToSqlQuery` helper
+- [#5392](https://github.com/linq2db/linq2db/pull/5392):
+  - [#5390](https://github.com/linq2db/linq2db/pull/5390): don't generate precision/scale for `DateTime.Date` type
+  - [Access][SQL Server 2005] don't generate precision/scale for `DateTime` type
 
 #### YDB provider updates
 
