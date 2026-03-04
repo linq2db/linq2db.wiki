@@ -122,6 +122,7 @@ We don't recommend to set this option to bigger values as it could lead to perfo
 
 - [#4668](https://github.com/linq2db/linq2db/issues/4668): fix too aggressive inheritance detection
 - [#5318](https://github.com/linq2db/linq2db/issues/5318): fix mapping of `PostgreSQL` enums when nullable enum type used (`SomeEnum?`). Thanks to [@denis-tsv](https://github.com/denis-tsv) for PR
+- [#5388](https://github.com/linq2db/linq2db/issues/5388): fix value converters use for constant values
 
 **Scaffold T4**
 
