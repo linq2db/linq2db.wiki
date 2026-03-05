@@ -79,6 +79,7 @@
 - [#5332](https://github.com/linq2db/linq2db/pull/5332):
   - [#5325](https://github.com/linq2db/linq2db/pull/5325): add `DateTime.UtcNow` property mapping
   - fix convert operation translation issues
+- [#5336](https://github.com/linq2db/linq2db/pull/5336): fix `Cast<T>` operator translation
 - [#5340](https://github.com/linq2db/linq2db/pull/5340): fix issue with subqueries handling in `UPDATE`
 - [#5341](https://github.com/linq2db/linq2db/pull/5341): fix nullability of join conditions for optional associations sequence
 - [#5344](https://github.com/linq2db/linq2db/pull/5344): fix found issues with complex CTE translations, improve CTE aliases generation for `ClickHouse`
