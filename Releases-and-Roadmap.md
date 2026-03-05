@@ -92,6 +92,7 @@
 - [#5371](https://github.com/linq2db/linq2db/pull/5371): fix issue with name of parameter ignored when provided by `DataParameter`
 - [#5373](https://github.com/linq2db/linq2db/pull/5373): fix translation of aggregation function calls with `AsEnumerable/AsQueryable` calls in chain
 - [#5379](https://github.com/linq2db/linq2db/pull/5379): [SQLite] don't generate `CAST` to guid as it mess with SQLite affinity inference
+- [#5381](https://github.com/linq2db/linq2db/pull/5381): don't remove subqueries with aggregates if outer query has complex clauses that could affect aggregation
 - [#5382](https://github.com/linq2db/linq2db/pull/5382): fix `CTE` support for `DELETE` and `UPDATE` queries
 - [#5383](https://github.com/linq2db/linq2db/pull/5383): fix hint API use with `ToSqlQuery` helper
 - [#5392](https://github.com/linq2db/linq2db/pull/5392):
