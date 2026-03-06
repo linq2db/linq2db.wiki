@@ -100,6 +100,7 @@
 - [#5392](https://github.com/linq2db/linq2db/pull/5392):
   - [#5390](https://github.com/linq2db/linq2db/pull/5390): don't generate precision/scale for `DateTime.Date` type
   - [Access][SQL Server 2005] don't generate precision/scale for `DateTime` type
+- [#5398](https://github.com/linq2db/linq2db/pull/5398): fix handling or conversion of one enum type value to value of other enum type
 - [#5401](https://github.com/linq2db/linq2db/pull/5401): [ClickHouse] add support for `ClickHouse.Driver` 1.x provider versions. We recommend to enable `ReadStringsAsByteArrays=true` option, especially if you work with binary data to avoid data loss on `binary->utf8->binary` translations
 
 #### YDB provider updates
