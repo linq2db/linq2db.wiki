@@ -87,6 +87,7 @@
 - [#5351](https://github.com/linq2db/linq2db/pull/5351): fix `ValueConverter` support in `UPDATE` queries, improve associations/subqueries translation for `UPDATE`
 - [#5356](https://github.com/linq2db/linq2db/pull/5356): fix unused joins detection issues for nested joins
 - [#5357](https://github.com/linq2db/linq2db/pull/5357): [PostgreSQL] add timeout option support for native bulk copy
+- [#5361](https://github.com/linq2db/linq2db/pull/5361): fix threading issue for mapping types with non-public mapped members, including `Storage` members
 - [#5362](https://github.com/linq2db/linq2db/pull/5362): fix `GroupBy` translation
 - [#5366](https://github.com/linq2db/linq2db/pull/5366): fix SQL generation for queries with `DISTINCT` and `ORDER BY` over expression
 - [#5368](https://github.com/linq2db/linq2db/pull/5368): support aggregation sub-queries inside non-table queries
