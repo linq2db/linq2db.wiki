@@ -91,6 +91,11 @@
 - [#5362](https://github.com/linq2db/linq2db/pull/5362): fix `GroupBy` translation
 - [#5366](https://github.com/linq2db/linq2db/pull/5366): fix SQL generation for queries with `DISTINCT` and `ORDER BY` over expression
 - [#5368](https://github.com/linq2db/linq2db/pull/5368): support aggregation sub-queries inside non-table queries
+- [#5369](https://github.com/linq2db/linq2db/pull/5369): add support for translation of following `IEnumerable/IQueryable` methods
+  - `CountBy`
+  - `Index`
+  - `MaxBy/MinBy` (overload with comparer not supported)
+  - `ExceptBy/UnionBy/IntersectBy` (overload with comparer not supported)
 - [#5371](https://github.com/linq2db/linq2db/pull/5371): fix issue with name of parameter ignored when provided by `DataParameter`
 - [#5373](https://github.com/linq2db/linq2db/pull/5373): fix translation of aggregation function calls with `AsEnumerable/AsQueryable` calls in chain
 - [#5379](https://github.com/linq2db/linq2db/pull/5379): [SQLite] don't generate `CAST` to guid as it mess with SQLite affinity inference
