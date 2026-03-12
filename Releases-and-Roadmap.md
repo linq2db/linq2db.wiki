@@ -1,3 +1,4 @@
+- [Release 6.3.0](#release-630)
 - [Release 6.2.0](#release-620)
 - [Release 6.1.0](#release-610)
 - [Release 6.0.0](#release-600)
@@ -31,6 +32,14 @@
 - [Release 4.0.0 Preview 1](#release-400-preview-1)
 - [Releases 3.x](https://github.com/linq2db/linq2db/wiki/Release-Notes-3.0.0)
 - [Older Versions](https://github.com/linq2db/linq2db/wiki/Archived-Release-Notes)
+
+***
+
+### Release 6.3.0
+
+**LinqToDB**
+
+- [#5411](https://github.com/linq2db/linq2db/pull/5411): fix behavior of `CompareNulls.LikeSqlExceptParameters` option
 
 ***
 
