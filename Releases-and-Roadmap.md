@@ -42,6 +42,10 @@
 - [#5411](https://github.com/linq2db/linq2db/pull/5411): fix behavior of `CompareNulls.LikeSqlExceptParameters` option
 - [#5417](https://github.com/linq2db/linq2db/pull/5417): ignore table filters for `Drop` and `Truncate` table operations
 
+**LinqToDB LINQPad Driver**
+
+- [#5421](https://github.com/linq2db/linq2db/pull/5421): re-fix issue with settings dialog crashing on opening
+
 ***
 
 ### Release 6.2.0
