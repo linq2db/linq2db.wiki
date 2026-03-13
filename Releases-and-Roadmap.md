@@ -1,4 +1,4 @@
-- [Release 6.3.0](#release-630)
+- [Release 6.2.1](#release-621)
 - [Release 6.2.0](#release-620)
 - [Release 6.1.0](#release-610)
 - [Release 6.0.0](#release-600)
@@ -35,7 +35,7 @@
 
 ***
 
-### Release 6.3.0
+### Release 6.2.1
 
 **LinqToDB**
 
