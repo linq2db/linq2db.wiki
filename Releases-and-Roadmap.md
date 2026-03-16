@@ -42,6 +42,7 @@
 - [#5411](https://github.com/linq2db/linq2db/pull/5411): fix behavior of `CompareNulls.LikeSqlExceptParameters` option
 - [#5416](https://github.com/linq2db/linq2db/pull/5416): fix `null` conversion to mapped enum
 - [#5417](https://github.com/linq2db/linq2db/pull/5417): ignore table filters for `Drop` and `Truncate` table operations
+- [#5423](https://github.com/linq2db/linq2db/pull/5423): fix cases where `ORDER BY` generated in subqueries, that doesn't support it
 
 **LinqToDB LINQPad Driver**
 
