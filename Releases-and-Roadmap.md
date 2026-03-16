@@ -43,7 +43,7 @@
   - [#5283](https://github.com/linq2db/linq2db/pull/5283): fix translation issues for nested associations
   - fix issues with `UPDATE` queries with sub-queries in setters
   - fix `COALESCE` translation
-  - improve joins optimization, detect more cases when `LEFT JOIN` could be promoted to `INNER JOIN`
+  - improve joins optimization and unnesting, detect more cases when `LEFT JOIN` could be promoted to `INNER JOIN`
 - [#5411](https://github.com/linq2db/linq2db/pull/5411): fix behavior of `CompareNulls.LikeSqlExceptParameters` option
 - [#5416](https://github.com/linq2db/linq2db/pull/5416): fix `null` conversion to mapped enum
 - [#5417](https://github.com/linq2db/linq2db/pull/5417): ignore table filters for `Drop` and `Truncate` table operations
