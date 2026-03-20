@@ -36,7 +36,7 @@
 
 ***
 
-### Release 6.2.1
+### Release 6.3.0
 
 **LinqToDB**
 
