@@ -40,6 +40,8 @@
 
 **LinqToDB**
 
+- [#5429](https://github.com/linq2db/linq2db/pull/5429): fix `StackOverflowException` due to use of `AsQueryable` calls
+
 **LinqToDB F# Support**
 
 - [#5430](https://github.com/linq2db/linq2db/pull/5430):
