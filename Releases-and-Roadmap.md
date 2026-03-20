@@ -1,3 +1,4 @@
+- [Release 6.3.0](#release-630)
 - [Release 6.2.1](#release-621)
 - [Release 6.2.0](#release-620)
 - [Release 6.1.0](#release-610)
@@ -39,6 +40,18 @@
 
 **LinqToDB**
 
+**LinqToDB F# Support**
+
+- [#5430](https://github.com/linq2db/linq2db/pull/5430):
+  - [#5428](https://github.com/linq2db/linq2db/pull/5428): fix compatibility with `FSharp.Core` 10.1.x
+  - fix record mapping issues for members with case-only name distinctions
+
+***
+
+### Release 6.2.1
+
+**LinqToDB**
+
 - [#5284](https://github.com/linq2db/linq2db/pull/5284): multiple fixes to generated SQL
   - [#5283](https://github.com/linq2db/linq2db/pull/5283): fix translation issues for nested associations
   - fix issues with `UPDATE` queries with sub-queries in setters
@@ -49,12 +62,6 @@
 - [#5417](https://github.com/linq2db/linq2db/pull/5417): ignore table filters for `Drop` and `Truncate` table operations
 - [#5420](https://github.com/linq2db/linq2db/pull/5420): fix invalid SQL generation for `INSERT` with sub-query setters in some cases
 - [#5423](https://github.com/linq2db/linq2db/pull/5423): fix cases where `ORDER BY` generated in subqueries, that doesn't support it
-
-**LinqToDB F# Support**
-
-- [#5430](https://github.com/linq2db/linq2db/pull/5430):
-  - [#5428](https://github.com/linq2db/linq2db/pull/5428): fix compatibility with `FSharp.Core` 10.1.x
-  - fix record mapping issues for members with case-only name distinctions
 
 **LinqToDB LINQPad Driver**
 
