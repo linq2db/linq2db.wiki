@@ -50,6 +50,12 @@
 - [#5420](https://github.com/linq2db/linq2db/pull/5420): fix invalid SQL generation for `INSERT` with sub-query setters in some cases
 - [#5423](https://github.com/linq2db/linq2db/pull/5423): fix cases where `ORDER BY` generated in subqueries, that doesn't support it
 
+**LinqToDB F# Support**
+
+- [#5430](https://github.com/linq2db/linq2db/pull/5430):
+  - [#5428](https://github.com/linq2db/linq2db/pull/5428): fix compatibility with `FSharp.Core` 10.1.x
+  - fix record mapping issues for members with case-only name distinctions
+
 **LinqToDB LINQPad Driver**
 
 - [#5421](https://github.com/linq2db/linq2db/pull/5421): re-fix issue with settings dialog crashing on opening
