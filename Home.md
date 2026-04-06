@@ -29,6 +29,7 @@ See [Github.io documentation](https://linq2db.github.io/index.html) for more det
 * SAP/Sybase ASE
 * [DB2 iSeries](https://github.com/LinqToDB4iSeries/Linq2DB4iSeries)
 * [YDB](https://ydb.tech)
+* [DuckDB](https://duckdb.org)
 
 Haven't found your database? [Check this issue](https://github.com/linq2db/linq2db/issues/1014)
 
