@@ -47,6 +47,7 @@
 - [#5447](https://github.com/linq2db/linq2db/pull/5447): fix SET operators flattening
 - [#5454](https://github.com/linq2db/linq2db/pull/5454): type conversion handling fix
 - [#5457](https://github.com/linq2db/linq2db/pull/5457): fix too aggressive column removal for `CTE`
+- [#5458](https://github.com/linq2db/linq2db/pull/5458): fix issue with member access translation for SET columns
 
 **LinqToDB F# Support**
 
