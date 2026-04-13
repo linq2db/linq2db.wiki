@@ -44,6 +44,7 @@
 - [#5429](https://github.com/linq2db/linq2db/pull/5429): fix `StackOverflowException` due to use of `AsQueryable` calls
 - [#5434](https://github.com/linq2db/linq2db/pull/5434): fix value converters support in `Sql.Row`
 - [#5454](https://github.com/linq2db/linq2db/pull/5454): type conversion handling fix
+- [#5457](https://github.com/linq2db/linq2db/pull/5457): fix too aggressive column removal for `CTE`
 
 **LinqToDB F# Support**
 
