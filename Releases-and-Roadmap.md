@@ -43,6 +43,7 @@
 - [#4325](https://github.com/linq2db/linq2db/pull/4325): [@darko1979](https://github.com/darko1979) added [support](https://github.com/linq2db/linq2db/pull/5395) for `IgnoreConflicts` option to `MultipleRows` mode of `BulkCopy` API for `MySql`, `MariaDB`, `PostgreSQL` and `SQLite`
 - [#5429](https://github.com/linq2db/linq2db/pull/5429): fix `StackOverflowException` due to use of `AsQueryable` calls
 - [#5434](https://github.com/linq2db/linq2db/pull/5434): fix value converters support in `Sql.Row`
+- [#5445](https://github.com/linq2db/linq2db/pull/5445): fix predicate optimization for `NULL` checks
 - [#5447](https://github.com/linq2db/linq2db/pull/5447): fix SET operators flattening
 - [#5454](https://github.com/linq2db/linq2db/pull/5454): type conversion handling fix
 - [#5457](https://github.com/linq2db/linq2db/pull/5457): fix too aggressive column removal for `CTE`
