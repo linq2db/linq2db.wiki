@@ -42,6 +42,10 @@
 
 - [#4325](https://github.com/linq2db/linq2db/pull/4325): [@darko1979](https://github.com/darko1979) added [support](https://github.com/linq2db/linq2db/pull/5395) for `IgnoreConflicts` option to `MultipleRows` mode of `BulkCopy` API for `MySql`, `MariaDB`, `PostgreSQL` and `SQLite`
 - [#5302](https://github.com/linq2db/linq2db/pull/5302): fix query caching issue for `PostgreSQL` with array parameters. Array, `List<T>` and `IReadOnlyList<T>` types now recognized as scalars for `PostgreSQL`
+- [#5323](https://github.com/linq2db/linq2db/pull/5323): [PostgreSQL, ClickHouse, DuckDB, SQLite] add explicit configuration API for `CTE` materialization using `AsCte` overload with configuration builder parameter. Examples:
+  - `AsCte(c => c.IsMaterialized())`
+  - `AsCte(c => c.IsMaterialized(false))`
+  - `AsCte(c => c.IsMaterialized().HasName("custom_cte_name"))`
 - [#5413](https://github.com/linq2db/linq2db/pull/5413): fix `UPDATE FROM` translation regressions
 - [#5429](https://github.com/linq2db/linq2db/pull/5429): fix `StackOverflowException` due to use of `AsQueryable` calls
 - [#5434](https://github.com/linq2db/linq2db/pull/5434): fix value converters support in `Sql.Row`
