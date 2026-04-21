@@ -55,6 +55,10 @@
 - [#5457](https://github.com/linq2db/linq2db/pull/5457): fix too aggressive column removal for `CTE`
 - [#5458](https://github.com/linq2db/linq2db/pull/5458): fix issue with member access translation for SET columns
 
+**LinqToDB for EntityFramework**
+
+- [#5439](https://github.com/linq2db/linq2db/issues/5439): [SqlServer] detect fields, defined using `UseSequence` API, as identity fields
+
 **LinqToDB F# Support**
 
 - [#5430](https://github.com/linq2db/linq2db/pull/5430):
