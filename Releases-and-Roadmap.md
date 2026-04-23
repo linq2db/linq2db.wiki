@@ -50,11 +50,13 @@
 - [#5427](https://github.com/linq2db/linq2db/pull/5427): fix remaining issues with `null` handling by `ValueConverter` for non-nullable value type
 - [#5429](https://github.com/linq2db/linq2db/pull/5429): fix `StackOverflowException` due to use of `AsQueryable` calls
 - [#5434](https://github.com/linq2db/linq2db/pull/5434): fix value converters support in `Sql.Row`
+- [#5443](https://github.com/linq2db/linq2db/pull/5443): [Oracle] use `NVL` instead of `COALESCE` for two-parameter calls to minimize typing issues for most frequent use-case
 - [#5445](https://github.com/linq2db/linq2db/pull/5445): fix predicate optimization for `NULL` checks
 - [#5447](https://github.com/linq2db/linq2db/pull/5447): fix SET operators flattening
 - [#5454](https://github.com/linq2db/linq2db/pull/5454): type conversion handling fix
 - [#5457](https://github.com/linq2db/linq2db/pull/5457): fix too aggressive column removal for `CTE`
 - [#5458](https://github.com/linq2db/linq2db/pull/5458): fix issue with member access translation for SET columns
+
 
 **LinqToDB for EntityFramework**
 
