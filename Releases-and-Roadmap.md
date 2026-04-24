@@ -56,7 +56,11 @@
 - [#5454](https://github.com/linq2db/linq2db/pull/5454): type conversion handling fix
 - [#5457](https://github.com/linq2db/linq2db/pull/5457): fix too aggressive column removal for `CTE`
 - [#5458](https://github.com/linq2db/linq2db/pull/5458): fix issue with member access translation for SET columns
-
+- [#5463](https://github.com/linq2db/linq2db/pull/5463): several fixes to [Create/DropTable] APIs
+  - [#798](https://github.com/linq2db/linq2db/pull/798): implement `DropTable(throwExceptionIfNotExists: false)` parameter to hide only non-existing table errors, not all errors. Thanks to [Carlos Salazar](https://github.com/xamtam54) for PR
+  - [Oracle] fixed issue when drop of global temp table did nothing if table had data. Now it will truncate table data before drop
+  - [SAP HANA] handle table not found errors on drop on SQL level for `throwExceptionIfNotExists: false`
+  - [DB2][Firebird][SAP HANA][Oracle] properly escape sql statements in `EXECUTE` blocks, generated on table create/drop operations
 
 **LinqToDB for EntityFramework**
 
