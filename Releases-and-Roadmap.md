@@ -51,6 +51,7 @@
 - [#5429](https://github.com/linq2db/linq2db/pull/5429): fix `StackOverflowException` due to use of `AsQueryable` calls
 - [#5434](https://github.com/linq2db/linq2db/pull/5434): fix value converters support in `Sql.Row`
 - [#5443](https://github.com/linq2db/linq2db/pull/5443): [Oracle] improve `COALESCE` parameter type inference
+- [#5444](https://github.com/linq2db/linq2db/pull/5444): [ClickHouse] add missing whitespace before table hint
 - [#5445](https://github.com/linq2db/linq2db/pull/5445): fix predicate optimization for `NULL` checks
 - [#5447](https://github.com/linq2db/linq2db/pull/5447): fix SET operators flattening
 - [#5454](https://github.com/linq2db/linq2db/pull/5454): type conversion handling fix
