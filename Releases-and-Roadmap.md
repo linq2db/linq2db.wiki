@@ -63,6 +63,7 @@
   - [SAP HANA] handle table not found errors on drop on SQL level for `throwExceptionIfNotExists: false`
   - [DB2][Firebird][SAP HANA][Oracle] properly escape sql statements in `EXECUTE` blocks, generated on table create/drop operations
 - [#5480](https://github.com/linq2db/linq2db/pull/5480): fix query caching issues with `FromSql` queries
+- [#5510](https://github.com/linq2db/linq2db/pull/5510): fix interface member access translation issue
 
 **LinqToDB for EntityFramework**
 
