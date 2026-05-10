@@ -67,7 +67,7 @@
 - [#5480](https://github.com/linq2db/linq2db/pull/5480): fix query caching issues with `FromSql` queries
 - [#5510](https://github.com/linq2db/linq2db/pull/5510): fix interface member access translation issue
 
-### `AsQueryable` parameterization control
+#### `AsQueryable` parameterization control
 
 [#5424](https://github.com/linq2db/linq2db/pull/5424)
 
