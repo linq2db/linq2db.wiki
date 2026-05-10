@@ -104,6 +104,8 @@ Bug fixes uncovered along the way:
 
 ##### DuckDB data provider
 
+Thanks to [@stdray](https://github.com/stdray) for implementing it.
+
 Closes [#5451](https://github.com/linq2db/linq2db/pull/5451).
 
 New first-class provider for [DuckDB](https://duckdb.org/) — an in-process analytical database with PostgreSQL-compatible SQL — built on top of [DuckDB.NET](https://github.com/Giorgi/DuckDB.NET).
