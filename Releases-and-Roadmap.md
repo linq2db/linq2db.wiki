@@ -48,7 +48,6 @@
   - `AsCte(c => c.IsMaterialized(false))`
   - `AsCte(c => c.IsMaterialized().HasName("custom_cte_name"))`
 - [#5413](https://github.com/linq2db/linq2db/pull/5413): fix `UPDATE FROM` translation regressions
-- [#5424](https://github.com/linq2db/linq2db/pull/5424): add `AsQueryable` API overloads to configure enumerable data parametrization (see below)
 - [#5427](https://github.com/linq2db/linq2db/pull/5427): fix remaining issues with `null` handling by `ValueConverter` for non-nullable value type
 - [#5429](https://github.com/linq2db/linq2db/pull/5429): fix `StackOverflowException` due to use of `AsQueryable` calls
 - [#5434](https://github.com/linq2db/linq2db/pull/5434): fix value converters support in `Sql.Row`
@@ -67,7 +66,7 @@
 - [#5480](https://github.com/linq2db/linq2db/pull/5480): fix query caching issues with `FromSql` queries
 - [#5510](https://github.com/linq2db/linq2db/pull/5510): fix interface member access translation issue
 
-#### `AsQueryable` parameterization control
+##### `AsQueryable` parameterization control
 
 [#5424](https://github.com/linq2db/linq2db/pull/5424)
 
@@ -85,6 +84,23 @@ The builder is type-safe: `Parameterize()` / `Inline()` must come first, after w
 Provider notes:
 - **DB2**: parameter cells inside `VALUES` are wrapped in `CAST(@p AS <type>)` to satisfy SQL0418N.
 - **ClickHouse**: parameterized `VALUES` is not supported and is skipped.
+
+##### Improved `Now` / `UtcNow` translation with timezone awareness
+
+Closes #5436.
+
+Server-side translation of `DateTime.Now`, `DateTime.UtcNow`, `DateTimeOffset.Now`, and `DateTimeOffset.UtcNow` is now distinct per variant, so providers that store offset (Oracle, PostgreSQL, Firebird 4+, DB2 z/OS, …) preserve timezone information instead of silently dropping it.
+
+Behavior:
+
+- Providers with native timezone support emit the correct expression for each of the four variants.
+- Providers without timezone support don't error — `DateTimeOffset.Now` / `UtcNow` are gracefully downgraded to their `DateTime` equivalents.
+- `Sql.CurrentTimestamp` / `Sql.CurrentTimestamp2` are now XML-documented.
+
+Bug fixes uncovered along the way:
+
+- **Oracle**: `DateTimeOffset.Now` no longer round-trips through `sys_extract_utc`, which was discarding the offset and corrupting `TIMESTAMP WITH TIME ZONE` writes.
+- **SQLite**: `DateTime.Now` previously produced UTC time; now correctly returns local.
 
 **LinqToDB for EntityFramework**
 
