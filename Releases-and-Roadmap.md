@@ -68,7 +68,7 @@
 
 ##### `AsQueryable` parameterization control
 
-[#5424](https://github.com/linq2db/linq2db/pull/5424)
+Closes [#5424](https://github.com/linq2db/linq2db/pull/5424).
 
 New overload of `AsQueryable` lets you choose how each column of an `IEnumerable<T>` is rendered into the `VALUES (...)` clause - as SQL parameters or inlined literals - with per-column overrides:
 
@@ -87,7 +87,7 @@ Provider notes:
 
 ##### Improved `Now` / `UtcNow` translation with timezone awareness
 
-Closes #5436.
+Closes [#5436](https://github.com/linq2db/linq2db/pull/5436).
 
 Server-side translation of `DateTime.Now`, `DateTime.UtcNow`, `DateTimeOffset.Now`, and `DateTimeOffset.UtcNow` is now distinct per variant, so providers that store offset (Oracle, PostgreSQL, Firebird 4+, DB2 z/OS, …) preserve timezone information instead of silently dropping it.
 
