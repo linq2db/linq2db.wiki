@@ -102,6 +102,28 @@ Bug fixes uncovered along the way:
 - **Oracle**: `DateTimeOffset.Now` no longer round-trips through `sys_extract_utc`, which was discarding the offset and corrupting `TIMESTAMP WITH TIME ZONE` writes.
 - **SQLite**: `DateTime.Now` previously produced UTC time; now correctly returns local.
 
+##### DuckDB data provider
+
+Closes [#5451](https://github.com/linq2db/linq2db/pull/5451).
+
+New first-class provider for [DuckDB](https://duckdb.org/) — an in-process analytical database with PostgreSQL-compatible SQL — built on top of [DuckDB.NET](https://github.com/Giorgi/DuckDB.NET).
+
+Provider name: `DuckDB`. Supported on `net8.0`, `net9.0`, `net10.0`.
+
+**Supported features:**
+
+- Full CRUD with the usual LINQ surface
+- CTE, window/analytic functions, `LATERAL` (CROSS/OUTER APPLY), `IS DISTINCT FROM`, row-constructor comparisons
+- SQL `MERGE` (WHEN MATCHED / WHEN NOT MATCHED)
+- `INSERT ... ON CONFLICT DO UPDATE/NOTHING` (`InsertOrUpdate`)
+- `RETURNING` for identity columns
+- Schema introspection (tables, columns, primary keys)
+- Bulk copy: multi-row `INSERT` and native `DuckDBAppender` (provider-specific) with automatic fallback
+- `STRING_AGG` translation for `string.Join` / `StringAggregate`
+- Temporary tables (`CREATE IF NOT EXISTS` / `DROP IF EXISTS`)
+- Scaffold using `linq2db.cli` tool
+- LinqPAD support
+
 **LinqToDB for EntityFramework**
 
 - [#5439](https://github.com/linq2db/linq2db/issues/5439): [SqlServer] detect fields, defined using `UseSequence` API, as identity fields
