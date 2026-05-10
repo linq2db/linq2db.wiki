@@ -48,6 +48,7 @@
   - `AsCte(c => c.IsMaterialized(false))`
   - `AsCte(c => c.IsMaterialized().HasName("custom_cte_name"))`
 - [#5413](https://github.com/linq2db/linq2db/pull/5413): fix `UPDATE FROM` translation regressions
+- [#5424](https://github.com/linq2db/linq2db/pull/5424): add `AsQueryable` API overloads to configure enumerable data parametrization (see below)
 - [#5427](https://github.com/linq2db/linq2db/pull/5427): fix remaining issues with `null` handling by `ValueConverter` for non-nullable value type
 - [#5429](https://github.com/linq2db/linq2db/pull/5429): fix `StackOverflowException` due to use of `AsQueryable` calls
 - [#5434](https://github.com/linq2db/linq2db/pull/5434): fix value converters support in `Sql.Row`
@@ -65,6 +66,25 @@
   - [DB2][Firebird][SAP HANA][Oracle] properly escape sql statements in `EXECUTE` blocks, generated on table create/drop operations
 - [#5480](https://github.com/linq2db/linq2db/pull/5480): fix query caching issues with `FromSql` queries
 - [#5510](https://github.com/linq2db/linq2db/pull/5510): fix interface member access translation issue
+
+### `AsQueryable` parameterization control
+
+[#5424](https://github.com/linq2db/linq2db/pull/5424)
+
+New overload of `AsQueryable` lets you choose how each column of an `IEnumerable<T>` is rendered into the `VALUES (...)` clause - as SQL parameters or inlined literals - with per-column overrides:
+
+```cs
+data.AsQueryable(db, b => b.Parameterize())
+data.AsQueryable(db, b => b.Inline())
+data.AsQueryable(db, b => b.Parameterize().Except(p => p.Id))
+data.AsQueryable(db, b => b.Inline().Except(p => p.Address.Zip))
+```
+
+The builder is type-safe: `Parameterize()` / `Inline()` must come first, after which only `Except(...)` is available - invalid combinations don't compile.
+
+Provider notes:
+- **DB2**: parameter cells inside `VALUES` are wrapped in `CAST(@p AS <type>)` to satisfy SQL0418N.
+- **ClickHouse**: parameterized `VALUES` is not supported and is skipped.
 
 **LinqToDB for EntityFramework**
 
