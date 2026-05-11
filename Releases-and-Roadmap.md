@@ -48,6 +48,7 @@
   - `AsCte(c => c.IsMaterialized())`
   - `AsCte(c => c.IsMaterialized(false))`
   - `AsCte(c => c.IsMaterialized().HasName("custom_cte_name"))`
+- [#5355](https://github.com/linq2db/linq2db/pull/5355): fix issue with associations discovery on interfaces
 - [#5413](https://github.com/linq2db/linq2db/pull/5413): fix `UPDATE FROM` translation regressions
 - [#5427](https://github.com/linq2db/linq2db/pull/5427): fix remaining issues with `null` handling by `ValueConverter` for non-nullable value type
 - [#5429](https://github.com/linq2db/linq2db/pull/5429): fix `StackOverflowException` due to use of `AsQueryable` calls
