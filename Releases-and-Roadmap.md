@@ -68,6 +68,7 @@
 - [#5480](https://github.com/linq2db/linq2db/pull/5480): fix query caching issues with `FromSql` queries
 - [#5505](https://github.com/linq2db/linq2db/pull/5505): don't apply `ValueConverter` to database-sourced values in UPDATE setters
 - [#5510](https://github.com/linq2db/linq2db/pull/5510): fix interface member access translation issue
+- [#5519](https://github.com/linq2db/linq2db/pull/5519): [Access] fix re-surfaced compatibility issues with non-EN locales, fix issue for boolean conversion for read from DB could be applied in wrong places
 
 ##### `AsQueryable` parameterization control
 
