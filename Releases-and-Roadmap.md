@@ -50,6 +50,7 @@
   - `AsCte(c => c.IsMaterialized(false))`
   - `AsCte(c => c.IsMaterialized().HasName("custom_cte_name"))`
 - [#5355](https://github.com/linq2db/linq2db/pull/5355): fix issue with associations discovery on interfaces
+- [#5404](https://github.com/linq2db/linq2db/pull/5404): fix SQL generation for subqueries, that select nullable aggregates using non-null returning API
 - [#5413](https://github.com/linq2db/linq2db/pull/5413): fix `UPDATE FROM` translation regressions
 - [#5427](https://github.com/linq2db/linq2db/pull/5427): fix remaining issues with `null` handling by `ValueConverter` for non-nullable value type
 - [#5429](https://github.com/linq2db/linq2db/pull/5429): fix `StackOverflowException` due to use of `AsQueryable` calls
@@ -67,8 +68,10 @@
   - [SAP HANA] handle table not found errors on drop on SQL level for `throwExceptionIfNotExists: false`
   - [DB2][Firebird][SAP HANA][Oracle] properly escape sql statements in `EXECUTE` blocks, generated on table create/drop operations
 - [#5480](https://github.com/linq2db/linq2db/pull/5480): fix query caching issues with `FromSql` queries
+- [#5504](https://github.com/linq2db/linq2db/pull/5504): internal refactoring of string concatenation. Many translation bugs fixed, added support for missing `string.Concat` overloads
 - [#5505](https://github.com/linq2db/linq2db/pull/5505): don't apply `ValueConverter` to database-sourced values in UPDATE setters
 - [#5510](https://github.com/linq2db/linq2db/pull/5510): fix interface member access translation issue
+- [#5515](https://github.com/linq2db/linq2db/pull/5515): review and improve `TrimStart`/`TrimEnd` overloads mappings for all providers
 - [#5519](https://github.com/linq2db/linq2db/pull/5519): [Access] fix re-surfaced compatibility issues with non-EN locales, fix issue for boolean conversion for read from DB could be applied in wrong places
 - [#5522](https://github.com/linq2db/linq2db/pull/5522): fix exists over set (e.g. `EXISTS (... UNION ...)`) queries generation
 
