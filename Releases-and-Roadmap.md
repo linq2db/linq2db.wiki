@@ -69,6 +69,7 @@
 - [#5505](https://github.com/linq2db/linq2db/pull/5505): don't apply `ValueConverter` to database-sourced values in UPDATE setters
 - [#5510](https://github.com/linq2db/linq2db/pull/5510): fix interface member access translation issue
 - [#5519](https://github.com/linq2db/linq2db/pull/5519): [Access] fix re-surfaced compatibility issues with non-EN locales, fix issue for boolean conversion for read from DB could be applied in wrong places
+- [#5522](https://github.com/linq2db/linq2db/pull/5522): fix exists over set (e.g. `EXISTS (... UNION ...)`) queries generation
 
 ##### `AsQueryable` parameterization control
 
