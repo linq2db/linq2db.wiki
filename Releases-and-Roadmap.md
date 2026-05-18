@@ -145,6 +145,22 @@ Provider name: `DuckDB`. Supported on `net8.0`, `net9.0`, `net10.0`.
   - [#5428](https://github.com/linq2db/linq2db/pull/5428): fix compatibility with `FSharp.Core` 10.1.x
   - fix record mapping issues for members with case-only name distinctions
 
+**LinqToDB CLI**
+
+PR [#5539](https://github.com/linq2db/linq2db/pull/5539).
+
+### Per-RID packaging
+
+`linq2db.cli` now ships as **per-RID tool packages** ([.NET 10 SDK feature](https://learn.microsoft.com/en-us/dotnet/core/tools/rid-specific-tools)). `dotnet tool install -g linq2db.cli` auto-selects the variant matching your SDK architecture. RIDs: `win-x64`, `win-x86`, `win-arm64`, `linux-x64`, `linux-arm64`, `osx-arm64`, `osx-x64`.
+
+### Breaking: `--architecture` scaffold option removed
+
+Bitness is fixed at install time, not per-invocation. Use `dotnet tool install -g linq2db.cli --arch x86` for 32-bit. Only `Microsoft.Jet.OLEDB` strictly requires `win-x86`; `Microsoft.ACE.OLEDB`, SQL Server Compact Edition, and SAP HANA just need the tool bitness to match the installed driver bitness. To keep both x86 and x64 available, install each via `--tool-path <dir>` (`-g` allows only one).
+
+### New: `Microsoft.Jet.OLEDB` x86 detection
+
+The Access scaffold now errors with a clear x86-variant hint when the connection string requests Jet and the current process isn't 32-bit, instead of failing deep inside the OLE DB factory load.
+
 ***
 
 ### Release 6.2.1
