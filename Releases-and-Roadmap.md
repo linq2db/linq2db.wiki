@@ -41,7 +41,7 @@
 
 #### LinqToDB
 
-**Fixed**
+##### Fixed
 
 - Fixed association resolution failing for interface / abstract-base member access reached through a `Select(...)` projection (e.g. `Contains()` over a projected interface filter); follow-up to [#5511](https://github.com/linq2db/linq2db/pull/5511) ([#5548](https://github.com/linq2db/linq2db/pull/5548))
 - Fixed a crash under Native AOT triggered by lambda closures used in queries ([#5552](https://github.com/linq2db/linq2db/pull/5552))
@@ -52,9 +52,9 @@
 
 #### LinqToDB.EntityFrameworkCore
 
-**Fixed**
+##### Fixed
 
-- Fixed a fatal crash on Mono / Android (Native AOT) when reading the EF Core model metadata. Thanks to [@myieye](https://github.com/myieye) ([#5546](https://github.com/linq2db/linq2db/pull/5546))
+- Fixed a fatal crash on Mono / Android (Native AOT) when reading the EF Core model metadata. Thanks to [Tim Haasdyk](https://github.com/myieye) ([#5546](https://github.com/linq2db/linq2db/pull/5546))
 
 ### Release 6.3.0
 
