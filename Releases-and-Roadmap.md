@@ -1,3 +1,4 @@
+- [Release 6.4.0](#release-640)
 - [Release 6.3.0](#release-630)
 - [Release 6.2.1](#release-621)
 - [Release 6.2.0](#release-620)
@@ -35,6 +36,25 @@
 - [Older Versions](https://github.com/linq2db/linq2db/wiki/Archived-Release-Notes)
 
 ***
+
+### Release 6.4.0
+
+#### LinqToDB
+
+**Fixed**
+
+- Fixed association resolution failing for interface / abstract-base member access reached through a `Select(...)` projection (e.g. `Contains()` over a projected interface filter); follow-up to [#5511](https://github.com/linq2db/linq2db/pull/5511) ([#5548](https://github.com/linq2db/linq2db/pull/5548))
+- Fixed a crash under Native AOT triggered by lambda closures used in queries ([#5552](https://github.com/linq2db/linq2db/pull/5552))
+- Fixed two problems with `ORDER BY` expressions that get lifted from a subquery up to the outer query:
+  - custom ordering built with `Sql.Expr` / `Sql.Fragment` that includes a trailing modifier such as `NULLS FIRST` (e.g. added via an `IExpressionPreprocessor`) produced invalid SQL — PostgreSQL rejected it with a syntax error;
+  - a computed expression reused in both a subquery column and the outer `ORDER BY` could be emitted referencing the wrong table alias. ([#5556](https://github.com/linq2db/linq2db/pull/5556))
+- Fixed aggregation methods (`Count`/`Sum`/`Min`/`Max`/`Average`) on a captured local collection being translated into a SQL aggregate subquery instead of evaluated on the client ([#5557](https://github.com/linq2db/linq2db/pull/5557))
+
+#### LinqToDB.EntityFrameworkCore
+
+**Fixed**
+
+- Fixed a fatal crash on Mono / Android (Native AOT) when reading the EF Core model metadata. Thanks to [@myieye](https://github.com/myieye) ([#5546](https://github.com/linq2db/linq2db/pull/5546))
 
 ### Release 6.3.0
 
