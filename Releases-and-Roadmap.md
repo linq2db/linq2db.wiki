@@ -43,7 +43,7 @@
 
 ##### Added
 
-- Added `NULLS FIRST` / `NULLS LAST` control to LINQ ordering. New `OrderBy` / `OrderByDescending` / `ThenBy` / `ThenByDescending` overloads accept a `Sql.NullsPosition` (`First` / `Last` / `None`), and a default placement can be set via `new DataOptions().UseDefaultNullsPosition(...)` or `Configuration.Sql.DefaultNullsPosition`. Rendered natively where supported (PostgreSQL, Oracle, DB2, Firebird, SQLite, DuckDB, ClickHouse, SAP HANA) and emulated automatically elsewhere (SQL Server, MySQL, MariaDB, Access, Sybase, etc.), with consistent results; it also flows through `DISTINCT` / set operations, `DistinctBy` / `UnionBy` / `MinBy` / `MaxBy`, indexed `Select`, and aggregate ordering. The BCL `OrderBy` / `ThenBy(keySelector, IComparer<TKey>)` overloads - which have no SQL equivalent - are now rejected with a translation error instead of being silently ignored. ([#5561](https://github.com/linq2db/linq2db/pull/5561))
+- Added `NULLS FIRST` / `NULLS LAST` control to LINQ ordering. New `OrderBy` / `OrderByDescending` / `ThenBy` / `ThenByDescending` overloads accept a `Sql.NullsPosition` (`First` / `Last` / `None`), and a default placement can be set via `new DataOptions().UseDefaultNullsPosition(...)` or `Configuration.Sql.DefaultNullsPosition`. Rendered natively where supported (PostgreSQL, Oracle, DB2, Firebird, SQLite, DuckDB, ClickHouse, SAP HANA) and emulated automatically elsewhere (SQL Server, MySQL, MariaDB, Access, Sybase, etc.), with consistent results; it also flows through `DISTINCT` / set operations, `DistinctBy` / `UnionBy` / `MinBy` / `MaxBy`, indexed `Select`, and aggregate ordering. The BCL `OrderBy` / `ThenBy(keySelector, IComparer<TKey>)` overloads - which have no SQL equivalent - are now rejected with a translation error instead of being silently ignored. See [details](#nulls-first--last-ordering) below. ([#5561](https://github.com/linq2db/linq2db/pull/5561))
 
 ##### Fixed
 
@@ -67,7 +67,7 @@
 
 ##### Added
 
-- Many-to-many (skip navigation) associations now translate to SQL. Queries over a many-to-many navigation backed by an implicit join table - e.g. `share.Users.Any(...)` and nested forms, plus `All`/`Count`/`SelectMany`, reverse-direction navigation, and `Include` eager loading - previously failed with "The LINQ expression could not be converted to SQL." Composite keys, self-referencing relationships, explicit join entities with payload, and multiple distinct relationships between the same entity pair are supported (multiple *implicit* relationships between the same pair throw a clear exception). EF Core 8/9/10; EF Core 3.1 unaffected. ([#5588](https://github.com/linq2db/linq2db/pull/5588))
+- Many-to-many (skip navigation) associations now translate to SQL. Queries over a many-to-many navigation backed by an implicit join table - e.g. `share.Users.Any(...)` and nested forms, plus `All`/`Count`/`SelectMany`, reverse-direction navigation, and `Include` eager loading - previously failed with "The LINQ expression could not be converted to SQL." Composite keys, self-referencing relationships, explicit join entities with payload, and multiple distinct relationships between the same entity pair are supported (multiple *implicit* relationships between the same pair throw a clear exception). EF Core 8/9/10; EF Core 3.1 unaffected. See [details](#ef-core-many-to-many-skip-navigation-translation) below. ([#5588](https://github.com/linq2db/linq2db/pull/5588))
 
 ##### Fixed
 
