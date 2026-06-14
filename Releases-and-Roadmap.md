@@ -63,6 +63,23 @@
 - Fixed a regression where subtracting two `DateTime`/`DateTimeOffset` columns in a projection (e.g. `select new { Time = t.FinishedOn - t.StartedOn }`, yielding a `TimeSpan`/`TimeSpan?`) generated invalid SQL and failed at runtime (or returned wrong results, depending on the provider). The subtraction is now evaluated client-side, preserving full tick precision; the `(a - b).TotalDays`/`TotalHours`/... forms continue to translate server-side via `DateDiff`. Forcing such a subtraction server-side with `Sql.AsSql(...)` now reports a clear "could not be converted to SQL" error. ([#5581](https://github.com/linq2db/linq2db/pull/5581))
 - Fixed an `InvalidCastException` ("Failed to convert parameter value ... to a Decimal") thrown when a table is LEFT JOINed to a local in-memory collection (e.g. via `.AsQueryable()`) whose element is a multi-member class and one of its members feeds decimal arithmetic in a later projection. A spurious whole-object column was emitted in the generated `VALUES` clause; the join now builds correctly. ([#5587](https://github.com/linq2db/linq2db/pull/5587))
 
+#### LinqToDB for EntityFramework
+
+##### Added
+
+- Many-to-many (skip navigation) associations now translate to SQL. Queries over a many-to-many navigation backed by an implicit join table - e.g. `share.Users.Any(...)` and nested forms, plus `All`/`Count`/`SelectMany`, reverse-direction navigation, and `Include` eager loading - previously failed with "The LINQ expression could not be converted to SQL." Composite keys, self-referencing relationships, explicit join entities with payload, and multiple distinct relationships between the same entity pair are supported (multiple *implicit* relationships between the same pair throw a clear exception). EF Core 8/9/10; EF Core 3.1 unaffected. ([#5588](https://github.com/linq2db/linq2db/pull/5588))
+
+##### Fixed
+
+- Fixed a fatal crash on Mono / Android (Native AOT) when reading the EF Core model metadata. Thanks to [Tim Haasdyk](https://github.com/myieye) ([#5546](https://github.com/linq2db/linq2db/pull/5546))
+
+#### LinqToDB LINQPad Driver
+
+##### Fixed
+
+- Fixed the `linq2db.LINQPad` driver failing to install from LINQPad's NuGet package manager on macOS/Linux (reported as "No compatible assemblies found"). The driver installs again on every OS; the regression was introduced in 6.2.0. ([#5571](https://github.com/linq2db/linq2db/pull/5571))
+- Fixed the Database Type and Provider dropdowns in the dynamic-connection dialog being clipped on narrower dialog widths; they now fill the available row width instead of using a fixed size. ([#5579](https://github.com/linq2db/linq2db/pull/5579))
+
 #### Access
 
 ##### Fixed
@@ -81,23 +98,6 @@
 ##### Fixed
 
 - Fixed a nullable-projected `Sum` (e.g. `Sum(x => (decimal?)x)`) over a non-nullable column on Informix: the generated null-guard was a no-op (`Nvl(x, NULL)`) that didn't apply the intended default; the aggregate now behaves as intended. ([#5568](https://github.com/linq2db/linq2db/pull/5568))
-
-#### LinqToDB.EntityFrameworkCore
-
-##### Added
-
-- EF Core: many-to-many (skip navigation) associations now translate to SQL. Queries over a many-to-many navigation backed by an implicit join table - e.g. `share.Users.Any(...)` and nested forms, plus `All`/`Count`/`SelectMany`, reverse-direction navigation, and `Include` eager loading - previously failed with "The LINQ expression could not be converted to SQL." Composite keys, self-referencing relationships, explicit join entities with payload, and multiple distinct relationships between the same entity pair are supported (multiple *implicit* relationships between the same pair throw a clear exception). EF Core 8/9/10; EF Core 3.1 unaffected. ([#5588](https://github.com/linq2db/linq2db/pull/5588))
-
-##### Fixed
-
-- Fixed a fatal crash on Mono / Android (Native AOT) when reading the EF Core model metadata. Thanks to [Tim Haasdyk](https://github.com/myieye) ([#5546](https://github.com/linq2db/linq2db/pull/5546))
-
-#### LinqToDB.LINQPad
-
-##### Fixed
-
-- Fixed the `linq2db.LINQPad` driver failing to install from LINQPad's NuGet package manager on macOS/Linux (reported as "No compatible assemblies found"). The driver installs again on every OS; the regression was introduced in 6.2.0. ([#5571](https://github.com/linq2db/linq2db/pull/5571))
-- Fixed the Database Type and Provider dropdowns in the dynamic-connection dialog being clipped on narrower dialog widths; they now fill the available row width instead of using a fixed size. ([#5579](https://github.com/linq2db/linq2db/pull/5579))
 
 #### Oracle
 
