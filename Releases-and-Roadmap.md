@@ -43,10 +43,21 @@
 
 ##### Added
 
+- Two new eager-loading execution strategies for `LoadWith` / `ThenLoad` and inline child sub-query projections, alongside the existing default. **KeyedQuery** buffers the main query, extracts the parent keys client-side, and loads each child collection with `WHERE key IN (…)` — transferring far fewer columns for wide parent entities. **CteUnion** combines multiple same-level child collections into a single `UNION ALL` CTE, collapsing several pre-queries into one round-trip when a level has two or more collections. Choose per query with `WithKeyedLoadStrategy()`, `WithUnionLoadStrategy()`, or `WithSeparateLoadStrategy()` (the explicit default), or set a global default with `DataOptions.UseDefaultEagerLoadingStrategy(EagerLoadingStrategy.KeyedQuery)`. Strategies fall back automatically (CteUnion → KeyedQuery → Default) when a query can't be expressed by the chosen one. A companion `DataOptions.UseImplicitCollectionLoading(ImplicitCollectionLoading.Throw)` makes a collection projected in a `select` without an explicit `LoadWith`/`ThenLoad` or strategy marker fail at build time (default `Allow` keeps current behavior). See [details](#eager-loading-strategies-keyedquery--cteunion) below. ([#5450](https://github.com/linq2db/linq2db/pull/5450))
+- New fluent entity-level DML APIs. `Upsert(item, …)` performs an insert-or-update from a single entity with one configure lambda — `.Match((t, s) => …)` to pick the key, `.Insert(…)` / `.Update(…)` to set insert-only vs update-only columns, plus `.When(…)`, `.DoNothing()`, `SkipInsert()` / `SkipUpdate()` — superseding the older three-expression `InsertOrUpdate` overloads, and it also accepts `IEnumerable<T>` and `IQueryable<T>` sources. New entity-based `Insert(item, …)` and `Update(item, …)` take an entity plus a builder where every mapped column is written from the entity by default and `.Set` / `.Ignore` overlay individual columns (`Update` matches on the primary key). All have sync and async variants. `Upsert` maps to each provider's native construct — `ON CONFLICT` (SQLite, PostgreSQL 9.5+), `MERGE` (SQL Server 2008+, Oracle, DB2, Firebird 2+), `ON DUPLICATE KEY UPDATE` (MySQL/MariaDB), native `UPSERT` (SAP HANA) — and falls back to a multi-statement emulation elsewhere; setting `LinqOptions.UpsertEmulationPolicy` to `Throw` rejects the emulated fallback. Resolves #2528, #4153, and #1480 (as an alternative design). See [details](#fluent-upsert--entity-updateinsert-apis) below. ([#5482](https://github.com/linq2db/linq2db/pull/5482))
+- Query filters can now be **named**, mirroring EF Core 10's keyed filters. New `HasQueryFilter(string filterKey, …)` overloads on the fluent `EntityMappingBuilder<T>` register multiple independent filters per entity (AND-combined at query time); passing `null` for a key removes that filter. The matching `IgnoreFilters(IEnumerable<string> filterKeys, params Type[] entityTypes)` overload disables filters selectively — by key, or by key×entity-type intersection — instead of all-or-nothing. Existing single (anonymous) filters and the parameterless `IgnoreFilters()` keep working. See [details](#named-query-filters) below. ([#5525](https://github.com/linq2db/linq2db/pull/5525))
 - Added `NULLS FIRST` / `NULLS LAST` control to LINQ ordering. New `OrderBy` / `OrderByDescending` / `ThenBy` / `ThenByDescending` overloads accept a `Sql.NullsPosition` (`First` / `Last` / `None`), and a default placement can be set via `new DataOptions().UseDefaultNullsPosition(...)` or `Configuration.Sql.DefaultNullsPosition`. Rendered natively where supported (PostgreSQL, Oracle, DB2, Firebird, SQLite, DuckDB, ClickHouse, SAP HANA) and emulated automatically elsewhere (SQL Server, MySQL, MariaDB, Access, Sybase, etc.), with consistent results; it also flows through `DISTINCT` / set operations, `DistinctBy` / `UnionBy` / `MinBy` / `MaxBy`, indexed `Select`, and aggregate ordering. The BCL `OrderBy` / `ThenBy(keySelector, IComparer<TKey>)` overloads - which have no SQL equivalent - are now rejected with a translation error instead of being silently ignored. See [details](#nulls-first--last-ordering) below. ([#5561](https://github.com/linq2db/linq2db/pull/5561))
+- New opt-in `LinqOptions.PreferClientCalculation` (default `false`; also `DataOptions.UsePreferClientCalculation(...)` and the global `Configuration.Linq.PreferClientCalculation`). When enabled, computed expressions in the final projection — arithmetic, conditionals, unary operations, and mapped members/methods that don't require server-side evaluation — are evaluated client-side during materialization instead of being emitted as extra SQL columns, restoring the v5 projection behavior. Expressions that require server-side evaluation still translate to SQL. ([#5604](https://github.com/linq2db/linq2db/pull/5604))
+
+##### Improved
+
+- The query cache is now bounded and self-managing. Previously each result type kept up to 100 compiled query plans with no global ceiling and no idle eviction, so a long-running application issuing many distinct queries — multi-tenant filters, user-built reports, or frequent `MappingSchema` swaps — could accumulate large numbers of stale cached plans and grow in memory without bound. The cache now enforces a global entry cap and evicts idle entries on a periodic background sweep (rarely-used queries expire within an hour; frequently-used ones are retained longer), keeping memory bounded in long-running and dynamic-query workloads. The cap, idle timeout, and sweep interval can be tuned via `QueryCache.Default` in the `LinqToDB.Internal.Linq` namespace. ([#5501](https://github.com/linq2db/linq2db/pull/5501))
+- `DistinctBy` now generates native `SELECT DISTINCT ON (...)` on PostgreSQL and DuckDB instead of the `ROW_NUMBER()` emulation, producing simpler SQL. The key selector becomes the `ON` list and the query's `OrderBy` is arranged to lead with those keys (as the syntax requires); other providers keep the existing emulation unchanged. ([#5630](https://github.com/linq2db/linq2db/pull/5630))
+- `OptimizeForSequentialAccess` is now a per-context option (`LinqOptions.OptimizeForSequentialAccess`, with `DataOptions.UseOptimizeForSequentialAccess(...)`) instead of only a process-global static. This fixes an `InvalidOperationException` ("Invalid attempt to read from column ordinal … With CommandBehavior.SequentialAccess …") that could occur when a cached materialization plan compiled with the option off was reused by a context reading with `SequentialAccess` (or vice-versa) — sequential and non-sequential plans now occupy distinct query-cache slots. The global `Configuration.OptimizeForSequentialAccess` is kept as a back-compat default. ([#5639](https://github.com/linq2db/linq2db/pull/5639))
 
 ##### Fixed
 
+- A user-registered `IMemberTranslator` now takes priority over the built-in predicate translation for boolean method calls (`Contains`, `Equals`, `StartsWith`, …). Previously a custom translation for these could be ignored; the built-in translation remains as a structural fallback, so predicates inside generic helpers, `MergeInto` subqueries, and EF Core query filters still translate correctly. ([#5348](https://github.com/linq2db/linq2db/pull/5348))
 - Provider auto-detection now works in `PublishSingleFile` self-contained deployments. Previously, building an app with `dotnet publish --self-contained -p:PublishSingleFile=true` could break ADO.NET provider detection (for MySQL, SQL Server, SQLite, Oracle, ClickHouse, Access, Informix, Sybase ASE, and SAP HANA), surfacing errors such as `Cannot load assembly MySql.Data` even when the app referenced only `MySqlConnector`. Detection no longer relies on the empty `Assembly.Location` value that single-file bundles report. ([#5489](https://github.com/linq2db/linq2db/pull/5489))
 - Fixed a `NullReferenceException` thrown while building a query when a client-evaluated conditional (`?:`) expression - for example one using `string.IsNullOrWhiteSpace` - had an un-taken branch that would itself throw. The C# short-circuit semantics of `?:` are now preserved so the un-taken branch is no longer evaluated. ([#5544](https://github.com/linq2db/linq2db/pull/5544))
 - Fixed `InvalidOperationException` ("Member '...' not found") when a column is mapped through a nested member path (e.g. `Property(o => o.Sub.Field)` or `[Column(MemberName = "Sub.Field")]`). Such mappings now work in MERGE implicit setters (`UpdateWhenMatched` / `UpdateWhenMatchedAndThenDelete`), in `OnTargetKey()` when the primary key is nested-mapped, and when an inheritance discriminator is mapped via a nested path. ([#5545](https://github.com/linq2db/linq2db/pull/5545))
@@ -61,12 +72,31 @@
 - Fixed redundant nested case-conversion in generated SQL when calling `.ToLower()` or `.ToUpper()` on a Guid converted to string. The provider's own Guid-to-string conversion already lower-cases its result, so a user-supplied `.ToLower()` on top produced a doubled wrap (for example `LCase(LCase(...))` on Access or `Lower(Cast(Lower(...)))` on Firebird); the optimizer now collapses these to a single case call. ([#5570](https://github.com/linq2db/linq2db/pull/5570))
 - Fixed two problems with custom expression mappings registered through `Expressions.MapMember`. A mapped member used to project a correlated aggregate directly - for example a helper method mapped to `p.Children.Count(...)` - previously threw an error during query translation instead of producing the expected subquery; it now translates the same as the equivalent hand-written association aggregate. Separately, a mapped `string.CompareTo` / `string.Compare` with a null operand could return a wrong result when evaluated in memory (the generated SQL was already correct); that comparison is now correct. ([#5577](https://github.com/linq2db/linq2db/pull/5577))
 - Fixed a regression where subtracting two `DateTime`/`DateTimeOffset` columns in a projection (e.g. `select new { Time = t.FinishedOn - t.StartedOn }`, yielding a `TimeSpan`/`TimeSpan?`) generated invalid SQL and failed at runtime (or returned wrong results, depending on the provider). The subtraction is now evaluated client-side, preserving full tick precision; the `(a - b).TotalDays`/`TotalHours`/... forms continue to translate server-side via `DateDiff`. Forcing such a subtraction server-side with `Sql.AsSql(...)` now reports a clear "could not be converted to SQL" error. ([#5581](https://github.com/linq2db/linq2db/pull/5581))
+- Fixed an `InvalidOperationException` ("Called when root is not initialized") thrown at query-build time when `Nullable<T>.HasValue` (or `.Value`) was used on a member left unbound by an earlier projection — for example a two-stage `Select` where the nullable member is never assigned and is then tested with `.HasValue` in the next projection. `HasValue` now correctly resolves to `false` for such an unassigned (null) member. ([#5586](https://github.com/linq2db/linq2db/pull/5586))
 - Fixed an `InvalidCastException` ("Failed to convert parameter value ... to a Decimal") thrown when a table is LEFT JOINed to a local in-memory collection (e.g. via `.AsQueryable()`) whose element is a multi-member class and one of its members feeds decimal arithmetic in a later projection. A spurious whole-object column was emitted in the generated `VALUES` clause; the join now builds correctly. ([#5587](https://github.com/linq2db/linq2db/pull/5587))
+- Fixed an `InvalidCastException` thrown when an aggregate — a custom `[Sql.Extension(IsAggregate = true)]` function (e.g. `count_if`) or an analytic `Average(…, Sql.AggregateModifier)` overload — appeared in one branch of a set operation (`UNION ALL` etc.) against a constant in the other branch. Such queries now build correctly. ([#5619](https://github.com/linq2db/linq2db/pull/5619))
+- The LINQ expression mapping registry (`Expressions.MapMember` / `MapBinary`) is now thread-safe. Registering a custom member/binary mapping concurrently with query compilation (or from multiple threads) could previously corrupt the internal registry; registrations and lookups are now safe under concurrent access. ([#5623](https://github.com/linq2db/linq2db/pull/5623))
+- Fixed a `LinqToDBException: Table not found` thrown while building SQL when a `.Concat(…)` (set-operation) result was `.Join(…)`-ed to another table used only for filtering — a regression from 5.x. The union now stays a proper derived table and the filtering join binds correctly. ([#5629](https://github.com/linq2db/linq2db/pull/5629))
+- Fixed `ORDER BY` being dropped from `OrderBy(...).Distinct().Take(n)` and `...GroupBy(...).Take(n)` queries, which let `Take` / `Skip` return arbitrary rows. The ordering is now preserved when every column it references is produced by the `DISTINCT` projection or the `GROUP BY` keys. ([#5632](https://github.com/linq2db/linq2db/pull/5632))
+- Fixed fluent `IsExpression` mapping on a nested property (e.g. `c => c.Address.Postcode`) throwing `LinqToDBException: Can't convert … to expression.` at query build. Nested-property computed columns now build and materialize correctly. ([#5635](https://github.com/linq2db/linq2db/pull/5635))
+- Fixed a column that has a `ValueConverter` but no explicit `DataType` resolving its database type from the model member type (which usually has none), so it fell back to `Undefined` and dropped precision/scale/length facets. The DB type is now resolved from the converter's provider type — for example an F# `decimal option` now maps to the provider's `decimal(18,10)` instead of collapsing to a bare `Decimal` and truncating scale. ([#5645](https://github.com/linq2db/linq2db/pull/5645))
+- Fixed an uncatchable `StackOverflowException` that could crash the process on deeply nested / recursive queries instead of recovering gracefully. The deep-recursion stack guard now probes the remaining stack more frequently, so it reliably switches to its thread-hop fallback (or throws a catchable `InsufficientExecutionStackException`) before the stack is exhausted. ([#5656](https://github.com/linq2db/linq2db/pull/5656))
+- Fixed an `InvalidCastException` when `LoadWith` / `ThenLoad` was called on a plain `IQueryable` that isn't a linq2db query (e.g. `Enumerable.Empty<T>().AsQueryable()`) — a regression since 6.2.0. Such sources now pass through (delegating enumeration to the original query), mirroring EF Core `Include` behavior. ([#5658](https://github.com/linq2db/linq2db/pull/5658))
+- Raw SQL queries materialized into a record or constructor-based type — `Query<T>(string)`, `QueryToList` / `QueryToListAsync`, etc. — now honor `[Column]` name mapping and `[ValueConverter]` on constructor parameters. Previously a constructor / positional-record parameter was matched to a result column by parameter name only, so a member mapped with `[Column("some_column")]` came back `null`/default unless the SQL aliased the column to the member name (`select some_column as SomeColumn`), and a `[ValueConverter]` on a constructor-bound column was never applied. The mapped column name now takes precedence, with the parameter name kept as a fallback for aliased queries. Note: for a raw query that selects the same column name from more than one table, the first matching column is bound — alias the columns to distinct member names when that matters. ([#5659](https://github.com/linq2db/linq2db/pull/5659))
+- Fixed several table-per-hierarchy (single-table inheritance) defects, especially in hierarchies with an abstract intermediate class: sibling subtypes that map the same C# member to *different* physical columns now read and write correctly; an association declared on a derived type now emits the discriminator on its join (no spurious matches on non-matching rows); a base-typed insert writes shared and abstract-intermediate columns for every sibling subtype; and `OfType<TIntermediate>()` over an abstract intermediate now materializes the concrete subtypes instead of throwing "Cannot construct". ([#5661](https://github.com/linq2db/linq2db/pull/5661))
+- Fixed enum-column null comparisons. For an optional association keyed on an enum column — and for user-written `enumColumn == null` / `enumColumn != null` — linq2db emitted `column <> 0` instead of `column IS [NOT] NULL`, which polluted the join condition and could silently drop rows whose enum value equals its zero-valued member. Null checks on enum columns now correctly generate `IS [NOT] NULL`. ([#5667](https://github.com/linq2db/linq2db/pull/5667))
+
+#### LinqToDB F# Support
+
+##### Fixed
+
+- Fixed F# record-copy updates: `query.Update(predicate, fun r -> { r with Field = v })` previously generated an `UPDATE` that wrote **every** column (including the primary key), which some providers reject. Only the changed column(s) are now written. ([#5627](https://github.com/linq2db/linq2db/pull/5627))
 
 #### LinqToDB for EntityFramework
 
 ##### Added
 
+- EF Core 10 keyed query filters and `IgnoreQueryFilters(IReadOnlyCollection<string>)` now flow through to linq2db's named query filters. See [details](#named-query-filters) below. ([#5525](https://github.com/linq2db/linq2db/pull/5525))
 - Many-to-many (skip navigation) associations now translate to SQL. Queries over a many-to-many navigation backed by an implicit join table - e.g. `share.Users.Any(...)` and nested forms, plus `All`/`Count`/`SelectMany`, reverse-direction navigation, and `Include` eager loading - previously failed with "The LINQ expression could not be converted to SQL." Composite keys, self-referencing relationships, explicit join entities with payload, and multiple distinct relationships between the same entity pair are supported (multiple *implicit* relationships between the same pair throw a clear exception). EF Core 8/9/10; EF Core 3.1 unaffected. See [details](#ef-core-many-to-many-skip-navigation-translation) below. ([#5588](https://github.com/linq2db/linq2db/pull/5588))
 
 ##### Fixed
@@ -93,6 +123,12 @@
 - ClickHouse and YDB now report an unsupported correlated subquery used in expression position (inside EXISTS / IN / a scalar comparison or function argument) with a clean `LinqToDBException` instead of letting the query reach the server and fail with a raw provider error. Simple correlated subqueries that ClickHouse does support continue to work. ([#5574](https://github.com/linq2db/linq2db/pull/5574))
 - Fixed wrong results for `NOT IN` / negated `Contains` against a subquery on providers without correlated-subquery support (e.g. ClickHouse): when the subquery returned a `NULL` value, rows that should have been kept were incorrectly dropped. The subquery membership test now ignores `NULL` elements, matching LINQ's `Contains` semantics. ([#5582](https://github.com/linq2db/linq2db/pull/5582))
 
+#### DB2
+
+##### Fixed
+
+- Fixed reading a DB2 `DECFLOAT` column holding an IEEE special value (`Infinity` / `-Infinity` / `NaN`) throwing `LinqToDBConvertException` / `FormatException` — such values arise naturally from division by zero in `DECFLOAT` (e.g. `RATIO_TO_REPORT` over a zero-sum partition). They now materialize correctly: `double` / `float` targets keep the special value; `decimal` and integral targets yield `null` (nullable) or the default. Finite values still round-trip exactly. ([#5669](https://github.com/linq2db/linq2db/pull/5669))
+
 #### Informix
 
 ##### Fixed
@@ -104,6 +140,13 @@
 ##### Fixed
 
 - Fixed `DateTimeOffset` value handling. The time-zone offset is now preserved when generating `TIMESTAMP WITH TIME ZONE` literals (previously the offset was discarded and replaced with `+00:00`, corrupting the stored instant), and casts that only change a date/timestamp's precision or add/remove a time zone now emit a plain `CAST` instead of malformed `TO_TIMESTAMP`/`TO_DATE` calls. `DateTimeOffset` values bound to a zone-less `TIMESTAMP` column are normalized to UTC. ([#5466](https://github.com/linq2db/linq2db/pull/5466))
+- Fixed an Oracle `UPDATE` with a correlated row-subquery setter (e.g. a non-PK join narrowed by `.Single()`) generating invalid SQL. The correlated subquery now lifts cleanly instead of leaving a dangling self-reference. Thanks to [jods](https://github.com/jods4). ([#5584](https://github.com/linq2db/linq2db/pull/5584))
+
+#### PostgreSQL
+
+##### Fixed
+
+- Fixed PostgreSQL schema discovery misclassifying identity columns: arbitrary `DEFAULT nextval(...)` sequence defaults are no longer treated as native identity columns, real identity columns are preferred when present, and when a table has multiple sequence-backed defaults a primary-key column is selected first. ([#5647](https://github.com/linq2db/linq2db/pull/5647))
 
 #### SQLite
 
@@ -117,6 +160,74 @@
 
 - `Sql.Concat` no longer emits redundant `IS NULL` guards on operands that can't be NULL (string literals, non-nullable columns), producing much cleaner SQL. Regression introduced in a 6.4.0 preview. ([#5566](https://github.com/linq2db/linq2db/pull/5566))
 - Sybase ASE now emits the ANSI `||` operator for string concatenation instead of the Transact-SQL `+` operator, matching the SQL shape used by the other `||` providers. Results are unchanged - `||` behaves identically to `+` on ASE (neither propagates NULL, and both still cast non-character operands), so this is a SQL-text-only change. ([#5569](https://github.com/linq2db/linq2db/pull/5569))
+
+#### YDB
+
+##### Added
+
+- The YDB provider is now fully implemented and supported (previously experimental) — schema API, CLI scaffolding, LINQPad driver, and broad LINQ/translation coverage. See [details](#ydb-data-provider) below. ([#5564](https://github.com/linq2db/linq2db/pull/5564))
+
+<!-- rn:deepdive:#5450 -->
+#### Eager-loading strategies (KeyedQuery / CteUnion)
+
+```csharp
+var query =
+    from c in db.Companies
+    orderby c.Id
+    select new
+    {
+        c.Id, c.Name,
+        Departments = db.Departments
+            .Where(d => d.CompanyId == c.Id)
+            .Select(d => new { d.Id, Employees = db.Employees.Where(e => e.DepartmentId == d.Id).ToList() })
+            .ToList(),
+    };
+
+query.WithKeyedLoadStrategy().ToList();  // buffer parents, load children by key
+query.WithUnionLoadStrategy().ToList();  // single UNION ALL CTE across all levels
+```
+With **KeyedQuery** the parent query runs once and each child level loads with `WHERE key IN (…)`:
+```sql
+SELECT [Id], [Name] FROM [Company]
+SELECT ... FROM [Department] WHERE [CompanyId]    IN (1)
+SELECT ... FROM [Employee]   WHERE [DepartmentId] IN (1, 2)
+```
+**CteUnion** instead emits a single query whose CTEs carry every level and are combined with `UNION ALL` (marked `AS MATERIALIZED` on PostgreSQL 12+, SQLite 3.35+, and ClickHouse where a CTE is referenced more than once).
+
+<!-- rn:deepdive:#5482 -->
+#### Fluent Upsert + entity Update/Insert APIs
+
+```csharp
+// Upsert — insert or update a single entity
+db.Users.Upsert(user, u => u
+    .Match ((t, s) => t.Id == s.Id)
+    .Insert(i => i.Set(x => x.CreatedAt, () => DateTime.UtcNow))
+    .Update(v => v.Set(x => x.UpdatedAt, () => DateTime.UtcNow)));
+
+// Upsert — bulk from a collection or query
+db.Users.Upsert(items, u => u.Match((t, s) => t.Id == s.Id));  // IEnumerable<T>
+db.Users.Upsert(query, u => u.Match((t, s) => t.Id == s.Id));  // IQueryable<T>
+
+// Entity Insert / Update — column values come from the entity; .Set / .Ignore overlay
+db.Users.Insert(user, b => b.Set(x => x.CreatedAt, () => DateTime.UtcNow).Ignore(x => x.Notes));
+db.Users.Update(user, b => b.Set(x => x.UpdatedAt, () => DateTime.UtcNow));  // PK match
+```
+The entity `Insert` / `Update` overloads compile to the existing single-statement `INSERT` / `UPDATE` and work on every provider, including entity types without a public parameterless constructor (positional records, ctor-only DTOs).
+
+<!-- rn:deepdive:#5525 -->
+#### Named query filters
+
+```csharp
+builder.Entity<Order>()
+    .HasQueryFilter("soft-delete", (o, dc) => !o.IsDeleted)
+    .HasQueryFilter("tenant",      (o, dc) => o.TenantId == ((MyDb)dc).TenantId);
+
+// disable just the tenant filter for this query
+db.Orders.IgnoreFilters(new[] { "tenant" }).ToList();
+
+// disable a filter only for specific entity types
+db.Orders.IgnoreFilters(new[] { "soft-delete" }, typeof(Order)).ToList();
+```
 
 <!-- rn:deepdive:#5561 -->
 #### NULLS FIRST / LAST ordering
@@ -138,6 +249,23 @@ Configuration.Sql.DefaultNullsPosition = Sql.NullsPosition.Last;
 ```
 
 Use `Sql.NullsPosition.None` to opt a single key out of the configured default. The position is rendered as a native `NULLS FIRST` / `NULLS LAST` token where supported and emulated with a leading `CASE` key elsewhere, so the result is the same regardless of provider.
+
+<!-- rn:deepdive:#5564 -->
+#### YDB data provider
+
+The experimental YDB provider is now first-class. Provider name: `YDB`. Supported on `net8.0`, `net9.0`, `net10.0`.
+
+**Supported features:**
+
+- Full CRUD with the usual LINQ surface
+- CTE, window/analytic functions, `IS DISTINCT FROM`, row-constructor comparisons (equality / comparison / `BETWEEN` / `IN`)
+- `RETURNING` for identity columns
+- Schema introspection (tables, columns, primary keys)
+- Bulk copy: native appender (`BulkUpsert`) with automatic fallback to multi-row `INSERT`
+- `string.Join` / `StringAggregate` translation
+- Temporary tables (`CREATE ... IF NOT EXISTS` / `DROP ... IF EXISTS`)
+- Scaffold using the `linq2db.cli` tool
+- LINQPad support
 
 <!-- rn:deepdive:#5588 -->
 #### EF Core many-to-many (skip navigation) translation
