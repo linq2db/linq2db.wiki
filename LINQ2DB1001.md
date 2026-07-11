@@ -47,6 +47,7 @@ Some legacy shapes have no direct `Sql.Window` equivalent. These are still repor
 - a plain aggregate with no `.Over()` (it is not a window function);
 - the ordered-set *group* form (`PercentileCont`/`PercentileDisc` with `WITHIN GROUP` but no `.Over()`);
 - `ListAgg` and the legacy `Filter` clause;
+- a `DISTINCT` aggregate combined with `KEEP` (`Sql.Window`'s `KEEP` builder has no `.Distinct()` state, so the two cannot be combined);
 - cases where the `Sql.Window` overload returns `double?` and the surrounding code uses an explicitly-typed slot that would not accept it.
 
 ## How to suppress or change severity
