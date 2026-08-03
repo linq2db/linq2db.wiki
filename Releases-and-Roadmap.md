@@ -56,6 +56,7 @@
 - The query cache is now bounded and self-managing. Previously each result type kept up to 100 compiled query plans with no global ceiling and no idle eviction, so a long-running application issuing many distinct queries — multi-tenant filters, user-built reports, or frequent `MappingSchema` swaps — could accumulate large numbers of stale cached plans and grow in memory without bound. The cache now enforces a global entry cap and evicts idle entries on a periodic background sweep (rarely-used queries expire within an hour; frequently-used ones are retained longer), keeping memory bounded in long-running and dynamic-query workloads. The cap, idle timeout, and sweep interval can be tuned via `QueryCache.Default` in the `LinqToDB.Internal.Linq` namespace. ([#5501](https://github.com/linq2db/linq2db/pull/5501))
 - ClickHouse and YDB now report an unsupported correlated subquery used in expression position (inside EXISTS / IN / a scalar comparison or function argument) with a clean `LinqToDBException` instead of letting the query reach the server and fail with a raw provider error. Simple correlated subqueries that ClickHouse does support continue to work. ([#5574](https://github.com/linq2db/linq2db/pull/5574))
 - `DistinctBy` now generates native `SELECT DISTINCT ON (...)` on PostgreSQL and DuckDB instead of the `ROW_NUMBER()` emulation, producing simpler SQL. The key selector becomes the `ON` list and the query's `OrderBy` is arranged to lead with those keys (as the syntax requires); other providers keep the existing emulation unchanged. ([#5630](https://github.com/linq2db/linq2db/pull/5630))
+- DB2, Firebird and Informix now apply a parameter cast per usage rather than marking the parameter as a whole, which removes a redundant nested cast from generated SQL — `Sql.Convert<string, int>(Sql.AsSql(x).Length)` on Firebird now renders `CAST(@p AS VARCHAR(8191))` instead of `CAST(CAST(@p AS Int) AS VARCHAR(8191))`. ([#5723](https://github.com/linq2db/linq2db/pull/5723))
 
 ##### Fixed
 
@@ -97,6 +98,8 @@
 - Fixed enum-column null handling in association joins: an optional association whose join condition involves an enum column emitted `column <> 0` instead of `column IS [NOT] NULL` (the enum-to-`int` conversion was compared against `0` rather than null-checked), which polluted the join condition and could silently drop rows whose enum value equals its zero-valued member. The conversion-wrapped enum null check now correctly generates `IS [NOT] NULL`. ([#5667](https://github.com/linq2db/linq2db/pull/5667))
 - Fixed a 6.x regression where a recursive CTE built with `db.GetCte<T>(anchor.Concat(recursive))` whose projection type had an `object`-typed member silently dropped columns from the CTE header — later references to the dropped columns then failed (`Invalid column name` on SQL Server, `no such column` on SQLite). A `string`-typed member worked; only `object`-typed members triggered it. Union-merged CTE columns now keep their tracking and resolve regardless of member type. ([#5680](https://github.com/linq2db/linq2db/pull/5680))
 - Provider version auto-detection (the `AutoDetect` dialect path) opened a caller-supplied `DbConnection` to probe the server version and then failed to close it, even though linq2db was the one that had opened it. A connection handed to linq2db closed — e.g. EF Core's shared connection obtained via `context.CreateLinqToDBConnection()` — was opened for the probe and left open, staying pinned, which could break the owner's later operations (for example an EF Core `EnsureDeleted`/`EnsureCreated` cycle failing with a broken/socket connection). linq2db now closes the probe connection only when it opened it, and leaves an already-open connection untouched. ([#5691](https://github.com/linq2db/linq2db/pull/5691))
+- Fixed cached queries producing wrong SQL on re-execution. Provider SQL rewrites could modify the cached statement in place instead of rebuilding it, so the second and later runs of a query saw an already-rewritten statement. Observed on Oracle (`COALESCE` character-set handling and `VALUES`-table queries, including through the remote `LinqService` context) and on Informix (casts on a parameter used more than once). ([#5723](https://github.com/linq2db/linq2db/pull/5723))
+- Fixed `DistinctBy` failing with `Table not found for '...'` when operators preceded it in the query — most commonly a `Where`. On the `ROW_NUMBER` emulation path the preceding query state was dropped, taking the filter with it, and query building then failed. ([#5732](https://github.com/linq2db/linq2db/pull/5732))
 
 #### LinqToDB F# Support
 
@@ -119,6 +122,7 @@
 
 - Fixed a connection leak in the implicit EF Core helpers `ToLinqToDB()`, `DbSet.ToLinqToDBTable()` and `DbContext.GetTable<T>()`. These create an internal linq2db context that is never disposed, so it held the EF connection open until garbage collection. The internal context now releases the connection after each command (as EF Core itself does), closing only what linq2db opened, so an ambient transaction is unaffected. The public `CreateLinqToDBContext()` is unchanged. ([#5378](https://github.com/linq2db/linq2db/pull/5378))
 - Fixed a fatal crash on Mono / Android (Native AOT) when reading the EF Core model metadata. Thanks to [Tim Haasdyk](https://github.com/myieye) ([#5546](https://github.com/linq2db/linq2db/pull/5546))
+- Fixed linq2db's query cache missing on every `DbContext` when EF Core doesn't share its internal service provider across contexts — pooled contexts, `EnableServiceProviderCaching(false)`, or several providers in one app. Each context produced a fresh mapping-schema identity, so every query was recompiled per context instead of being reused. The schema is now shared across contexts of the same model, while different models — including custom `IModelCacheKeyFactory` and multi-tenant setups — still get separate schemas. ([#5695](https://github.com/linq2db/linq2db/pull/5695))
 
 #### LinqToDB LINQPad Driver
 
@@ -126,6 +130,20 @@
 
 - Fixed the `linq2db.LINQPad` driver failing to install from LINQPad's NuGet package manager on macOS/Linux (reported as "No compatible assemblies found"). The driver installs again on every OS; the regression was introduced in 6.2.0. ([#5571](https://github.com/linq2db/linq2db/pull/5571))
 - LINQPad driver: fixed the Database Type and Provider dropdowns in the dynamic-connection dialog being clipped on narrower dialog widths; they now fill the available row width instead of using a fixed size. ([#5579](https://github.com/linq2db/linq2db/pull/5579))
+
+#### LinqToDB CLI
+
+##### Added
+
+- Scaffolding can emit `[GetSqlDecimal]` for SQL Server `decimal` columns with precision or scale outside CLR `decimal` limits — `--sqlserver-decimal-overflow-protection` (off by default), or `DataModelOptions.GenerateSqlServerDecimalOverflowProtection` when driving the scaffolder in code. ([#5605](https://github.com/linq2db/linq2db/pull/5605))
+- New `linq2db.cli` commands for working against a database directly, aimed at AI agent hosts as well as interactive use: `query` (one read-only SQL statement → JSON, JSON-table or CSV), `execute` (one write-capable statement, refused unless the selected profile sets `enableExecute`), `schema` (provider-aware object metadata as JSON, with schema/catalog/table filters and a compact `names` detail level), `config-init` (create or update a JSON connection profile), `credentials` (encrypted credential profiles via Windows Credential Manager, scoped to the creating account), `skill` (prints agent-oriented usage), and `mcp` — a STDIO Model Context Protocol server exposing `linq2db_info`, `linq2db_schema`, `linq2db_query`, `linq2db_execute` and `linq2db_skill`. Safe defaults throughout: read-only SQL guardrails on `query`, `execute` off unless explicitly enabled at both MCP startup and in the profile, and an 8 MiB MCP response cap that truncates on a row boundary rather than emitting invalid JSON. ([#5678](https://github.com/linq2db/linq2db/pull/5678))
+
+#### Analyzers
+
+##### Added
+
+- New analyzer package `linq2db.Analyzers`, with its first rule `L2DB1001`. It flags the legacy `Sql.Ext` window-function API — `Sql.Ext.<Fn>(...).Over()…ToValue()`, i.e. `LinqToDB.AnalyticFunctions` — as superseded by `Sql.Window`, which is slated for removal in a future major release. Reported at `Info` severity and enabled by default, with a companion code fix ("Convert to Sql.Window API") that rewrites mechanically-convertible chains and supports Fix-All across a document. Aggregates without `.Over()` are not reported — they aren't window functions, so there's no `Sql.Window` target to migrate to. Documented at [L2DB1001](https://github.com/linq2db/linq2db/wiki/L2DB1001). ([#5703](https://github.com/linq2db/linq2db/pull/5703))
+- The analyzer rules ship with the library: `linq2db` now depends on `linq2db.Analyzers`, so they arrive with a direct `linq2db` reference or through any satellite package (`linq2db.Tools`, `linq2db.Remote.*`, `linq2db.Extensions`, `linq2db.Compat`, `linq2db.Scaffold`, `linq2db.EntityFrameworkCore`) with no extra reference — on by default. Requires .NET SDK 8.0+ or Visual Studio 2022 17.8+; older hosts skip the rules silently. Severity is configurable per rule, or for every linq2db rule at once via `dotnet_analyzer_diagnostic.category-LinqToDB.severity`, and `<EnableLinqToDBAnalyzers>false</EnableLinqToDBAnalyzers>` disables them entirely. Reference `linq2db.Analyzers` directly only to run the migration rule against an older linq2db (6.1–6.3) when planning an upgrade. ([#5720](https://github.com/linq2db/linq2db/pull/5720))
 
 #### ClickHouse
 
@@ -165,6 +183,7 @@
 
 - Oracle: fixed `DateTimeOffset` value handling. The time-zone offset is now preserved when generating `TIMESTAMP WITH TIME ZONE` literals (previously the offset was discarded and replaced with `+00:00`, corrupting the stored instant), and casts that only change a date/timestamp's precision or add/remove a time zone now emit a plain `CAST` instead of malformed `TO_TIMESTAMP`/`TO_DATE` calls. `DateTimeOffset` values bound to a zone-less `TIMESTAMP` column are normalized to UTC. Date/datetime-to-string casts targeting an `NChar`/`NVarChar` type now emit `TO_NCHAR` (rather than `TO_CHAR`), and `DateOnly` is covered by the same cast path. ([#5466](https://github.com/linq2db/linq2db/pull/5466))
 - Fixed an Oracle `UPDATE` with a correlated row-subquery setter (e.g. a non-PK join narrowed by `.Single()`) generating invalid SQL. The correlated subquery now lifts cleanly instead of leaving a dangling self-reference. Thanks to [jods](https://github.com/jods4). ([#5584](https://github.com/linq2db/linq2db/pull/5584))
+- Fixed long string and XML values being bound as ordinary string parameters, which failed for `OracleXmlTable` and other long-string parameter scenarios. A string parameter with no explicit data type whose length reaches `OracleOptions.MaxStringParameterLength` (new, default `4000`) is now bound as `NText`/NCLOB; set it to `null` to disable the inference. This applies to raw SQL and `DataParameter` values — a LINQ-generated parameter is typed from its column or CLR type, so it never reaches the inference and is unaffected. ([#5600](https://github.com/linq2db/linq2db/pull/5600))
 
 #### PostgreSQL
 
@@ -176,6 +195,16 @@
 ##### Fixed
 
 - Fixed PostgreSQL schema discovery misclassifying identity columns: a `nextval(...)` call embedded in a larger default expression (e.g. `'PREFIX_' || nextval(...)`) is no longer treated as a native identity column — only a direct serial-style `DEFAULT nextval(...)` still is. A true identity column is preferred when present, and when a table has multiple sequence-backed defaults a primary-key column is selected first. ([#5647](https://github.com/linq2db/linq2db/pull/5647))
+
+#### SQL Server
+
+##### Added
+
+- New `[GetSqlDecimal]` attribute for SQL Server `decimal` columns whose precision or scale falls outside the CLR `decimal` range. Reading such a column previously threw `OverflowException`; with the attribute the value is read through SQL Server's own `SqlDecimal` and its scale reduced to fit, which can round away least-significant digits. A value whose magnitude still exceeds `decimal.MaxValue` continues to throw. Opt-in per column, and applied only when the provider is SQL Server. ([#5605](https://github.com/linq2db/linq2db/pull/5605))
+
+##### Fixed
+
+- Fixed schema load returning no views at all on SQL Server 2016+ when the `IgnoreSystemHistoryTables` option was enabled — the temporal-history filter excluded views along with history tables, so scaffolding, T4 and `linq2db.cli` produced a model with no views. Affects `GetSchemaOptions.IgnoreSystemHistoryTables`, the scaffold `--ignore-system-history-tables` option, and the CLI `schema` command. ([#5734](https://github.com/linq2db/linq2db/pull/5734))
 
 #### SQLite
 
