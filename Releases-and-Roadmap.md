@@ -136,13 +136,13 @@
 ##### Added
 
 - Scaffolding can emit `[GetSqlDecimal]` for SQL Server `decimal` columns with precision or scale outside CLR `decimal` limits — `--sqlserver-decimal-overflow-protection` (off by default), or `DataModelOptions.GenerateSqlServerDecimalOverflowProtection` when driving the scaffolder in code. ([#5605](https://github.com/linq2db/linq2db/pull/5605))
-- New `linq2db.cli` commands for working against a database directly, aimed at AI agent hosts as well as interactive use: `query` (one read-only SQL statement → JSON, JSON-table or CSV), `execute` (one write-capable statement, refused unless the selected profile sets `enableExecute`), `schema` (provider-aware object metadata as JSON, with schema/catalog/table filters and a compact `names` detail level), `config-init` (create or update a JSON connection profile), `credentials` (encrypted credential profiles via Windows Credential Manager, scoped to the creating account), `skill` (prints agent-oriented usage), and `mcp` — a STDIO Model Context Protocol server exposing `linq2db_info`, `linq2db_schema`, `linq2db_query`, `linq2db_execute` and `linq2db_skill`. Safe defaults throughout: read-only SQL guardrails on `query`, `execute` off unless explicitly enabled at both MCP startup and in the profile, and an 8 MiB MCP response cap that truncates on a row boundary rather than emitting invalid JSON. ([#5678](https://github.com/linq2db/linq2db/pull/5678))
+- New `linq2db.cli` commands for working against a database directly, aimed at AI agent hosts as well as interactive use: `query` (one read-only SQL statement → JSON, JSON-table or CSV), `execute` (one write-capable statement, refused unless the selected profile sets `enableExecute`), `schema` (provider-aware object metadata as JSON, with schema/catalog/table filters and a compact `names` detail level), `config-init` (create or update a JSON connection profile), `credentials` (encrypted credential profiles via Windows Credential Manager, scoped to the creating account), `skill` (prints agent-oriented usage), and `mcp` — a STDIO Model Context Protocol server exposing `linq2db_info`, `linq2db_schema`, `linq2db_query`, `linq2db_execute` and `linq2db_skill`. Safe defaults throughout: read-only SQL guardrails on `query`, `execute` off unless explicitly enabled at both MCP startup and in the profile, and an 8 MiB MCP response cap that truncates on a row boundary rather than emitting invalid JSON. See [details](#linq2db-cli-query-and-mcp-server) below. ([#5678](https://github.com/linq2db/linq2db/pull/5678))
 
 #### Analyzers
 
 ##### Added
 
-- New analyzer package `linq2db.Analyzers`, with its first rule `L2DB1001`. It flags the legacy `Sql.Ext` window-function API — `Sql.Ext.<Fn>(...).Over()…ToValue()`, i.e. `LinqToDB.AnalyticFunctions` — as superseded by `Sql.Window`, which is slated for removal in a future major release. Reported at `Info` severity and enabled by default, with a companion code fix ("Convert to Sql.Window API") that rewrites mechanically-convertible chains and supports Fix-All across a document. Aggregates without `.Over()` are not reported — they aren't window functions, so there's no `Sql.Window` target to migrate to. Documented at [L2DB1001](https://github.com/linq2db/linq2db/wiki/L2DB1001). ([#5703](https://github.com/linq2db/linq2db/pull/5703))
+- New analyzer package `linq2db.Analyzers`, with its first rule `L2DB1001`. It flags the legacy `Sql.Ext` window-function API — `Sql.Ext.<Fn>(...).Over()…ToValue()`, i.e. `LinqToDB.AnalyticFunctions` — as superseded by `Sql.Window`, which is slated for removal in a future major release. Reported at `Info` severity and enabled by default, with a companion code fix ("Convert to Sql.Window API") that rewrites mechanically-convertible chains and supports Fix-All across a document. Aggregates without `.Over()` are not reported — they aren't window functions, so there's no `Sql.Window` target to migrate to. Documented at [L2DB1001](https://github.com/linq2db/linq2db/wiki/L2DB1001). See [details](#linq2db-analyzers) below. ([#5703](https://github.com/linq2db/linq2db/pull/5703))
 - The analyzer rules ship with the library: `linq2db` now depends on `linq2db.Analyzers`, so they arrive with a direct `linq2db` reference or through any satellite package (`linq2db.Tools`, `linq2db.Remote.*`, `linq2db.Extensions`, `linq2db.Compat`, `linq2db.Scaffold`, `linq2db.EntityFrameworkCore`) with no extra reference — on by default. Requires .NET SDK 8.0+ or Visual Studio 2022 17.8+; older hosts skip the rules silently. Severity is configurable per rule, or for every linq2db rule at once via `dotnet_analyzer_diagnostic.category-LinqToDB.severity`, and `<EnableLinqToDBAnalyzers>false</EnableLinqToDBAnalyzers>` disables them entirely. Reference `linq2db.Analyzers` directly only to run the migration rule against an older linq2db (6.1–6.3) when planning an upgrade. ([#5720](https://github.com/linq2db/linq2db/pull/5720))
 
 #### ClickHouse
@@ -378,6 +378,67 @@ var id2 = db.GetTable<Person>().Select(_ => Guid.CreateVersion7()).First(); // .
 ```
 
 Native server-side functions: PostgreSQL 18+ `uuidv7()`, DuckDB 1.3.0+ `uuidv7()`, ClickHouse 24.5+ `generateUUIDv7()`, MariaDB 11.7+ `UUID_v7()`. PostgreSQL is version-aware — below 18 it falls back to client-side generation. For DuckDB, ClickHouse and MariaDB the native function is emitted unconditionally (linq2db doesn't probe the server version), so targeting a server older than the function's introduction raises a server-side error rather than falling back. Providers without any native generator always produce the v7 GUID client-side.
+
+<!-- rn:deepdive:#5678 -->
+#### linq2db CLI query and MCP server
+
+`linq2db.cli` can now read and query a database directly. For agent hosts, `mcp` is the intended integration; `query` covers direct invocation where MCP isn't available or allowed.
+
+Point the MCP server at a config file that names the database profiles:
+
+```json
+{
+  "mcp": {
+    "title": "Audiobooks Database",
+    "description": "Application database containing audiobooks, authors, narrators, users, and listening history."
+  },
+  "default": {
+    "provider": "PostgreSQL",
+    "connectionStringEnv": "AUDIOBOOKS_CONNECTION_STRING"
+  }
+}
+```
+
+Agents work `linq2db_info` (profiles, providers, dialects, safety rules, response limit) → `linq2db_schema` (tables, views, columns, keys, relationships) → `linq2db_query` (one read-only statement), with `linq2db_skill` returning the full guide. The same profiles drive direct use:
+
+```
+dotnet linq2db schema --detail-level names
+dotnet linq2db query --sql "select count(*) from Orders" --output json-table
+```
+
+Prefer `connectionStringEnv` to a literal connection string — a literal is written into the generated config and warns on `stderr`. Register the executable once per project or database domain, each with its own `--config`, so agents get a clear boundary. `execute` is refused unless the profile sets `enableExecute` *and* MCP was started with `--enable-execute-tool`. CSV output is for machine processing only and deliberately does no spreadsheet escaping, so a value starting with `=`, `+`, `-` or `@` may be read as a formula — use `json` or `json-table` for untrusted data.
+
+<!-- rn:deepdive:#5703 -->
+#### linq2db analyzers
+
+linq2db now ships Roslyn analyzers with the library. The first rule, `L2DB1001`, flags the legacy `Sql.Ext` window-function API, and a code fix migrates it:
+
+```cs
+// reported by L2DB1001
+long M(int x) => Sql.Ext.RowNumber().Over().PartitionBy(x).OrderBy(x).ToValue();
+
+// after "Convert to Sql.Window API"
+long M(int x) => Sql.Window.RowNumber(f => f.PartitionBy(x).OrderBy(x));
+```
+
+The rule reports at `Info` and only fires on chains containing `.Over()` — a plain `Sql.Ext.Sum(x).ToValue()` aggregate is not a window function and has no migration target, so it is left alone. Fix-All rewrites every flagged chain in a document in one pass. A chain that has no mechanical equivalent, such as one carrying `.Filter(...)`, is reported but not rewritten.
+
+Severity is settable per rule, or for every linq2db rule at once:
+
+```editorconfig
+dotnet_diagnostic.L2DB1001.severity = warning
+dotnet_analyzer_diagnostic.category-LinqToDB.severity = error
+```
+
+To turn the rules off entirely:
+
+```xml
+<PropertyGroup>
+  <EnableLinqToDBAnalyzers>false</EnableLinqToDBAnalyzers>
+</PropertyGroup>
+```
+
+Requires .NET SDK 8.0+ or Visual Studio 2022 17.8+; older hosts skip the analyzers silently rather than failing the build. Referencing `linq2db.Analyzers` directly is only needed to run the migration rule against linq2db 6.1–6.3 when planning an upgrade.
 
 ### Release 6.3.0
 
