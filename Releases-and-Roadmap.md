@@ -1,3 +1,4 @@
+- [Release 6.5.0](#release-650)
 - [Release 6.4.0](#release-640)
 - [Release 6.3.0](#release-630)
 - [Release 6.2.1](#release-621)
@@ -36,6 +37,287 @@
 - [Older Versions](https://github.com/linq2db/linq2db/wiki/Archived-Release-Notes)
 
 ***
+
+### Release 6.5.0
+
+#### LinqToDB
+
+##### ⚠ Breaking changes
+
+- Subtracting two dates now measures **elapsed time** instead of counting calendar boundaries. `(end - start).TotalDays` / `TotalHours` / `TotalMinutes` / `TotalSeconds` / `TotalMilliseconds` on `DateTime` and `DateTimeOffset` previously lowered to `DATEDIFF`, which counts boundary crossings — `10:59` to `11:01` answered `TotalHours == 1`. It now answers the value .NET gives. This affects every provider and changes results silently, so review queries that depend on the old behaviour. See [details](#timespan-columns-and-elapsed-time) below. ([#5750](https://github.com/linq2db/linq2db/pull/5750))
+- A set operation whose branches read the same column on different terms is now rejected rather than answering wrong. `Union` / `Except` / `ExceptAll` / `Intersect` / `IntersectAll` comparing a **constant** against a column read through a value converter previously compared against the raw stored value — returning two rows where .NET says one — and now throws `LinqToDBException`. `UnionAll` is unaffected. ([#5750](https://github.com/linq2db/linq2db/pull/5750))
+- Chained `TablesInScopeHint` calls now **stack** rather than all but the innermost vanishing:
+
+  ```csharp
+  q.AsSqlServer().WithUpdLockInScope().WithRowLockInScope().WithHoldLockInScope()
+  // was:  [p] WITH (UpdLock)
+  // now:  [p] WITH (UpdLock, RowLock, HoldLock)
+  ```
+
+  Because every hint now reaches the server, a combination the server rejects will surface as an error the old behaviour hid — SQL CE, for instance, refuses `NoLock` alongside `PagLock`. A CTE body is also a scope boundary now: it no longer inherits an enclosing scope hint, which it previously did depending on build order. Affects the generic `TablesInScopeHint` and the `With…InScope()` families on SQL Server, SQL CE, Oracle, MySQL and ClickHouse; `TableHint`, `IndexHint`, `JoinHint`, `SubQueryHint` and `QueryHint` are unaffected. ([#5850](https://github.com/linq2db/linq2db/pull/5850))
+
+##### Added
+
+- `UpdateOptimisticWithRefresh` / `UpdateOptimisticWithRefreshAsync` — an optimistic update that writes the regenerated lock token back onto your entity, so the same instance can be updated again without a manual re-`SELECT`. `UpdateOptimistic` left the entity holding the old token, which made the next update fail as a false concurrency conflict. The new value is read from the same statement via `UPDATE … OUTPUT` / `RETURNING` on SQL Server, PostgreSQL, SQLite, DuckDB, YDB and Firebird 5+, and via a follow-up `SELECT` by primary key elsewhere; the return value is the number of updated rows, `0` meaning a concurrency failure with the entity left untouched. Not available on ClickHouse, which reports no affected-row count. ([#5643](https://github.com/linq2db/linq2db/pull/5643))
+- `TimeSpan` duration columns. Declare the unit an integral column counts in — `[Duration(DurationUnit.Second)]` or `.HasDuration(DurationUnit.Second)` — and `TimeSpan` members (`Hours`, `TotalMinutes`, `Ticks`, …), arithmetic (`±`, unary `-`, `TimeSpan / TimeSpan`, `date ± TimeSpan`) and all six comparisons translate to SQL, with reads and writes converted for you. Comparisons scale the *value* into the column's unit rather than the column into ticks, so an index on the column stays usable. Declaring a unit is opt-in — an undeclared `TimeSpan` column keeps its current provider-defined meaning. See [details](#timespan-columns-and-elapsed-time) below. ([#5750](https://github.com/linq2db/linq2db/pull/5750))
+- `IInterceptable` / `IInterceptable<T>` are public again, so a hand-written `IDataContext` can receive interceptors. Implement `IInterceptable<IEntityServiceInterceptor>` (and one per other interceptor kind you want) and store the interceptor; without it, a context could accept an interceptor through `AddInterceptor` and never have it called. Thanks to [cal](https://github.com/cal-tlabwest). ([#5813](https://github.com/linq2db/linq2db/pull/5813))
+- `BulkCopyOptions.MaxSqlLengthForBatch` sets the per-batch generated-SQL length limit for any provider using the `MultipleRows` bulk-copy path, where previously only the provider's own hardcoded limit applied:
+
+  ```csharp
+  new DataOptions().UseOracle(cs).UseBulkCopyMaxSqlLengthForBatch(1_000_000)   // connection-wide
+  db.BulkCopy(new BulkCopyOptions { MaxSqlLengthForBatch = 1_000_000 }, rows)  // per call
+  ```
+
+  Measured in characters of generated SQL; `null` keeps the provider's limit. Not consulted by Oracle's `AlternativeBulkCopy.InsertInto`, nor by Access, Informix and SAP HANA, whose `MultipleRows` mode falls back to row-by-row. ([#5828](https://github.com/linq2db/linq2db/pull/5828))
+- `MaxParametersForBatch` now overrides the provider's own parameter limit in **both** directions. Raising it above the provider limit previously had no effect; raising it past what the driver accepts now surfaces as a driver error rather than being clamped. ([#5828](https://github.com/linq2db/linq2db/pull/5828))
+
+##### Improved
+
+- Query compilation for table-per-hierarchy mappings is no longer pathologically slow. A projection combining `InheritanceMapping` with `LoadWith` associations and many mapped columns had become dramatically slower on 6.x than on 5.4.1, and overflowed the stack outright on larger models; build times are back in line with 5.4.1. Entities with many mapped columns benefit independently of inheritance. ([#5737](https://github.com/linq2db/linq2db/pull/5737))
+- Queries with deep `LoadWith` association chains, or wide entities with many loaded one-to-one associations, build substantially faster on first execution. ([#5774](https://github.com/linq2db/linq2db/pull/5774))
+- Async materialization now really uses async ADO.NET for queries carrying a wrapper. `await query.LoadWith(…).ToListAsync()` fell back to a synchronous read on a thread-pool thread — blocking that thread for the whole read, and only observing the `CancellationToken` between rows. The same applied to `CreateTempTable` results and to queries carrying a provider hint such as `AsSqlServer()` / `AsSQLite()`, and covers `ToArrayAsync`, `ToDictionaryAsync`, `ToLookupAsync`, `ForEachAsync` and `AsAsyncEnumerable`. Reported by [cal](https://github.com/cal-tlabwest). ([#5809](https://github.com/linq2db/linq2db/pull/5809))
+
+##### Fixed
+
+- Eager-loading an association off a `GroupBy` entity key failed to build the query:
+
+  ```csharp
+  from d in db.Detail.LoadWith(x => x.Master.Details)
+  group d by d.Master into g
+  select new { g.Key.Id, Details = g.Key.Details.Select(x => x.DetailId).ToList() }
+  ```
+
+  Both a whole-entity key and an anonymous composite key are covered, in plain linq2db and through the EF Core integration. ([#5727](https://github.com/linq2db/linq2db/pull/5727))
+- A repeated expression that returns a different value each time it is read was collapsed into a single SQL parameter, so the second occurrence silently filtered on the first one's value:
+
+  ```csharp
+  Where(t => t.Int1 == counter.Next() || t.Int2 == counter.Next())
+  ```
+
+  The same applied to two calls returning different `IN` collections, where the second call never ran. Two occurrences are now collapsed only when they really evaluate equal, so a captured local, property or method result that genuinely repeats still shares one parameter. Additionally, an exception thrown while evaluating your own expression is no longer swallowed and reported as *"could not be converted to SQL"* — the original exception surfaces. ([#5733](https://github.com/linq2db/linq2db/pull/5733))
+- A remote data context leaked one client — and the connection it holds — per `InsertOrReplace`, `InsertOrUpdate` or fluent `Upsert` executed against a provider without native upsert support, where linq2db emulates the operation as two statements. Materially visible on the **gRPC** and **WCF** transports, which build a channel per call; the HTTP and SignalR clients are context-shared and were unaffected. ([#5762](https://github.com/linq2db/linq2db/pull/5762))
+- `SignalRDataContext(HubConnection, …)` now disposes the `HubConnection` you passed in when the context is disposed — it was documented as owning it but never released it. If you reuse that connection after disposing the context, wrap it instead: `new SignalRDataContext(new SignalRLinqServiceClient(hubConnection))`. Likewise, the `HttpClientDataContext(Uri, string)` constructor now disposes the `HttpClient` it created for you. ([#5762](https://github.com/linq2db/linq2db/pull/5762))
+- A recursive CTE whose outer projection computes over the CTE's own columns produced SQL the database rejected with a circular-reference error — `circular reference: x` on SQLite, `Circular reference to CTE "x"` on DuckDB, equivalents elsewhere. A recursive CTE whose body uses `UNION` rather than `UNION ALL` is still affected — tracked as [#5822](https://github.com/linq2db/linq2db/issues/5822). Thanks to [Ilya Chudin](https://github.com/ili). ([#5764](https://github.com/linq2db/linq2db/pull/5764))
+- Updating through a DTO whose member is declared as a **base type** (or an interface) of the entity the query actually projects failed with *"Cannot find target table for UPDATE statement"*:
+
+  ```csharp
+  class ChildDto { public required Child Child { get; set; } }   // member typed as the base
+  // query projects ChildView : Child
+  dtos.Where(d => d.Child.ChildID == id).Select(d => d.Child)
+      .Set(c => c.ParentID, c => c.ParentID)
+      .Update();
+  ```
+
+  A DTO whose member is typed as exactly the projected type already worked. Thanks to [Ilya Chudin](https://github.com/ili). ([#5766](https://github.com/linq2db/linq2db/pull/5766))
+- A `Sql.Window` function that references no table column threw `ServerSideOnlyException: 'Count' is server-side API` at execution instead of translating — `Sql.Window.Count(w => w) == 3`, and likewise `Count(1, …)`, `Sum(1, …)`, `RowNumber`, `Rank`, `NTile` and `Lead`. All window functions are now recognised as server-side, so they translate as written. ([#5783](https://github.com/linq2db/linq2db/pull/5783))
+- A `LoadWith` filter that closes over an optional value returned **wrong data** once both closure states had run in the same process:
+
+  ```csharp
+  db.GetTable<MainItem>()
+    .LoadWith(m => m.SubItems, q => q.Where(s => values == null || values.Contains(s.Value)))
+  ```
+
+  Whichever call ran first won: a later filtered call came back with unfiltered rows, or a later unfiltered call came back empty. No exception, and a single call in isolation was always correct. Applies to all three ways of filtering an association — `LoadWith(sel, q => …)`, `ThenLoad(sel, q => …)` and `LoadWith(m => m.Items.Where(…))` — and to the parent query's `EXISTS` as well as the eager-load query. Regression in 6.2.0. Reported by [Malte Rosenbjerg](https://github.com/rosenbjerg). ([#5801](https://github.com/linq2db/linq2db/pull/5801))
+- Calling `Count()` on a query that left-joins a grouping with a computed key crashed with `InvalidOperationException: Cannot get field for …`:
+
+  ```csharp
+  from item in t1
+  from g in t2.GroupBy(s => s.Code.Substring(0, 3)).LeftJoin(g => g.Key == item.No)
+  select new { item.No, Qty = g.Sum(s => s.Quantity) }
+  ```
+
+  `ToList()` on the same query worked, so a paging query failed only on the total. A grouping by a plain column was unaffected — the key had to be an expression. The same crash was reachable through `Distinct()` over a computed projection and through `HasUniqueKey`. Correct in 6.0 and 6.1, broken from 6.2.0. Reported by [Malte Rosenbjerg](https://github.com/rosenbjerg). ([#5802](https://github.com/linq2db/linq2db/pull/5802))
+- linq2db-only operations threw *"LinqToDB method 'X' called on non-LinqToDB IQueryable"* when applied to a query carrying `LoadWith` — `Insert`, `Update`, `Delete`, `Merge`, `MultiInsert`, `ElementAt` / `ElementAtOrDefault` and the analytic-function overloads. ([#5809](https://github.com/linq2db/linq2db/pull/5809))
+- A compiled query whose body ends in a client-side materializer failed to build:
+
+  ```csharp
+  CompiledQuery.Compile((IDataContext db, int id) =>
+      db.GetTable<Person>().Where(p => p.Id == id).ToList());
+  ```
+
+  `ToArray`, `ToDictionary`, `ToLookup` and `ToHashSet` are covered too; the async forms already worked. ([#5813](https://github.com/linq2db/linq2db/pull/5813))
+- A constant sort key inside `OVER (...)` was emitted verbatim — `RowNumber(w => w.OrderByDesc(5))` produced `ORDER BY 5 DESC`, and a captured local produced `ORDER BY @p`. Constant keys are now dropped, and where the provider requires an ordering the key is wrapped as a scalar subquery (`ORDER BY (SELECT 5) DESC`) so the direction and NULLS position are kept. A window defined with `DefineWindow(w => w.PartitionBy(x))` and used through `UseWindow` gets the same stand-in ordering — it previously emitted `OVER (PARTITION BY x)` with no `ORDER BY`, which SQL Server and Oracle reject. ([#5817](https://github.com/linq2db/linq2db/pull/5817))
+- A projected member inside a set-operation branch that mixes translatable parts with a part that has no SQL translation failed the whole query with *"The LINQ expression … could not be converted to SQL"*, where the same projection outside a set operation falls back to .NET:
+
+  ```csharp
+  t.Where(e => e.ParentId == null).Select(e => new { id = "p_" + e.Id.ToString("N"), e.Name })
+   .Concat(t.Where(e => e.ParentId != null).Select(e => new { id = "c_" + e.Id.ToString("N"), e.Name }))
+  ```
+
+  Also affects `Union`. Regression in 6.3.0. A member the provider refuses outright — an interval it cannot measure, for instance — still fails rather than silently degrading. ([#5818](https://github.com/linq2db/linq2db/pull/5818))
+- A `LEFT JOIN` fallback inside a set-operation branch lost its null check, so it returned **wrong values** with no error. Every branch after the first was affected:
+
+  ```csharp
+  IQueryable<string> Values(int id) =>
+      from d in db.Details.Where(d => d.Id == id)
+      from m in db.Masters.Select(x => new { x.Id, Value = x.Value + "!" }).LeftJoin(x => x.Id == d.MasterId)
+      select m != null ? m.Value : "Unknown";
+
+  Values(1).Concat(Values(2)).Concat(Values(3));   // "Unknown" came back as null
+  ```
+
+  A non-matching join produced `NULL` instead of the fallback, and where the fallback was a value type it materialised as the default (`0` for `int`). A two-level fallback chain collapsed to the first join's column entirely. Regression in 6.4.0. ([#5831](https://github.com/linq2db/linq2db/pull/5831))
+- Writing a derived-type entity through a base-mapped table threw `ArgumentException: Property 'X' is not defined for type 'Base'`:
+
+  ```csharp
+  db.GetTable<BaseClass>().Insert(() => new Child1 { Id = 1, Code = 1, Child1Field = 11 });
+  ```
+
+  The derived member's column now reaches the SQL. Covers `Insert`, both `Update` overloads, `InsertOrUpdate`, `UpdateWithOutput` / `UpdateWithOutputInto`, and constructor-based (record-style) projections. A subtype with no `[InheritanceMapping]` entry still fails, but loudly — *"The LINQ expression … could not be converted to SQL"* — rather than dropping the column. ([#5840](https://github.com/linq2db/linq2db/pull/5840))
+- A custom `Sql.Extension` builder that **reads** an argument value — `builder.GetValue<T>(i)`, `GetObjectValue(i)`, or straight off `builder.Arguments[i]` — baked that value into the cached SQL, so a later query differing only in that value silently ran the first query's SQL and returned its results. Values a builder reads are now part of the query-cache key. Two related fixes: a collection argument is compared by content rather than by identity, so a rebuilt list with the same items reuses the cached query instead of rebuilding it every time; and `GetExpression(argName, unwrap, inlineParameters)` now honours `inlineParameters`, which the by-name overload silently dropped. ([#5841](https://github.com/linq2db/linq2db/pull/5841))
+
+#### LinqToDB F# Support
+
+##### Fixed
+
+- Join and `Where` predicates that capture an outer range variable now translate. F# compiles such a lambda differently from C#, and linq2db failed on it with an `InvalidCastException`:
+
+  ```fsharp
+  for a in db.GetTable<Addresses>().Where(fun a1 -> n.Id = a1.Id).DefaultIfEmpty() do
+  ...
+  .LeftJoin(fun y -> y.ReceiptDealNumber = tr.DealNumber && y.ReceiptParcelID = tr.ParcelID)
+  ```
+
+  Chained `groupJoin … into g` followed by `for x in g.DefaultIfEmpty()` now emits real `LEFT JOIN`s as well — it previously rendered as `INNER JOIN LATERAL` on providers that support LATERAL, silently dropping unmatched rows, and did not translate at all elsewhere. Two shapes remain unsupported and now fail with a clear message instead of a wrong result: a `groupJoin` whose inner sequence is correlated with the outer row ([#5790](https://github.com/linq2db/linq2db/issues/5790)) and a chained `groupJoin` followed by a plain `join` ([#5794](https://github.com/linq2db/linq2db/issues/5794)). ([#5701](https://github.com/linq2db/linq2db/pull/5701))
+
+#### LinqToDB for EntityFramework
+
+##### Fixed
+
+- Using one `DbContext` type against **two different providers** in the same process — say SQLite for fast tests and SQL Server for the real ones — gave both of them whichever model was built first, so the second got the wrong column names and types. Each test suite passed on its own, and running both always failed one. Contexts of the same type that differ only by a replaced EF service — `ReplaceService<IModelCustomizer, …>`, `UseNetTopologySuite()`, Npgsql's `MapEnum<T>()` or `UseNodaTime()` — were collapsed the same way. Regression in 6.4.0. Reported by [David Rettenbacher](https://github.com/warappa). ([#5780](https://github.com/linq2db/linq2db/pull/5780))
+- Long-lived caches no longer keep EF objects alive for the lifetime of the process. Under the default scoped `AddDbContext` registration this held the per-request dependency-injection scope; with service-provider caching disabled it added a permanent entry per `DbContext` instance. ([#5780](https://github.com/linq2db/linq2db/pull/5780))
+- Two or more servers of the same provider family in one process shared a single cached provider when the context is configured with a `DbDataSource` or an externally supplied `DbConnection` — neither of which exposes a connection string on the EF options. The dialect detected from whichever connected first was then used for all of them, silently and in first-wins order: a PostgreSQL 13 server could be handed a v15 dialect and be sent a `MERGE` it does not support. Two SQL Server connections at different server versions have the same shape. ([#5808](https://github.com/linq2db/linq2db/pull/5808))
+
+#### LinqToDB LINQPad Driver
+
+##### ⚠ Breaking changes
+
+- Database client libraries are no longer all installed with the driver. LINQPad now provisions only the client the connection actually uses, on first use — so connecting to a database type you have not used before needs an internet connection. A static context provisions every client unless its new **Database** field is set, and a context assembly that references a client must be able to load it from its own folder. (NuGet driver for LINQPad 8/9; the LINQPad 5 `.lpx` is unchanged.) ([#5786](https://github.com/linq2db/linq2db/pull/5786))
+
+##### Added
+
+- macOS support (LINQPad 9). Errors raised outside the connection dialog are written to `linq2db.LINQPad.log` instead of a Windows message box, and the connection test now runs in the driver process. ([#5786](https://github.com/linq2db/linq2db/pull/5786))
+- The static-context tab gains an optional **Database** field, restricting client provisioning to a single database instead of all of them. ([#5786](https://github.com/linq2db/linq2db/pull/5786))
+
+##### Fixed
+
+- The driver failed to load on LINQPad 8/9 with `Could not load file or assembly 'System.Collections.Immutable, Version=10.0.0.0'` unless the .NET 10 runtime happened to be installed. ([#5786](https://github.com/linq2db/linq2db/pull/5786))
+- On macOS, every connection failed with a `PresentationFramework` load error that also hid the real error underneath it. ([#5786](https://github.com/linq2db/linq2db/pull/5786))
+- SQL Server `geometry`, `geography` and `hierarchyid` columns are readable on non-Windows hosts, and Microsoft Access and SQL CE are no longer offered on a host where they cannot work — opening the dialog on such a connection used to silently clear the stored database and provider. ([#5786](https://github.com/linq2db/linq2db/pull/5786))
+- A static-context assembly that failed to fully load left the Context list empty; the contexts that did load are now listed. ([#5786](https://github.com/linq2db/linq2db/pull/5786))
+
+#### LinqToDB Packages
+
+##### Added
+
+- `THIRD-PARTY-NOTICES.txt` now ships in every package that carries a third-party binary — the 14 T4 provider packages, `linq2db.cli` (the pointer package and all seven RID packages) and the LINQPad 5 `.lpx`. No shipped binary changed. If you redistribute these packages, two entries are worth reading: the SAP HANA provider's redistribution terms are unresolved ([#5862](https://github.com/linq2db/linq2db/issues/5862)), and the bundled `Microsoft.SqlServer.Types` 170.1000.7 carries expired pre-release licence text, so the notices reproduce 160.1000.6's terms instead. The core `linq2db` package and the `linq2db.LINQPad` nuget bundle no third-party binaries and carry no notices file. ([#5863](https://github.com/linq2db/linq2db/pull/5863))
+
+#### ClickHouse
+
+##### Fixed
+
+- A decimal literal added to a column was narrowed to the column's scale, so a small addend silently rounded to zero. ([#5750](https://github.com/linq2db/linq2db/pull/5750))
+
+#### Informix
+
+##### Fixed
+
+- Every value converter (enums, `[ValueConverter]`) was lost inside a set operation, so the raw stored value was read back. ([#5750](https://github.com/linq2db/linq2db/pull/5750))
+
+#### MySQL
+
+##### Fixed
+
+- A constant `ORDER BY` inside `OVER (...)` was read by MySQL 8 as a legacy output-column position, so the window ordered by that column instead of tying every row. ⚠ A query that relied on that reading, knowingly or not, now gets an unordered window. MariaDB is handled separately, keeping the stand-in ordering it requires. ([#5817](https://github.com/linq2db/linq2db/pull/5817))
+
+#### Oracle
+
+##### Improved
+
+- The bulk-copy SQL length limit rises from 64 KB to 384 KB, so `MultipleRows` bulk copy can send up to six times fewer statements — less where the batch-size or parameter cap binds first. The old value came from Oracle 8 documentation, and Oracle 11 is now the minimum supported version. Where batches do get larger, `RowsCopiedCallback` fires correspondingly less often; set `MaxSqlLengthForBatch = 65536` to restore the old batching. ([#5828](https://github.com/linq2db/linq2db/pull/5828))
+
+#### PostgreSQL
+
+##### Fixed
+
+- `.Ticks` on a date difference drifted for spans beyond ~63 years and was wrong for every negative span, down to one second. ([#5750](https://github.com/linq2db/linq2db/pull/5750))
+
+#### SAP HANA
+
+##### Fixed
+
+- `RowNumber(w => w.OrderBy(1))` failed with *"Constants are not allowed on ORDER BY clause of window functions"*. ([#5817](https://github.com/linq2db/linq2db/pull/5817))
+
+#### SQL CE
+
+##### Fixed
+
+- `%` on a 64-bit duration column was cast to 32-bit and overflowed. ([#5750](https://github.com/linq2db/linq2db/pull/5750))
+
+#### SQL Server
+
+##### ⚠ Breaking changes
+
+- On SQL Server 2014 and below, `(a - b).Total*` no longer translates at all: a projection falls back to .NET, but `WHERE` / `ORDER BY` and aggregates now throw. ([#5750](https://github.com/linq2db/linq2db/pull/5750))
+
+##### Fixed
+
+- SQL Server 2014 was internally treated as 2016, so every date subtraction emitted `DATEDIFF_BIG` (2016+ only) and failed with a syntax error. ([#5750](https://github.com/linq2db/linq2db/pull/5750))
+- A constant window sort key failed with *"do not support constants"*, and `DefineWindow` + `UseWindow` with no ordering failed with *"The function 'ROW_NUMBER' must have an OVER clause with ORDER BY"*. Oracle rejected the latter with `ORA-30485`. ([#5817](https://github.com/linq2db/linq2db/pull/5817))
+
+<!-- rn:deepdive:#5750 -->
+#### TimeSpan columns and elapsed time
+
+A `TimeSpan` stored as an integer — seconds, milliseconds, ticks — used to be opaque to linq2db: you could read and write it through a value converter, but nothing about it translated, so `.TotalMinutes` either silently disappeared from the SQL or failed to build. Declaring the unit the column counts in makes it a real duration:
+
+```csharp
+[Table("job")]
+class Job
+{
+    [Column] public int Id { get; set; }
+    [Column, Duration(DurationUnit.Second)] public TimeSpan  Elapsed  { get; set; }
+    [Column, Duration(DurationUnit.Millisecond)] public TimeSpan? Timeout { get; set; }
+}
+
+// or fluent
+builder.Entity<Job>().Property(e => e.Elapsed).HasDuration(DurationUnit.Second);
+```
+
+From that one declaration linq2db derives the read and write conversions and translates members, arithmetic and comparisons:
+
+```csharp
+db.Jobs.Where(j => j.Elapsed > TimeSpan.FromMinutes(90))
+       .Select(j => new { j.Id, Hours = j.Elapsed.TotalHours, Over = j.Elapsed - TimeSpan.FromHours(1) })
+```
+
+`DurationUnit` covers `Nanosecond`, `Tick`, `Microsecond`, `Millisecond`, `Second`, `Minute`, `Hour` and `Day`. Available members are `Days`, `Hours`, `Minutes`, `Seconds`, `Milliseconds`, `Ticks` and the `Total*` family, plus `Microseconds` / `Nanoseconds` / `TotalMicroseconds` / `TotalNanoseconds` on .NET 8+. Component members truncate toward zero, matching the CLR. Supported operators are unary `-`, `TimeSpan ± TimeSpan`, `TimeSpan / TimeSpan`, all six comparisons, and `DateTime`/`DateTimeOffset ± TimeSpan`.
+
+**The unit and the column type are separate decisions.** `[Duration]` says what the stored number *counts*; the database type it is stored in is declared the usual way, with `[Column(DataType = …)]` or `HasDataType(…)`:
+
+```csharp
+[Column(DataType = DataType.Int64), Duration(DurationUnit.Tick)]   public TimeSpan Precise { get; set; }
+[Column(DataType = DataType.Int32), Duration(DurationUnit.Second)] public TimeSpan Elapsed { get; set; }
+```
+
+That is what lets a duration live in a narrow column: seconds in an `INT` rather than ticks in a `BIGINT`. Writing a duration finer than the storage unit truncates — 1.5 seconds into a seconds column keeps 1 — which follows from the storage you chose, not from the conversion.
+
+**Comparisons stay index-friendly.** Rather than scaling the column up to ticks — which would make an index on it unusable — the *value* is scaled down into the column's declared unit, and a bound that falls between two storable values is moved outward in the direction the operator asks. `==` becomes a two-sided range, which is provably empty for a value the column cannot represent. Only `!=` scales the column.
+
+Declaring a unit is **opt-in**: an undeclared `TimeSpan` column keeps whatever meaning your provider already gives it (`TIME` as a time of day, for instance). Declaring both a unit and a value converter on the same member is a mapping error, as is declaring a unit on a member that is not a `TimeSpan`.
+
+**Date differences now measure elapsed time.** `(end - start).TotalHours` and friends used to lower to `DATEDIFF`, which counts boundary crossings rather than duration — `10:59` to `11:01` was one hour. They now lower to a real interval, so the answer matches .NET. This is a silent result change on every provider.
+
+Where a provider cannot express something, linq2db **refuses it by name at query-build time** rather than emitting SQL that quietly answers wrong. A plain projection then falls back to evaluating in .NET, so it still gives an exact answer; `WHERE`, `ORDER BY` and aggregates throw, because they cannot be computed client-side.
+
+| | Providers |
+|---|---|
+| `end - start` lowers to an elapsed duration | ClickHouse, DB2, DuckDB, Firebird, MySQL / MariaDB, Oracle, PostgreSQL, SAP HANA, SQL CE, SQL Server 2016+, SQLite, Sybase ASE, YDB |
+| `end - start` refused, but members of it still lower | Access |
+| `end - start` refused entirely | SQL Server 2014 and below, Informix |
+| `date ± TimeSpan` lowers | ClickHouse, DuckDB, MySQL / MariaDB, PostgreSQL, SQL CE, SQL Server, Sybase ASE |
+| `date ± TimeSpan` refused | Access, DB2, Firebird, Informix, Oracle, SAP HANA, SQLite, YDB |
+
+Each provider also has a floor below which it cannot measure — a component finer than the floor is refused rather than answered as zero. Access measures to the second; SQLite, SQL CE and Sybase ASE to the millisecond (Firebird 2.5 likewise, Firebird 3+ to the tick); DB2 and Oracle to the microsecond; SQL Server 2008+ to the nanosecond; the rest to the tick.
 
 ### Release 6.4.0
 
