@@ -66,7 +66,7 @@
 - `UpdateOptimisticWithRefresh` / `UpdateOptimisticWithRefreshAsync` — an optimistic update that writes the regenerated lock token back onto your entity, so the same instance can be updated again without a manual re-`SELECT`. `UpdateOptimistic` left the entity holding the old token, which made the next update fail as a false concurrency conflict. The new value is read from the same statement via `UPDATE … OUTPUT` / `RETURNING` on SQL Server, PostgreSQL, SQLite, DuckDB, YDB and Firebird 5+, and via a follow-up `SELECT` by primary key elsewhere; the return value is the number of updated rows, `0` meaning a concurrency failure with the entity left untouched. Not available on ClickHouse, which reports no affected-row count. ([#5643](https://github.com/linq2db/linq2db/pull/5643))
 - `TimeSpan` duration columns. Declare the unit an integral column counts in — `[Duration(DurationUnit.Second)]` or `.HasDuration(DurationUnit.Second)` — and `TimeSpan` members (`Hours`, `TotalMinutes`, `Ticks`, …), arithmetic (`±`, unary `-`, `TimeSpan / TimeSpan`, `date ± TimeSpan`) and all six comparisons translate to SQL, with reads and writes converted for you. Comparisons scale the *value* into the column's unit rather than the column into ticks, so an index on the column stays usable. Declaring a unit is opt-in — an undeclared `TimeSpan` column keeps its current provider-defined meaning. See [details](#timespan-columns-and-elapsed-time) below. ([#5750](https://github.com/linq2db/linq2db/pull/5750))
 - Members of a date difference now translate. `Days`, `Hours`, `Minutes`, `Seconds`, `Milliseconds`, `Ticks` and the `Total*` family, unary `-`, `TimeSpan ± TimeSpan`, `TimeSpan / TimeSpan`, `date ± TimeSpan` and all six comparisons now lower to SQL for any `TimeSpan`, where before only five `Total*` members did and only in the literal `a - b` shape. So `(end - start).Ticks`, `(end - start).Days`, `date + (end - start)` and comparing two differences are computed on the server now. ([#5750](https://github.com/linq2db/linq2db/pull/5750))
-- `IInterceptable` / `IInterceptable<T>` are public again, in the `LinqToDB.Internal.Interceptors` namespace, so a hand-written `IDataContext` can receive interceptors. Implement `IInterceptable<IEntityServiceInterceptor>` (and one per other interceptor kind you want) and store the interceptor; you will likely also need `IInfrastructure<IServiceProvider>` from `LinqToDB.Internal.Infrastructure`, which the reference implementation in this PR adds alongside it. Without them a context could accept an interceptor through `AddInterceptor` and never have it called. Thanks to @cal-tlabwest. ([#5813](https://github.com/linq2db/linq2db/pull/5813))
+- `IInterceptable` / `IInterceptable<T>` are public again, in the `LinqToDB.Internal.Interceptors` namespace, so a hand-written `IDataContext` can receive interceptors. Implement `IInterceptable<IEntityServiceInterceptor>` (and one per other interceptor kind you want) and store the interceptor; you will likely also need `IInfrastructure<IServiceProvider>` from `LinqToDB.Internal.Infrastructure`, which the reference implementation in this PR adds alongside it. Without them a context could accept an interceptor through `AddInterceptor` and never have it called. Thanks to [@cal-tlabwest](https://github.com/cal-tlabwest). ([#5813](https://github.com/linq2db/linq2db/pull/5813))
 - `BulkCopyOptions.MaxSqlLengthForBatch` sets the per-batch generated-SQL length limit for any provider using the `MultipleRows` bulk-copy path, where previously only the provider's own hardcoded limit applied:
 
   ```csharp
@@ -397,7 +397,7 @@ not yet supported — the element reaches the provider unconverted. Tracked as
 <!-- rn:deepdive:#5750 -->
 #### TimeSpan columns and elapsed time
 
-A `TimeSpan` stored as an integer — seconds, milliseconds, ticks — used to be opaque to linq2db: you could read and write it through a value converter, but nothing about it translated, so `.TotalMinutes` either silently disappeared from the SQL or failed to build. Declaring the unit the column counts in makes it a real duration:
+A `TimeSpan` stored as an integer — seconds, milliseconds, ticks — used to be opaque to LinqToDB: you could read and write it through a value converter, but nothing about it translated, so `.TotalMinutes` either silently disappeared from the SQL or failed to build. Declaring the unit the column counts in makes it a real duration:
 
 ```csharp
 [Table("job")]
@@ -412,7 +412,7 @@ class Job
 builder.Entity<Job>().Property(e => e.Elapsed).HasDuration(DurationUnit.Second);
 ```
 
-From that one declaration linq2db derives the read and write conversions and translates members, arithmetic and comparisons:
+From that one declaration LinqToDB derives the read and write conversions and translates members, arithmetic and comparisons:
 
 ```csharp
 db.Jobs.Where(j => j.Elapsed > TimeSpan.FromMinutes(90))
@@ -436,7 +436,7 @@ Declaring a unit is **opt-in**: an undeclared `TimeSpan` column keeps whatever m
 
 **Date differences now measure elapsed time.** `(end - start).TotalHours` and friends used to lower to `DATEDIFF`, which counts boundary crossings rather than duration — `10:59` to `11:01` was one hour. They now lower to a real interval, so the answer matches .NET. On every provider that can express an elapsed difference this is a silent result change; the two that cannot — SQL Server 2014 and below, and Informix — refuse the expression instead, as the table below records.
 
-Where a provider cannot express something, linq2db **refuses it by name at query-build time** rather than emitting SQL that quietly answers wrong. A plain projection then falls back to evaluating in .NET, so it still gives an exact answer; `WHERE`, `ORDER BY` and aggregates throw, because they cannot be computed client-side.
+Where a provider cannot express something, LinqToDB **refuses it by name at query-build time** rather than emitting SQL that quietly answers wrong. A plain projection then falls back to evaluating in .NET, so it still gives an exact answer; `WHERE`, `ORDER BY` and aggregates throw, because they cannot be computed client-side.
 
 | | Providers |
 |---|---|
