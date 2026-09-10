@@ -108,9 +108,6 @@
 
   Two consequences worth knowing. A repeated collection-returning expression is now evaluated while the query is built, so an expression with side effects runs at that point. And because values are compared with `Equals`, two occurrences yielding equal but distinct collection instances now get one parameter each rather than sharing one, which changes the parameter shape of an `IN` query. ([#5733](https://github.com/linq2db/linq2db/pull/5733))
 - A decimal bound placed beside a widening cast was written at the column's scale rather than its own, dropping decimal places and returning wrong rows in both directions. ([#5750](https://github.com/linq2db/linq2db/pull/5750))
-- A remote data context leaked one client — and the connection it holds — per `InsertOrReplace`, `InsertOrUpdate` or fluent `Upsert` that LinqToDB emulates as two statements. That happens on providers without native upsert support, and also on SAP HANA whenever the insert and update branches differ, which they routinely do for an entity with `SkipOnInsert` or `SkipOnUpdate` columns. Materially visible on the gRPC and WCF transports, which build a channel per call; the HTTP and SignalR clients are context-shared and were unaffected. ([#5762](https://github.com/linq2db/linq2db/pull/5762))
-- `SignalRDataContext(HubConnection, …)` now disposes the `HubConnection` you passed in when the context is disposed — it was documented as owning it but never released it. Note that the synchronous `Dispose()` now waits for the connection to tear down, where previously it released nothing; prefer `DisposeAsync()`. If you reuse that connection after disposing the context, wrap it instead: `new SignalRDataContext(new SignalRLinqServiceClient(hubConnection))`. Likewise, the `HttpClientDataContext(Uri, string)` constructor now disposes the `HttpClient` it created for you. ([#5762](https://github.com/linq2db/linq2db/pull/5762))
-- If you subclass `RemoteDataContextBase` and hand out a client you own — a shared `ILinqService` — override the new `OwnsClient` property to return `false`. It defaults to `true`, which is what makes the disposal above happen, so without the override your shared client is disposed after every query. ([#5762](https://github.com/linq2db/linq2db/pull/5762))
 - A recursive CTE whose outer projection computes over the CTE's own columns produced SQL the database rejected with a circular-reference error — `circular reference: x` on SQLite, with equivalents elsewhere. A recursive CTE whose body uses `UNION` rather than `UNION ALL` is still affected — tracked as [#5822](https://github.com/linq2db/linq2db/issues/5822). Thanks to [Ilya Chudin](https://github.com/ili). ([#5764](https://github.com/linq2db/linq2db/pull/5764))
 - Updating through a DTO whose member is declared as a **base type** (or an interface) of the entity the query actually projects failed with *"Cannot find target table for UPDATE statement"*:
 
@@ -261,11 +258,31 @@
 
 The LINQPad 5 `.lpx` build keeps its bundled clients and its own Roslyn; the per-connection provisioning above applies to the NuGet driver (LINQPad 8/9) only. Error logging and the fuller dialog text apply to both. ([#5786](https://github.com/linq2db/linq2db/pull/5786))
 
+##### Changed
+
+- A `System.Data.SQLite` connection now provisions `SQLitePCLRaw.lib.e_sqlite3` instead of `SourceGear.sqlite3`. Both SQLite clients run the same engine build as a result; it is SQLite 3.53.3, a patch below the 3.53.4 the classic client previously loaded. ([#5905](https://github.com/linq2db/linq2db/pull/5905))
+
 #### LinqToDB Packages
 
 ##### Added
 
 - `THIRD-PARTY-NOTICES.txt` now ships in every package that carries a third-party binary — the 14 T4 packages, `linq2db.cli` (the pointer package and all seven RID packages) and the LINQPad 5 `.lpx`. No shipped binary changed. If you redistribute these packages, two entries are worth reading: the SAP HANA provider's redistribution terms are unresolved ([#5862](https://github.com/linq2db/linq2db/issues/5862)), and the bundled `Microsoft.SqlServer.Types` 170.1000.7 carries expired pre-release licence text, so the notices reproduce 160.1000.6's terms instead. The core `linq2db` package and the `linq2db.LINQPad` nuget bundle no third-party binaries and carry no notices file. ([#5863](https://github.com/linq2db/linq2db/pull/5863))
+
+##### Changed
+
+- The packages that redistribute a native SQLite build — `linq2db.SQLite`, `linq2db.t4models` and the LINQPad 5 `.lpx` — now carry a single native shared by both SQLite clients, rather than two copies kept at separate paths to stop them colliding. ([#5905](https://github.com/linq2db/linq2db/pull/5905))
+
+#### LinqToDB Remote Context
+
+##### Added
+
+- gRPC client proxies and their payload marshallers are now generated at compile time instead of being built by reflection, so a `GrpcDataContext` survives trimming and Native AOT. Server hosts are unaffected — `AddCodeFirstGrpc()` still binds the service as before. ([#5905](https://github.com/linq2db/linq2db/pull/5905))
+
+##### Fixed
+
+- A remote data context leaked one client — and the connection it holds — per `InsertOrReplace`, `InsertOrUpdate` or fluent `Upsert` that LinqToDB emulates as two statements. That happens on providers without native upsert support, and also on SAP HANA whenever the insert and update branches differ, which they routinely do for an entity with `SkipOnInsert` or `SkipOnUpdate` columns. Materially visible on the gRPC and WCF transports, which build a channel per call; the HTTP and SignalR clients are context-shared and were unaffected. ([#5762](https://github.com/linq2db/linq2db/pull/5762))
+- `SignalRDataContext(HubConnection, …)` now disposes the `HubConnection` you passed in when the context is disposed — it was documented as owning it but never released it. Note that the synchronous `Dispose()` now waits for the connection to tear down, where previously it released nothing; prefer `DisposeAsync()`. If you reuse that connection after disposing the context, wrap it instead: `new SignalRDataContext(new SignalRLinqServiceClient(hubConnection))`. Likewise, the `HttpClientDataContext(Uri, string)` constructor now disposes the `HttpClient` it created for you. ([#5762](https://github.com/linq2db/linq2db/pull/5762))
+- If you subclass `RemoteDataContextBase` and hand out a client you own — a shared `ILinqService` — override the new `OwnsClient` property to return `false`. It defaults to `true`, which is what makes the disposal above happen, so without the override your shared client is disposed after every query. ([#5762](https://github.com/linq2db/linq2db/pull/5762))
 
 #### LinqToDB CLI
 
