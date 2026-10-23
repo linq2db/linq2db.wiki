@@ -238,6 +238,16 @@
 - A date difference over a `DateTime` column — `(Max(x.Dt) - Min(x.Dt)).TotalDays` with `[Column(DataType = DataType.DateTime)]` — failed since 6.5.0 with "Expected: DateTime64, got: DateTime". This is fixed, and so is the same error when the operand is the current time, a date built from parts, a `.Date` truncation, `MIN` / `MAX`, `COALESCE` or a window function. Millisecond `DateAdd` / `DatePart` failed the same way and are fixed too. ([#5959](https://github.com/linq2db/linq2db/pull/5959))
 - The millisecond part of a date before 1970 came back with the wrong sign (`-500` instead of `500`). ([#5959](https://github.com/linq2db/linq2db/pull/5959))
 - An `IN` list mixing a `DateTime` column with `DateTime64` values failed with Code 53. ([#5959](https://github.com/linq2db/linq2db/pull/5959))
+- A column whose mapping declares no type, over a server column that is a plain `DateTime` (e.g. a table created outside LinqToDB), failed in date differences and millisecond `DateAdd` / `DatePart` with "Expected: DateTime64, got: DateTime":
+
+  ```csharp
+  // CREATE TABLE Events (Id Int32, At DateTime) ENGINE = MergeTree ORDER BY Id
+  [Column] public DateTime At { get; set; }   // no DataType declared
+
+  db.GetTable<Event>().Select(e => (e.At - e.At.Date).TotalMilliseconds)   // threw "Expected: DateTime64, got: DateTime"
+  ```
+
+  The same failure hit a date function built with `Sql.Extension`, `[Sql.Expression]` or `[Sql.Function]` over such a column. Both now work. ([#6116](https://github.com/linq2db/linq2db/pull/6116))
 
 #### DuckDB
 
