@@ -202,6 +202,7 @@
 ##### Fixed
 
 - The LINQPad 5 driver no longer overwrites a `PreLoadSQLite_BaseDirectory` environment variable that you have set. ([#6160](https://github.com/linq2db/linq2db/pull/6160))
+- The LINQPad 5 driver was missing from the Add Connection dialog ("Error reading driver assembly … Could not load file or assembly 'Microsoft.Bcl.AsyncInterfaces …'"), so new linq2db connections could not be created; existing connections kept working. Generated contexts now derive from `DataConnection` directly, and `LINQPadDataConnection` is no longer public. ([#6344](https://github.com/linq2db/linq2db/pull/6344))
 
 #### LinqToDB Packages
 
